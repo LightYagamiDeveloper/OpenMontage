@@ -28,7 +28,7 @@ function assertSafeUrl(url) {
 
 export async function freezeUrl(url, destPath) {
   const safeUrl = assertSafeUrl(url);
-  const res = await fetch(safeUrl); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, non-local host)
+  const res = await fetch(safeUrl, { redirect: "error" }); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, non-local host)
   if (!res.ok) throw new Error(`freeze failed: HTTP ${res.status} for ${String(url).slice(0, 80)}`);
   const bytes = Buffer.from(await res.arrayBuffer());
   if (bytes.length === 0)

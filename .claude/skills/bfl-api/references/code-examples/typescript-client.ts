@@ -279,7 +279,8 @@ export class BFLClient {
    * Download a generated image.
    */
   async download(url: string): Promise<ArrayBuffer> {
-    const response = await fetch(url);
+    const safeUrl = this.assertSafeUrl(url);
+    const response = await fetch(safeUrl, { redirect: "error" });
     if (!response.ok) {
       throw new BFLError(`Failed to download: ${response.status}`);
     }
@@ -369,6 +370,7 @@ export class BFLClient {
           method,
           headers: this.headers,
           body: body ? JSON.stringify(body) : undefined,
+          redirect: "error",
         });
 
         return await this.handleResponse(response);

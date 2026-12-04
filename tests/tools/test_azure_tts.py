@@ -6,11 +6,12 @@ construction, and execute() guardrails.
 """
 
 import sys
-try:
-    import defusedxml.ElementTree as ET  # type: ignore
-except Exception:  # pragma: no cover
-    import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (test parses trusted self-generated SSML only)
 from pathlib import Path
+
+try:
+    import defusedxml.ElementTree as ET
+except ImportError as exc:  # pragma: no cover
+    raise ImportError("defusedxml is required for tests/tools/test_azure_tts.py") from exc
 
 import pytest
 

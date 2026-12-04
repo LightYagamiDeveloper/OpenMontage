@@ -111,7 +111,7 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
     opts.body = JSON.stringify(body);
   }
   const reqUrl = assertSafeUrl(`${HEYGEN_BASE}${path}`, "HeyGen API URL", { httpsOnly: true });
-  const res = await fetch(reqUrl, opts); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, validated host)
+  const res = await fetch(reqUrl, { ...opts, redirect: "error" }); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, validated host)
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
     throw new Error(
@@ -124,7 +124,7 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
 // Download a (presigned) URL to destPath; returns byte length.
 export async function downloadTo(url, destPath) {
   const safeUrl = assertSafeUrl(url, "download URL", { httpsOnly: true });
-  const res = await fetch(safeUrl); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, non-local host)
+  const res = await fetch(safeUrl, { redirect: "error" }); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, non-local host)
   if (!res.ok) throw new Error(`download HTTP ${res.status}: ${String(url).slice(0, 80)}`);
   const bytes = Buffer.from(await res.arrayBuffer());
   mkdirSync(dirname(destPath), { recursive: true });
