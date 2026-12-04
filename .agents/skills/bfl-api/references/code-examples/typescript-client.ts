@@ -337,6 +337,23 @@ export class BFLClient {
     throw new Error(`Generation timed out after ${timeout}ms`);
   }
 
+  private assertSafeUrl(url: string): string {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") {
+      throw new Error(`Refusing non-HTTPS URL: ${parsed.protocol}`);
+    }
+    const host = parsed.hostname.toLowerCase();
+    const isBflHost =
+      host === "api.bfl.ai" ||
+      host === "api.bfl.ml" ||
+      host === "api.us1.bfl.ai" ||
+      host.endsWith(".bfl.ai");
+    if (!isBflHost) {
+      throw new Error(`Refusing URL with untrusted host: ${host}`);
+    }
+    return parsed.toString();
+  }
+
   private async requestWithRetry(
     method: string,
     url: string,
@@ -347,11 +364,8 @@ export class BFLClient {
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const parsedUrl = new URL(url);
-        if (parsedUrl.protocol !== "https:") {
-          throw new Error(`Refusing non-HTTPS URL: ${parsedUrl.protocol}`);
-        }
-        const response = await fetch(parsedUrl.toString(), { // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only validated URL)
+        const safeUrl = this.assertSafeUrl(url);
+        const response = await fetch(safeUrl, { // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, trusted BFL host)
           method,
           headers: this.headers,
           body: body ? JSON.stringify(body) : undefined,

@@ -104,8 +104,14 @@ def _npx_cmd(*args: str) -> list[str]:
     npx = shutil.which("npx") or shutil.which("npx.cmd")
     if not npx:
         raise FileNotFoundError("npx not found on PATH")
+    # Avoid cmd /c argument parsing issues on Windows by invoking node + npx-cli.js directly.
     if os.name == "nt" and npx.lower().endswith((".cmd", ".bat")):
-        return ["cmd", "/c", npx, *args]
+        node = shutil.which("node")
+        cli_js = Path(npx).resolve().parent / "node_modules" / "npm" / "bin" / "npx-cli.js"
+        if node and cli_js.is_file():
+            return [node, str(cli_js), *args]
+        comspec = os.environ.get("ComSpec", "cmd.exe")
+        return [comspec, "/d", "/s", "/c", subprocess.list2cmdline([npx, *args])]
     return [npx, *args]
 
 

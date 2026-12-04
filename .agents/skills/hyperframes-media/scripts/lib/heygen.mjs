@@ -83,10 +83,23 @@ export function heygenAuthHeaders() {
 }
 
 // Authed JSON request against the v3 API; throws on a non-OK status.
-function assertHttpsUrl(url, label = "URL") {
+function assertSafeUrl(url, label = "URL", { httpsOnly = true } = {}) {
   const u = new URL(String(url));
-  if (u.protocol !== "https:" && u.protocol !== "http:") {
-    throw new Error(`${label} must use http/https`);
+  if (httpsOnly ? u.protocol !== "https:" : (u.protocol !== "https:" && u.protocol !== "http:")) {
+    throw new Error(`${label} must use https`);
+  }
+  const host = u.hostname.toLowerCase();
+  const blocked =
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "::1" ||
+    host === "[::1]" ||
+    host === "0.0.0.0" ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    /^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(host);
+  if (blocked) {
+    throw new Error(`${label} host is not allowed: ${host}`);
   }
   return u.toString();
 }
@@ -97,8 +110,8 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
     opts.headers["Content-Type"] = "application/json";
     opts.body = JSON.stringify(body);
   }
-  const reqUrl = assertHttpsUrl(`${HEYGEN_BASE}${path}`, "HeyGen API URL");
-  const res = await fetch(reqUrl, opts); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (URL constrained to HeyGen API base + http/https)
+  const reqUrl = assertSafeUrl(`${HEYGEN_BASE}${path}`, "HeyGen API URL", { httpsOnly: true });
+  const res = await fetch(reqUrl, opts); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, validated host)
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
     throw new Error(
@@ -110,8 +123,8 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
 
 // Download a (presigned) URL to destPath; returns byte length.
 export async function downloadTo(url, destPath) {
-  const safeUrl = assertHttpsUrl(url, "download URL");
-  const res = await fetch(safeUrl); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (scheme-validated URL)
+  const safeUrl = assertSafeUrl(url, "download URL", { httpsOnly: true });
+  const res = await fetch(safeUrl); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, non-local host)
   if (!res.ok) throw new Error(`download HTTP ${res.status}: ${String(url).slice(0, 80)}`);
   const bytes = Buffer.from(await res.arrayBuffer());
   mkdirSync(dirname(destPath), { recursive: true });
