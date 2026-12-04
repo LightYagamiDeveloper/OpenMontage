@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -99,24 +100,29 @@ def fetch_json(base_url: str, path: str) -> dict[str, Any] | list[Any]:
         return json.loads(response.read().decode("utf-8"))
 
 
+def _npx_cmd(*args: str) -> list[str]:
+    npx = shutil.which("npx") or shutil.which("npx.cmd")
+    if not npx:
+        raise FileNotFoundError("npx not found on PATH")
+    if os.name == "nt" and npx.lower().endswith((".cmd", ".bat")):
+        return ["cmd", "/c", npx, *args]
+    return [npx, *args]
+
+
 def capture_url(url: str, output: Path, *, width: int = 1560, height: int = 1150, wait_ms: int = 1200) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            "npx",
-            "playwright",
-            "screenshot",
-            "--viewport-size",
-            f"{width},{height}",
-            "--wait-for-timeout",
-            str(wait_ms),
-            url,
-            str(output),
-        ],
+    cmd = _npx_cmd(
+        "playwright", "screenshot",
+        "--viewport-size", f"{width},{height}",
+        "--wait-for-timeout", str(wait_ms),
+        url, str(output),
+    )
+    subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+        cmd,
         cwd=REPO_ROOT,
         check=True,
         timeout=120,
-        shell=(os.name == "nt"),
+        shell=False,
     )
 
 

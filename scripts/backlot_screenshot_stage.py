@@ -328,10 +328,21 @@ SHOTS = [
 ]
 
 
+def _npx_cmd(*args: str) -> list[str]:
+    npx = shutil.which("npx") or shutil.which("npx.cmd")
+    if not npx:
+        raise FileNotFoundError("npx not found on PATH")
+    # Use the resolved executable directly; on Windows .cmd is runnable via cmd /c.
+    if os.name == "nt" and npx.lower().endswith((".cmd", ".bat")):
+        return ["cmd", "/c", npx, *args]
+    return [npx, *args]
+
+
 def shoot() -> None:
     env = dict(os.environ)
-    server = subprocess.Popen(
-        [sys.executable, "-m", "backlot", "serve", "--port", str(PORT)],
+    server_cmd = [sys.executable, "-m", "backlot", "serve", "--port", str(PORT)]
+    server = subprocess.Popen(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (fixed argv, no shell, local dev server)
+        server_cmd,
         env=env, cwd=REPO_ROOT,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -345,12 +356,15 @@ def shoot() -> None:
         SHOTS_DIR.mkdir(parents=True, exist_ok=True)
         for name, path, w, h, wait_ms in SHOTS:
             out = SHOTS_DIR / f"{name}.png"
-            subprocess.run(
-                ["npx", "playwright", "screenshot",
-                 "--viewport-size", f"{w},{h}",
-                 "--wait-for-timeout", str(wait_ms),
-                 f"http://127.0.0.1:{PORT}{path}", str(out)],
-                check=True, timeout=120, shell=(os.name == "nt"))
+            screenshot_cmd = _npx_cmd(
+                "playwright", "screenshot",
+                "--viewport-size", f"{w},{h}",
+                "--wait-for-timeout", str(wait_ms),
+                f"http://127.0.0.1:{PORT}{path}", str(out),
+            )
+            subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (fixed argv list, no shell)
+                screenshot_cmd,
+                check=True, timeout=120, shell=False)
             print(f"[shot] {out}")
     finally:
         server.terminate()

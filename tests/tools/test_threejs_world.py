@@ -187,7 +187,7 @@ def test_hyperframes_render_existing_preserves_authored_entry(tmp_path, monkeypa
         output = Path(args[args.index("--output") + 1])
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_bytes(b"rendered")
-        return subprocess.CompletedProcess(args, 0, "", "")
+        return subprocess.CompletedProcess(args, 0, "", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr(tool, "_run_hf", fake_run)
     output = tmp_path / "renders" / "final.mp4"

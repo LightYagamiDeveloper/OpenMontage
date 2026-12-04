@@ -37,6 +37,9 @@ def _server_alive(port: int) -> bool:
 
 def _spawn_server(port: int) -> None:
     """Start the server as a detached background process."""
+    port = int(port)
+    if not (1 <= port <= 65535):
+        raise ValueError(f"invalid port: {port}")
     cmd = [sys.executable, "-m", "backlot", "serve", "--port", str(port)]
     kwargs: dict = {
         "stdout": subprocess.DEVNULL,
@@ -49,7 +52,7 @@ def _spawn_server(port: int) -> None:
         )
     else:
         kwargs["start_new_session"] = True
-    subprocess.Popen(cmd, **kwargs)
+    subprocess.Popen(cmd, **kwargs)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (fixed argv; port validated as int; no shell)
 
 
 def cmd_open(project_id: str | None) -> int:

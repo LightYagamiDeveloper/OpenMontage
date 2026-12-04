@@ -130,7 +130,7 @@ class AudioEnergy(BaseTool):
             return ToolResult(success=False, error="ffprobe not found on PATH")
 
         try:
-            probe_result = subprocess.run(
+            probe_result = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                 [
                     ffprobe, "-v", "quiet", "-print_format", "json",
                     "-show_format", str(input_path),
@@ -147,7 +147,7 @@ class AudioEnergy(BaseTool):
         # ------------------------------------------------------------------
         # ebur128 outputs momentary loudness (M:) every 100ms — very precise.
         try:
-            result = subprocess.run(
+            result = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                 [
                     ffmpeg, "-i", str(input_path),
                     "-af", "ebur128",

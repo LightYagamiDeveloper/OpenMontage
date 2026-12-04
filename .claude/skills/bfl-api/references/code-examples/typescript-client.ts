@@ -347,7 +347,11 @@ export class BFLClient {
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const response = await fetch(url, {
+        const parsedUrl = new URL(url);
+        if (parsedUrl.protocol !== "https:") {
+          throw new Error(`Refusing non-HTTPS URL: ${parsedUrl.protocol}`);
+        }
+        const response = await fetch(parsedUrl.toString(), { // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only validated URL)
           method,
           headers: this.headers,
           body: body ? JSON.stringify(body) : undefined,

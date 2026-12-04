@@ -36,7 +36,7 @@ def test_mermaid_cli_width_compatibility_is_preserved(monkeypatch, version, flag
 
     def fake_run(command, **kwargs):
         calls.append(command)
-        return subprocess.CompletedProcess(command, 0, version, "")
+        return subprocess.CompletedProcess(command, 0, version, "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr("tools.graphics.diagram_gen.subprocess.run", fake_run)
     try:

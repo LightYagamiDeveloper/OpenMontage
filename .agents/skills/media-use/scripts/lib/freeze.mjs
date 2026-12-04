@@ -5,8 +5,17 @@ import { dirname } from "node:path";
 // 256MB covers any real media asset; raise if 4K video sources ever exceed it.
 const MAX_FREEZE_BYTES = 256 * 1024 * 1024;
 
+function assertHttpUrl(url) {
+  const u = new URL(String(url));
+  if (u.protocol !== "https:" && u.protocol !== "http:") {
+    throw new Error(`freeze failed: unsupported URL scheme for ${String(url).slice(0, 80)}`);
+  }
+  return u.toString();
+}
+
 export async function freezeUrl(url, destPath) {
-  const res = await fetch(url);
+  const safeUrl = assertHttpUrl(url);
+  const res = await fetch(safeUrl); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (scheme-validated URL)
   if (!res.ok) throw new Error(`freeze failed: HTTP ${res.status} for ${String(url).slice(0, 80)}`);
   const bytes = Buffer.from(await res.arrayBuffer());
   if (bytes.length === 0)

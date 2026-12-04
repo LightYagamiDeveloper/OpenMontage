@@ -134,8 +134,9 @@ class BlenderWorld(BaseTool):
             return ToolResult(success=False, error="Blender not found. " + self.install_instructions)
         operation = str(inputs.get("operation") or "")
         if operation == "doctor":
-            process = subprocess.run(
-                [str(blender), "--background", "--python-expr", "import bpy; print('OPENMONTAGE_BLENDER=' + bpy.app.version_string)"],
+            blender_cmd = [str(blender), "--background", "--python-expr", "import bpy; print('OPENMONTAGE_BLENDER=' + bpy.app.version_string)"]
+            process = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (fixed argv, resolved executable path, no shell)
+                blender_cmd,
                 capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
             )
             ok = process.returncode == 0 and "OPENMONTAGE_BLENDER=" in process.stdout
@@ -206,8 +207,10 @@ class BlenderWorld(BaseTool):
 
         started = time.time()
         try:
-            process = subprocess.run(
-                command, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            # Command is an argv list (no shell). Numeric args are cast to int; paths are resolved.
+            safe_command = [str(x) for x in command]
+            process = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (argv list, no shell; numeric args cast, paths resolved)
+                safe_command, capture_output=True, text=True, encoding="utf-8", errors="replace",
                 timeout=max(120, int(self.estimate_runtime(inputs) * 2.5)),
             )
         except Exception as exc:

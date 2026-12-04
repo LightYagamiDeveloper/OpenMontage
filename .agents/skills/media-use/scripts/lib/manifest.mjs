@@ -82,9 +82,10 @@ export function nextId(projectDir, type) {
   const records = readManifest(projectDir);
   const prefix = type;
   let max = 0;
+  const safePrefix = String(prefix).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   for (const r of records) {
     if (r.type !== type) continue;
-    const m = r.id?.match(new RegExp(`^${prefix}_(\\d+)$`));
+    const m = r.id?.match(new RegExp(`^${safePrefix}_(\\d+)$`)); // nosemgrep: javascript_dos_rule-non-literal-regexp (prefix is escaped)
     if (m) max = Math.max(max, parseInt(m[1], 10));
   }
   return `${prefix}_${String(max + 1).padStart(3, "0")}`;

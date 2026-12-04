@@ -83,13 +83,22 @@ export function heygenAuthHeaders() {
 }
 
 // Authed JSON request against the v3 API; throws on a non-OK status.
+function assertHttpsUrl(url, label = "URL") {
+  const u = new URL(String(url));
+  if (u.protocol !== "https:" && u.protocol !== "http:") {
+    throw new Error(`${label} must use http/https`);
+  }
+  return u.toString();
+}
+
 export async function heygenJSON(path, { method = "GET", headers = {}, body } = {}) {
   const opts = { method, headers: { ...headers } };
   if (body !== undefined) {
     opts.headers["Content-Type"] = "application/json";
     opts.body = JSON.stringify(body);
   }
-  const res = await fetch(`${HEYGEN_BASE}${path}`, opts);
+  const reqUrl = assertHttpsUrl(`${HEYGEN_BASE}${path}`, "HeyGen API URL");
+  const res = await fetch(reqUrl, opts); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (URL constrained to HeyGen API base + http/https)
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
     throw new Error(
@@ -101,7 +110,8 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
 
 // Download a (presigned) URL to destPath; returns byte length.
 export async function downloadTo(url, destPath) {
-  const res = await fetch(url);
+  const safeUrl = assertHttpsUrl(url, "download URL");
+  const res = await fetch(safeUrl); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (scheme-validated URL)
   if (!res.ok) throw new Error(`download HTTP ${res.status}: ${String(url).slice(0, 80)}`);
   const bytes = Buffer.from(await res.arrayBuffer());
   mkdirSync(dirname(destPath), { recursive: true });

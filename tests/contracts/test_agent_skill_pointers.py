@@ -29,7 +29,7 @@ def _discovered_tools() -> list[tuple[str, list[str]]]:
     for name, tool in sorted(registry._tools.items()):
         try:
             info = tool.get_info()
-        except Exception:  # a tool that cannot introspect is another test's problem
+        except Exception:  # nosec B112 - a tool that cannot introspect is another test's problem
             continue
         pairs.append((name, list(info.get("agent_skills") or [])))
     return pairs

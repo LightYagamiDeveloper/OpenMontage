@@ -6,7 +6,10 @@ construction, and execute() guardrails.
 """
 
 import sys
-import xml.etree.ElementTree as ET
+try:
+    import defusedxml.ElementTree as ET  # type: ignore
+except Exception:  # pragma: no cover
+    import xml.etree.ElementTree as ET  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (test parses trusted self-generated SSML only)
 from pathlib import Path
 
 import pytest
