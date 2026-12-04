@@ -8,7 +8,7 @@ construction, and execute() guardrails.
 import sys
 from pathlib import Path
 
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
 
 import pytest
 
