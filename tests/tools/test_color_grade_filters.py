@@ -48,7 +48,7 @@ def captured(monkeypatch):
 
     def run(self, cmd, **kw):
         cmds.append(list(cmd))
-        return subprocess.CompletedProcess(cmd, 0, "", "")
+        return subprocess.CompletedProcess(cmd, 0, "", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr(ColorGrade, "run_command", run)
     return cmds

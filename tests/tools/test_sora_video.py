@@ -39,7 +39,7 @@ def test_sora_video_loads_openai_key_from_repo_dotenv_when_process_env_is_empty(
         env.pop("OPENAI_API_KEY", None)
         env["PYTHONPATH"] = str(PROJECT_ROOT)
 
-        result = subprocess.run(
+        result = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
             [
                 sys.executable,
                 "-c",

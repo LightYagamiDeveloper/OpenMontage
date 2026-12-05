@@ -255,4 +255,4 @@ class LightingTemplate(Scene):
 
 if __name__ == "__main__":
     import subprocess
-    subprocess.run(["manimgl", __file__, "ThreeDSceneTemplate"])
+    subprocess.run(["manimgl", __file__, "ThreeDSceneTemplate"])  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)

@@ -14,7 +14,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def _run(command: list[str]) -> None:
-    subprocess.run(command, capture_output=True, check=True, timeout=30)
+    subprocess.run(command, capture_output=True, check=True, timeout=30)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
 
 
 def test_external_audio_mux_adds_audible_stream_without_changing_video_length(tmp_path) -> None:

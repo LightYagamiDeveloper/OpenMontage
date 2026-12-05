@@ -188,7 +188,7 @@ def test_upscale_install_instructions_mentions_apple_silicon():
 def test_local_gpu_tool_mentions_apple_silicon(module_path, class_name):
     """Every LOCAL_GPU tool must tell users MPS/Apple Silicon works."""
     import importlib
-    mod = importlib.import_module(module_path)
+    mod = importlib.import_module(module_path)  # nosemgrep: python.lang.security.audit.non-literal-import.non-literal-import (test imports known module name)
     cls = getattr(mod, class_name)
     tool = cls()
     inst = tool.install_instructions

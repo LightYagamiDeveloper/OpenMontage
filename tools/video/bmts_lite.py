@@ -198,8 +198,9 @@ class BgmMontageLite(BaseTool):
             "print(json.dumps(missing)); sys.exit(bool(missing))"
         )
         try:
-            result = subprocess.run(
-                [python, "-c", code], capture_output=True, text=True, timeout=30, check=False
+            cmd = [str(python), "-c", code]
+            result = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (fixed code string, resolved python executable, no shell)
+                cmd, capture_output=True, text=True, timeout=30, check=False
             )
         except (OSError, subprocess.TimeoutExpired) as exc:
             raise DependencyError(f"Could not check the BMTS-Lite Python environment: {exc}") from exc

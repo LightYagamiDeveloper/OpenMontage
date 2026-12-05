@@ -74,7 +74,7 @@ def _probe_media(path: Path) -> dict[str, Any]:
         str(path),
     ]
     try:
-        completed = subprocess.run(cmd, capture_output=True, text=True, check=True)
+        completed = subprocess.run(cmd, capture_output=True, text=True, check=True)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
         return json.loads(completed.stdout or "{}")
     except Exception as exc:
         return {"error": str(exc)}

@@ -34,7 +34,7 @@ from .base import Candidate, SearchFilters
 
 
 _SEARCH_URL = "https://api.openverse.org/v1/images/"
-_TOKEN_URL = "https://api.openverse.org/v1/auth_tokens/token/"
+_TOKEN_URL = "https://api.openverse.org/v1/auth_tokens/token/"  # nosec B105 - public API endpoint URL, not a password
 _USER_AGENT = "OpenMontage/0.1 (+https://github.com/calesthio/OpenMontage)"
 
 # Some hosts behind Openverse (Flickr's CDN in particular) reject any
@@ -62,7 +62,7 @@ _ASPECT_RATIO = {
 }
 
 # Client-credentials tokens are valid for ~24h; refresh a minute early.
-_TOKEN_CACHE: dict[str, Any] = {"token": None, "expires_at": 0.0}
+_TOKEN_CACHE: dict[str, Any] = {"token": None, "expires_at": 0.0}  # nosec B105 - cache placeholder, not a credential
 
 
 class OpenverseSource:

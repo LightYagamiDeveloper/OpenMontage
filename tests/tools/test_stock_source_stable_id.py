@@ -33,7 +33,7 @@ def test_stable_url_id_matches_subprocess_with_random_seed():
         env = os.environ.copy()
         env["PYTHONHASHSEED"] = seed
         outputs.append(
-            subprocess.check_output(
+            subprocess.check_output(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                 [sys.executable, "-c", command],
                 cwd=repo_root,
                 env=env,

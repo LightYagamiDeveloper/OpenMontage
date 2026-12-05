@@ -119,7 +119,9 @@ class ToolRegistry:
     def discover(self, package_name: str = "tools") -> list[str]:
         """Import a package tree and register any concrete tools it defines."""
         self._load_dotenv()
-        package = importlib.import_module(package_name)
+        if not isinstance(package_name, str) or not package_name.replace('.', '').replace('_', '').isalnum():
+            raise ValueError(f"Invalid package name: {package_name!r}")
+        package = importlib.import_module(package_name)  # nosemgrep: python.lang.security.audit.non-literal-import.non-literal-import (validated internal package name)
         discovered: list[str] = []
         package_paths = getattr(package, "__path__", None)
         if package_paths is None:
@@ -128,7 +130,10 @@ class ToolRegistry:
         for module_info in pkgutil.walk_packages(package_paths, f"{package.__name__}."):
             if module_info.name.endswith(".base_tool") or module_info.name.endswith(".tool_registry"):
                 continue
-            module = importlib.import_module(module_info.name)
+            mod_name = module_info.name
+            if not mod_name.startswith(f"{package.__name__}."):
+                continue
+            module = importlib.import_module(mod_name)  # nosemgrep: python.lang.security.audit.non-literal-import.non-literal-import (module discovered under validated package)
             discovered.extend(self.register_module(module))
 
         self._discovered_packages.add(package_name)

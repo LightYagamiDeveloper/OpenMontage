@@ -43,7 +43,7 @@ def test_render_failure_surfaces_remotion_stderr_tail(tool, tmp_path, monkeypatc
 
 def test_timeout_expired_gives_actionable_message(tool, tmp_path, monkeypatch):
     def fake_run_command(cmd, *a, **k):
-        raise subprocess.TimeoutExpired(cmd=cmd, timeout=600)
+        raise subprocess.TimeoutExpired(cmd=cmd, timeout=600)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr(tool, "run_command", fake_run_command)
     result = tool._remotion_render(
@@ -272,4 +272,3 @@ def test_atelier_render_appends_browser_executable(tool, tmp_path, monkeypatch):
     )
 
     assert f"--browser-executable={browser.resolve()}" in seen["cmd"]
-

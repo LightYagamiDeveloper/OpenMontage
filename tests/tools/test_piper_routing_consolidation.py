@@ -38,7 +38,7 @@ def test_cli_and_witness_use_the_same_home_directory(monkeypatch, voice_home, tm
     def fake_run(command, **kwargs):
         calls.append((command, kwargs))
         output.write_bytes(b"RIFF")
-        return subprocess.CompletedProcess(command, 0, "", "")
+        return subprocess.CompletedProcess(command, 0, "", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     piper = PiperTTS()

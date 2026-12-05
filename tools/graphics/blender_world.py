@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from lib.paths import PROJECTS_DIR
 from tools.base_tool import (
     BaseTool,
     Determinism,
@@ -134,8 +135,9 @@ class BlenderWorld(BaseTool):
             return ToolResult(success=False, error="Blender not found. " + self.install_instructions)
         operation = str(inputs.get("operation") or "")
         if operation == "doctor":
-            process = subprocess.run(
-                [str(blender), "--background", "--python-expr", "import bpy; print('OPENMONTAGE_BLENDER=' + bpy.app.version_string)"],
+            blender_cmd = [str(blender), "--background", "--python-expr", "import bpy; print('OPENMONTAGE_BLENDER=' + bpy.app.version_string)"]
+            process = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (fixed argv, resolved executable path, no shell)
+                blender_cmd,
                 capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
             )
             ok = process.returncode == 0 and "OPENMONTAGE_BLENDER=" in process.stdout
@@ -150,13 +152,89 @@ class BlenderWorld(BaseTool):
             return ToolResult(success=False, error=f"Unknown operation: {operation}")
         if not isinstance(inputs.get("world_spec"), dict):
             return ToolResult(success=False, error="world_spec is required")
+
+        def _reject_arg_like(name: str, value: str) -> str | None:
+            if value.startswith("-"):
+                return f"{name} must not start with '-'"
+            return None
+
+        def _in_workspace(path: Path) -> bool:
+            root = _REPO_ROOT.resolve()
+            for base in (root, Path.cwd().resolve(), PROJECTS_DIR.resolve()):
+                try:
+                    path.resolve().relative_to(base)
+                    return True
+                except Exception:
+                    continue
+            return False
+
+        def _safe_path(name: str, raw: Any) -> tuple[Path | None, str | None]:
+            if not isinstance(raw, str) or not raw.strip():
+                return None, f"{name} must be a non-empty string"
+            err = _reject_arg_like(name, raw)
+            if err:
+                return None, err
+            p = Path(raw).expanduser().resolve()
+            if not _in_workspace(p):
+                return None, f"{name} must be within the workspace"
+            return p, None
+
+        def _int_in_range(name: str, raw: Any, *, minimum: int, maximum: int, default: int | None = None) -> tuple[int | None, str | None]:
+            if raw is None:
+                return (default, None) if default is not None else (None, None)
+            if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+                return None, f"{name} must be an integer"
+            if isinstance(raw, float) and not raw.is_integer():
+                return None, f"{name} must be an integer"
+            value = int(raw)
+            if value < minimum or value > maximum:
+                return None, f"{name} must be between {minimum} and {maximum}"
+            return value, None
+
+        def _float_in_range(name: str, raw: Any, *, minimum: float, maximum: float, default: float) -> tuple[float | None, str | None]:
+            if raw is None:
+                return default, None
+            if isinstance(raw, bool) or not isinstance(raw, (int, float)):
+                return None, f"{name} must be a number"
+            value = float(raw)
+            if value < minimum or value > maximum:
+                return None, f"{name} must be between {minimum} and {maximum}"
+            return value, None
+
+        width, err = _int_in_range("width", inputs.get("width"), minimum=320, maximum=7680, default=1920)
+        if err: return ToolResult(success=False, error=err)
+        height, err = _int_in_range("height", inputs.get("height"), minimum=240, maximum=4320, default=1080)
+        if err: return ToolResult(success=False, error=err)
+        samples, err = _int_in_range("samples", inputs.get("samples"), minimum=1, maximum=256, default=32)
+        if err: return ToolResult(success=False, error=err)
+        fps, err = _int_in_range("fps", inputs.get("fps"), minimum=1, maximum=120, default=30)
+        if err: return ToolResult(success=False, error=err)
+        duration_seconds, err = _float_in_range("duration_seconds", inputs.get("duration_seconds"), minimum=1, maximum=600, default=60.0)
+        if err: return ToolResult(success=False, error=err)
+        requested_start, err = _int_in_range("start_frame", inputs.get("start_frame"), minimum=1, maximum=10_000_000, default=1)
+        if err: return ToolResult(success=False, error=err)
+        end_default = int(round(duration_seconds * fps))
+        requested_end, err = _int_in_range("end_frame", inputs.get("end_frame"), minimum=1, maximum=10_000_000, default=end_default)
+        if err: return ToolResult(success=False, error=err)
+        if requested_end < requested_start:
+            return ToolResult(success=False, error="end_frame must be >= start_frame")
+        frame, err = _int_in_range("frame", inputs.get("frame"), minimum=1, maximum=10_000_000, default=None)
+        if err: return ToolResult(success=False, error=err)
+
+        output_path: Path | None = None
         output_raw = inputs.get("output_path")
-        if operation != "build" and not output_raw:
+        if output_raw is not None:
+            output_path, err = _safe_path("output_path", output_raw)
+            if err: return ToolResult(success=False, error=err)
+        if operation != "build" and output_path is None:
             return ToolResult(success=False, error="output_path is required for rendering")
+
         blend_raw = inputs.get("blend_path") or (
-            str(Path(str(output_raw)).with_suffix(".blend")) if output_raw else "blender-world.blend"
+            str(output_path.with_suffix(".blend")) if output_path is not None else "blender-world.blend"
         )
-        blend_path = Path(str(blend_raw)).expanduser().resolve()
+        blend_path, err = _safe_path("blend_path", blend_raw)
+        if err: return ToolResult(success=False, error=err)
+        assert blend_path is not None
         blend_path.parent.mkdir(parents=True, exist_ok=True)
         spec_path = blend_path.with_suffix(".world.json")
         spec_path.write_text(json.dumps(inputs["world_spec"], indent=2), encoding="utf-8")
@@ -166,28 +244,24 @@ class BlenderWorld(BaseTool):
             "--operation", operation,
             "--spec", str(spec_path),
             "--blend", str(blend_path),
-            "--width", str(int(inputs.get("width", 1920))),
-            "--height", str(int(inputs.get("height", 1080))),
-            "--samples", str(int(inputs.get("samples", 32))),
-            "--fps", str(int(inputs.get("fps", 30))),
-            "--duration", str(float(inputs.get("duration_seconds", 60))),
+            "--width", str(width),
+            "--height", str(height),
+            "--samples", str(samples),
+            "--fps", str(fps),
+            "--duration", str(duration_seconds),
         ]
-        requested_start = int(inputs.get("start_frame", 1))
-        requested_end = int(inputs.get("end_frame") or round(
-            float(inputs.get("duration_seconds", 60)) * int(inputs.get("fps", 30))
-        ))
         effective_start = requested_start
         if operation == "render_animation" and inputs.get("resume"):
-            if not output_raw:
+            if output_path is None:
                 return ToolResult(success=False, error="output_path is required to resume a render")
-            missing = first_missing_frame(output_raw, requested_start, requested_end)
+            missing = first_missing_frame(output_path, requested_start, requested_end)
             if missing is None:
                 return ToolResult(
                     success=True,
                     data={
                         "blender_path": str(blender),
                         "blend_path": str(blend_path),
-                        "output": str(output_raw),
+                        "output": str(output_path),
                         "already_complete": True,
                         "start_frame": requested_start,
                         "end_frame": requested_end,
@@ -199,15 +273,17 @@ class BlenderWorld(BaseTool):
             command.extend(["--start-frame", str(effective_start)])
         if inputs.get("end_frame") is not None or operation == "render_animation":
             command.extend(["--end-frame", str(requested_end)])
-        if inputs.get("frame") is not None:
-            command.extend(["--frame", str(int(inputs["frame"]))])
-        if output_raw:
-            command.extend(["--output", str(Path(str(output_raw)).expanduser().resolve())])
+        if frame is not None:
+            command.extend(["--frame", str(frame)])
+        if output_path is not None:
+            command.extend(["--output", str(output_path)])
 
         started = time.time()
         try:
-            process = subprocess.run(
-                command, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            # Command is an argv list (no shell). Numeric args are cast to int; paths are resolved.
+            safe_command = [str(x) for x in command]
+            process = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (argv list, no shell; numeric args cast, paths resolved)
+                safe_command, capture_output=True, text=True, encoding="utf-8", errors="replace",
                 timeout=max(120, int(self.estimate_runtime(inputs) * 2.5)),
             )
         except Exception as exc:

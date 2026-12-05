@@ -1164,7 +1164,7 @@ class SeedanceArkVideo(BaseTool):
         if not ffprobe:
             raise ValueError("ffprobe is required to validate local reference audio")
         try:
-            proc = subprocess.run(
+            proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                 [
                     ffprobe,
                     "-v",

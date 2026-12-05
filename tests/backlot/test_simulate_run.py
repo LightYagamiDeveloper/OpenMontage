@@ -18,7 +18,7 @@ def test_simulated_run_completes_from_a_fresh_project(tmp_path):
     env = os.environ.copy()
     env["OPENMONTAGE_PROJECTS_DIR"] = str(projects_dir)
 
-    result = subprocess.run(
+    result = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
         [sys.executable, "scripts/backlot_simulate_run.py", "--fast", "--project", project_id],
         cwd=REPO_ROOT,
         env=env,

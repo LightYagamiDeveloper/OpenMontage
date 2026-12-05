@@ -18,16 +18,28 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-# On Windows npx is npx.cmd — resolve it so subprocess finds it without a shell.
-NPX = shutil.which("npx") or "npx"
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
 COMPOSER_DIR = REPO_ROOT / "remotion-composer"
+
+
+def _npx_cmd(*args: str) -> list[str]:
+    npx = shutil.which("npx") or shutil.which("npx.cmd")
+    if not npx:
+        raise FileNotFoundError("npx not found on PATH")
+    # Avoid cmd /c argument parsing issues on Windows by invoking node + npx-cli.js directly.
+    if os.name == "nt" and npx.lower().endswith((".cmd", ".bat")):
+        node = shutil.which("node")
+        cli_js = Path(npx).resolve().parent / "node_modules" / "npm" / "bin" / "npx-cli.js"
+        if node and cli_js.is_file():
+            return [node, str(cli_js), *args]
+        raise FileNotFoundError("node and npm's npx-cli.js are required on Windows")
+    return [npx, *args]
 
 
 def _load(path: Path) -> dict:
@@ -96,14 +108,14 @@ def main(argv: list[str] | None = None) -> int:
         mid = ((start + end) / 2) if (start is not None and end is not None) else (start or 0)
         frame = max(0, round(mid * fps))
         out = snap_dir / f"{sid}.png"
-        cmd = [
-            NPX, "remotion", "still", str(staged_entry), str(comp_id), str(out.resolve()),
+        cmd = _npx_cmd(
+            "remotion", "still", str(staged_entry), str(comp_id), str(out.resolve()),
             f"--frame={frame}",
             f"--props={props_path.resolve()}",
             f"--public-dir={public_dir.resolve()}",
-        ]
+        )
         try:
-            subprocess.run(cmd, cwd=COMPOSER_DIR, check=True, capture_output=True, text=True, timeout=600)
+            subprocess.run(cmd, cwd=COMPOSER_DIR, check=True, capture_output=True, text=True, timeout=600, shell=False)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
             ok += 1
             print(f"  {sid}: frame {frame} -> {out.relative_to(REPO_ROOT)}")
         except subprocess.CalledProcessError as e:
