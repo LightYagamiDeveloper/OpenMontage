@@ -365,7 +365,8 @@ export class BFLClient {
     }
     const host = parsed.hostname.toLowerCase();
     const isBflHost =
-      BFLClient.TRUSTED_API_HOSTS.has(host) || host.endsWith(".bfl.ai");
+      BFLClient.TRUSTED_API_HOSTS.has(host) || host.endsWith(".bfl.ai") ||
+      host === "bfldeliveryprod.blob.core.windows.net";
     if (!isBflHost) {
       throw new Error(`Refusing URL with untrusted host: ${host}`);
     }

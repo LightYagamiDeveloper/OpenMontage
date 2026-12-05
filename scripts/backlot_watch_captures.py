@@ -98,8 +98,14 @@ def active_stage(state: dict[str, Any]) -> tuple[str | None, str | None]:
 
 def fetch_json(base_url: str, path: str) -> dict[str, Any] | list[Any]:
     url = _validate_loopback_url(f"{base_url.rstrip('/')}{path}")
-    with urllib.request.urlopen(url, timeout=10) as response:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected (loopback-validated URL)
+    opener = urllib.request.build_opener(_LoopbackRedirectHandler())
+    with opener.open(url, timeout=10) as response:
         return json.loads(response.read().decode("utf-8"))
+
+
+class _LoopbackRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, _validate_loopback_url(newurl))
 
 
 def _npx_cmd(*args: str) -> list[str]:
@@ -112,8 +118,7 @@ def _npx_cmd(*args: str) -> list[str]:
         cli_js = Path(npx).resolve().parent / "node_modules" / "npm" / "bin" / "npx-cli.js"
         if node and cli_js.is_file():
             return [node, str(cli_js), *args]
-        comspec = os.environ.get("ComSpec", "cmd.exe")
-        return [comspec, "/d", "/s", "/c", subprocess.list2cmdline([npx, *args])]
+        raise FileNotFoundError("node and npm's npx-cli.js are required on Windows")
     return [npx, *args]
 
 

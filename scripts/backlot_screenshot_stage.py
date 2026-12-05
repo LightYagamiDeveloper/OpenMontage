@@ -338,8 +338,7 @@ def _npx_cmd(*args: str) -> list[str]:
         cli_js = Path(npx).resolve().parent / "node_modules" / "npm" / "bin" / "npx-cli.js"
         if node and cli_js.is_file():
             return [node, str(cli_js), *args]
-        comspec = os.environ.get("ComSpec", "cmd.exe")
-        return [comspec, "/d", "/s", "/c", subprocess.list2cmdline([npx, *args])]
+        raise FileNotFoundError("node and npm's npx-cli.js are required on Windows")
     return [npx, *args]
 
 

@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from lib.paths import PROJECTS_DIR
 from tools.base_tool import (
     BaseTool,
     Determinism,
@@ -159,7 +160,7 @@ class BlenderWorld(BaseTool):
 
         def _in_workspace(path: Path) -> bool:
             root = _REPO_ROOT.resolve()
-            for base in (root, Path.cwd().resolve()):
+            for base in (root, Path.cwd().resolve(), PROJECTS_DIR.resolve()):
                 try:
                     path.resolve().relative_to(base)
                     return True

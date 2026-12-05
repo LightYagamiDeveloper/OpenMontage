@@ -23,6 +23,9 @@ if (!name || !source) {
   console.error("usage: node add-motion.mjs <name> <source> [category] [description]");
   process.exit(1);
 }
+if (name.includes("/") || name.includes("\\")) {
+  throw new Error("name must not contain path separators");
+}
 
 async function resolveBvh(src) {
   const tmp = join(here, "src"); mkdirSync(tmp, { recursive: true });

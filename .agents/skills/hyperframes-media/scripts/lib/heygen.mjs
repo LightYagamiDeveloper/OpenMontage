@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { safeDownload } from "./safe-download.mjs";
 
 export const HEYGEN_BASE = "https://api.heygen.com/v3";
 
@@ -123,9 +124,11 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
 
 // Download a (presigned) URL to destPath; returns byte length.
 export async function downloadTo(url, destPath) {
-  const safeUrl = assertSafeUrl(url, "download URL");
-  const res = await fetch(safeUrl, { redirect: "error" }); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, non-local host)
-  if (!res.ok) throw new Error(`download HTTP ${res.status}: ${String(url).slice(0, 80)}`);
+  const res = await safeDownload(url);
+  if (!res.ok) {
+    res.body.destroy();
+    throw new Error(`download HTTP ${res.status}: ${String(url).slice(0, 80)}`);
+  }
   const bytes = Buffer.from(await res.arrayBuffer());
   mkdirSync(dirname(destPath), { recursive: true });
   writeFileSync(destPath, bytes);
