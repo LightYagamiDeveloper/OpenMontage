@@ -83,9 +83,9 @@ export function heygenAuthHeaders() {
 }
 
 // Authed JSON request against the v3 API; throws on a non-OK status.
-function assertSafeUrl(url, label = "URL", { httpsOnly = true } = {}) {
+function assertSafeUrl(url, label = "URL") {
   const u = new URL(String(url));
-  if (httpsOnly ? u.protocol !== "https:" : (u.protocol !== "https:" && u.protocol !== "http:")) {
+  if (u.protocol !== "https:") {
     throw new Error(`${label} must use https`);
   }
   const host = u.hostname.toLowerCase();
@@ -110,7 +110,7 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
     opts.headers["Content-Type"] = "application/json";
     opts.body = JSON.stringify(body);
   }
-  const reqUrl = assertSafeUrl(`${HEYGEN_BASE}${path}`, "HeyGen API URL", { httpsOnly: true });
+  const reqUrl = assertSafeUrl(`${HEYGEN_BASE}${path}`, "HeyGen API URL");
   const res = await fetch(reqUrl, { ...opts, redirect: "error" }); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, validated host)
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
@@ -123,7 +123,7 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
 
 // Download a (presigned) URL to destPath; returns byte length.
 export async function downloadTo(url, destPath) {
-  const safeUrl = assertSafeUrl(url, "download URL", { httpsOnly: true });
+  const safeUrl = assertSafeUrl(url, "download URL");
   const res = await fetch(safeUrl, { redirect: "error" }); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, non-local host)
   if (!res.ok) throw new Error(`download HTTP ${res.status}: ${String(url).slice(0, 80)}`);
   const bytes = Buffer.from(await res.arrayBuffer());

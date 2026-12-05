@@ -97,7 +97,8 @@ def active_stage(state: dict[str, Any]) -> tuple[str | None, str | None]:
 
 
 def fetch_json(base_url: str, path: str) -> dict[str, Any] | list[Any]:
-    with urllib.request.urlopen(f"{base_url.rstrip('/')}{path}", timeout=10) as response:
+    url = _validate_loopback_url(f"{base_url.rstrip('/')}{path}")
+    with urllib.request.urlopen(url, timeout=10) as response:  # nosemgrep: python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected (loopback-validated URL)
         return json.loads(response.read().decode("utf-8"))
 
 
@@ -163,6 +164,8 @@ def capture_url(
 
 def capture_project(base_url: str, capture_dir: Path, project_id: str, seq: int, state: dict[str, Any]) -> None:
     safe_base_url = _validate_loopback_url(base_url.rstrip("/"))
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", project_id):
+        raise ValueError(f"unsafe project id: {project_id!r}")
     stage, status = active_stage(state)
     stem = f"{seq:03d}-{capture_slug(project_id, stage, status)}"
     capture_url(

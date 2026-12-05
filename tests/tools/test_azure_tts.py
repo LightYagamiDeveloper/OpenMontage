@@ -8,7 +8,12 @@ construction, and execute() guardrails.
 import sys
 from pathlib import Path
 
-import defusedxml.ElementTree as ET
+try:
+    import defusedxml.ElementTree as ET
+except ImportError as exc:  # pragma: no cover
+    raise ImportError(
+        "defusedxml is required for tests/tools/test_azure_tts.py; install project test dependencies"
+    ) from exc
 
 import pytest
 
