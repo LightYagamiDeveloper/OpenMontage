@@ -313,7 +313,7 @@ def test_npm_resolve_uses_local_cache_without_registry(monkeypatch):
 
     def handler(cmd):
         if "--offline" in cmd:
-            return subprocess.CompletedProcess(cmd, 0, stdout="0.8.20\n", stderr="")
+            return subprocess.CompletedProcess(cmd, 0, stdout="0.8.20\n", stderr="")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         raise AssertionError(f"registry must not be queried: {cmd}")
 
     calls = _fake_npm(monkeypatch, handler)
@@ -328,10 +328,10 @@ def test_npm_resolve_timeout_is_not_cached(monkeypatch):
 
     def handler(cmd):
         if "--offline" in cmd:
-            return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="ENOTCACHED")
+            return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="ENOTCACHED")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         attempts["view"] += 1
         if attempts["view"] == 1:
-            raise subprocess.TimeoutExpired(cmd, 5)
+            raise subprocess.TimeoutExpired(cmd, 5)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         return subprocess.CompletedProcess(cmd, 0, stdout="0.8.20\n", stderr="")
 
     _fake_npm(monkeypatch, handler)
@@ -345,7 +345,7 @@ def test_npm_resolve_404_is_still_cached(monkeypatch):
     def handler(cmd):
         if "--offline" in cmd:
             return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="ENOTCACHED")
-        return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="npm error code E404")
+        return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="npm error code E404")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     calls = _fake_npm(monkeypatch, handler)
 
@@ -357,7 +357,7 @@ def test_npm_resolve_404_is_still_cached(monkeypatch):
 
 def test_cli_probe_timeout_is_not_cached(monkeypatch):
     def handler(cmd):
-        raise subprocess.TimeoutExpired(cmd, 20)
+        raise subprocess.TimeoutExpired(cmd, 20)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     _fake_npm(monkeypatch, handler)
 
@@ -479,7 +479,7 @@ def test_hyperframes_render_resolves_relative_output_path_once(tmp_path, monkeyp
         rendered_output = output if output.is_absolute() else cwd / output
         rendered_output.parent.mkdir(parents=True, exist_ok=True)
         rendered_output.write_bytes(b"rendered")
-        return subprocess.CompletedProcess(args, 0, "", "")
+        return subprocess.CompletedProcess(args, 0, "", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr(tool, "_run_hf", run_render)
 

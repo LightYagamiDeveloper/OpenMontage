@@ -32,7 +32,7 @@ from tools.base_tool import (
 def _mmdc_major_version(mmdc_path: str) -> Optional[int]:
     """Return the installed mermaid-cli major version, or None if unknown."""
     try:
-        proc = subprocess.run(
+        proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
             [mmdc_path, "--version"], capture_output=True, text=True, timeout=30
         )
     except (OSError, subprocess.TimeoutExpired):

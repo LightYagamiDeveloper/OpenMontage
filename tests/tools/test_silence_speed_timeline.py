@@ -20,7 +20,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def command(args: list[str]) -> bytes:
-    return subprocess.check_output(args, stderr=subprocess.PIPE)
+    return subprocess.check_output(args, stderr=subprocess.PIPE)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
 
 
 @pytest.fixture

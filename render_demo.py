@@ -62,7 +62,7 @@ def ensure_demo_environment() -> str:
 
     if not (COMPOSER_DIR / "node_modules").exists():
         print("Installing Remotion dependencies...")
-        subprocess.run([npm_cmd, "install"], cwd=COMPOSER_DIR, check=True)
+        subprocess.run([npm_cmd, "install"], cwd=COMPOSER_DIR, check=True)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
 
     return npx_cmd
 
@@ -86,7 +86,7 @@ def render_demo(name: str, props_path: Path, npx_cmd: str) -> None:
     print(f"Output:    {output_path}")
     print()
 
-    subprocess.run(
+    subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
         [
             npx_cmd,
             "remotion",

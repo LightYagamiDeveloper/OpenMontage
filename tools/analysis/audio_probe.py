@@ -38,7 +38,7 @@ def probe_duration(file_path: str | Path) -> float | None:
     if not ffprobe:
         return None
     try:
-        result = subprocess.run(
+        result = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
             [
                 ffprobe,
                 "-v", "quiet",

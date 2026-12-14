@@ -59,7 +59,7 @@ def run(words: list[str], timeout: int = 900) -> tuple[int, dict[str, Any]]:
     exe = find_cli()
     if not exe:
         raise RuntimeError("minicut not found. " + INSTALL_INSTRUCTIONS)
-    proc = subprocess.run(
+    proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
         [exe, *words], capture_output=True, text=True, encoding="utf-8",
         errors="replace", timeout=timeout, check=False,
     )

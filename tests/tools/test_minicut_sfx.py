@@ -33,7 +33,7 @@ class FakeMiniCut:
 
     @staticmethod
     def _out(argv, code, data):
-        return subprocess.CompletedProcess(argv, code, json.dumps(data) + "\n", "")
+        return subprocess.CompletedProcess(argv, code, json.dumps(data) + "\n", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     def __call__(self, argv, **kwargs):
         if argv[0] != EXE:  # ffprobe and anything else run for real

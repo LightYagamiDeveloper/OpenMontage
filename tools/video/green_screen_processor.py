@@ -275,7 +275,7 @@ class GreenScreenProcessor(BaseTool):
                     self.run_command(cmd, timeout=30)
                     if out.exists():
                         sample_paths.append(out)
-                except Exception:
+                except Exception:  # nosec B112 - best-effort sampling; skip failed frame extraction
                     continue
 
             if not sample_paths:

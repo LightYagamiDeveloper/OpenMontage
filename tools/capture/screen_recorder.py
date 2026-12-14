@@ -198,8 +198,9 @@ class ScreenRecorder(BaseTool):
 
         start_time = time.time()
         try:
-            proc = subprocess.run(
-                cmd, capture_output=True, text=True,
+            safe_cmd = [str(x) for x in cmd]
+            proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (argv list from internal builder, no shell)
+                safe_cmd, capture_output=True, text=True,
                 timeout=duration + 30,  # grace period
             )
             elapsed = time.time() - start_time

@@ -14,6 +14,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -22,6 +23,7 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_BASE_URL = "http://127.0.0.1:4750"
@@ -95,38 +97,92 @@ def active_stage(state: dict[str, Any]) -> tuple[str | None, str | None]:
 
 
 def fetch_json(base_url: str, path: str) -> dict[str, Any] | list[Any]:
-    with urllib.request.urlopen(f"{base_url.rstrip('/')}{path}", timeout=10) as response:
+    url = _validate_loopback_url(f"{base_url.rstrip('/')}{path}")
+    opener = urllib.request.build_opener(_LoopbackRedirectHandler())
+    with opener.open(url, timeout=10) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
-def capture_url(url: str, output: Path, *, width: int = 1560, height: int = 1150, wait_ms: int = 1200) -> None:
-    output.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            "npx",
-            "playwright",
-            "screenshot",
-            "--viewport-size",
-            f"{width},{height}",
-            "--wait-for-timeout",
-            str(wait_ms),
-            url,
-            str(output),
-        ],
+class _LoopbackRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return super().redirect_request(req, fp, code, msg, headers, _validate_loopback_url(newurl))
+
+
+def _npx_cmd(*args: str) -> list[str]:
+    npx = shutil.which("npx") or shutil.which("npx.cmd")
+    if not npx:
+        raise FileNotFoundError("npx not found on PATH")
+    # Avoid cmd /c argument parsing issues on Windows by invoking node + npx-cli.js directly.
+    if os.name == "nt" and npx.lower().endswith((".cmd", ".bat")):
+        node = shutil.which("node")
+        cli_js = Path(npx).resolve().parent / "node_modules" / "npm" / "bin" / "npx-cli.js"
+        if node and cli_js.is_file():
+            return [node, str(cli_js), *args]
+        raise FileNotFoundError("node and npm's npx-cli.js are required on Windows")
+    return [npx, *args]
+
+
+def _validate_loopback_url(url: str) -> str:
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"}:
+        raise ValueError(f"unsupported URL scheme: {parsed.scheme!r}")
+    host = (parsed.hostname or "").lower()
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        raise ValueError(f"refusing non-loopback URL host: {host!r}")
+    return url
+
+
+def _safe_capture_path(capture_root: Path, output: Path) -> Path:
+    root = capture_root.resolve()
+    resolved = output.resolve()
+    if resolved != root and root not in resolved.parents:
+        raise ValueError(f"output path escapes capture root: {output}")
+    return resolved
+
+
+def capture_url(
+    url: str,
+    output: Path,
+    *,
+    capture_root: Path,
+    width: int = 1560,
+    height: int = 1150,
+    wait_ms: int = 1200,
+) -> None:
+    safe_url = _validate_loopback_url(url)
+    safe_output = _safe_capture_path(capture_root, output)
+    safe_output.parent.mkdir(parents=True, exist_ok=True)
+    cmd = _npx_cmd(
+        "playwright", "screenshot",
+        "--viewport-size", f"{width},{height}",
+        "--wait-for-timeout", str(wait_ms),
+        safe_url, str(safe_output),
+    )
+    subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+        cmd,
         cwd=REPO_ROOT,
         check=True,
         timeout=120,
-        shell=(os.name == "nt"),
+        shell=False,
     )
 
 
 def capture_project(base_url: str, capture_dir: Path, project_id: str, seq: int, state: dict[str, Any]) -> None:
+    safe_base_url = _validate_loopback_url(base_url.rstrip("/"))
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", project_id):
+        raise ValueError(f"unsafe project id: {project_id!r}")
     stage, status = active_stage(state)
     stem = f"{seq:03d}-{capture_slug(project_id, stage, status)}"
-    capture_url(f"{base_url.rstrip('/')}/?static=1", capture_dir / "library" / f"{stem}.png", height=620)
     capture_url(
-        f"{base_url.rstrip('/')}/p/{project_id}?static=1",
+        f"{safe_base_url}/?static=1",
+        capture_dir / "library" / f"{stem}.png",
+        capture_root=capture_dir,
+        height=620,
+    )
+    capture_url(
+        f"{safe_base_url}/p/{project_id}?static=1",
         capture_dir / project_id / f"{stem}.png",
+        capture_root=capture_dir,
     )
 
 
@@ -139,6 +195,8 @@ def watch(
     once: bool = False,
     no_screenshots: bool = False,
 ) -> int:
+    base_url = _validate_loopback_url(base_url.rstrip("/"))
+    capture_dir = capture_dir.resolve()
     fingerprints: dict[str, str] = {}
     seq = 0
     capture_dir.mkdir(parents=True, exist_ok=True)

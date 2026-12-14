@@ -64,7 +64,7 @@ def log(msg):
 def _run(cmd, check=True, capture=True):
     """Run a subprocess command, logging it and returning the result."""
     log(f"  $ {' '.join(cmd)}")
-    return subprocess.run(
+    return subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
         cmd, capture_output=capture, text=True, check=check,
     )
 
@@ -409,7 +409,7 @@ def _check_and_offer_install():
         if answer in ("", "y", "yes"):
             log("Installing openai-whisper...")
             try:
-                subprocess.check_call(
+                subprocess.check_call(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                     [sys.executable, "-m", "pip", "install", "--quiet", "openai-whisper"]
                 )
                 log("Installed successfully.")

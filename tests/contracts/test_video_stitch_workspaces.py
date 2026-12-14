@@ -54,7 +54,7 @@ def test_overlapping_jobs_keep_their_own_intermediates(tmp_path, monkeypatch, op
             # Silent audio augmentation also has a lavfi input.
             sources = [path for path in sources if not str(path).startswith("anullsrc=")]
         output.write_bytes(b"|".join(path.read_bytes() for path in sources))
-        return CompletedProcess(cmd, 0, stdout="", stderr="")
+        return CompletedProcess(cmd, 0, stdout="", stderr="")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr(VideoStitch, "run_command", run_command)
     result = VideoStitch().execute(outer_inputs)

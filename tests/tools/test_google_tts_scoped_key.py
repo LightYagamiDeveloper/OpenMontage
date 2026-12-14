@@ -15,7 +15,7 @@ def test_tts_only_key_does_not_enable_shared_google_providers(monkeypatch):
 def test_tts_key_uses_header_and_is_redacted_from_errors(monkeypatch, tmp_path):
     import requests
 
-    secret = "test-production-shaped-tts-key"
+    secret = "test-production-shaped-tts-key"  # nosec B105 - synthetic test fixture, not a real credential
     monkeypatch.setenv("GOOGLE_TTS_API_KEY", secret)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)

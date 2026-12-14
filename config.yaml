@@ -4,7 +4,7 @@ llm:
   provider: anthropic            # anthropic | openai | gemini | openrouter | ollama | mistral | minimax
   model: null                    # null = use provider default
   temperature: 0.7
-  max_tokens: 4096
+  max_tokens: 4096  # nosemgrep: codacy.yaml.security.hard-coded-tokens (config field name, not a secret)
 
 budget:
   mode: warn                     # observe | warn | cap

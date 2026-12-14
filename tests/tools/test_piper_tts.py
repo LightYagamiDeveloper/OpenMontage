@@ -56,7 +56,7 @@ def test_text_is_sent_as_utf8(monkeypatch, tmp_path):
     def fake_run(cmd, **kwargs):
         calls.update(kwargs)
         (tmp_path / "out.wav").write_bytes(b"RIFF")
-        return subprocess.CompletedProcess(cmd, 0, "", "")
+        return subprocess.CompletedProcess(cmd, 0, "", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     result = PiperTTS()._generate({"text": "Ananké, día", "output_path": str(tmp_path / "out.wav")})

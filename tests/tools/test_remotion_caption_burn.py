@@ -31,12 +31,12 @@ def test_remotion_video_src_is_relative_to_public_dir(tmp_path, monkeypatch):
     def fake_run_command(cmd, *args, **kwargs):
         commands.append(list(cmd))
         if cmd[:2] == ["ffprobe", "-v"] and "format=duration" in cmd:
-            return subprocess.CompletedProcess(cmd, 0, stdout="1.25\n")
+            return subprocess.CompletedProcess(cmd, 0, stdout="1.25\n")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         if cmd[:2] == ["ffprobe", "-v"] and "stream=width,height" in cmd:
-            return subprocess.CompletedProcess(cmd, 0, stdout="1280x720\n")
+            return subprocess.CompletedProcess(cmd, 0, stdout="1280x720\n")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         if "remotion" in cmd and "render" in cmd:
             output.write_bytes(b"rendered video")
-        return subprocess.CompletedProcess(cmd, 0, stdout="")
+        return subprocess.CompletedProcess(cmd, 0, stdout="")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
     monkeypatch.setattr(tool, "run_command", fake_run_command)
 
@@ -119,9 +119,9 @@ def test_thai_render_props_disable_word_separator(tmp_path, monkeypatch):
 
     def fake_run_command(cmd, *args, **kwargs):
         if "format=duration" in cmd:
-            return subprocess.CompletedProcess(cmd, 0, stdout="2.3\n")
+            return subprocess.CompletedProcess(cmd, 0, stdout="2.3\n")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         if "stream=width,height" in cmd:
-            return subprocess.CompletedProcess(cmd, 0, stdout="1080x1920\n")
+            return subprocess.CompletedProcess(cmd, 0, stdout="1080x1920\n")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         if "render" in cmd:
             output.write_bytes(b"rendered")
         return subprocess.CompletedProcess(cmd, 0, stdout="")
@@ -195,7 +195,7 @@ def _run_execute(tmp_path, monkeypatch, inputs, *, remotion=True):
 
     def fake_run_command(cmd, *args, **kwargs):
         if "format=duration" in cmd:
-            return subprocess.CompletedProcess(cmd, 0, stdout="2.0\n")
+            return subprocess.CompletedProcess(cmd, 0, stdout="2.0\n")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         if "stream=width,height" in cmd:
             return subprocess.CompletedProcess(cmd, 0, stdout="1080x1920\n")
         if cmd[0] == "ffmpeg":

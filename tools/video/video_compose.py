@@ -1276,7 +1276,7 @@ class VideoCompose(BaseTool):
                     continue
                 try:
                     txt = f.read_text(encoding="utf-8", errors="replace")
-                except Exception:
+                except Exception:  # nosec B112 - best-effort scan; unreadable files are skipped
                     continue
                 for m in pat.finditer(txt):
                     offending.append({"file": str(f.relative_to(project_dir)), "import": m.group(1)})
@@ -2403,7 +2403,7 @@ class VideoCompose(BaseTool):
                 "ffprobe", "-v", "quiet", "-print_format", "json",
                 "-show_format", "-show_streams", str(output_path),
             ]
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
             if proc.returncode == 0:
                 probe_data = json.loads(proc.stdout)
                 fmt = probe_data.get("format", {})
@@ -2498,7 +2498,7 @@ class VideoCompose(BaseTool):
                         "-frames:v", "1", "-q:v", "2",
                         str(frame_path),
                     ]
-                    subprocess.run(cmd, capture_output=True, timeout=15)
+                    subprocess.run(cmd, capture_output=True, timeout=15)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                     if frame_path.exists():
                         frame_paths.append(str(frame_path))
 
@@ -2539,7 +2539,7 @@ class VideoCompose(BaseTool):
                     "ffmpeg", "-i", str(output_path),
                     "-af", "volumedetect", "-f", "null", "-",
                 ]
-                proc = subprocess.run(
+                proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                     cmd, capture_output=True, text=True, timeout=60
                 )
                 stderr = proc.stderr or ""
