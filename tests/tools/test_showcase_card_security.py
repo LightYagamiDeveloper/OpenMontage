@@ -23,6 +23,7 @@ import pytest
 
 from tools.video.showcase_card import (
     ShowcaseCard,
+    _resolve_font,
     _validate_color,
     _validate_font_file,
     _validate_int_range,
@@ -178,7 +179,12 @@ def test_textfile_path_punctuation_preserves_rendered_frame(tmp_path, directory)
     special = _write_drawtext_textfile(tmp_path / directory, text)
 
     def frame(path):
-        vf = f"drawtext=textfile='{_safe_filter_path(path)}':expansion=none:fontcolor=white:fontsize=24"
+        # A real font file: bare names make some FFmpeg builds crash in fontconfig.
+        font = _safe_filter_path(_resolve_font("segoeui.ttf"))
+        vf = (
+            f"drawtext=textfile='{_safe_filter_path(path)}':expansion=none"
+            f":fontfile='{font}':fontcolor=white:fontsize=24"
+        )
         return subprocess.run(
             ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=black:s=640x160:d=0.1",
              "-vf", vf, "-frames:v", "1", "-pix_fmt", "gray", "-f", "rawvideo", "-"],

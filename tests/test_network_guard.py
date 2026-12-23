@@ -5,7 +5,12 @@ If these fail, every other test in the suite is one bug away from spending money
 
 from __future__ import annotations
 
+import os
+import shutil
 import socket
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -67,10 +72,31 @@ class TestPaidToolsCannotSpend:
 
 
 class TestLiveApiMarkerIsSkipped:
+    def test_live_api_test_is_not_executed_by_default(self, tmp_path):
+        """Prove the opt-in gate: a @live_api test must not run in a default session.
 
-    @pytest.mark.live_api
-    def test_this_should_never_run_by_default(self):
-        raise AssertionError(
-            "A @live_api test executed without OPENMONTAGE_ALLOW_NETWORK=1 — "
-            "the opt-in gate is broken and real spending is possible."
+        The canary test is executed in a subprocess (with this conftest) instead
+        of being marked here, so this meta-test itself always runs.
+        """
+        shutil.copy(Path(__file__).with_name("conftest.py"), tmp_path / "conftest.py")
+        canary = tmp_path / "canary.txt"
+        (tmp_path / "test_canary.py").write_text(
+            "import pytest\n"
+            "\n"
+            "@pytest.mark.live_api\n"
+            "def test_canary():\n"
+            f"    open({str(canary)!r}, 'w').write('ran')\n"
         )
+        env = {k: v for k, v in os.environ.items() if k != "OPENMONTAGE_ALLOW_NETWORK"}
+        proc = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "test_canary.py"],
+            cwd=tmp_path,
+            env=env,
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        assert "1 skipped" in proc.stdout
+        assert not canary.exists(), "a @live_api test executed without the opt-in flag"

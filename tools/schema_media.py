@@ -36,6 +36,7 @@ _IMAGE_MIME_BY_SUFFIX = {
     ".bmp": "image/bmp",
     ".tif": "image/tiff",
     ".tiff": "image/tiff",
+    ".avif": "image/avif",
 }
 
 

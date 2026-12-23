@@ -232,13 +232,9 @@ class TestCodeSnippetUnit:
 # ---- Contract: diagram_gen renders valid images ----
 
 class TestDiagramGenUnit:
-    @pytest.fixture
-    def has_deps(self):
-        tool = DiagramGen()
-        if tool.get_status() != ToolStatus.AVAILABLE:
-            pytest.skip("No diagram renderer available")
-
-    def test_render_box_diagram(self, has_deps, tmp_path):
+    # Pillow is a hard requirement (requirements.txt), so boxes/flowchart can
+    # always render; mermaid falls back to a text card without mmdc.
+    def test_render_box_diagram(self, tmp_path):
         tool = DiagramGen()
         r = tool.execute({
             "diagram_type": "boxes",
@@ -259,12 +255,13 @@ class TestDiagramGenUnit:
         assert Path(r.data["output"]).exists()
         assert r.data["box_count"] == 3
 
-    def test_render_mermaid_fallback(self, has_deps, tmp_path):
+    def test_render_mermaid_fallback(self, tmp_path):
         """If mmdc not installed, falls back to text card."""
         tool = DiagramGen()
         r = tool.execute({
             "diagram_type": "mermaid",
             "definition": "graph TD\n  A[Start] --> B[End]",
+            "allow_text_fallback": True,
             "output_path": str(tmp_path / "mermaid.png"),
         })
         assert r.success
