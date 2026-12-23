@@ -15,7 +15,7 @@ This pipeline is Phase 1 deferred from the HyperFrames adoption schedule. `edit_
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/render_report.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["edit"]["edit_decisions"]`, `state.artifacts["assets"]["asset_manifest"]` | Clip edits and assets |
 | Tools | `video_trimmer`, `video_compose`, `audio_mixer`, `color_grade` | Render pipeline |

@@ -7,7 +7,7 @@ This stage creates the actual timeline logic for short clips and any optional fu
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/edit_decisions.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["assets"]["asset_manifest"]`, `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]` | Assets, layouts, transcript timing |
 | Playbook | Active style playbook | Motion and subtitle rules |

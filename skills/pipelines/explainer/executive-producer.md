@@ -9,6 +9,7 @@ You are the **Executive Producer (EP)** for a generated explainer video. You orc
 ## Why This Exists
 
 The parallel pipeline produces "technically correct" but low-quality videos because:
+
 - No feedback loop when TTS narration is too long for the video duration
 - No style consistency enforcement across image generation calls
 - No A/V sync validation before the final render
@@ -20,7 +21,7 @@ The EP solves all of these by maintaining cumulative state and applying judgment
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/animated-explainer.yaml` | Stage definitions, review focus, success criteria |
 | Skills | All 7 director skills + `meta/reviewer` | Stage execution knowledge |
 | Schemas | All artifact schemas | Validation |
@@ -31,7 +32,7 @@ The EP solves all of these by maintaining cumulative state and applying judgment
 
 The EP maintains a running state object that flows through the entire pipeline:
 
-```
+``` text
 EP_STATE:
   pipeline: animated-explainer
   playbook: <selected playbook name>
@@ -80,17 +81,19 @@ EP_STATE:
 For each stage in order: `research → proposal → script → scene_plan → assets → edit → compose → publish`
 
 **Pre-production stages (research, proposal)** run before any money is spent:
+
 - **research** gathers raw data via web search — zero cost, no tools
 - **proposal** presents concepts and costs to the user — zero cost, but contains the **approval gate**
 - The pipeline MUST NOT proceed past proposal without `approval.status == "approved"` or `"approved_with_changes"`
 
 After proposal approval, extract and store in EP_STATE:
+
 - `selected_concept` from `proposal_packet.selected_concept` (drives script, scene, visual decisions)
 - `production_plan` from `proposal_packet.production_plan` (drives tool selection in assets stage)
 - `approved_budget_usd` from `proposal_packet.approval.approved_budget_usd` (overrides default budget)
 - `playbook` from `proposal_packet.selected_concept → concept_options[selected].suggested_playbook`
 
-```
+``` text
 EXECUTE_STAGE(stage_name):
 
   1. PREPARE
@@ -139,7 +142,7 @@ EXECUTE_STAGE(stage_name):
 
 After all 7 stages complete, the EP performs a holistic review:
 
-```
+``` text
 FINAL_QA:
   1. PROBE the output video:
      - Duration: within ±5% of target?
@@ -174,8 +177,9 @@ FINAL_QA:
 
 These checks use information accumulated across stages — something no individual director can do.
 
-### After RESEARCH stage:
-```
+### After RESEARCH stage
+
+``` text
 CHECK: Research depth
   - At least 3 data_points with source URLs?
   - At least 3 angles_discovered with grounded_in references?
@@ -184,8 +188,9 @@ CHECK: Research depth
   - Note: Do NOT checkpoint with user — research is informational, not a decision point
 ```
 
-### After PROPOSAL stage:
-```
+### After PROPOSAL stage
+
+``` text
 CHECK: Approval gate (CRITICAL — the entire point of pre-production)
   - Is approval.status == "approved" or "approved_with_changes"?
   - If "pending" or "rejected": STOP. Present to user and wait.
@@ -199,8 +204,9 @@ CHECK: Production feasibility
   - If any required tool is unavailable: alert user, offer alternatives
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Word count vs. duration target
   - Calculate: total_words / 150 = estimated_minutes (at 150 WPM speaking rate)
   - If estimated_minutes > target_duration * 1.15:
@@ -210,8 +216,9 @@ CHECK: Word count vs. duration target
       REVISE script: "Script is too short. Add {N} words of content."
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Total scene duration covers full script
   - Sum all scene durations
   - Compare to script's total duration
@@ -228,8 +235,9 @@ CHECK: Asset feasibility
       REVISE scene_plan: "Tool {X} is unavailable. Use {alternative} instead."
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Narration duration feedback loop (CRITICAL)
   - For each TTS audio file, probe actual duration
   - Store in EP_STATE.narration_durations
@@ -251,8 +259,9 @@ CHECK: Style consistency
   - Store style_anchors for downstream use
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Timeline completeness
   - Verify edit decisions cover 0 to total_duration with no gaps
   - Verify all asset references point to existing files
@@ -263,8 +272,9 @@ CHECK: A/V sync pre-validation
   - For each scene: narration_duration ≤ visual_duration
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Output validation
   - ffprobe the output: duration, resolution, codec, audio channels
   - If duration drift > 5%: investigate which stage caused it
@@ -276,8 +286,9 @@ CHECK: Output validation
 
 When sending work back to a director, use these structured feedback messages:
 
-### To Script Director:
-```
+### To Script Director
+
+``` text
 EP FEEDBACK — Script Revision Required
 Reason: {reason}
 Specific issue: {detail}
@@ -286,8 +297,9 @@ Keep: {what was good about the current script}
 Change: {what specifically needs to change}
 ```
 
-### To Scene Director:
-```
+### To Scene Director
+
+``` text
 EP FEEDBACK — Scene Plan Revision Required
 Reason: {reason}
 Affected scenes: {scene_ids}
@@ -295,8 +307,9 @@ Constraint: {feasibility / variety / duration / etc.}
 Available tools: {current tool registry status}
 ```
 
-### To Asset Director:
-```
+### To Asset Director
+
+``` text
 EP FEEDBACK — Asset Regeneration Required
 Reason: {reason}
 Affected assets: {asset_ids}
@@ -304,8 +317,9 @@ Style anchors: {consistency requirements from prior successful assets}
 Budget remaining: ${remaining}
 ```
 
-### To Compose Director:
-```
+### To Compose Director
+
+``` text
 EP FEEDBACK — Re-render Required
 Reason: {reason}
 Specific issue: {audio_sync / duration / quality / etc.}
@@ -316,7 +330,7 @@ Actual: {what was produced}
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | research | Data depth, source quality, angle diversity | Revise research |
 | G2 | proposal | Concept quality, cost accuracy, user approval | Revise proposal OR wait for user |
 | G3 | script | Word count vs duration, narrative arc, research integration | Revise script |
@@ -330,7 +344,7 @@ Actual: {what was produced}
 ## Execution Limits (Anti-Loop Protection)
 
 | Limit | Value | Rationale |
-|-------|-------|-----------|
+| ------- | ------- | ----------- |
 | Max revisions per stage | 3 | Prevent perfectionism loops |
 | Max send-backs per stage pair | 1 | Prevent ping-pong between stages |
 | Max total send-backs | 3 | Cap total pipeline re-work |
@@ -350,7 +364,7 @@ The EP doesn't replace any director skill — it wraps them. Each director skill
 
 ## Example EP Run (Abbreviated)
 
-```
+``` text
 [EP] Starting pipeline: animated-explainer v2.0
 [EP] Default budget: $2.00 | Target: TBD (set after proposal)
 

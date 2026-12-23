@@ -8,7 +8,7 @@ where to cut, what to remove, how to pace, and how to structure the final edit.
 ## Tools
 
 | Tool | Role |
-|------|------|
+| ------ | ------ |
 | `transcriber` | Analyze speech for filler words, dead air, false starts |
 | `video_trimmer` | Execute cuts and speed adjustments |
 | `frame_sampler` | Sample frames to evaluate visual quality at potential cut points |

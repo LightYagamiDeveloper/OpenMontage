@@ -142,7 +142,7 @@ gsap.utils.shuffle([1, 2, 3, 4]); // e.g. [3, 1, 4, 2]
 **Config (all optional):**
 
 | Property | Type | Description |
-|----------|------|-------------|
+| ---------- | ------ | ------------- |
 | `base` | Number | Starting value. Default `0`. |
 | `amount` | Number | Total to distribute across all targets (added to base). E.g. `amount: 1` with 100 targets → 0.01 between each. Use **each** instead to set a fixed step per target. |
 | `each` | Number | Amount to add between each target (added to base). E.g. `each: 1` with 4 targets → 0, 1, 2, 3. Use **amount** instead to split a total. |
@@ -281,4 +281,4 @@ wrapY(150); // 50
 
 ### Learn More
 
-https://gsap.com/docs/v3/HelperFunctions
+<https://gsap.com/docs/v3/HelperFunctions>

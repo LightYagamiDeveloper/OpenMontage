@@ -9,14 +9,14 @@ HeyGen templates allow you to create reusable video structures with variable pla
 
 ## Listing Templates
 
-### curl
+### curl (Listing Templates)
 
 ```bash
 curl -X GET "https://api.heygen.com/v2/templates" \
   -H "X-Api-Key: $HEYGEN_API_KEY"
 ```
 
-### TypeScript
+### TypeScript (Listing Templates)
 
 ```typescript
 interface Template {
@@ -57,7 +57,7 @@ async function listTemplates(): Promise<Template[]> {
 }
 ```
 
-### Python
+### Python (Listing Templates)
 
 ```python
 import requests
@@ -115,14 +115,14 @@ def list_templates() -> list:
 
 ## Getting Template Details
 
-### curl
+### curl (Getting Template Details)
 
 ```bash
 curl -X GET "https://api.heygen.com/v2/template/{template_id}" \
   -H "X-Api-Key: $HEYGEN_API_KEY"
 ```
 
-### TypeScript
+### TypeScript (Getting Template Details)
 
 ```typescript
 async function getTemplate(templateId: string): Promise<Template> {
@@ -146,7 +146,7 @@ async function getTemplate(templateId: string): Promise<Template> {
 ### Request Fields
 
 | Field | Type | Req | Description |
-|-------|------|:---:|-------------|
+| ------- | ------ | :---: | ------------- |
 | `variables` | object | ✓ | Key-value pairs matching template variables |
 | `test` | boolean | | Test mode (watermarked, no credits) |
 | `title` | string | | Video name for organization |
@@ -155,7 +155,7 @@ async function getTemplate(templateId: string): Promise<Template> {
 
 **Note:** The `variables` object keys must match the template's defined variable names. Check template details to see which variables are defined.
 
-### curl
+### curl (Generating Video from Template)
 
 ```bash
 curl -X POST "https://api.heygen.com/v2/template/{template_id}/generate" \
@@ -171,7 +171,7 @@ curl -X POST "https://api.heygen.com/v2/template/{template_id}/generate" \
   }'
 ```
 
-### TypeScript
+### TypeScript (Generating Video from Template)
 
 ```typescript
 interface TemplateGenerateRequest {
@@ -216,7 +216,7 @@ async function generateFromTemplate(
 }
 ```
 
-### Python
+### Python (Generating Video from Template)
 
 ```python
 def generate_from_template(template_id: str, variables: dict, test: bool = False) -> str:

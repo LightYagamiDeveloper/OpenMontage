@@ -8,17 +8,17 @@ formatting, and readability for both vertical and horizontal video.
 
 ## Tool
 
-| Tool | Capability |
-|------|-----------|
+| Tool           | Capability                                                    |
+| -------------- | ------------------------------------------------------------- |
 | `subtitle_gen` | Generate SRT, VTT, or caption JSON from word-level timestamps |
 
 ## Output Formats
 
-| Format | Extension | Use Case |
-|--------|-----------|----------|
-| SRT | `.srt` | Universal — works with FFmpeg, players, YouTube upload |
-| VTT | `.vtt` | Web-native — HTML5 video, browser playback |
-| Caption JSON | `.caption.json` | Programmatic — word-level data for custom renderers |
+| Format       | Extension       | Use Case                                               |
+| ------------ | --------------- | ------------------------------------------------------ |
+| SRT          | `.srt`          | Universal — works with FFmpeg, players, YouTube upload |
+| VTT          | `.vtt`          | Web-native — HTML5 video, browser playback             |
+| Caption JSON | `.caption.json` | Programmatic — word-level data for custom renderers    |
 
 ## Cue Length by Format
 
@@ -46,7 +46,7 @@ When burning subtitles via `video_compose`, these parameters are passed as ASS
 
 ### Vertical Video (1080x1920)
 
-```
+``` text
 font: Arial
 font_size: 18
 bold: true
@@ -60,7 +60,7 @@ alignment: 2                   # bottom center
 
 ### Horizontal Video (1920x1080)
 
-```
+``` text
 font: Arial
 font_size: 22
 bold: true

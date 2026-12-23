@@ -5,6 +5,8 @@ impactDescription: enables hardware acceleration
 tags: rendering, svg, css, animation, performance
 ---
 
+# Rendering Animate Svg Wrapper
+
 ## Animate SVG Wrapper Instead of SVG Element
 
 Many browsers don't have hardware acceleration for CSS3 animations on SVG elements. Wrap SVG in a `<div>` and animate the wrapper instead.

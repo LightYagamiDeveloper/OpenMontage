@@ -7,7 +7,7 @@ This stage prepares the actual spokesperson ingredients: narration, avatar or li
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/asset_manifest.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]`, `state.artifacts["idea"]["brief"]` | Presenter plan and narration needs |
 | Tools | `talking_head`, `lip_sync`, `tts_selector`, `subtitle_gen`, `image_selector`, `audio_enhance` — selectors auto-discover all available providers from the registry | Avatar, narration, and support asset options |
@@ -76,19 +76,22 @@ Recommended metadata keys:
 
 When the EP has triggered a narration-over-graphics pivot (neither `talking_head` nor `lip_sync` available), skip avatar generation entirely and produce a graphics-driven asset kit instead:
 
-### What to produce:
+### What to produce
+
 1. **Narration audio** — via `tts_selector` (mandatory; block the project if no TTS is available either).
 2. **Scene visuals** — via `image_selector` or `video_selector`. One primary visual per scene that reinforces the spoken point (diagram, illustration, product shot, or stock footage).
 3. **Subtitle files** — same as standard path.
 4. **Text cards** — key-point overlays, stat cards, CTA end card.
 5. **Backgrounds** — consistent family matching the playbook.
 
-### What to skip:
+### What to skip
+
 - No `talking_head` or `lip_sync` calls.
 - No presenter framing metadata.
 - `avatar_generation_path` should be set to `"none — narration-over-graphics pivot"`.
 
-### Metadata for this path:
+### Metadata for this path
+
 - `avatar_generation_path`: `"narration_over_graphics"`
 - `pivot_reason`: why the no-avatar path was chosen
 - All other metadata keys remain the same.
@@ -96,6 +99,7 @@ When the EP has triggered a narration-over-graphics pivot (neither `talking_head
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during asset generation:
+
 - Use `web_search` to verify visual accuracy of subjects (e.g. what does this building actually look like?)
 - Use `web_search` to find reference images before generating illustrations
 - Log verification in the decision log: `category="visual_accuracy_check"`
@@ -111,7 +115,6 @@ the AI model's training data — it may be wrong or outdated.
 - Marking the stage complete when the core presenter asset is still hypothetical.
 - (No-avatar path) Generating filler visuals with no connection to the narration — every image must reinforce the spoken point.
 
-
 ## When You Do Not Know How
 
 If you encounter a generation technique, provider behavior, or prompting pattern you are unsure about:
@@ -123,6 +126,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

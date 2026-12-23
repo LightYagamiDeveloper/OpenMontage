@@ -22,6 +22,6 @@ Do not silently fall back between native models, catalog engines, or hosts.
 Turbo Free is promotional through November30,2026 and has shared capacity limits.
 
 Official documentation:
-https://developers.heygen.com/docs/voices/heygen-voice-speech
-https://developers.heygen.com/reference/generate-speech
-https://developers.heygen.com/docs/voices/speech-to-speech
+<https://developers.heygen.com/docs/voices/heygen-voice-speech>
+<https://developers.heygen.com/reference/generate-speech>
+<https://developers.heygen.com/docs/voices/speech-to-speech>

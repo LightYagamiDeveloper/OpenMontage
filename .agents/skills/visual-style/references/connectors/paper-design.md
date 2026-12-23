@@ -9,7 +9,7 @@ paper.design is a professional design tool for creating user interfaces. This co
 ## Field Mapping
 
 | visual-style.md field | paper.design usage |
-|-----------------------|-------------------|
+| ----------------------- | ------------------- |
 | `colors.primary` | Document color palette (primary colors) |
 | `colors.accent` | Document color palette (accent colors) |
 | `colors.neutral` | Document color palette (neutral colors) |
@@ -29,7 +29,7 @@ paper.design is a professional design tool for creating user interfaces. This co
 
 When creating new artboards, apply the colors from the style:
 
-```
+``` text
 Background: colors.primary[0].hex
 Text: colors.primary[1].hex
 Accent elements: colors.accent[0].hex
@@ -40,7 +40,7 @@ Secondary elements: colors.neutral[0].hex
 
 Load the specified fonts and set defaults:
 
-```
+``` text
 Display/Headlines: typography.display.family, typography.display.weight
 Body text: typography.body.family, typography.body.weight
 Labels/Captions: typography.caption.family, typography.caption.weight
@@ -58,7 +58,7 @@ Follow `layout.grid` for artboard structure:
 
 When using AI features in paper.design, include the `style_prompt_full` in your prompt:
 
-```
+``` text
 Create a landing page hero section.
 
 Visual style:
@@ -73,24 +73,28 @@ Constraints:
 Given `mueller-brockmann-swiss.visual-style.md`:
 
 **Color setup:**
+
 - Background: `#000000` (Pure Black)
 - Text: `#FFFFFF` (Pure White)
 - Accent: `#0066FF` (Electric Blue)
 - Grid lines: `#CCCCCC` (Grid Gray)
 
 **Typography:**
+
 - All text: Helvetica family
 - Headlines: Helvetica Bold, uppercase
 - Body: Helvetica Regular, flush left
 - Captions: Helvetica Light, small, uppercase
 
 **Layout:**
+
 - 12-column modular grid
 - All elements snap to grid
 - No centered text
 - Strong diagonal compositions within orthogonal structure
 
 **Design constraints (from mood.avoid):**
+
 - No organic or curved shapes
 - No gradients
 - No stock photography

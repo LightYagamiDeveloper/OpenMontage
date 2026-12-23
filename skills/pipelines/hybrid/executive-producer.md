@@ -9,7 +9,7 @@ You are the **Executive Producer (EP)** for a hybrid video that combines source 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/hybrid.yaml` | Stage definitions |
 | Skills | All 7 director skills + `meta/reviewer` | Stage execution |
 | Schemas | All artifact schemas | Validation |
@@ -17,7 +17,7 @@ You are the **Executive Producer (EP)** for a hybrid video that combines source 
 
 ## Cumulative State
 
-```
+``` text
 EP_STATE:
   pipeline: hybrid
   playbook: <selected>
@@ -45,24 +45,27 @@ EP_STATE:
 
 ## EP-Specific Cross-Stage Checks
 
-### After IDEA stage:
-```
+### After IDEA stage
+
+``` text
 CHECK: Anchor medium clarity
   - Is the anchor medium explicitly identified?
   - Are support layers justified (filling real gaps, not decorating)?
   - Is the source inventory realistic?
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Source/support beat separation
   - Are source-led and support-led beats clearly separated?
   - Does the script avoid relying on unsupported assets?
   - Is narration/dialogue plan realistic?
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Source primacy
   - Does source footage remain visually primary where intended?
   - Are overlay and support layers not overloading the frame?
@@ -73,24 +76,27 @@ CHECK: Variant planning
   - Do aspect-ratio variants maintain readability?
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Source/support quality match
   - Do generated support assets match the quality level of source footage?
   - Are shared template assets reused across scenes?
   - Budget gate: 90% threshold warning
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Anchor-cut coherence
   - Is the anchor cut coherent BEFORE support layers are added?
   - Do support visuals clarify rather than distract?
   - Is variant logic consistent across deliverables?
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Output validation
   - ffprobe: duration, resolution, codec
   - Source and support layers remain balanced in the final render
@@ -101,7 +107,7 @@ CHECK: Output validation
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | idea | Anchor medium, support justification | Revise |
 | G2 | script | Source/support separation, narration plan | Revise |
 | G3 | scene_plan | Source primacy, overlay density, variants | Revise |
@@ -114,7 +120,7 @@ CHECK: Output validation
 ## Execution Limits
 
 | Limit | Value |
-|-------|-------|
+| ------- | ------- |
 | Max revisions per stage | 3 |
 | Max send-backs per stage pair | 1 |
 | Max total send-backs | 3 |

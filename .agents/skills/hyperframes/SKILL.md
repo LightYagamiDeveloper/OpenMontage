@@ -37,7 +37,7 @@ Atomic capabilities you load **on demand** — not full video workflows. For "ma
 
 ---
 
-# Intent routing — pick a workflow
+## Intent routing - pick a workflow
 
 This section knows only the top-level workflows; it does not load their internal references or the domain skills above.
 

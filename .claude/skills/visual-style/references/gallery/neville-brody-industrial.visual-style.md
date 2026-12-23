@@ -110,7 +110,7 @@ x_heygen:
   orientation: "landscape"
 ---
 
-## Design Principles
+# Design Principles
 
 Typography is not decoration — it is the architecture.
 Tension creates attention.
@@ -120,17 +120,21 @@ Every collision is choreographed.
 ## Connectors
 
 ### HeyGen Video Agent
+
 Use `style_prompt_full` verbatim. Emphasize: harsh cuts, static textures,
 type that slams into frame. No smooth transitions. Broadcast control room aesthetic.
 
 ### HTML Slides
+
 Dark backgrounds (#1A1A1A). Condensed type that bleeds off edges.
 Asymmetric layouts. Red accents for emphasis. Dense information display.
 
 ### paper.design
+
 Break the grid deliberately. Let type collide with edges.
 Use image fragments, not full photos. Control room overlay aesthetic.
 
 ### Figma
+
 Color styles: `brand/charcoal`, `brand/dirty-white`, `accent/signal-red`, `accent/electric-blue`.
 Text styles: Condensed black weights for display. Allow type to extend beyond frames.

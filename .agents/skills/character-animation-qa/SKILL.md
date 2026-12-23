@@ -36,8 +36,8 @@ await page.screenshot({ path: "preview.png" });
 ## Sources
 
 - Playwright screenshots:
-  https://playwright.dev/docs/screenshots
+  <https://playwright.dev/docs/screenshots>
 - Playwright page navigation:
-  https://playwright.dev/docs/api/class-page#page-goto
+  <https://playwright.dev/docs/api/class-page#page-goto>
 - FFmpeg/ffprobe should be used for final media probing:
-  https://ffmpeg.org/ffprobe.html
+  <https://ffmpeg.org/ffprobe.html>

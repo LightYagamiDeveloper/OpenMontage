@@ -5,6 +5,8 @@ impactDescription: prevents unmaintainable component variants
 tags: composition, props, architecture
 ---
 
+# Architecture Avoid Boolean Props
+
 ## Avoid Boolean Prop Proliferation
 
 Don't add boolean props like `isThread`, `isEditing`, `isDMThread` to customize

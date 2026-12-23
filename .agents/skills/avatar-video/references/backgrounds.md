@@ -3,14 +3,14 @@ name: backgrounds
 description: Solid colors, images, and video backgrounds for HeyGen videos
 ---
 
-# Video Backgrounds
+# Video Backgrounds (section)
 
 HeyGen supports various background types to customize the appearance of your avatar videos.
 
 ## Background Types
 
 | Type | Description |
-|------|-------------|
+| ------ | ------------- |
 | `color` | Solid color background |
 | `image` | Static image background |
 | `video` | Looping video background |
@@ -45,7 +45,7 @@ const videoConfig = {
 ### Common Color Values
 
 | Color | Hex Value | Use Case |
-|-------|-----------|----------|
+| ------- | ----------- | ---------- |
 | White | `#FFFFFF` | Clean, professional |
 | Black | `#000000` | Dramatic, cinematic |
 | Blue | `#0066CC` | Corporate, trustworthy |
@@ -122,7 +122,7 @@ const videoConfig = {
 - **Aspect ratio**: Should match video aspect ratio
 - **File size**: Under 10MB recommended
 
-## Video Backgrounds
+## Video Backgrounds (Video Backgrounds)
 
 Use a looping video as background:
 

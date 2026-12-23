@@ -5,7 +5,7 @@ metadata:
   tags: transitions, overlays, fade, slide, wipe, scenes
 ---
 
-## TransitionSeries
+# TransitionSeries
 
 `<TransitionSeries>` arranges scenes and supports two ways to enhance the cut point between them:
 

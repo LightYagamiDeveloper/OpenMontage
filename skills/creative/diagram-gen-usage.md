@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 MAX NODES (1080p):  15-20 nodes, 20-25 edges
 MAX NODES (4K):     25-35 nodes, 35-45 edges
 MAX NODES (vert):   10-12 nodes, 12-15 edges
@@ -19,7 +19,7 @@ THEME (light bg):   github-light or catppuccin-latte
 ## Diagram Type Selection
 
 | Type | Video Suitability | Best For |
-|------|------------------|----------|
+| ------ | ------------------ | ---------- |
 | **Flowchart (TD)** | Excellent | Process flows, decision trees, algorithms |
 | **Sequence diagram** | Good | API calls, user interactions, message flows |
 | **State diagram** | Good | State machines, lifecycle, workflow status |
@@ -35,7 +35,7 @@ THEME (light bg):   github-light or catppuccin-latte
 Video is transient — viewers can't zoom or scroll. Cut complexity in half compared to static documentation.
 
 | Target Resolution | Max Nodes | Max Edges | Min Font Size (CSS) |
-|------------------|-----------|-----------|---------------------|
+| ------------------ | ----------- | ----------- | --------------------- |
 | 1920x1080 (HD) | 15-20 | 20-25 | 16px |
 | 3840x2160 (4K) | 25-35 | 35-45 | 14px |
 | 1080x1920 (vertical) | 10-12 | 12-15 | 18px |
@@ -45,7 +45,7 @@ Video is transient — viewers can't zoom or scroll. Cut complexity in half comp
 ## Color Themes for Video
 
 | Use Case | Theme | Why |
-|----------|-------|-----|
+| ---------- | ------- | ----- |
 | Dark video background | `tokyo-night` or `dracula` | High contrast, readable |
 | Light video background | `github-light` or `catppuccin-latte` | Soft, professional |
 | Code/developer content | `one-dark` | Familiar to dev audience |
@@ -83,16 +83,19 @@ Generate one PNG per step with different `classDef` assignments, then sequence t
 ## Styling for Video Readability
 
 ### Node Sizing
+
 - Minimum node width: 150px at 1080p
 - Padding inside nodes: 15-20px
 - Keep text to 3-5 words per node — use abbreviations if needed
 
 ### Edge Labels
+
 - Keep to 1-2 words maximum
 - Use edge labels only when the relationship isn't obvious from context
 - Prefer labeled nodes over labeled edges
 
 ### Layout Direction
+
 - **Top-down (TD):** Best for processes, hierarchies, flows
 - **Left-right (LR):** Best for timelines, sequences, pipelines
 - Avoid bottom-up (BT) — counterintuitive for most viewers

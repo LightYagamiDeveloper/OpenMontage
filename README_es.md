@@ -1,3 +1,5 @@
+# OpenMontage
+
 [English](README.md) | [Português (Brasil)](README_pt-BR.md) | **Español** | [简体中文](README_zh-CN.md)
 
 > Traducción del [README en inglés](README.md), que es la fuente de verdad. Si ambos difieren, manda el inglés.
@@ -10,8 +12,6 @@
 </p>
 
 <p align="center"><sub><em>Monty the Clapper — la mascota oficial de OpenMontage</em></sub></p>
-
-<h1 align="center">OpenMontage</h1>
 
 <p align="center"><strong>El primer sistema de producción de vídeo agéntico y de código abierto.</strong></p>
 
@@ -192,7 +192,7 @@ make setup
 
 Abre el proyecto en tu asistente de código con IA y dile lo que quieres:
 
-```
+``` text
 "Make a 60-second animated explainer about how neural networks learn"
 ```
 
@@ -220,10 +220,12 @@ Este repositorio está hecho para funcionar de forma agéntica. Si eres un agent
    OpenMontage funciona con pipelines. El trabajo real pasa por `pipeline_defs/`, por las skills de dirección de etapa en `skills/pipelines/` y por el descubrimiento de herramientas mediante el registro.
 3. **Comprueba el envoltorio real de capacidades**
    Ejecuta:
+
    ```bash
    python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.support_envelope(), indent=2))"
    python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.provider_menu(), indent=2))"
    ```
+
 4. **Trata cada petición de vídeo como un problema de selección de pipeline**
    Elige primero la pipeline adecuada, luego lee el manifiesto, luego la skill de la etapa y solo entonces usa las herramientas.
 
@@ -280,7 +282,7 @@ VIDEO_GEN_LOCAL_MODEL=wan2.2-ti2v-5b  # or wan2.1-1.3b, wan2.1-14b, hunyuan-1.5,
 No necesitas claves de API de pago para hacer vídeos de verdad. De serie, `make setup` te da:
 
 | Capacidad | Herramienta Gratuita | Qué Hace |
-|-----------|-----------|-------------|
+| ----------- | ----------- | ------------- |
 | **Narración** | Piper TTS | Texto a voz gratuito y sin conexión: narración que suena realmente humana |
 | **Archivo abierto** | Archive.org + NASA + Wikimedia Commons | Metraje de archivo gratuito/abierto, material educativo y textura documental |
 | **Archivo extra** | Pexels + Unsplash + Pixabay | Metraje e imágenes de archivo gratuitos (las claves de desarrollador son gratis) |
@@ -308,41 +310,41 @@ Copia cualquiera de estos en tu asistente de código con IA después de la insta
 ### Partiendo de un vídeo de referencia
 
 > "Here's a YouTube short I love. Make me something like this, but about CRISPR for high school students." (Este es un YouTube Short que me encanta. Hazme algo parecido, pero sobre CRISPR para estudiantes de secundaria.)
-
+>
 > "Analyze this Reel and give me 3 original variants I could make for my own product launch." (Analiza este Reel y dame 3 variantes originales que podría hacer para el lanzamiento de mi propio producto.)
-
+>
 > "I like the pacing and hook in this video. Keep that energy, but turn it into a 45-second explainer about black holes." (Me gusta el ritmo y el gancho de este vídeo. Mantén esa energía, pero conviértelo en un explicativo de 45 segundos sobre los agujeros negros.)
 
 ### Sin necesidad de ninguna clave
 
 > "Make a 45-second animated explainer about why the sky is blue" (Haz un explicativo animado de 45 segundos sobre por qué el cielo es azul.)
-
+>
 > "Create a 60-second video about the history of the internet, with narration and captions" (Crea un vídeo de 60 segundos sobre la historia de internet, con narración y subtítulos.)
-
+>
 > "Make a data-driven explainer about coffee consumption around the world" (Haz un explicativo basado en datos sobre el consumo de café en el mundo.)
 
 ### Ruta documental gratuita con metraje real
 
 > "Make a 90-second documentary montage about what a city feels like at 4am. Use real footage only, no narration, elegiac tone." (Haz un montaje documental de 90 segundos sobre cómo se siente una ciudad a las 4 de la madrugada. Usa solo metraje real, sin narración, en tono elegíaco.)
-
+>
 > "Create a 60-second Adam-Curtis-style archival collage about 1950s consumer optimism. Prefer Archive.org and Wikimedia footage." (Crea un collage de archivo de 60 segundos al estilo de Adam Curtis sobre el optimismo consumista de los años cincuenta. Prioriza metraje de Archive.org y Wikimedia.)
-
+>
 > "Cut together a dreamlike montage about coming home in the rain using real stock footage only. Music yes, narration no." (Monta una secuencia onírica sobre volver a casa bajo la lluvia usando solo metraje de archivo real. Con música, sin narración.)
 
 ### Con un proveedor de imagen/vídeo configurado (~0,15–1,50 USD)
 
 > "Create a 30-second Ghibli-style animated video of a magical floating library in the clouds at golden hour" (Crea un vídeo animado de 30 segundos al estilo Ghibli de una biblioteca mágica flotando entre las nubes a la hora dorada.)
-
+>
 > "Make a 30-second anime-style animation of an underwater temple with bioluminescent coral and ancient ruins" (Haz una animación de 30 segundos al estilo anime de un templo submarino con coral bioluminiscente y ruinas antiguas.)
-
+>
 > "Create an animated explainer about how CRISPR gene editing works, using AI-generated visuals" (Crea un explicativo animado sobre cómo funciona la edición genética CRISPR, con imágenes generadas por IA.)
-
+>
 > "Make a product launch teaser for a fictional smart water bottle called AquaPulse" (Haz un teaser de lanzamiento para una botella de agua inteligente ficticia llamada AquaPulse.)
 
 ### Instalación completa (~1–3 USD)
 
 > "Create a cinematic 30-second trailer for a sci-fi concept: humanity receives a warning from 1000 years in the future" (Crea un tráiler cinematográfico de 30 segundos para un concepto de ciencia ficción: la humanidad recibe un aviso de dentro de mil años.)
-
+>
 > "Make a 90-second animated explainer about quantum computing for middle school students, with a fun narrator voice and custom soundtrack" (Haz un explicativo animado de 90 segundos sobre computación cuántica para estudiantes de secundaria, con una voz de narrador divertida y banda sonora a medida.)
 
 ¿Quieres más? Consulta la **[Galería de Prompts](PROMPT_GALLERY.md)** completa, con prompts probados, costes esperados y ejemplos de salida, o ejecuta `make demo` para renderizar al instante vídeos de demostración sin ninguna clave.
@@ -354,7 +356,7 @@ Copia cualquiera de estos en tu asistente de código con IA después de la insta
 Cada pipeline es un flujo de producción completo, de la idea al vídeo terminado.
 
 | Pipeline | Qué Produce | Ideal Para |
-|----------|-----------------|----------|
+| ---------- | ----------------- | ---------- |
 | **Animated Explainer** | Explicativo generado con IA, con investigación, narración, imágenes y música | Contenido educativo, tutoriales, desgloses de temas |
 | **Animation** | Motion graphics, tipografía cinética, secuencias animadas | Redes sociales, demos de producto, conceptos abstractos |
 | **Avatar Spokesperson** | Vídeos de presentador guiados por avatar | Comunicación corporativa, formación, anuncios |
@@ -369,7 +371,7 @@ Cada pipeline es un flujo de producción completo, de la idea al vídeo terminad
 
 Todas las pipelines siguen el mismo flujo estructurado:
 
-```
+``` text
 research -> proposal -> script -> scene_plan -> assets -> edit -> compose
 ```
 
@@ -405,7 +407,7 @@ Monta tu propio metraje de ponente. Genera desde cero un explicativo totalmente 
 
 OpenMontage usa una **arquitectura agent-first**. No hay orquestador en código. Tu asistente de código con IA ES el orquestador.
 
-```
+``` text
 You: "Make an explainer video about how black holes form"
  |
  v
@@ -445,7 +447,7 @@ Final video output -- only if self-review passes
 
 ## Arquitectura
 
-```
+``` text
 OpenMontage/
 ├── tools/              # 100+ registered production tools (the agent's hands)
 │   ├── video/          # 20+ generation providers + compose, stitch, trim
@@ -472,7 +474,7 @@ OpenMontage/
 
 ### Arquitectura De Conocimiento En Tres Capas
 
-```
+``` text
 Layer 1: tools/ + pipeline_defs/     "What exists" — executable capabilities + orchestration
 Layer 2: skills/                     "How to use it" — OpenMontage conventions and quality bars
 Layer 3: .agents/skills/             "How it works" — external technology knowledge packs
@@ -490,7 +492,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 <summary><strong>Generación de Vídeo — más de 20 proveedores</strong></summary>
 
 | Proveedor | Tipo | Notas |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **Kling (fal.ai)** | API en la nube | Alta calidad, rápido a través de la pasarela de fal.ai |
 | **Kling Official** | API en la nube | API directa oficial con proveedor `kling_official` aparte |
 | **Atlas Cloud** | API en la nube | Pasarela unificada para Seedance, MiniMax, Hunyuan y otros modelos multimodales |
@@ -517,7 +519,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 <summary><strong>Generación de Imágenes — más de 15 proveedores</strong></summary>
 
 | Proveedor | Tipo | Notas |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **FLUX** | API en la nube | Calidad de última generación |
 | **Google Imagen** | API en la nube | Imagen 4 — alta calidad, múltiples proporciones |
 | **Grok Imagine Image** | API en la nube | Buenas ediciones de imagen, transferencia de estilo y composición de varias imágenes |
@@ -539,7 +541,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 <summary><strong>Texto A Voz — más de 10 proveedores</strong></summary>
 
 | Proveedor | Tipo | Notas |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **ElevenLabs** | API en la nube | Calidad de voz premium |
 | **Google TTS** | API en la nube | Más de 700 voces, más de 50 idiomas — la mejor para localización |
 | **Kling Official TTS** | API en la nube | Narración oficial de Kling cuando ya se conoce un `voice_id` |
@@ -556,7 +558,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 **Música y sonido:**
 
 | Proveedor | Tipo | Notas |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **Suno AI** | API en la nube | Generación de canciones completas con voces, letra y cualquier género. Hasta 8 minutos. |
 | **ElevenLabs Music** | API en la nube | Generación de música con IA |
 | **ElevenLabs SFX** | API en la nube | Generación de efectos de sonido |
@@ -564,7 +566,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 **Posproducción (siempre disponible, siempre gratuita):**
 
 | Herramienta | Qué Hace |
-|------|-------------|
+| ------ | ------------- |
 | **FFmpeg** | Composición de vídeo, codificación, incrustado de subtítulos, muxado de audio |
 | **Video Stitch** | Montaje de varios clips, fundidos encadenados, imagen sobre imagen, disposiciones espaciales |
 | **Video Trimmer** | Corte y extracción de precisión |
@@ -576,7 +578,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 **Mejora:**
 
 | Herramienta | Qué Hace |
-|------|-------------|
+| ------ | ------------- |
 | **Upscale** | Escalado de imagen/vídeo con Real-ESRGAN |
 | **Background Remove** | Eliminación de fondo con rembg / U2Net |
 | **Face Enhance** | Mejora de la calidad de los rostros |
@@ -585,7 +587,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 **Análisis:**
 
 | Herramienta | Qué Hace |
-|------|-------------|
+| ------ | ------------- |
 | **Transcriber** | Voz a texto con WhisperX y marcas de tiempo por palabra |
 | **Scene Detect** | Detección automática de los límites de escena |
 | **Frame Sampler** | Extracción inteligente de fotogramas |
@@ -594,7 +596,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 **Avatar y sincronía labial:**
 
 | Herramienta | Qué Hace |
-|------|-------------|
+| ------ | ------------- |
 | **Talking Head** | Animación de avatar con SadTalker / MuseTalk |
 | **Lip Sync** | Sincronía labial guiada por audio con Wav2Lip |
 | **Kling Avatar** | Generación oficial de presentador por avatar en la nube de Kling |
@@ -603,7 +605,7 @@ Cada herramienta declara de qué skills de la Capa 3 depende. El agente lee la C
 **Composición y renderizado:**
 
 | Motor | Tipo | Qué Hace |
-|--------|------|-------------|
+| -------- | ------ | ------------- |
 | **Remotion** | Local (Node.js) | Vídeo programático basado en React: escenas de imagen animadas con spring, revelado de datos, títulos de sección, tarjetas principales, subtítulos palabra por palabra al estilo TikTok, transiciones de escena (fundido/deslizamiento/barrido/volteo), Google Fonts, audio con curvas de fundido y la composición de avatar TalkingHead. **Cuando no hay ningún proveedor de generación de vídeo configurado, el agente genera imágenes fijas y Remotion las convierte en vídeo totalmente animado.** |
 | **HyperFrames** | Local (Node.js ≥ 22) | Vídeo programático en HTML/CSS/GSAP: tipografía cinética, promos de producto, reels de lanzamiento, motion graphics a medida, bloques de registro (gráficos de datos, capas de grano, transiciones con shaders), flujos de web a vídeo y animación de personajes con rig en SVG. Se usa vía `npx hyperframes`; no hace falta clonar el monorepo. |
 | **FFmpeg** | Local | Montaje central de vídeo, codificación, incrustado de subtítulos, muxado de audio, etalonaje |
@@ -619,7 +621,7 @@ El entorno de ejecución se elige en la propuesta (`render_runtime`) y se bloque
 Los playbooks de estilo definen el lenguaje visual de tus producciones:
 
 | Playbook | Ideal Para |
-|----------|----------|
+| ---------- | ---------- |
 | **Clean Professional** | Corporativo, educativo, SaaS |
 | **Flat Motion Graphics** | Redes sociales, TikTok, startups |
 | **Minimalist Diagram** | Análisis técnicos a fondo, arquitectura |
@@ -633,7 +635,7 @@ Los playbooks controlan la tipografía, las paletas de color, los estilos de mov
 Perfiles de renderizado integrados para todas las grandes plataformas:
 
 | Perfil | Resolución | Proporción |
-|---------|-----------|--------------|
+| --------- | ----------- | -------------- |
 | YouTube Landscape | 1920x1080 | 16:9 |
 | YouTube 4K | 3840x2160 | 16:9 |
 | YouTube Shorts | 1080x1920 | 9:16 |
@@ -687,7 +689,7 @@ Sin facturas sorpresa. El agente te dice cuánto costará antes de gastar.
 OpenMontage funciona con cualquier asistente de código con IA capaz de leer archivos y ejecutar Python. Se incluyen archivos de instrucciones específicos para:
 
 | Plataforma | Archivo De Configuración |
-|----------|------------|
+| ---------- | ------------ |
 | **Claude Code** | `CLAUDE.md` |
 | **Cursor** | `CURSOR.md` + `.cursor/rules/` |
 | **GitHub Copilot** | `COPILOT.md` + `.github/copilot-instructions.md` |

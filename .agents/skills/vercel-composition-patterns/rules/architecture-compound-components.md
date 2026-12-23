@@ -5,6 +5,8 @@ impactDescription: enables flexible composition without prop drilling
 tags: composition, compound-components, architecture
 ---
 
+# Architecture Compound Components
+
 ## Use Compound Components
 
 Structure complex components as compound components with a shared context. Each

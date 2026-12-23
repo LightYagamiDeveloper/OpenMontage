@@ -9,7 +9,7 @@ You are the **Executive Producer (EP)** for an avatar spokesperson video. You or
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/avatar-spokesperson.yaml` | Stage definitions |
 | Skills | All 7 director skills + `meta/reviewer` | Stage execution |
 | Schemas | All artifact schemas | Validation |
@@ -17,7 +17,7 @@ You are the **Executive Producer (EP)** for an avatar spokesperson video. You or
 
 ## Cumulative State
 
-```
+``` text
 EP_STATE:
   pipeline: avatar-spokesperson
   playbook: <selected>
@@ -48,7 +48,7 @@ EP_STATE:
 
 `talking_head` is the preferred tool but commonly unavailable (requires GPU or HeyGen API key). When blocked, the EP must route the project explicitly — not improvise.
 
-```
+``` text
 IF talking_head AVAILABLE:
   → Standard avatar path. Proceed as normal.
 
@@ -74,8 +74,9 @@ IF NEITHER talking_head NOR lip_sync AVAILABLE:
 
 ## EP-Specific Cross-Stage Checks
 
-### After IDEA stage:
-```
+### After IDEA stage
+
+``` text
 CHECK: Avatar path feasibility
   - Is the avatar generation path explicit (which tool)?
   - Is the required tool available in the registry?
@@ -83,8 +84,9 @@ CHECK: Avatar path feasibility
   - Are CTA and audience appropriate for spokesperson format?
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Spoken copy quality
   - Is the script concise and natural-sounding when read aloud?
   - Are scene breaks realistic for avatar delivery (no mid-sentence cuts)?
@@ -94,8 +96,9 @@ CHECK: Duration fit
   - Word count aligns with natural speaking pace (~140-160 WPM for spokesperson)
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Presenter layout
   - Is the speaker layout consistent and coherent?
   - Are support overlays secondary to the presenter?
@@ -105,8 +108,9 @@ CHECK: Subtitle safety
   - Is subtitle placement planned to avoid overlapping the presenter's face?
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Avatar generation
   - Did the avatar tool produce a usable video?
   - Is lip-sync timing acceptable?
@@ -118,8 +122,9 @@ CHECK: Support asset restraint
   - Do they match the playbook style?
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Presenter primacy
   - Is the presenter visually primary in every scene?
   - Are graphics and captions reinforcing, not crowding?
@@ -130,8 +135,9 @@ CHECK: Timeline completeness
   - Audio ducking if background music present
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Output validation
   - ffprobe: duration, resolution, codec
   - Lip-sync or mouth timing acceptable for the chosen path
@@ -143,7 +149,7 @@ CHECK: Output validation
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | idea | Avatar path feasibility, CTA fit | Revise |
 | G2 | script | Spoken copy quality, duration | Revise |
 | G3 | scene_plan | Presenter layout, subtitle safety | Revise |
@@ -156,7 +162,7 @@ CHECK: Output validation
 ## Execution Limits
 
 | Limit | Value |
-|-------|-------|
+| ------- | ------- |
 | Max revisions per stage | 3 |
 | Max send-backs per stage pair | 1 |
 | Max total send-backs | 3 |

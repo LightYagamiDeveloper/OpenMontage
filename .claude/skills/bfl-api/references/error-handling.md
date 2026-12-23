@@ -10,7 +10,7 @@ Comprehensive guide to handling errors from the BFL API.
 ## HTTP Status Codes
 
 | Code | Meaning | Cause | Action |
-|------|---------|-------|--------|
+| ------ | --------- | ------- | -------- |
 | 200 | OK | Request successful | Process response |
 | 400 | Bad Request | Invalid parameters | Check request format |
 | 401 | Unauthorized | Invalid/missing API key | Verify credentials |
@@ -46,6 +46,7 @@ Comprehensive guide to handling errors from the BFL API.
 ```
 
 **Solution:**
+
 ```python
 def verify_api_key(api_key):
     if not api_key:
@@ -64,6 +65,7 @@ def verify_api_key(api_key):
 ```
 
 **Solution:**
+
 ```python
 def handle_payment_error(response):
     if response.status_code == 402:
@@ -84,6 +86,7 @@ def handle_payment_error(response):
 ```
 
 **Solution:**
+
 ```python
 def handle_rate_limit(response):
     if response.status_code == 429:
@@ -107,6 +110,7 @@ def handle_rate_limit(response):
 ```
 
 **Solution:**
+
 ```python
 def validate_request(prompt, width, height):
     errors = []
@@ -140,6 +144,7 @@ Failures during polling:
 ```
 
 **Common failure reasons:**
+
 - `content_policy_violation` - Prompt/image flagged by safety
 - `generation_timeout` - Took too long to generate
 - `internal_error` - Server-side issue

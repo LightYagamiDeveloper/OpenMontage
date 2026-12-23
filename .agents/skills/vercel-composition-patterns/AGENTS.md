@@ -1,6 +1,6 @@
 # React Composition Patterns
 
-**Version 1.0.0**  
+**Version 1.0.0**:
 Engineering  
 January 2026
 
@@ -37,14 +37,14 @@ Composition patterns for building flexible, maintainable React components. Avoid
 
 ## 1. Component Architecture
 
-**Impact: HIGH**
+**Impact:** HIGH
 
 Fundamental patterns for structuring components to avoid prop
 proliferation and enable flexible composition.
 
 ### 1.1 Avoid Boolean Prop Proliferation
 
-**Impact: CRITICAL (prevents unmaintainable component variants)**
+**Impact:** CRITICAL (prevents unmaintainable component variants)
 
 Don't add boolean props like `isThread`, `isEditing`, `isDMThread` to customize
 
@@ -52,7 +52,7 @@ component behavior. Each boolean doubles possible states and creates
 
 unmaintainable conditional logic. Use composition instead.
 
-**Incorrect: boolean props create exponential complexity**
+**Incorrect:** boolean props create exponential complexity
 
 ```tsx
 function Composer({
@@ -86,7 +86,7 @@ function Composer({
 }
 ```
 
-**Correct: composition eliminates conditionals**
+**Correct:** composition eliminates conditionals
 
 ```tsx
 // Channel composer
@@ -143,7 +143,7 @@ sharing a single monolithic parent.
 
 ### 1.2 Use Compound Components
 
-**Impact: HIGH (enables flexible composition without prop drilling)**
+**Impact:** HIGH (enables flexible composition without prop drilling)
 
 Structure complex components as compound components with a shared context. Each
 
@@ -151,7 +151,7 @@ subcomponent accesses shared state via context, not props. Consumers compose the
 
 pieces they need.
 
-**Incorrect: monolithic component with render props**
+**Incorrect:** monolithic component with render props
 
 ```tsx
 function Composer({
@@ -181,7 +181,7 @@ function Composer({
 }
 ```
 
-**Correct: compound components with shared context**
+**Correct:** compound components with shared context
 
 ```tsx
 const ComposerContext = createContext<ComposerContextValue | null>(null)
@@ -234,7 +234,7 @@ const Composer = {
 }
 ```
 
-**Usage:**
+**Usage**:
 
 ```tsx
 <Composer.Provider state={state} actions={actions} meta={meta}>
@@ -255,14 +255,14 @@ Consumers explicitly compose exactly what they need. No hidden conditionals. And
 
 ## 2. State Management
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Patterns for lifting state and managing shared context across
 composed components.
 
 ### 2.1 Decouple State Management from UI
 
-**Impact: MEDIUM (enables swapping state implementations without changing UI)**
+**Impact:** MEDIUM (enables swapping state implementations without changing UI)
 
 The provider component should be the only place that knows how state is managed.
 
@@ -270,7 +270,7 @@ UI components consume the context interface—they don't know if state comes fro
 
 useState, Zustand, or a server sync.
 
-**Incorrect: UI coupled to state implementation**
+**Incorrect:** UI coupled to state implementation
 
 ```tsx
 function ChannelComposer({ channelId }: { channelId: string }) {
@@ -290,7 +290,7 @@ function ChannelComposer({ channelId }: { channelId: string }) {
 }
 ```
 
-**Correct: state management isolated in provider**
+**Correct:** state management isolated in provider
 
 ```tsx
 // Provider handles all state management details
@@ -338,7 +338,7 @@ function Channel({ channelId }: { channelId: string }) {
 }
 ```
 
-**Different providers, same UI:**
+**Different providers, same UI**:
 
 ```tsx
 // Local state for ephemeral forms
@@ -374,7 +374,7 @@ depends on the context interface, not the implementation.
 
 ### 2.2 Define Generic Context Interfaces for Dependency Injection
 
-**Impact: HIGH (enables dependency-injectable state across use-cases)**
+**Impact:** HIGH (enables dependency-injectable state across use-cases)
 
 Define a **generic interface** for your component context with three parts:
 
@@ -388,7 +388,7 @@ state implementations.
 
 dependency-injectable.
 
-**Incorrect: UI coupled to specific state implementation**
+**Incorrect:** UI coupled to specific state implementation
 
 ```tsx
 function ComposerInput() {
@@ -398,7 +398,7 @@ function ComposerInput() {
 }
 ```
 
-**Correct: generic interface enables dependency injection**
+**Correct:** generic interface enables dependency injection
 
 ```tsx
 // Define a GENERIC interface that any provider can implement
@@ -426,7 +426,7 @@ interface ComposerContextValue {
 const ComposerContext = createContext<ComposerContextValue | null>(null)
 ```
 
-**UI components consume the interface, not the implementation:**
+**UI components consume the interface, not the implementation**:
 
 ```tsx
 function ComposerInput() {
@@ -447,7 +447,7 @@ function ComposerInput() {
 }
 ```
 
-**Different providers implement the same interface:**
+**Different providers implement the same interface**:
 
 ```tsx
 // Provider A: Local state for ephemeral forms
@@ -488,7 +488,7 @@ function ChannelProvider({ channelId, children }: Props) {
 }
 ```
 
-**The same composed UI works with both:**
+**The same composed UI works with both**:
 
 ```tsx
 // Works with ForwardMessageProvider (local state)
@@ -508,7 +508,7 @@ function ChannelProvider({ channelId, children }: Props) {
 </ChannelProvider>
 ```
 
-**Custom UI outside the component can access state and actions:**
+**Custom UI outside the component can access state and actions**:
 
 ```tsx
 function ForwardMessageDialog() {
@@ -570,7 +570,7 @@ by the provider. Swap the provider, keep the UI.
 
 ### 2.3 Lift State into Provider Components
 
-**Impact: HIGH (enables state sharing outside component boundaries)**
+**Impact:** HIGH (enables state sharing outside component boundaries)
 
 Move state management into dedicated provider components. This allows sibling
 
@@ -578,7 +578,7 @@ components outside the main UI to access and modify state without prop drilling
 
 or awkward refs.
 
-**Incorrect: state trapped inside component**
+**Incorrect:** state trapped inside component
 
 ```tsx
 function ForwardMessageComposer() {
@@ -608,7 +608,7 @@ function ForwardMessageDialog() {
 }
 ```
 
-**Incorrect: useEffect to sync state up**
+**Incorrect:** useEffect to sync state up
 
 ```tsx
 function ForwardMessageDialog() {
@@ -629,7 +629,7 @@ function ForwardMessageComposer({ onInputChange }) {
 }
 ```
 
-**Incorrect: reading state from ref on submit**
+**Incorrect:** reading state from ref on submit
 
 ```tsx
 function ForwardMessageDialog() {
@@ -643,7 +643,7 @@ function ForwardMessageDialog() {
 }
 ```
 
-**Correct: state lifted to provider**
+**Correct:** state lifted to provider
 
 ```tsx
 function ForwardMessageProvider({ children }: { children: React.ReactNode }) {
@@ -699,14 +699,14 @@ nested inside each other—they just need to be within the same provider.
 
 ## 3. Implementation Patterns
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Specific techniques for implementing compound components and
 context providers.
 
 ### 3.1 Create Explicit Component Variants
 
-**Impact: MEDIUM (self-documenting code, no hidden conditionals)**
+**Impact:** MEDIUM (self-documenting code, no hidden conditionals)
 
 Instead of one component with many boolean props, create explicit variant
 
@@ -714,7 +714,7 @@ components. Each variant composes the pieces it needs. The code documents
 
 itself.
 
-**Incorrect: one component, many modes**
+**Incorrect:** one component, many modes
 
 ```tsx
 // What does this component actually render?
@@ -727,7 +727,7 @@ itself.
 />
 ```
 
-**Correct: explicit variants**
+**Correct:** explicit variants
 
 ```tsx
 // Immediately clear what this renders
@@ -744,7 +744,7 @@ Each implementation is unique, explicit and self-contained. Yet they can each
 
 use shared parts.
 
-**Implementation:**
+**Implementation**:
 
 ```tsx
 function ThreadComposer({ channelId }: { channelId: string }) {
@@ -807,7 +807,7 @@ No boolean prop combinations to reason about. No impossible states.
 
 ### 3.2 Prefer Composing Children Over Render Props
 
-**Impact: MEDIUM (cleaner composition, better readability)**
+**Impact:** MEDIUM (cleaner composition, better readability)
 
 Use `children` for composition instead of `renderX` props. Children are more
 
@@ -815,7 +815,7 @@ readable, compose naturally, and don't require understanding callback
 
 signatures.
 
-**Incorrect: render props**
+**Incorrect:** render props
 
 ```tsx
 function Composer({
@@ -852,7 +852,7 @@ return (
 )
 ```
 
-**Correct: compound components with children**
+**Correct:** compound components with children
 
 ```tsx
 function ComposerFrame({ children }: { children: React.ReactNode }) {
@@ -877,7 +877,7 @@ return (
 )
 ```
 
-**When render props are appropriate:**
+**When render props are appropriate**:
 
 ```tsx
 // Render props work well when you need to pass data back
@@ -895,19 +895,19 @@ Use children when composing static structure.
 
 ## 4. React 19 APIs
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 React 19+ only. Don't use `forwardRef`; use `use()` instead of `useContext()`.
 
 ### 4.1 React 19 API Changes
 
-**Impact: MEDIUM (cleaner component definitions and context usage)**
+**Impact:** MEDIUM (cleaner component definitions and context usage)
 
 > **⚠️ React 19+ only.** Skip this if you're on React 18 or earlier.
 
 In React 19, `ref` is now a regular prop (no `forwardRef` wrapper needed), and `use()` replaces `useContext()`.
 
-**Incorrect: forwardRef in React 19**
+**Incorrect:** forwardRef in React 19
 
 ```tsx
 const ComposerInput = forwardRef<TextInput, Props>((props, ref) => {
@@ -915,7 +915,7 @@ const ComposerInput = forwardRef<TextInput, Props>((props, ref) => {
 })
 ```
 
-**Correct: ref as a regular prop**
+**Correct:** ref as a regular prop
 
 ```tsx
 function ComposerInput({ ref, ...props }: Props & { ref?: React.Ref<TextInput> }) {
@@ -923,13 +923,13 @@ function ComposerInput({ ref, ...props }: Props & { ref?: React.Ref<TextInput> }
 }
 ```
 
-**Incorrect: useContext in React 19**
+**Incorrect:** useContext in React 19
 
 ```tsx
 const value = useContext(MyContext)
 ```
 
-**Correct: use instead of useContext**
+**Correct:** use instead of useContext
 
 ```tsx
 const value = use(MyContext)

@@ -5,13 +5,15 @@ impactDescription: keeps UI responsive during background tasks
 tags: javascript, performance, idle, scheduling, analytics
 ---
 
+# Js Request Idle Callback
+
 ## Defer Non-Critical Work with requestIdleCallback
 
-**Impact: MEDIUM (keeps UI responsive during background tasks)**
+**Impact:** MEDIUM (keeps UI responsive during background tasks)
 
 Use `requestIdleCallback()` to schedule non-critical work during browser idle periods. This keeps the main thread free for user interactions and animations, reducing jank and improving perceived performance.
 
-**Incorrect (blocks main thread during user interaction):**
+**Incorrect (blocks main thread during user interaction)**:
 
 ```typescript
 function handleSearch(query: string) {
@@ -25,7 +27,7 @@ function handleSearch(query: string) {
 }
 ```
 
-**Correct (defers non-critical work to idle time):**
+**Correct (defers non-critical work to idle time)**:
 
 ```typescript
 function handleSearch(query: string) {
@@ -47,7 +49,7 @@ function handleSearch(query: string) {
 }
 ```
 
-**With timeout for required work:**
+**With timeout for required work**:
 
 ```typescript
 // Ensure analytics fires within 2 seconds even if browser stays busy
@@ -57,7 +59,7 @@ requestIdleCallback(
 )
 ```
 
-**Chunking large tasks:**
+**Chunking large tasks**:
 
 ```typescript
 function processLargeDataset(items: Item[]) {
@@ -80,7 +82,7 @@ function processLargeDataset(items: Item[]) {
 }
 ```
 
-**With fallback for unsupported browsers:**
+**With fallback for unsupported browsers**:
 
 ```typescript
 const scheduleIdleWork = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1))
@@ -90,7 +92,7 @@ scheduleIdleWork(() => {
 })
 ```
 
-**When to use:**
+**When to use**:
 
 - Analytics and telemetry
 - Saving state to localStorage/IndexedDB
@@ -98,7 +100,7 @@ scheduleIdleWork(() => {
 - Processing non-urgent data transformations
 - Lazy initialization of non-critical features
 
-**When NOT to use:**
+**When NOT to use**:
 
 - User-initiated actions that need immediate feedback
 - Rendering updates the user is waiting for

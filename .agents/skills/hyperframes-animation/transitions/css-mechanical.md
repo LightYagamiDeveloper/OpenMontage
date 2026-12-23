@@ -1,6 +1,6 @@
-## Mechanical
+# Mechanical
 
-### Shutter
+## Shutter
 
 Two full-screen halves close from top and bottom, meet in the middle. Swap while closed. Open again.
 

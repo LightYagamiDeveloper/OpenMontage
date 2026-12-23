@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DEFAULT MODEL:    sadtalker
 INPUT:            One face photo + one audio file → animated talking video
 EXPRESSION:       expression_scale=1.0 (0.5 = subtle, 1.5 = expressive)
@@ -16,14 +16,14 @@ KEY RULE:         Generate audio FIRST, then pass to talking_head
 
 ## When to Use the talking_head Tool
 
-| Scenario | Use talking_head? |
-|----------|-------------------|
-| Avatar spokesperson video from a single photo | Yes |
-| Personalized message — animate a headshot with custom narration | Yes |
-| No video footage exists but a photo is available | Yes |
-| Multi-language avatar — same face, different audio tracks | Yes |
-| Existing video footage needs processing | No — use the talking-head pipeline |
-| Lip-syncing existing video to new audio | No — use the `lip_sync` tool |
+| Scenario                                                        | Use talking_head?                  |
+| --------------------------------------------------------------- | ---------------------------------- |
+| Avatar spokesperson video from a single photo                   | Yes                                |
+| Personalized message — animate a headshot with custom narration | Yes                                |
+| No video footage exists but a photo is available                | Yes                                |
+| Multi-language avatar — same face, different audio tracks       | Yes                                |
+| Existing video footage needs processing                         | No — use the talking-head pipeline |
+| Lip-syncing existing video to new audio                         | No — use the `lip_sync` tool       |
 
 ## Input Requirements
 
@@ -44,10 +44,10 @@ KEY RULE:         Generate audio FIRST, then pass to talking_head
 
 ## Model Selection
 
-| Model | Strengths | Weaknesses |
-|-------|----------|------------|
+| Model     | Strengths                                               | Weaknesses                            |
+| --------- | ------------------------------------------------------- | ------------------------------------- |
 | sadtalker | Natural head motion, good expression range, well-tested | Can struggle with extreme expressions |
-| musetalk | Higher quality lip sync, sharper mouth region | More constrained head motion |
+| musetalk  | Higher quality lip sync, sharper mouth region           | More constrained head motion          |
 
 **Default to `sadtalker`** unless lip sync precision is the top priority.
 
@@ -55,34 +55,34 @@ KEY RULE:         Generate audio FIRST, then pass to talking_head
 
 ### Preprocess Modes
 
-| Mode | What It Does | When to Use |
-|------|-------------|-------------|
-| `crop` | Crops face region, animates, pastes back into original frame | Default — best for headshots and portraits |
-| `resize` | Resizes full input to model dimensions | When you want full-frame output at model resolution |
-| `full` | No preprocessing — input passed directly | Advanced — input must already be correctly sized for the model |
+| Mode     | What It Does                                                 | When to Use                                                    |
+| -------- | ------------------------------------------------------------ | -------------------------------------------------------------- |
+| `crop`   | Crops face region, animates, pastes back into original frame | Default — best for headshots and portraits                     |
+| `resize` | Resizes full input to model dimensions                       | When you want full-frame output at model resolution            |
+| `full`   | No preprocessing — input passed directly                     | Advanced — input must already be correctly sized for the model |
 
 ### expression_scale Tuning
 
-| Value | Effect | Use Case |
-|-------|--------|----------|
-| 0.5 | Subtle, minimal head movement | Corporate, formal, conservative |
-| 0.7 | Calm, professional | Business presentations, news-style |
-| 1.0 | Natural conversational (default) | General-purpose, explainers |
-| 1.5 | Expressive, energetic | Social media, engaging content |
-| >1.5 | Risk of artifacts | Avoid unless intentionally stylized |
+| Value | Effect                           | Use Case                            |
+| ----- | -------------------------------- | ----------------------------------- |
+| 0.5   | Subtle, minimal head movement    | Corporate, formal, conservative     |
+| 0.7   | Calm, professional               | Business presentations, news-style  |
+| 1.0   | Natural conversational (default) | General-purpose, explainers         |
+| 1.5   | Expressive, energetic            | Social media, engaging content      |
+| >1.5  | Risk of artifacts                | Avoid unless intentionally stylized |
 
 ### still_mode
 
-| Value | Effect | Use Case |
-|-------|--------|----------|
-| `false` (default) | Head moves naturally while speaking | More realistic, conversational feel |
-| `true` | Only mouth animates, head stays fixed | Formal/corporate look, or when head motion causes artifacts |
+| Value             | Effect                                | Use Case                                                    |
+| ----------------- | ------------------------------------- | ----------------------------------------------------------- |
+| `false` (default) | Head moves naturally while speaking   | More realistic, conversational feel                         |
+| `true`            | Only mouth animates, head stays fixed | Formal/corporate look, or when head motion causes artifacts |
 
 ## Common Workflows
 
 ### 1. Avatar Spokesperson
 
-```
+``` text
 photo + elevenlabs_tts → talking_head → face_enhance → compose
 ```
 
@@ -90,7 +90,7 @@ Standard avatar video: generate speech from script, animate the photo, polish th
 
 ### 2. Multi-Language Avatar
 
-```
+``` text
 photo + tts per language → talking_head per language → compose variants
 ```
 
@@ -98,7 +98,7 @@ Same face photo, different audio tracks per language. Each produces a separate t
 
 ### 3. Quick Social Content
 
-```
+``` text
 headshot + script → piper_tts → talking_head → subtitle_gen → compose
 ```
 
@@ -106,7 +106,7 @@ Fast turnaround social video: generate speech locally, animate, add subtitles, c
 
 ### 4. Photo-to-Explainer
 
-```
+``` text
 talking_head output → compose with diagram overlays
 ```
 

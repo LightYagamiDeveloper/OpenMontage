@@ -9,13 +9,14 @@ This stage produces the minimal but high-leverage assets that make a screen demo
 **Read the brief's `production_mode` field.** If `idea` didn't set one, decide here:
 
 | Mode | When | Asset production looks like |
-|---|---|---|
+| --- | --- | --- |
 | **`real_capture`** | Real app UI (browser, design tool, IDE with plugins); live behavior; user asked for their own screen recorded | Clean audio + subtitles + callout overlays (arrows, highlight masks) applied on top of the captured MP4 |
 | **`synthetic_terminal`** | CLI, terminal, install flow, make targets, git/npm commands, `.env` config — anything scriptable | **No capture at all.** Author a `terminal_scene` cut for `video_compose` (Remotion). Commands type char-by-char, output scrolls, pills announce completions. See `.agents/skills/synthetic-screen-recording/SKILL.md`. |
 
 **Mode selection heuristic:** *"Can I predict every command and its output before shooting?"* If yes → synthetic. If no → real capture.
 
 For synthetic mode, the asset stage produces:
+
 - **narration (tts_selector)** aligned to the exact video-time each command should type
 - **a `steps` list** (cmd/out/pause/pill primitives) that paces with narration cues
 - **a pacing verification** via `lib.verify_scene_pacing.assert_alignment(...)` — must pass before render
@@ -24,7 +25,7 @@ For synthetic mode, the asset stage produces:
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/asset_manifest.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]`, `state.artifacts["idea"]["brief"]` | What to produce |
 | Tools | `subtitle_gen`, `audio_enhance`, `tts_selector`, `image_selector`, `diagram_gen` — selectors auto-discover all available providers from the registry | Generation capabilities |
@@ -45,6 +46,7 @@ Screen demos do not need a large asset pile. They need the right few assets:
 ### 1b. Hero Scene Sample (Mandatory)
 
 Before batch asset generation:
+
 1. Identify the hero scene (the most important step or interaction in the demo)
 2. Generate ONE sample asset for that scene (subtitle style, highlight overlay, or intro card)
 3. Present it: "This is the visual direction for the most important step. Does this match what you're imagining? I'll generate the rest in this style."
@@ -113,16 +115,19 @@ Use `asset_manifest.metadata` for details like:
 ### 7. Quality Gate
 
 **Existence check:**
+
 - [ ] Subtitle file exists at declared path and parses without errors
 - [ ] Cleaned audio file exists and has the expected duration
 - [ ] Reusable overlay kit exists and covers planned callout types
 - [ ] All supplementary visuals exist at declared paths
 
 **Timing check:**
+
 - [ ] Subtitle timestamps align with script section timestamps
 - [ ] If narration was generated, timing matches section duration closely enough for editing
 
 **Quality check:**
+
 - [ ] Subtitles are readable at output resolution
 - [ ] Cleaned audio has no remaining distracting noise
 - [ ] Callout colors have sufficient contrast
@@ -131,6 +136,7 @@ Use `asset_manifest.metadata` for details like:
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during asset generation:
+
 - Use `web_search` to verify visual accuracy of subjects (e.g. what does this building actually look like?)
 - Use `web_search` to find reference images before generating illustrations
 - Log verification in the decision log: `category="visual_accuracy_check"`
@@ -146,7 +152,6 @@ the AI model's training data — it may be wrong or outdated.
 - Assuming silent recordings will magically gain narration without checking TTS.
 - Spending image generation budget on visuals the raw screen already provides.
 
-
 ## When You Do Not Know How
 
 If you encounter a generation technique, provider behavior, or prompting pattern you are unsure about:
@@ -158,6 +163,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

@@ -19,6 +19,7 @@ That component + pattern is the capability this skill makes discoverable.
 ## When to use synthetic (TerminalScene)
 
 **YES, synthesize when:**
+
 - The demo is a **terminal / CLI / coding session** where commands and outputs are predictable
 - The user wants a polished tutorial feel (clean typography, floating pills, cursor blink)
 - Install walkthroughs, setup demos, API key config, `make` targets, `git clone` flows
@@ -27,6 +28,7 @@ That component + pattern is the capability this skill makes discoverable.
 - The user's actual desktop has private apps/windows visible you'd otherwise have to crop
 
 **NO, capture a real screen when:**
+
 - The demo is **a real app UI** that can't be faked (Figma, Photoshop, a web app with live state, a browser flow)
 - The user explicitly asked for a recording of *their* actual screen
 - The behavior depends on timing you can't script (streaming LLM output, real network latency)
@@ -42,6 +44,7 @@ Exported from: `remotion-composer/src/components/index.ts`
 Wired in dispatch: `remotion-composer/src/Explainer.tsx` (`if (cut.type === "terminal_scene")`)
 
 **Props:**
+
 ```ts
 interface TerminalSceneProps {
   title?: string;           // shown in the window title bar
@@ -53,6 +56,7 @@ interface TerminalSceneProps {
 ```
 
 **Step kinds:**
+
 ```ts
 { kind: "cmd",   text: string, typeSpeed?: number, holdSeconds?: number }
 { kind: "out",   text: string, holdSeconds?: number }

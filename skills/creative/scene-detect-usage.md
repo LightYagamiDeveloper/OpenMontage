@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DEFAULT METHOD:   content (ContentDetector) — works for most content
 DEFAULT THRESH:   27.0 (range 0-255)
 MIN SCENE LEN:    1.0s default, 2.0-3.0s for educational video
@@ -18,7 +18,7 @@ MIXED CONTENT:    Use adaptive detector
 ## Algorithm Selection
 
 | Method | Default Threshold | Best For | How It Works |
-|--------|------------------|----------|-------------|
+| -------- | ------------------ | ---------- | ------------- |
 | `content` | 27.0 | Hard cuts between shots | HSV color difference between adjacent frames (0-255) |
 | `threshold` | 12.0 | Fades to/from black | Average pixel intensity; detects transitions through black |
 | `adaptive` | 3.0 | Mixed content with camera motion | Rolling average of frame differences; adapts to local pace |
@@ -28,7 +28,7 @@ MIXED CONTENT:    Use adaptive detector
 ### ContentDetector (Default, Start Here)
 
 | Symptom | Action | New Threshold |
-|---------|--------|---------------|
+| --------- | -------- | --------------- |
 | Too many false cuts | Raise threshold | 35-45 |
 | Missing real cuts | Lower threshold | 20-22 |
 | Fast-paced content (music videos, action) | Raise | 35-40 |
@@ -49,6 +49,7 @@ MIXED CONTENT:    Use adaptive detector
 ## Tuning Workflow
 
 1. **Generate stats file first:**
+
    ```bash
    scenedetect -i video.mp4 --stats stats.csv detect-content
    ```
@@ -66,13 +67,14 @@ MIXED CONTENT:    Use adaptive detector
 
 ContentDetector score = weighted sum of HSV + edge differences:
 
-```
+``` text
 weights = (delta_hue, delta_sat, delta_lum, delta_edges)
 Default: (1.0, 1.0, 1.0, 0.0)
 ```
 
 For animated content with color transitions but few actual cuts:
-```
+
+``` text
 weights=(1.0, 0.5, 1.0, 0.2), threshold=32
 ```
 
@@ -87,7 +89,7 @@ After detection, clean up the scene list:
 ## Content-Type Presets
 
 | Content Type | Method | Threshold | Min Scene Length |
-|-------------|--------|-----------|-----------------|
+| ------------- | -------- | ----------- | ----------------- |
 | Talking head (single camera) | content | 22 | 3.0s |
 | Talking head (multi-camera) | content | 27 | 1.0s |
 | Screen recording | content | 30 | 2.0s |

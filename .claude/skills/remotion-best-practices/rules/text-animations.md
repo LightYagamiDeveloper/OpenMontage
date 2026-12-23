@@ -5,7 +5,7 @@ metadata:
   tags: typography, text, typewriter, highlighter ken
 ---
 
-## Text animations
+# Text animations
 
 Based on `useCurrentFrame()`, reduce the string character by character to create a typewriter effect.
 

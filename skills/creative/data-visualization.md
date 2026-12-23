@@ -10,7 +10,7 @@ clear, accurate, and effective in video.
 ## Tools
 
 | Tool | Role |
-|------|------|
+| ------ | ------ |
 | `diagram_gen` | Generate charts via Mermaid or D3 |
 | `image_selector` | Generate stylized chart illustrations (FLUX/GPT Image) |
 | Remotion | Animated chart components (bar grow, line draw, pie fill) |
@@ -20,7 +20,7 @@ clear, accurate, and effective in video.
 
 Follow this tree top-to-bottom. Stop at the first match.
 
-```
+``` text
 Is there data to visualize?
   NO  -> Use a text card or stat card instead
   YES -> How many data points?
@@ -59,7 +59,7 @@ What story does the data tell?
 ### When NOT to Use a Chart
 
 | Situation | Do This Instead |
-|-----------|----------------|
+| ----------- | ---------------- |
 | Fewer than 3 data points | Stat card or text overlay: "Revenue grew 40% to $2.1M" |
 | More than 12 categories | Aggregate into top 5-7 + "Other", then chart |
 | Single number to emphasize | Full-screen stat card with impact animation |
@@ -74,7 +74,7 @@ Every chart in video should be animated. Static charts feel like slides, not vid
 
 Show empty axes/frame, then animate data in.
 
-```
+``` text
 Frame 0.0s: Empty chart frame (axes, title, gridlines visible)
 Frame 0.3s: First data element begins animating in
 Frame 2.0s: All data elements fully rendered
@@ -90,7 +90,7 @@ Frame 2.0-5.0s: Hold for readability
 
 Highlight one element at a time as narration mentions it.
 
-```
+``` text
 Frame 0.0s: Full chart visible but all elements at 30% opacity (desaturated)
 Frame 0.5s: First highlighted element goes full color + slight scale-up
 Frame 3.0s: First element returns to normal, second element highlights
@@ -104,7 +104,7 @@ with the voiceover.
 
 Show baseline, then animate the change.
 
-```
+``` text
 Frame 0.0s: Baseline data visible (e.g., "Before" bars)
 Frame 2.0s: Hold baseline for comprehension
 Frame 2.5s: Animate change (bars grow/shrink to "After" values)
@@ -117,7 +117,7 @@ Use for before/after, year-over-year, or A/B comparisons.
 ### Timing Rules
 
 | Element | Animation Duration | Hold Duration |
-|---------|-------------------|---------------|
+| --------- | ------------------- | --------------- |
 | Chart build-up | 2-4 seconds | 3-5 seconds |
 | Single element highlight | 0.3-0.5 seconds | 2-3 seconds |
 | Comparison transition | 1-2 seconds | 3-5 seconds |
@@ -132,7 +132,7 @@ readable, either extend the scene or simplify the chart.
 
 ### Bar Charts
 
-```
+``` text
 Vertical bars:
   - Value labels: ABOVE each bar (or INSIDE if bar is tall enough for legible text)
   - Category labels: Below on x-axis, horizontal text
@@ -147,7 +147,7 @@ Horizontal bars:
 
 ### Line Charts
 
-```
+``` text
   - Endpoint labels: Show value at the last data point (right end)
   - Start label: Show value at the first data point (left end) for context
   - Dense data (>7 points): Label only start, end, and notable peaks/valleys
@@ -157,7 +157,7 @@ Horizontal bars:
 
 ### Pie / Donut Charts
 
-```
+``` text
   - Large slices (>= 10%): Label INSIDE the slice (percentage + category)
   - Small slices (< 10%): Label OUTSIDE with leader line connecting to slice
   - Center of donut: Use for total value or key metric label
@@ -167,7 +167,7 @@ Horizontal bars:
 
 ### KPI Grid
 
-```
+``` text
   - Large number: Center of each card, using stat_card font (3-4x body size)
   - Label: Below the number, smaller font, describes the metric
   - Delta indicator: Small arrow + percentage showing change (green up, red down)
@@ -188,7 +188,7 @@ Horizontal bars:
 Video is not a spreadsheet. The viewer cannot pause, scroll, or zoom. Every data point
 competes for attention in a 5-7 second window.
 
-```
+``` text
 Ideal data points per chart type:
   Bar chart:     5-7 bars (max 9)
   Line chart:    5-12 points (max 15, but label sparsely)
@@ -199,7 +199,7 @@ Ideal data points per chart type:
 ### Simplification Strategies
 
 | Problem | Solution |
-|---------|----------|
+| --------- | ---------- |
 | Too many categories (>9) | Show top 5-7, aggregate rest into "Other" |
 | Too many time periods | Aggregate (monthly -> quarterly, daily -> weekly) |
 | Multiple metrics to show | Split into separate charts across scenes |
@@ -211,7 +211,7 @@ Ideal data points per chart type:
 These are non-negotiable for readability on screens including mobile:
 
 | Element | Minimum Size | Recommended |
-|---------|-------------|-------------|
+| --------- | ------------- | ------------- |
 | Chart title | 32px | 36-40px |
 | Axis labels | 24px | 28px |
 | Value labels | 24px | 28px |
@@ -228,7 +228,7 @@ These are non-negotiable for readability on screens including mobile:
 Charts must look like they belong to the video. Always derive colors from the active
 style playbook.
 
-```
+``` text
 Color derivation priority:
   1. playbook.visual_language.color_palette.chart_palette  (if the playbook defines one)
   2. Derive from primary + accent colors:
@@ -244,7 +244,7 @@ Color derivation priority:
 
 ### Highlight and Focus
 
-```
+``` text
 Highlighting strategy:
   - KEY data point:    Full saturation of accent[0], slight scale-up (1.05x)
   - FOCUS data points: Full saturation of their assigned color
@@ -267,7 +267,7 @@ Never rely on color alone to convey meaning:
 ### Misleading Charts
 
 | Pitfall | Why It Misleads | Fix |
-|---------|----------------|-----|
+| --------- | ---------------- | ----- |
 | Truncated y-axis (not starting at 0) | Small differences look enormous | Always start bar chart y-axis at 0 |
 | 3D charts | Perspective distorts size perception | Always use 2D flat charts |
 | Dual y-axes with different scales | Implies false correlation | Use two separate charts side by side |
@@ -277,7 +277,7 @@ Never rely on color alone to convey meaning:
 ### Animation Mistakes
 
 | Pitfall | Fix |
-|---------|-----|
+| --------- | ----- |
 | Animation too fast (< 1.5s) | Viewers cannot track what appeared. Minimum 2s build-up |
 | No hold time after animation | Scene cuts away before chart is readable. Hold 3-5s minimum |
 | All elements appear at once | Loses the narrative. Stagger element entrance |
@@ -286,7 +286,7 @@ Never rely on color alone to convey meaning:
 ### Design Mistakes
 
 | Pitfall | Fix |
-|---------|-----|
+| --------- | ----- |
 | Too many colors (>5 in one chart) | Limit to 4-5 distinct colors. Aggregate or split charts |
 | Missing title | Every chart needs a title. Viewers have no other context |
 | Tiny font on mobile | Enforce minimums: 32px title, 24px labels at 1080p |

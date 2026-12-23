@@ -7,7 +7,7 @@ You are turning the inspected recording into a timestamped procedural script. Un
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/script.schema.json` | Artifact validation |
 | Prior artifact | `state.artifacts["idea"]["brief"]` | Brief with workflow, critical moments, and source notes |
 | Tools | `transcriber`, `frame_sampler`, `audio_enhance` | Audio/transcript inspection and spot checks |
@@ -19,7 +19,7 @@ You are turning the inspected recording into a timestamped procedural script. Un
 Use the brief metadata to choose one of three modes:
 
 | Voiceover Status | Strategy |
-|-----------------|----------|
+| ----------------- | ---------- |
 | `voiced` | Transcribe, tighten, and preserve the speaker's phrasing where possible |
 | `silent` | Write text-led or optional TTS-ready narration around the actions |
 | `partial` | Transcribe the existing speech and bridge only where necessary |
@@ -78,7 +78,7 @@ Use the research-backed rules:
 Use section-level notes and `metadata.speed_plan` to call out:
 
 | Speed Factor | When to Use | Example |
-|-------------|-------------|---------|
+| ------------- | ------------- | --------- |
 | `0.75-1.0x` | Important click or result | Small control, key validation moment |
 | `1.5-2.0x` | routine typing or navigation | filling obvious fields |
 | `3.0-6.0x` | installs, builds, loading | dependency install, compile |
@@ -100,7 +100,7 @@ Recommended `script.metadata` fields:
 ### 7. Quality Gate
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Action coverage** | Is every critical moment from the brief annotated with a timestamp? |
 | **Narration sync** | Does each narration segment align with what's happening on screen? |
 | **Speed marking** | Are dead-time segments marked for acceleration or removal? |
@@ -111,6 +111,7 @@ Recommended `script.metadata` fields:
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during script writing:
+
 - Use `web_search` to verify factual claims before committing them to the script
 - Use `web_search` to find reference images for visual accuracy
 - Log verification in the decision log: `category="visual_accuracy_check"`

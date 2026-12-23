@@ -157,8 +157,9 @@ echo $BFL_API_KEY
 
 ### If Not Set
 
-1. **Get a key**: Go to https://dashboard.bfl.ai/get-started → Click **"Create Key"** → Select organization
+1. **Get a key**: Go to <https://dashboard.bfl.ai/get-started> → Click **"Create Key"** → Select organization
 2. **Save to `.env`** (recommended for persistence):
+
    ```bash
    echo 'BFL_API_KEY=bfl_your_key_here' >> .env
    echo '.env' >> .gitignore  # Don't commit secrets
@@ -174,7 +175,7 @@ x-key: YOUR_API_KEY
 
 ## Basic Request Flow
 
-```
+``` text
 1. POST request to model endpoint
    └─> Response: { "polling_url": "..." }
 

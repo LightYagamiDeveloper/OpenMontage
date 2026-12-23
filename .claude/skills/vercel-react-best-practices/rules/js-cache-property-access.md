@@ -5,6 +5,8 @@ impactDescription: reduces lookups
 tags: javascript, loops, optimization, caching
 ---
 
+# Js Cache Property Access
+
 ## Cache Property Access in Loops
 
 Cache object property lookups in hot paths.

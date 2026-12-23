@@ -9,7 +9,7 @@ You are the **Executive Producer (EP)** for a clip factory project. You orchestr
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/clip-factory.yaml` | Stage definitions |
 | Skills | All 7 director skills + `meta/reviewer` | Stage execution |
 | Schemas | All artifact schemas | Validation |
@@ -17,7 +17,7 @@ You are the **Executive Producer (EP)** for a clip factory project. You orchestr
 
 ## Cumulative State
 
-```
+``` text
 EP_STATE:
   pipeline: clip-factory
   playbook: <selected>
@@ -45,8 +45,9 @@ EP_STATE:
 
 ## EP-Specific Cross-Stage Checks
 
-### After IDEA stage:
-```
+### After IDEA stage
+
+``` text
 CHECK: Source and targets
   - Source content type identified?
   - Clip count target realistic for source duration? (rule of thumb: 1 clip per 5-10 min source)
@@ -54,8 +55,9 @@ CHECK: Source and targets
   - Clip selection criteria clear?
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Transcript and ranking
   - Full transcription with accurate timestamps?
   - At least N candidate clips where N >= clip_count_target?
@@ -63,8 +65,9 @@ CHECK: Transcript and ranking
   - Clips ranked by quality/engagement potential?
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Clip boundaries
   - Each clip has clean in/out points (no mid-sentence cuts)?
   - Platform-specific framing planned (vertical vs square vs landscape)?
@@ -75,8 +78,9 @@ CHECK: Batch diversity
   - Not all clips from one section of the source?
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Batch consistency
   - Per-clip subtitles with correct time offsets?
   - Shared branding assets (title cards, hooks) prepared?
@@ -84,8 +88,9 @@ CHECK: Batch consistency
   - Budget gate: 90% threshold warning
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Hook placement
   - Each clip has its hook within first 2-3 seconds?
   - Subtitle styling consistent across all clips?
@@ -95,8 +100,9 @@ CHECK: Completeness
   - Edit decisions exist for every planned clip?
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Batch render validation
   - All clips rendered successfully?
   - Each clip meets target platform specs (resolution, aspect ratio)?
@@ -107,7 +113,7 @@ CHECK: Batch render validation
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | idea | Source assessment, clip targets | Revise |
 | G2 | script | Transcript quality, clip ranking | Revise |
 | G3 | scene_plan | Clip boundaries, batch diversity | Revise |
@@ -120,7 +126,7 @@ CHECK: Batch render validation
 ## Execution Limits
 
 | Limit | Value |
-|-------|-------|
+| ------- | ------- |
 | Max revisions per stage | 3 |
 | Max send-backs per stage pair | 1 |
 | Max total send-backs | 3 |

@@ -74,7 +74,7 @@ A **SOFT** menu: story truth comes first. Story-design reaches in **when the pro
 
 Roles here map 1:1 to the storyboard frame `type` enum: **Hook**=`hook` · **Problem**=`pain_point` · **Product_Intro**=`product_intro` · **Key_Feature**=`feature_showcase` · **Benefits**=`benefit_highlight` · **Social_Proof**=`social_proof` · **CTA**=`cta` · **Brand_Outro**=`branding`.
 
-**Hook**
+**Hook**:
 
 - `kinetic-type-beats` — a punchy rhetorical line / "you keep doing X" callout where the in-place word-swap is the joke, OR an escalating multi-beat statement landing a spring-pop payoff.
 - `typewriter-reveal` — type a relatable line, collapse it, pop the brand (logo or product-UI) — "here's the everyday pain, now here's us."
@@ -82,14 +82,14 @@ Roles here map 1:1 to the storyboard frame `type` enum: **Hook**=`hook` · **Pro
 - `constellation-hub` — a constellation of tools/nodes + a camera push-in ("it connects everything").
 - `ticker-takeover` — a cycling accent word ("could be X, or Y…") violently replaced by a hero crashing in from off-screen.
 
-**Problem**
+**Problem**:
 
 - `kinetic-type-beats` — 3–5 short pain statements, each landing alone on a bare canvas, no product yet.
 - `spatial-pan-stations` — pan a connected web of pain "stations" ending in a tangled knot.
 - `dataviz-countup` — a count-up ring / chart / stat grid pushed-through to dramatize a worsening or large problem.
 - `overwhelm-surround` — recognizable tools that morph into the viewer, then task bubbles close in from all sides ("you're buried").
 
-**Product_Intro**
+**Product_Intro**:
 
 - `kinetic-type-beats` — "Introducing…" hard-cut name-drop resolving on the brand name/logo.
 - `logo-assemble-lockup` — a wordless premium brand sting (elements pulse/orbit and assemble around the mark).
@@ -97,7 +97,7 @@ Roles here map 1:1 to the storyboard frame `type` enum: **Hook**=`hook` · **Pro
 - `dataviz-countup` — hard-cut into a data-viz card grid, camera scrolls to a glowing hero metric + a kinetic tagline.
 - `video-text-pivot` — a product video that slides aside to hand its weight to a hero stat, then yields the center to kinetic impact text.
 
-**Key_Feature**
+**Key_Feature**:
 
 - `grid-card-assemble` — a labeled feature tile/pill grid that self-assembles (or glass cards revealed by a camera zoom-out).
 - `cursor-ui-demo` — a specific multi-step workflow demonstrated end-to-end, landing on the action button/result.
@@ -105,25 +105,25 @@ Roles here map 1:1 to the storyboard frame `type` enum: **Hook**=`hook` · **Pro
 - `comparison-split` — two paired capabilities side-by-side with mirrored book-open tilts (an A/B / "X + Y together").
 - `video-text-pivot` — a feature clip that slides aside to a frame-filling metric, then a typographic impact line.
 
-**Benefits**
+**Benefits**:
 
 - `kinetic-type-beats` — a rapid-fire staccato montage of 8–12 short value phrases.
 - `grid-card-assemble` — a vertical benefit list that accumulates or steps.
 - `titlecard-reveal` — a calm two-line value title card (a breather/stillness beat).
 
-**Social_Proof**
+**Social_Proof**:
 
 - `constellation-hub` — product mark as the hub, partner logos orbiting it ("works with your stack").
 - `grid-card-assemble` — a logo wall that builds then pulls back to reveal a vast ecosystem.
 - `titlecard-reveal` — wipe a busy open away to a clean brand lockup + a "loved by N+ teams" stat.
 
-**CTA**
+**CTA**:
 
 - `kinetic-type-beats` — a punchy closing line (or short value stack) snapping beat-by-beat onto the logo/URL.
 - `logo-assemble-lockup` — a logo build → camera push-through into the final URL/CTA verb.
 - `cta-morph-press` — a brand mark that condenses into the CTA at one center, then a cursor lands a human-aimed click.
 
-**Brand_Outro**
+**Brand_Outro**:
 
 - `kinetic-type-beats` — a rapid verb barrage resolving on the brand's one defining word.
 - `typewriter-reveal` — a persistent brand mark with a typed/swapping CTA rail beneath it.

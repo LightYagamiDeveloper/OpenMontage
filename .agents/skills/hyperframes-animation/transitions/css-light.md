@@ -1,6 +1,6 @@
-## Light
+# Light
 
-### Light Leak
+## Light Leak
 
 Multiple warm-colored overlays wash across frame. Needs: a flat warm tint layer + 2-3 bright radial gradient divs, all larger than the frame so edges are never visible.
 

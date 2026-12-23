@@ -9,13 +9,13 @@ versioned releases.
 
 ## [Unreleased]
 
-### Changes in the fork
+### Changes in the fork ([Unreleased])
 
 - README: full section index in the navigation and this fork's CI badge.
 
 ## [2026-11-21]
 
-### Changes in the fork
+### Changes in the fork ([2026-11-21])
 
 - Merged the image optimization contribution and refreshed the repository
   assets (pull request #1).

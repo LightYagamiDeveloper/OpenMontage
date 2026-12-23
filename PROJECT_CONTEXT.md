@@ -10,7 +10,7 @@ OpenMontage is an open-source, AI-orchestrated video production platform.
 
 The AI agent IS the intelligence. Python exists only for tools and persistence. Everything else — orchestration, creative decisions, review, stage transitions — lives in instructions (YAML manifests + markdown skills) the agent follows.
 
-```
+``` text
 Agent reads pipeline manifest (YAML) → reads stage director skill (MD)
 → uses tools (Python BaseTool) → self-reviews (meta skill)
 → checkpoints (Python utility) → presents to human for approval
@@ -32,7 +32,7 @@ Agent reads pipeline manifest (YAML) → reads stage director skill (MD)
 
 ## Knowledge Architecture (3 Layers)
 
-```
+``` text
 Layer 1: tools/tool_registry.py     → "What tools exist" (runtime capabilities, status, cost)
 Layer 2: skills/                    → "How OpenMontage uses them" (project conventions)
 Layer 3: .agents/skills/            → "How the technology works" (generic API rules, skills.sh)
@@ -59,7 +59,7 @@ Each tool's `agent_skills[]` field bridges Layer 1 → Layer 3. See `skills/INDE
 ## Key Files
 
 | File | Purpose |
-|------|---------|
+| ------ | --------- |
 | `config.yaml` | Global configuration |
 | `lib/config_model.py` | Runtime config loader (Pydantic) |
 | `lib/checkpoint.py` | Checkpoint writer/reader |
@@ -89,7 +89,7 @@ Each tool's `agent_skills[]` field bridges Layer 1 → Layer 3. See `skills/INDE
 ## Available Pipelines
 
 | Pipeline | Manifest | Type |
-|----------|----------|------|
+| ---------- | ---------- | ------ |
 | `talking-head` | `pipeline_defs/talking-head.yaml` | Footage-based |
 | `animated-explainer` | `pipeline_defs/animated-explainer.yaml` | AI-generated |
 | `screen-demo` | `pipeline_defs/screen-demo.yaml` | Screen-recording |

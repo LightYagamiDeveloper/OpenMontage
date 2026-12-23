@@ -5,6 +5,7 @@
 ## User Query Scenarios
 
 This example addresses queries like:
+
 - "Show the area under a curve"
 - "Visualize Riemann sums converging to integral"
 - "Animate definite integral accumulation"
@@ -13,11 +14,13 @@ This example addresses queries like:
 ## Scene Thinking Process (3b1b Style)
 
 ### 1. Core Concept
+
 **Definite Integral**: The integral ∫f(x)dx represents accumulated area under curve f(x). Riemann sums with shrinking rectangles converge to the true integral.
 
 ### 2. Technical Implementation
 
 #### Animated Area Fill (Using Polygon)
+
 ```python
 def get_area_polygon():
     t = t_tracker.get_value()
@@ -38,6 +41,7 @@ area = always_redraw(get_area_polygon)
 **Key insight**: ManimGL doesn't have `axes.get_area()`, so build polygons manually from curve points.
 
 #### Riemann Sum Rectangles
+
 ```python
 for i in range(n):
     x = start + i * dx
@@ -52,7 +56,7 @@ for i in range(n):
 ### 3. Scene Variants
 
 | Scene | Purpose |
-|-------|---------|
+| ------- | --------- |
 | `AreaUnderCurve` | Basic accumulating area animation |
 | `RiemannSums` | Rectangles converging (n=4,8,16,32) |
 | `ExponentialDecay` | ∫e^(-x)dx = 1 with live area counter |
@@ -60,6 +64,7 @@ for i in range(n):
 ## Key Patterns
 
 ### Pattern: Live Value Display
+
 ```python
 value_label = Tex(r"\text{Area} \approx 0.00")
 value_num = value_label.make_number_changeable("0.00")
@@ -67,6 +72,7 @@ value_num.add_updater(lambda m: m.set_value(computed_area))
 ```
 
 ### Pattern: Progressive Rectangle Refinement
+
 ```python
 for n in [4, 8, 16, 32]:
     new_rects = create_rectangles(n)

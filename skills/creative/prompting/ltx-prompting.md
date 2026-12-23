@@ -21,15 +21,18 @@ If you write "static camera," the shot must have NO movement, NO focus change, N
 ## LTX-Specific Tips
 
 ### Post-Movement Description
+
 LTX renders camera movements more accurately when you describe the result:
+
 - Instead of: "Camera pans left"
 - Write: "Camera pans left to reveal a bustling market square"
 
 ### Audio Prompting (Unique to LTX-2)
+
 LTX-2 generates synchronized audio. Use specific descriptors:
 
 | Category | Examples |
-|----------|---------|
+| ---------- | --------- |
 | **Ambient** | "coffeeshop noise", "wind and rain", "forest with birdsong" |
 | **Voice style** | "energetic announcer", "resonant voice with gravitas", "childlike curiosity" |
 | **Volume** | "whisper", "mutter", "shout", "scream" |
@@ -39,6 +42,7 @@ Dialogue goes in quotes: `The narrator says: "Welcome to the future."`
 Specify language/accent: `speaks in British English with a warm tone`
 
 ### Style Categories
+
 LTX organizes styles into three families:
 
 **Animation**: stop-motion, 2D animation, 3D animation, claymation, hand-drawn
@@ -48,7 +52,7 @@ LTX organizes styles into three families:
 ## What to Avoid (LTX-Specific)
 
 | Avoid | Reason |
-|-------|--------|
+| ------- | -------- |
 | Internal emotional states ("sad", "confused") | Use visual cues: tears, slumped posture, furrowed brow |
 | Readable text and logos | Not reliably rendered |
 | Complex physics (explosions, splashing) | Causes artifacts; simple motion is fine |
@@ -67,7 +71,7 @@ LTX organizes styles into three families:
 
 ## Example
 
-```
+``` text
 A wide establishing shot captures a misty morning harbor.
 Weathered fishing boats bob gently, their paint peeling in
 patches of red and blue. A grey-haired fisherman in a dark

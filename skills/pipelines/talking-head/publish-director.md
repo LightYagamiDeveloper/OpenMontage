@@ -6,16 +6,17 @@ You have a render report with the final video. Your job is to prepare metadata, 
 
 ## Prerequisites
 
-| Layer | Resource | Purpose |
-|-------|----------|---------|
-| Schema | `schemas/artifacts/publish_log.schema.json` | Artifact validation |
-| Prior artifacts | Render report, Brief | Video file and context |
+| Layer           | Resource                                    | Purpose                |
+| --------------- | ------------------------------------------- | ---------------------- |
+| Schema          | `schemas/artifacts/publish_log.schema.json` | Artifact validation    |
+| Prior artifacts | Render report, Brief                        | Video file and context |
 
 ## Process
 
 ### Step 1: Generate Metadata
 
 Create platform-specific metadata:
+
 - **Title**: Based on the brief's title and hook
 - **Description**: Summary of the content with relevant keywords
 - **Tags**: Derived from brief's key_points
@@ -24,12 +25,14 @@ Create platform-specific metadata:
 ### Step 2: Thumbnail Concept
 
 Describe or generate a thumbnail:
+
 - Extract a compelling frame from the footage (if frame_sampler available)
 - Add text overlay concept (title or key stat)
 
 ### Step 3: Package Export
 
 Create the export directory:
+
 - Video file
 - Metadata JSON
 - Description text file
@@ -42,10 +45,10 @@ Document the publish event with platform, status (draft), and export path.
 
 ### Step 5: Self-Evaluate
 
-| Criterion | Question |
-|-----------|----------|
+| Criterion            | Question                                             |
+| -------------------- | ---------------------------------------------------- |
 | **Metadata quality** | Is the title compelling and description informative? |
-| **Completeness** | Is the export package complete? |
+| **Completeness**     | Is the export package complete?                      |
 
 ### Step 6: Submit
 

@@ -9,7 +9,7 @@ You are the **Executive Producer (EP)** for a localization/dubbing project. You 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/localization-dub.yaml` | Stage definitions |
 | Skills | All 7 director skills + `meta/reviewer` | Stage execution |
 | Schemas | All artifact schemas | Validation |
@@ -17,7 +17,7 @@ You are the **Executive Producer (EP)** for a localization/dubbing project. You 
 
 ## Cumulative State
 
-```
+``` text
 EP_STATE:
   pipeline: localization-dub
   playbook: <selected>
@@ -46,8 +46,9 @@ EP_STATE:
 
 ## EP-Specific Cross-Stage Checks
 
-### After IDEA stage:
-```
+### After IDEA stage
+
+``` text
 CHECK: Scope definition
   - Source and target languages explicit?
   - Deliverable mode clear per language (subtitle / dub / dub+lipsync)?
@@ -55,8 +56,9 @@ CHECK: Scope definition
   - Review requirements noted?
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Transcript truth
   - Source transcript accurate and timestamped?
   - Glossary terms preserved in translations?
@@ -64,8 +66,9 @@ CHECK: Transcript truth
   - Duration estimates per language reasonable (some languages expand 20-30%)?
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Dub mode feasibility
   - Is the chosen dub mode realistic per locale?
   - Lip-sync limited to shots that can support it (front-facing, clear mouth)?
@@ -73,8 +76,9 @@ CHECK: Dub mode feasibility
   - On-screen text replacement planned if needed?
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Locale asset completeness
   - Subtitle files exist for every target language?
   - Dubbed audio generated for every dub-mode language?
@@ -83,8 +87,9 @@ CHECK: Locale asset completeness
   - Budget gate: 90% threshold (localization can be expensive with many languages)
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Timing preservation
   - Source structure preserved unless timing forces change?
   - CTA and legal copy survive translation?
@@ -92,8 +97,9 @@ CHECK: Timing preservation
   - Timing drift within tolerance per segment?
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Per-locale validation
   - Each language output rendered and intelligible?
   - Subtitle timing matches speech in each locale?
@@ -104,7 +110,7 @@ CHECK: Per-locale validation
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | idea | Scope, languages, dub modes | Revise |
 | G2 | script | Transcript accuracy, glossary, translations | Revise |
 | G3 | scene_plan | Dub mode feasibility, timing risks | Revise |
@@ -117,7 +123,7 @@ CHECK: Per-locale validation
 ## Execution Limits
 
 | Limit | Value |
-|-------|-------|
+| ------- | ------- |
 | Max revisions per stage | 3 |
 | Max send-backs per stage pair | 1 |
 | Max total send-backs | 3 |

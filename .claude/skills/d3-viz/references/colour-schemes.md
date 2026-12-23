@@ -13,6 +13,7 @@ d3.schemeCategory10
 ```
 
 **Characteristics:**
+
 - 10 distinct colours
 - Good colour-blind accessibility
 - Default choice for most categorical data
@@ -27,6 +28,7 @@ d3.schemeTableau10
 ```
 
 **Characteristics:**
+
 - 10 colours optimised for data visualisation
 - Professional appearance
 - Excellent distinguishability
@@ -41,6 +43,7 @@ d3.schemeAccent
 ```
 
 **Characteristics:**
+
 - Bright, vibrant colours
 - High contrast
 - Modern aesthetic
@@ -55,6 +58,7 @@ d3.schemeDark2
 ```
 
 **Characteristics:**
+
 - Subdued palette
 - Professional appearance
 - Good for dark backgrounds
@@ -69,6 +73,7 @@ d3.schemePaired
 ```
 
 **Characteristics:**
+
 - Pairs of light and dark variants
 - Useful for nested categories
 - 12 distinct colours
@@ -83,6 +88,7 @@ d3.schemePastel2 // 8 colours
 ```
 
 **Characteristics:**
+
 - Soft, low-saturation colours
 - Gentle appearance
 - Good for large areas
@@ -98,6 +104,7 @@ d3.schemeSet3 // 12 colours - pastel
 ```
 
 **Characteristics:**
+
 - Set1: High saturation, maximum distinction
 - Set2: Professional, balanced
 - Set3: Subtle, many categories
@@ -111,12 +118,14 @@ Sequential schemes map continuous data from low to high values using a single hu
 ### Single-hue sequential
 
 **Blues:**
+
 ```javascript
 d3.interpolateBlues
 d3.schemeBlues[9] // 9-step discrete version
 ```
 
 **Other single-hue options:**
+
 - `d3.interpolateGreens` / `d3.schemeGreens`
 - `d3.interpolateOranges` / `d3.schemeOranges`
 - `d3.interpolatePurples` / `d3.schemePurples`
@@ -124,6 +133,7 @@ d3.schemeBlues[9] // 9-step discrete version
 - `d3.interpolateGreys` / `d3.schemeGreys`
 
 **Use cases:**
+
 - Simple heat maps
 - Choropleth maps
 - Density plots
@@ -132,11 +142,13 @@ d3.schemeBlues[9] // 9-step discrete version
 ### Multi-hue sequential
 
 **Viridis (recommended):**
+
 ```javascript
 d3.interpolateViridis
 ```
 
 **Characteristics:**
+
 - Perceptually uniform
 - Colour-blind friendly
 - Print-safe
@@ -144,12 +156,14 @@ d3.interpolateViridis
 - Monotonically increasing perceived lightness
 
 **Other perceptually-uniform options:**
+
 - `d3.interpolatePlasma` - Purple to yellow
 - `d3.interpolateInferno` - Black to white through red/orange
 - `d3.interpolateMagma` - Black to white through purple
 - `d3.interpolateCividis` - Colour-blind optimised
 
 **Colour-blind accessible:**
+
 ```javascript
 d3.interpolateTurbo // Rainbow-like but perceptually uniform
 d3.interpolateCool  // Cyan to magenta
@@ -157,6 +171,7 @@ d3.interpolateWarm  // Orange to yellow
 ```
 
 **Use cases:**
+
 - Scientific visualisation
 - Medical imaging
 - Any high-precision data visualisation
@@ -165,18 +180,21 @@ d3.interpolateWarm  // Orange to yellow
 ### Traditional sequential
 
 **Yellow-Orange-Red:**
+
 ```javascript
 d3.interpolateYlOrRd
 d3.schemeYlOrRd[9]
 ```
 
 **Yellow-Green-Blue:**
+
 ```javascript
 d3.interpolateYlGnBu
 d3.schemeYlGnBu[9]
 ```
 
 **Other multi-hue:**
+
 - `d3.interpolateBuGn` - Blue to green
 - `d3.interpolateBuPu` - Blue to purple
 - `d3.interpolateGnBu` - Green to blue
@@ -202,6 +220,7 @@ d3.schemeRdBu[11]
 ```
 
 **Characteristics:**
+
 - Intuitive temperature metaphor
 - Strong contrast
 - Clear positive/negative distinction
@@ -216,6 +235,7 @@ d3.schemeRdYlBu[11]
 ```
 
 **Characteristics:**
+
 - Three-colour gradient
 - Softer transition through yellow
 - More visual steps
@@ -225,16 +245,19 @@ d3.schemeRdYlBu[11]
 ### Other diverging schemes
 
 **Traffic light:**
+
 ```javascript
 d3.interpolateRdYlGn // Red (bad) to green (good)
 ```
 
 **Spectral (rainbow):**
+
 ```javascript
 d3.interpolateSpectral // Full spectrum
 ```
 
 **Other options:**
+
 - `d3.interpolateBrBG` - Brown to blue-green
 - `d3.interpolatePiYG` - Pink to yellow-green
 - `d3.interpolatePRGn` - Purple to green
@@ -255,6 +278,7 @@ d3.interpolateSpectral // Full spectrum
 ### Recommended colour-blind safe schemes
 
 **Categorical:**
+
 ```javascript
 // Okabe-Ito palette (colour-blind safe)
 const okabePalette = [
@@ -274,6 +298,7 @@ const colourScale = d3.scaleOrdinal()
 ```
 
 **Sequential:**
+
 ```javascript
 // Use Viridis, Cividis, or Blues
 d3.interpolateViridis  // Best overall
@@ -282,6 +307,7 @@ d3.interpolateBlues    // Simple, safe
 ```
 
 **Diverging:**
+
 ```javascript
 // Use blue-orange instead of red-green
 d3.interpolateBrBG
@@ -330,26 +356,31 @@ const colourScale = d3.scaleOrdinal()
 ### Universal colour meanings
 
 **Red:**
+
 - Danger, error, negative
 - High temperature
 - Debt, loss
 
 **Green:**
+
 - Success, positive
 - Growth, vegetation
 - Profit, gain
 
 **Blue:**
+
 - Trust, calm
 - Water, cold
 - Information, neutral
 
 **Yellow/Orange:**
+
 - Warning, caution
 - Energy, warmth
 - Attention
 
 **Grey:**
+
 - Neutral, inactive
 - Missing data
 - Background
@@ -357,6 +388,7 @@ const colourScale = d3.scaleOrdinal()
 ### Context-specific palettes
 
 **Financial:**
+
 ```javascript
 const financialColours = {
   profit: '#27ae60',
@@ -367,12 +399,14 @@ const financialColours = {
 ```
 
 **Temperature:**
+
 ```javascript
 const temperatureScale = d3.scaleSequential(d3.interpolateRdYlBu)
   .domain([40, -10]); // Hot to cold (reversed)
 ```
 
 **Traffic/Status:**
+
 ```javascript
 const statusColours = {
   success: '#27ae60',
@@ -400,6 +434,7 @@ const highContrast = {
 ```
 
 **WCAG guidelines:**
+
 - Normal text: 4.5:1 minimum
 - Large text: 3:1 minimum
 - UI components: 3:1 minimum
@@ -420,6 +455,7 @@ const symbols = ['circle', 'square', 'triangle', 'diamond'];
 ### Testing
 
 Test visualisations for colour blindness:
+
 - Chrome DevTools (Rendering > Emulate vision deficiencies)
 - Colour Oracle (free desktop application)
 - Coblis (online simulator)
@@ -557,6 +593,7 @@ function selectCategoricalScheme(categories) {
 - **Colour-blind safe (diverging):** `d3.interpolatePuOr` or `d3.interpolateBrBG`
 
 **Always remember:**
+
 1. Test for colour-blindness
 2. Ensure sufficient contrast
 3. Use semantic colours appropriately

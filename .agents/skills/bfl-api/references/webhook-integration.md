@@ -66,7 +66,7 @@ For failures:
 
 When `webhook_secret` is provided, BFL signs the payload with HMAC-SHA256:
 
-```
+``` text
 X-BFL-Signature: sha256=<hex-encoded-signature>
 ```
 
@@ -219,7 +219,7 @@ Webhook URLs **must use HTTPS** in production. BFL will not send webhooks to HTT
 BFL retries failed webhook deliveries:
 
 | Attempt | Delay |
-|---------|-------|
+| --------- | ------- |
 | 1st retry | 1 second |
 | 2nd retry | 5 seconds |
 | 3rd retry | 30 seconds |

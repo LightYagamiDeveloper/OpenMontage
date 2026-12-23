@@ -18,7 +18,7 @@ Two nested wrappers, separated concerns:
 
 The translate is the **negation** of the target's offset from center. The inner translate moves the target back to the outer's transform-origin BEFORE the outer scale fires, so the scale around center maps the target to 0.
 
-```
+``` text
 T = -offset
 ```
 

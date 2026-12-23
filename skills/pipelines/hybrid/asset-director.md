@@ -7,7 +7,7 @@ This stage prepares the support kit around the anchor edit: subtitles, diagrams,
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/asset_manifest.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]`, `state.artifacts["idea"]["brief"]` | Support needs and variant plan |
 | Tools | `subtitle_gen`, `tts_selector`, `image_selector`, `video_selector`, `diagram_gen`, `code_snippet`, `music_gen`, `audio_enhance` — selectors auto-discover all available providers from the registry | Optional support asset production |
@@ -66,6 +66,7 @@ Recommended metadata keys:
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during asset generation:
+
 - Use `web_search` to verify visual accuracy of subjects (e.g. what does this building actually look like?)
 - Use `web_search` to find reference images before generating illustrations
 - Log verification in the decision log: `category="visual_accuracy_check"`
@@ -80,7 +81,6 @@ the AI model's training data — it may be wrong or outdated.
 - Losing track of which assets are generated versus supplied.
 - Creating inconsistent overlay systems across one project.
 
-
 ## When You Do Not Know How
 
 If you encounter a generation technique, provider behavior, or prompting pattern you are unsure about:
@@ -92,6 +92,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

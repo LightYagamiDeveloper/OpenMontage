@@ -1,6 +1,6 @@
 # ComfyUI Provider Adapter for OpenMontage
 
-**RFC: Native ComfyUI backend for image and video generation**
+## RFC: Native ComfyUI backend for image and video generation
 
 ---
 
@@ -12,7 +12,7 @@ consumer GPUs but breaks on newer hardware where the PyTorch ecosystem hasn't
 caught up:
 
 | Issue | Detail |
-|-------|--------|
+| ------- | -------- |
 | **NVIDIA Blackwell (sm_121)** | No stable PyTorch wheels for aarch64 + CUDA 13.0. Requires NGC containers or nightly builds. |
 | **Flash Attention** | Does not support sm_121. Must be replaced with SageAttention v3 or native SDPA. |
 | **Unified Memory (GB10/DGX Spark)** | `nvidia-smi` cannot report VRAM. Diffusers' memory estimation breaks. |
@@ -32,7 +32,7 @@ on any hardware ComfyUI runs on, without shipping or maintaining PyTorch builds.
 
 ### Architecture
 
-```
+``` text
 OpenMontage Agent
     |
     v
@@ -52,7 +52,7 @@ GPU (any hardware ComfyUI supports)
 
 Two new `BaseTool` subclasses plus one shared client library:
 
-```
+``` text
 tools/
   _comfyui/
     __init__.py
@@ -99,8 +99,8 @@ and the April 2026 third-party developer guide:
 
 References:
 
-- https://docs.comfy.org/development/comfyui-server/comms_routes
-- https://www.runflow.io/blog/comfyui-api-developer-guide
+- <https://docs.comfy.org/development/comfyui-server/comms_routes>
+- <https://www.runflow.io/blog/comfyui-api-developer-guide>
 
 ```python
 class ComfyUIClient:
@@ -142,7 +142,7 @@ which nodes to customize, and which output node to read from.
 ### `comfyui_image` -- Image Generation
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | capability | `image_generation` |
 | provider | `comfyui` |
 | runtime | `LOCAL_GPU` |
@@ -158,7 +158,7 @@ which nodes to customize, and which output node to read from.
 Loads FLUX 2 Dev (NVFP4) with Mistral text encoder. Templated nodes:
 
 | Node | Class | Templated field |
-|------|-------|-----------------|
+| ------ | ------- | ----------------- |
 | 4 | CLIPTextEncode | `text` (prompt) |
 | 6 | EmptyFlux2LatentImage | `width`, `height` |
 | 7 | RandomNoise | `noise_seed` |
@@ -189,6 +189,7 @@ ready, `DEGRADED` when the server is reachable but bundled models are missing,
 and `UNAVAILABLE` when the server cannot be reached.
 
 **execute() flow:**
+
 1. Deep-copy workflow template
 2. Inject prompt, seed, dimensions, steps into templated nodes
 3. `client.generate(workflow, output_node="13", dest=output_path)`
@@ -205,7 +206,7 @@ bundled workflows, the known model stack.
 ### `comfyui_video` -- Video Generation
 
 | Field | Value |
-|-------|-------|
+| ------- | ------- |
 | capability | `video_generation` |
 | provider | `comfyui` |
 | runtime | `LOCAL_GPU` |
@@ -232,7 +233,7 @@ lower resolutions as needed.
 **I2V workflow -- templated nodes:**
 
 | Node | Class | Templated field |
-|------|-------|-----------------|
+| ------ | ------- | ----------------- |
 | 93 | CLIPTextEncode | `text` (positive prompt) |
 | 97 | LoadImage | `image` (server filename from upload) |
 | 98 | WanImageToVideo | `width`, `height`, `length` |
@@ -262,6 +263,7 @@ resume_prompt_id:     string    # optional, resume a timed-out job without resub
 ```
 
 **execute() flow (i2v):**
+
 1. Upload reference image via `client.upload_image()`
 2. Deep-copy i2v workflow template
 3. Inject prompt, uploaded image name, seed, dimensions
@@ -269,6 +271,7 @@ resume_prompt_id:     string    # optional, resume a timed-out job without resub
 5. Return `ToolResult`
 
 **execute() flow (t2v):**
+
 1. Deep-copy t2v workflow template
 2. Inject prompt, seed, dimensions
 3. `client.generate(workflow, output_node="16", dest=output_path, timeout=inputs.get("timeout_seconds", 3600), resume_prompt_id=inputs.get("resume_prompt_id"))`
@@ -435,7 +438,7 @@ When the adapter is available, selectors will rank it alongside other providers
 using OpenMontage's 7-dimension scoring:
 
 | Dimension | ComfyUI score | Rationale |
-|-----------|---------------|-----------|
+| ----------- | --------------- | ----------- |
 | Task fit | High | Supports t2i, i2v, t2v |
 | Quality | High | Latest models (FLUX 2, WAN 2.2 14B) |
 | Control | Highest | Full workflow customization |
@@ -482,6 +485,7 @@ workflow-supplied rather than inferred from the bundled WAN 2.2 14B profile.
 ### Hardware portability
 
 The same adapter works on:
+
 - NVIDIA DGX Spark (GB10, aarch64, CUDA 13.0)
 - Consumer GPUs (RTX 3090/4090, x86)
 - Cloud instances (A100, H100)
@@ -495,7 +499,7 @@ compatibility matrices. ComfyUI is the abstraction layer.
 ## Implementation Scope
 
 | Component | Files | Estimated size |
-|-----------|-------|----------------|
+| ----------- | ------- | ---------------- |
 | Shared client | `tools/_comfyui/client.py` | ~180 lines |
 | Shared metadata | `tools/_comfyui/metadata.py` | setup, model stack, provenance helpers |
 | Image tool | `tools/graphics/comfyui_image.py` | ~140 lines |

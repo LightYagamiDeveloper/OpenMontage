@@ -11,7 +11,7 @@ metadata:
 
 The recommended way to use Google Fonts. It's type-safe and automatically blocks rendering until the font is ready.
 
-### Prerequisites
+### Prerequisites (Google Fonts with @remotion/google-fonts)
 
 First, the @remotion/google-fonts package needs to be installed.
 If it is not installed, use the following command:
@@ -60,7 +60,7 @@ await waitUntilDone();
 
 For local font files, use the `@remotion/fonts` package.
 
-### Prerequisites
+### Prerequisites (Local fonts with @remotion/fonts)
 
 First, install @remotion/fonts:
 

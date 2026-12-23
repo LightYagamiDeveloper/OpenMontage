@@ -12,7 +12,7 @@ ManimGL looks for `custom_config.yml` in this order:
 2. Parent directories (recursively up to project root)
 3. ManimGL installation directory
 
-```
+``` text
 my_project/
 ├── custom_config.yml      # Project-specific config
 ├── scenes/
@@ -183,7 +183,7 @@ universal_import_line: |
 
 ## Quality Presets
 
-### Command Line Override
+### Command Line Override (Quality Presets)
 
 ```bash
 # Use low quality preset
@@ -279,7 +279,7 @@ style:
 
 ## Runtime Configuration Override
 
-### Command Line Override
+### Command Line Override (Runtime Configuration Override)
 
 ```bash
 # Override single value

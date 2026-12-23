@@ -10,6 +10,7 @@ Webhooks allow HeyGen to notify your application when events occur, such as vide
 ## Overview
 
 Instead of repeatedly checking video status, webhooks push notifications to your server when:
+
 - Video generation completes
 - Video generation fails
 - Translation completes
@@ -19,6 +20,7 @@ Instead of repeatedly checking video status, webhooks push notifications to your
 ## Setting Up a Webhook Endpoint
 
 Your webhook endpoint should:
+
 1. Accept POST requests
 2. Return 200 status quickly
 3. Handle events asynchronously
@@ -106,7 +108,7 @@ if __name__ == "__main__":
 ## Webhook Event Types
 
 | Event Type | Description |
-|------------|-------------|
+| ------------ | ------------- |
 | `avatar_video.success` | Video generation completed |
 | `avatar_video.fail` | Video generation failed |
 | `video_translate.success` | Translation completed |
@@ -175,7 +177,7 @@ Configure your webhook URL through the HeyGen dashboard or API:
 ### Request Fields
 
 | Field | Type | Req | Description |
-|-------|------|:---:|-------------|
+| ------- | ------ | :---: | ------------- |
 | `url` | string | ✓ | Your webhook endpoint URL |
 | `events` | array | ✓ | Event types to subscribe to |
 | `secret` | string | | Shared secret for signature verification |
@@ -335,7 +337,7 @@ async function processWebhookEvent(event: HeyGenWebhookEvent) {
 ## Webhook vs Polling Comparison
 
 | Aspect | Webhook | Polling |
-|--------|---------|---------|
+| -------- | --------- | --------- |
 | Latency | Immediate | Depends on interval |
 | Efficiency | High (push) | Low (repeated requests) |
 | Complexity | Requires endpoint | Simpler to implement |

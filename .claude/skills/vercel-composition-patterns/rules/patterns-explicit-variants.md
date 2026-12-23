@@ -5,6 +5,8 @@ impactDescription: self-documenting code, no hidden conditionals
 tags: composition, variants, architecture
 ---
 
+# Patterns Explicit Variants
+
 ## Create Explicit Component Variants
 
 Instead of one component with many boolean props, create explicit variant

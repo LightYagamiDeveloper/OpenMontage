@@ -42,7 +42,7 @@ logged in `decision_log`. Silent runtime swaps are a contract violation.
 ### Decision matrix
 
 | Scenario | Prefer | Why |
-|----------|--------|-----|
+| ---------- | -------- | ----- |
 | Existing explainer, React scene component stack (text_card, stat_card, chart scenes, caption overlay, TalkingHead, CinematicRenderer) | **Remotion** | These compositions already exist in `remotion-composer/`. Reusing them is free; replicating them in HTML is not. |
 | Word-level caption burn / karaoke captions | **Remotion** | `remotion_caption_burn` is Remotion-specific and is NOT at parity on HyperFrames day 1. |
 | Avatar / lip-sync presenter | **Remotion** | `TalkingHead` composition lives in Remotion. No HyperFrames equivalent yet. |
@@ -105,7 +105,7 @@ HyperFrames needs its own project workspace. Do **not** reuse
 `remotion-composer/public/` — that's Remotion's shared staging directory and
 mixing runtimes there causes cross-project collisions.
 
-```
+``` text
 projects/<project-name>/
 ├── artifacts/
 ├── assets/
@@ -148,7 +148,7 @@ When `render_runtime = "hyperframes"`, the compose stage translates
 OpenMontage artifacts into HyperFrames project files:
 
 | OpenMontage artifact field | HyperFrames target |
-|---|---|
+| --- | --- |
 | `edit_decisions.cuts[]` (sequence of scenes) | `index.html` timeline, one `<div data-composition-id data-composition-src>` per cut |
 | `edit_decisions.cuts[i].in_seconds / out_seconds` | `data-start` / `data-duration` on the clip element |
 | `edit_decisions.cuts[i].type` (scene kind) | Registry block installed via `hyperframes add`, OR a hand-authored sub-composition template |
@@ -324,7 +324,7 @@ padding, the problem is upstream.
 Fix the pre-transform to scale-to-COVER and crop, not scale-to-FIT
 and pad:
 
-```
+``` text
 -vf "scale=1920:1080:force_original_aspect_ratio=increase,\
      crop=1920:1080,unsharp=3:3:0.6"
 ```
@@ -440,7 +440,7 @@ the `deterministicFonts.ts` mapping table. Safe bets: `Outfit`,
 ## Pipelines adopting HyperFrames
 
 | Pipeline | Status |
-|----------|--------|
+| ---------- | -------- |
 | `animation` | Wave 1 — HyperFrames is a first-class option for motion-graphics-heavy briefs |
 | `animated-explainer` | Wave 1 — HyperFrames viable when the concept is HTML/GSAP-native; Remotion remains default for data-chart-heavy explainers |
 | `screen-demo` | Wave 1 — HyperFrames viable for synthetic product UI; `TerminalScene` (Remotion) remains preferred for terminal-specific demos |

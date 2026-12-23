@@ -5,6 +5,8 @@ impactDescription: avoids re-creation
 tags: rendering, jsx, static, optimization
 ---
 
+# Rendering Hoist Jsx
+
 ## Hoist Static JSX Elements
 
 Extract static JSX outside components to avoid re-creation.

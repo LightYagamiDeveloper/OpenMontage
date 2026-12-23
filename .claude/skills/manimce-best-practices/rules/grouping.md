@@ -90,6 +90,7 @@ class ArrangeExample(Scene):
 ```
 
 ### Direction Options
+
 ```python
 group.arrange(RIGHT)      # Left to right
 group.arrange(LEFT)       # Right to left

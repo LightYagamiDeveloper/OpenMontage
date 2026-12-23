@@ -3,7 +3,7 @@
 ## Request Parameters
 
 | Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
+| ----------- | ------ | ---------- | ------------- |
 | `file` | file | Yes | Audio or video file to transcribe |
 | `model_id` | string | Yes | `scribe_v2` (or legacy `scribe_v1`) for batch transcription |
 | `language_code` | string | No | Language hint (ISO 639-1 or ISO 639-3, e.g., `en` or `eng`) |
@@ -103,7 +103,7 @@ curl -X POST "https://api.elevenlabs.io/v1/speech-to-text" \
 ## Response Fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `text` | string | Full transcription text |
 | `language_code` | string | Detected language (ISO 639-1 or ISO 639-3) |
 | `language_probability` | float | Confidence in detection (0-1) |
@@ -122,7 +122,7 @@ curl -X POST "https://api.elevenlabs.io/v1/speech-to-text" \
 Common languages (ISO 639-3 codes):
 
 | Code | Language | Code | Language |
-|------|----------|------|----------|
+| ------ | ---------- | ------ | ---------- |
 | `eng` | English | `jpn` | Japanese |
 | `spa` | Spanish | `kor` | Korean |
 | `fra` | French | `zho` | Mandarin |
@@ -141,6 +141,7 @@ Full list: Afrikaans, Amharic, Armenian, Azerbaijani, Belarusian, Bengali, Bosni
 **Video:** MP4, AVI, MKV, MOV, WMV, FLV, WebM, MPEG, 3GPP
 
 **Limits:**
+
 - Maximum file size: 3GB (file upload) or 2GB (cloud storage URL)
 - Maximum duration: 10 hours (standard) or 1 hour (multichannel mode)
 

@@ -13,7 +13,7 @@ weights in OpenMontage.
 ## Choose a supported route
 
 | Route | Tool call | Notes |
-|-------|-----------|-------|
+| ------- | ----------- | ------- |
 | fal.ai | `seedance_video`, `model_version: "2.5"` | T2V, I2V, and reference-to-video |
 | Volcengine Ark | `seedance_ark`, `model: "2.5"` | First-party model ID `doubao-seedance-2-5-260628`; custom token price required for cost estimates |
 | Runway | `runway_video`, `model: "seedance2_5"` | T2V, I2V, V2V; 480p/720p |
@@ -61,7 +61,7 @@ scene has only one meaningful action.
 One continuous block of text, broken into labeled sections. Skipping a section does not
 degrade the output generally — it breaks it in a specific, predictable way.
 
-```
+``` text
 GLOBAL STYLE
   Genre, color grade, film stock or digital look, aspect ratio, shutter behavior,
   and anything that must not appear. Everything below must match this.
@@ -122,7 +122,7 @@ Constraints do not belong in a trailing negative prompt. They go in **named bloc
 usually phrased positively, stating what holds.
 
 | Lock | What it solves |
-|---|---|
+| --- | --- |
 | `FIRST FRAME AND SPATIAL BLOCKING` | Positions as x/y percentages of frame, plus the reverse-angle note: when the camera crosses, who ends up on which side, so they never swap |
 | `SCREEN DIRECTION` | The axis. "Sea always screen-right, dune line always screen-left, never reverses" |
 | `LENS LOCK` | One focal per segment in degrees of diagonal field of view: 84° wide, 47° normal, 29° portrait, 18° telephoto. Plus "no lens drift mid-segment" |
@@ -189,7 +189,7 @@ Keep audio tracks separate. Never voice and music in the same reference clip.
 ## What the model cannot do
 
 | Failure | Workaround |
-|---|---|
+| --- | --- |
 | **Singing** | Pre-record the track, cut it into 12-second files, and label each `THE TRACK THEY ARE PERFORMING`. The label states the audio's role in the scene; `audio guide, for sync only` is technically accurate and produces nothing usable |
 | **Sustained physical contact** | Fights and two bodies in constant contact. Shoot the reference on a phone and pass it as a motion reference; cheaper than twenty iterations |
 | **Multi-character scenes** | The hardest category. The more faces in one shot, the more reference material each needs to avoid drifting into a generic face by the third or fourth cut |
@@ -206,7 +206,7 @@ from one short prompt: there is not enough detail available for the runtime.
 For a single wrong element, edit rather than regenerate, stating what changes and what
 holds:
 
-```
+``` text
 Around the 2-second mark, change only [X] from [before] to [after].
 Keep the characters, movement, camera, lighting, composition and timing unchanged.
 ```

@@ -19,7 +19,7 @@ BFL API enforces rate limits to ensure fair usage and system stability.
 
 Check response headers for rate limit status:
 
-```
+``` text
 X-RateLimit-Limit: 24
 X-RateLimit-Remaining: 23
 X-RateLimit-Reset: 1640000000

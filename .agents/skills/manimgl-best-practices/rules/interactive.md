@@ -57,6 +57,7 @@ class MyScene(InteractiveScene):
 ```
 
 In the shell, you have full access to:
+
 - `self` - the scene
 - All mobjects in scope
 - All ManimGL functions

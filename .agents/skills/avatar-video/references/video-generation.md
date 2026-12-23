@@ -6,6 +6,7 @@ description: POST /v2/video/generate workflow and multi-scene videos for HeyGen
 # Video Generation
 
 ## Table of Contents
+
 - [Video Output Formats](#video-output-formats)
 - [Basic Video Generation](#basic-video-generation)
 - [Request Fields](#request-fields)
@@ -28,16 +29,16 @@ The `/v2/video/generate` endpoint is the primary way to create AI avatar videos 
 
 ## Video Output Formats
 
-| Endpoint | Format | Use Case |
-|----------|--------|----------|
-| `/v2/video/generate` | MP4 | **Standard** - videos with background (most common) |
-| `/v1/video.webm` | WebM | Transparent background - only when needed |
+| Endpoint             | Format | Use Case                                            |
+| -------------------- | ------ | --------------------------------------------------- |
+| `/v2/video/generate` | MP4    | **Standard** - videos with background (most common) |
+| `/v1/video.webm`     | WebM   | Transparent background - only when needed           |
 
 Use MP4 with background for most cases. WebM is only needed when you want to see content *behind* the avatar (e.g., overlaying avatar on a screen recording).
 
 ## Basic Video Generation
 
-### curl
+### curl (Basic Video Generation)
 
 ```bash
 curl -X POST "https://api.heygen.com/v2/video/generate" \
@@ -69,50 +70,50 @@ curl -X POST "https://api.heygen.com/v2/video/generate" \
 
 ### Top-Level Fields
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `video_inputs` | array | ✓ | Array of 1-50 video input objects |
-| `dimension` | object | | Video dimensions `{width, height}` |
-| `title` | string | | Video name for organization |
-| `test` | boolean | | Test mode (watermarked, no credits) |
-| `caption` | boolean | | Enable auto-captions |
-| `callback_id` | string | | Custom ID for webhook tracking |
-| `callback_url` | string | | URL for completion notification |
-| `folder_id` | string | | Storage folder ID |
+| Field          | Type    | Req | Description                         |
+| -------------- | ------- | :-: | ----------------------------------- |
+| `video_inputs` | array   | ✓   | Array of 1-50 video input objects   |
+| `dimension`    | object  |     | Video dimensions `{width, height}`  |
+| `title`        | string  |     | Video name for organization         |
+| `test`         | boolean |     | Test mode (watermarked, no credits) |
+| `caption`      | boolean |     | Enable auto-captions                |
+| `callback_id`  | string  |     | Custom ID for webhook tracking      |
+| `callback_url` | string  |     | URL for completion notification     |
+| `folder_id`    | string  |     | Storage folder ID                   |
 
 ### video_inputs[].character Fields
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `type` | string | ✓ | `"avatar"` or `"talking_photo"` |
-| `avatar_id` | string | ✓* | Avatar ID (*required when type is "avatar") |
-| `talking_photo_id` | string | ✓* | Photo ID (*required when type is "talking_photo") |
-| `avatar_style` | string | | `"normal"`, `"closeUp"`, or `"circle"` |
-| `scale` | number | | Avatar scale factor |
-| `offset` | object | | Position offset `{x, y}` |
+| Field              | Type   | Req | Description                                       |
+| ------------------ | ------ | :-: | ------------------------------------------------- |
+| `type`             | string | ✓   | `"avatar"` or `"talking_photo"`                   |
+| `avatar_id`        | string | ✓*  | Avatar ID (*required when type is "avatar")       |
+| `talking_photo_id` | string | ✓*  | Photo ID (*required when type is "talking_photo") |
+| `avatar_style`     | string |     | `"normal"`, `"closeUp"`, or `"circle"`            |
+| `scale`            | number |     | Avatar scale factor                               |
+| `offset`           | object |     | Position offset `{x, y}`                          |
 
 ### video_inputs[].voice Fields
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `type` | string | ✓ | `"text"`, `"audio"`, or `"silence"` |
-| `voice_id` | string | ✓* | Voice ID (*required when type is "text") |
-| `input_text` | string | ✓* | Script text (*required when type is "text") |
-| `audio_url` | string | ✓* | Audio URL (*required when type is "audio") |
-| `duration` | number | ✓* | Duration in seconds (*required when type is "silence") |
-| `speed` | number | | Speech speed 0.5-2.0 (default 1.0) |
-| `pitch` | number | | Voice pitch -20 to 20 (default 0) |
+| Field        | Type   | Req | Description                                            |
+| ------------ | ------ | :-: | ------------------------------------------------------ |
+| `type`       | string | ✓   | `"text"`, `"audio"`, or `"silence"`                    |
+| `voice_id`   | string | ✓*  | Voice ID (*required when type is "text")               |
+| `input_text` | string | ✓*  | Script text (*required when type is "text")            |
+| `audio_url`  | string | ✓*  | Audio URL (*required when type is "audio")             |
+| `duration`   | number | ✓*  | Duration in seconds (*required when type is "silence") |
+| `speed`      | number |     | Speech speed 0.5-2.0 (default 1.0)                     |
+| `pitch`      | number |     | Voice pitch -20 to 20 (default 0)                      |
 
 ### video_inputs[].background Fields
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `type` | string | | `"color"`, `"image"`, or `"video"` |
-| `value` | string | | Hex color (when type is "color") |
-| `url` | string | | Image/video URL (when type is "image"/"video") |
-| `fit` | string | | `"cover"` or `"contain"` |
+| Field   | Type   | Req | Description                                    |
+| ------- | ------ | :-: | ---------------------------------------------- |
+| `type`  | string |     | `"color"`, `"image"`, or `"video"`             |
+| `value` | string |     | Hex color (when type is "color")               |
+| `url`   | string |     | Image/video URL (when type is "image"/"video") |
+| `fit`   | string |     | `"cover"` or `"contain"`                       |
 
-### TypeScript
+### TypeScript (Request Fields)
 
 ```typescript
 // Required fields have no '?' - optional fields have '?'
@@ -455,12 +456,12 @@ async function generateVideoSafe(config: VideoGenerateRequest) {
 
 ## Script Length Limits
 
-| Tier | Max Characters |
-|------|----------------|
-| Free | ~500 |
-| Creator | ~1,500 |
-| Team | ~3,000 |
-| Enterprise | ~5,000+ |
+| Tier       | Max Characters |
+| ---------- | -------------- |
+| Free       | ~500           |
+| Creator    | ~1,500         |
+| Team       | ~3,000         |
+| Enterprise | ~5,000+        |
 
 ## Adding Pauses to Scripts
 
@@ -603,11 +604,13 @@ const result2 = await generateAvatarVideo(
 Use WebM **only when you need transparency** - i.e., when the avatar should be overlaid on other video content and you need to see through to what's behind.
 
 **Don't need WebM for:**
+
 - Avatar with motion graphics/text overlaid ON TOP of avatar
 - Picture-in-picture with solid background
 - Standard presenter videos
 
 **Do need WebM for:**
+
 - Avatar overlaid on screen recording
 - Avatar floating over video background
 - True alpha-channel compositing
@@ -616,18 +619,18 @@ Use WebM **only when you need transparency** - i.e., when the avatar should be o
 
 **Note:** The WebM endpoint (`/v1/video.webm`) uses a different structure than `/v2/video/generate`.
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `avatar_pose_id` | string | ✓ | Avatar pose ID (from avatar details) |
-| `avatar_style` | string | ✓ | `"normal"` or `"closeUp"` only (no circle) |
-| `input_text` | string | ✓* | Script text (*required if not using input_audio) |
-| `voice_id` | string | ✓* | Voice ID (*required with input_text) |
-| `input_audio` | string | ✓* | Audio URL (*required if not using input_text) |
-| `dimension` | object | | `{width, height}` (default: 1280x720) |
+| Field            | Type   | Req | Description                                      |
+| ---------------- | ------ | :-: | ------------------------------------------------ |
+| `avatar_pose_id` | string | ✓   | Avatar pose ID (from avatar details)             |
+| `avatar_style`   | string | ✓   | `"normal"` or `"closeUp"` only (no circle)       |
+| `input_text`     | string | ✓*  | Script text (*required if not using input_audio) |
+| `voice_id`       | string | ✓*  | Voice ID (*required with input_text)             |
+| `input_audio`    | string | ✓*  | Audio URL (*required if not using input_text)    |
+| `dimension`      | object |     | `{width, height}` (default: 1280x720)            |
 
 **Either** (`input_text` + `voice_id`) **OR** `input_audio` must be provided, but not both.
 
-### curl
+### curl (Transparent Background Videos (WebM))
 
 ```bash
 curl -X POST "https://api.heygen.com/v1/video.webm" \
@@ -645,7 +648,7 @@ curl -X POST "https://api.heygen.com/v1/video.webm" \
   }'
 ```
 
-### TypeScript
+### TypeScript (Transparent Background Videos (WebM))
 
 ```typescript
 interface WebMVideoRequest {
@@ -684,12 +687,12 @@ async function generateTransparentVideo(
 
 ### When to Use WebM vs MP4
 
-| Scenario | Format | Why |
-|----------|--------|-----|
-| Avatar with overlays on top | **MP4** | Overlays go on top, don't need transparency |
-| Standard presenter | **MP4** | Simpler, more compatible |
-| Loom-style (avatar over screen recording) | **WebM** + `normal`/`closeUp` | Need transparency, crop to circle in post |
-| Avatar floating over video content | **WebM** | Need to see content behind avatar |
+| Scenario                                  | Format                        | Why                                         |
+| ----------------------------------------- | ----------------------------- | ------------------------------------------- |
+| Avatar with overlays on top               | **MP4**                       | Overlays go on top, don't need transparency |
+| Standard presenter                        | **MP4**                       | Simpler, more compatible                    |
+| Loom-style (avatar over screen recording) | **WebM** + `normal`/`closeUp` | Need transparency, crop to circle in post   |
+| Avatar floating over video content        | **WebM**                      | Need to see content behind avatar           |
 
 **Note:** WebM only supports `normal` and `closeUp` styles. Circle style is not supported for WebM - apply circular masking in your video editor/Remotion instead.
 
@@ -759,12 +762,12 @@ const status = await getVideoStatus(videoId);
 
 1. **Preview avatars before generating** - Download `preview_image_url` so user can see what the avatar looks like before committing to a video (see [avatars.md](avatars.md))
 2. **Use avatar's default voice** - Most avatars have a `default_voice_id` that's pre-matched for natural results (see [avatars.md](avatars.md))
-2. **Fallback: match gender manually** - If no default voice, ensure avatar and voice genders match (see [voices.md](voices.md))
-3. **Validate inputs** - Check avatar and voice IDs before generating
-4. **Use test mode** - Test configurations without consuming credits
-5. **Set generous timeouts** - Use 15-20 minutes; generation often takes 10-15 min, sometimes longer
-6. **Consider async patterns** - For long videos, save video_id and check status later (see [video-status.md](video-status.md))
-7. **Handle errors gracefully** - Implement proper error handling
-8. **Monitor progress** - Implement polling with progress feedback
-9. **Optimize scripts** - Keep scripts concise and natural
-10. **Consider dimensions** - Match dimensions to your use case (see [dimensions.md](dimensions.md))
+3. **Fallback: match gender manually** - If no default voice, ensure avatar and voice genders match (see [voices.md](voices.md))
+4. **Validate inputs** - Check avatar and voice IDs before generating
+5. **Use test mode** - Test configurations without consuming credits
+6. **Set generous timeouts** - Use 15-20 minutes; generation often takes 10-15 min, sometimes longer
+7. **Consider async patterns** - For long videos, save video_id and check status later (see [video-status.md](video-status.md))
+8. **Handle errors gracefully** - Implement proper error handling
+9. **Monitor progress** - Implement polling with progress feedback
+10. **Optimize scripts** - Keep scripts concise and natural
+11. **Consider dimensions** - Match dimensions to your use case (see [dimensions.md](dimensions.md))

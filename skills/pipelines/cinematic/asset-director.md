@@ -9,7 +9,7 @@ This stage prepares the usable media for the final cinematic edit: source select
 Before authoring title cards, name plates, or SVG overlays, read **`skills/meta/animation-runtime-selector.md`** for runtime routing. Cinematic pieces lean on a handful of high-craft motion patterns:
 
 | Cinematic need | Recommended approach |
-|---|---|
+| --- | --- |
 | Hero title with subtle reveal | Remotion `HeroTitle` component (existing) |
 | Logo build / cinematic sting on SVG | GSAP DrawSVG + MotionPath — read `.agents/skills/gsap-plugins/SKILL.md` |
 | Curved camera move across a wide still or overlay | GSAP MotionPath — read `.agents/skills/gsap-plugins/SKILL.md` |
@@ -24,7 +24,7 @@ Before authoring title cards, name plates, or SVG overlays, read **`skills/meta/
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/asset_manifest.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]`, `state.artifacts["proposal"]["proposal_packet"]` | Scene intent and beat plan |
 | Tools | `subtitle_gen`, `audio_enhance`, `image_selector`, `video_selector`, `pixabay_music` (free, default), `freesound_music` (free), `music_gen` (ElevenLabs, paid) — selectors auto-discover all available providers from the registry. **Default to `pixabay_music` before reaching for `music_gen`.** | Optional support asset creation |
@@ -122,6 +122,7 @@ Recommended metadata keys:
 > **Step 1 — Pre-caption pass.** Write the prompt the way you'd write it today. Do not over-edit; aim for a complete first draft.
 >
 > **Step 2 — Critique pass.** Score the draft against the 5-aspect checklist (Subject / Subject Motion / Scene / Spatial Framing / Camera). For each aspect:
+>
 > - Is it specified? If not, is the omission deliberate (e.g., "no subject — scenery shot") or accidental?
 > - Are confusable terms disambiguated? (dolly vs zoom, pan vs truck, bird's-eye vs aerial, fisheye vs barrel, full shot vs close-up)
 > - Are emotional adjectives ("epic", "moody", "cinematic") replaced with their visual causes (low-key lighting, slow push-in, anamorphic flare, deep shadows)?
@@ -142,6 +143,7 @@ Recommended metadata keys:
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during asset generation:
+
 - Use `web_search` to verify visual accuracy of subjects (e.g. what does this building actually look like?)
 - Use `web_search` to find reference images before generating illustrations
 - Log verification in the decision log: `category="visual_accuracy_check"`
@@ -158,7 +160,6 @@ the AI model's training data — it may be wrong or outdated.
 - Quietly downgrading from video clips to still images because one provider or renderer failed.
 - Quietly switching providers or models after the user approved a generation path.
 
-
 ## When You Do Not Know How
 
 If you encounter a generation technique, provider behavior, or prompting pattern you are unsure about:
@@ -170,6 +171,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

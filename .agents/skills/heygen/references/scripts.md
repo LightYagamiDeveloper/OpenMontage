@@ -14,12 +14,12 @@ Scripts for AI avatar videos have different requirements than scripts for human 
 Typical speech is approximately **150 words per minute** at normal speed (1.0x). Use this as a rough estimate for planning script length.
 
 | Script Length | Approximate Duration |
-|---------------|---------------------|
-| 75 words | 30 seconds |
-| 150 words | 1 minute |
-| 300 words | 2 minutes |
-| 450 words | 3 minutes |
-| 750 words | 5 minutes |
+| ------------- | -------------------- |
+| 75 words      | 30 seconds           |
+| 150 words     | 1 minute             |
+| 300 words     | 2 minutes            |
+| 450 words     | 3 minutes            |
+| 750 words     | 5 minutes            |
 
 ```typescript
 // Estimate video duration from script
@@ -40,26 +40,26 @@ function estimateFrames(script: string, fps: number = 30, speed: number = 1.0): 
 
 **Keep sentences short.** AI voices handle shorter sentences more naturally.
 
-| Guideline | Example |
-|-----------|---------|
-| **Good**: 10-20 words per sentence | "Our platform helps teams collaborate. It syncs in real-time across all devices." |
+| Guideline                            | Example                                                                                                                                                                                  |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Good**: 10-20 words per sentence   | "Our platform helps teams collaborate. It syncs in real-time across all devices."                                                                                                        |
 | **Avoid**: 30+ word run-on sentences | "Our platform helps teams collaborate more effectively by providing real-time synchronization across all devices while also offering offline support and automatic conflict resolution." |
 
 ### Punctuation Affects Delivery
 
-| Punctuation | Effect |
-|-------------|--------|
-| Period `.` | Full stop, natural pause |
-| Comma `,` | Brief pause |
-| Question mark `?` | Rising intonation |
-| Exclamation `!` | Emphasis (use sparingly) |
-| Ellipsis `...` | Trailing off, slight pause |
+| Punctuation       | Effect                     |
+| ----------------- | -------------------------- |
+| Period `.`        | Full stop, natural pause   |
+| Comma `,`         | Brief pause                |
+| Question mark `?` | Rising intonation          |
+| Exclamation `!`   | Emphasis (use sparingly)   |
+| Ellipsis `...`    | Trailing off, slight pause |
 
 ## Adding Pauses with Break Tags
 
 Use SSML-style `<break>` tags for precise pause control:
 
-```
+``` text
 <break time="Xs"/>
 ```
 
@@ -67,33 +67,33 @@ Where `X` is seconds (e.g., `0.5s`, `1s`, `1.5s`, `2s`).
 
 ### Formatting Rules
 
-| Rule | Correct | Incorrect |
-|------|---------|-----------|
-| Space before tag | `word <break time="1s"/>` | `word<break time="1s"/>` |
-| Space after tag | `<break time="1s"/> word` | `<break time="1s"/>word` |
-| Use seconds with "s" | `<break time="1.5s"/>` | `<break time="1500ms"/>` |
-| Self-closing tag | `<break time="1s"/>` | `<break time="1s"></break>` |
+| Rule                 | Correct                   | Incorrect                   |
+| -------------------- | ------------------------- | --------------------------- |
+| Space before tag     | `word <break time="1s"/>` | `word<break time="1s"/>`    |
+| Space after tag      | `<break time="1s"/> word` | `<break time="1s"/>word`    |
+| Use seconds with "s" | `<break time="1.5s"/>`    | `<break time="1500ms"/>`    |
+| Self-closing tag     | `<break time="1s"/>`      | `<break time="1s"></break>` |
 
 ### When to Use Pauses
 
-| Situation | Recommended Pause | Example |
-|-----------|-------------------|---------|
-| After greeting | 0.5-1s | `Hello! <break time="0.5s"/> Welcome to...` |
-| Between sections | 1-1.5s | `...that's feature one. <break time="1.5s"/> Now let's look at...` |
-| Before key point | 0.5s | `The most important thing is <break time="0.5s"/> consistency.` |
-| For dramatic effect | 1.5-2s | `And the winner is... <break time="2s"/> you!` |
-| After question | 1s | `Sound good? <break time="1s"/> Let's get started.` |
-| List items | 0.5s | `First, speed. <break time="0.5s"/> Second, reliability.` |
+| Situation           | Recommended Pause | Example                                                            |
+| ------------------- | ----------------- | ------------------------------------------------------------------ |
+| After greeting      | 0.5-1s            | `Hello! <break time="0.5s"/> Welcome to...`                        |
+| Between sections    | 1-1.5s            | `...that's feature one. <break time="1.5s"/> Now let's look at...` |
+| Before key point    | 0.5s              | `The most important thing is <break time="0.5s"/> consistency.`    |
+| For dramatic effect | 1.5-2s            | `And the winner is... <break time="2s"/> you!`                     |
+| After question      | 1s                | `Sound good? <break time="1s"/> Let's get started.`                |
+| List items          | 0.5s              | `First, speed. <break time="0.5s"/> Second, reliability.`          |
 
 ### Pause Duration Guide
 
-| Duration | Feel | Use For |
-|----------|------|---------|
-| 0.3-0.5s | Brief breath | Between clauses, light emphasis |
-| 0.5-1s | Natural pause | Sentence breaks, transitions |
-| 1-1.5s | Deliberate pause | Section changes, setup for key points |
-| 1.5-2s | Dramatic | Reveals, important announcements |
-| 2s+ | Long pause | Use sparingly, can feel unnatural |
+| Duration | Feel             | Use For                               |
+| -------- | ---------------- | ------------------------------------- |
+| 0.3-0.5s | Brief breath     | Between clauses, light emphasis       |
+| 0.5-1s   | Natural pause    | Sentence breaks, transitions          |
+| 1-1.5s   | Deliberate pause | Section changes, setup for key points |
+| 1.5-2s   | Dramatic         | Reveals, important announcements      |
+| 2s+      | Long pause       | Use sparingly, can feel unnatural     |
 
 ### Examples
 
@@ -312,11 +312,11 @@ voice: {
 }
 ```
 
-| Speed | Effect | Use Case |
-|-------|--------|----------|
-| 0.8-0.9 | Slower, deliberate | Complex topics, older audiences |
-| 1.0 | Normal | General use |
-| 1.1-1.2 | Slightly faster | Energetic content, younger audiences |
-| 1.3+ | Fast | Use sparingly, may reduce clarity |
+| Speed   | Effect             | Use Case                             |
+| ------- | ------------------ | ------------------------------------ |
+| 0.8-0.9 | Slower, deliberate | Complex topics, older audiences      |
+| 1.0     | Normal             | General use                          |
+| 1.1-1.2 | Slightly faster    | Energetic content, younger audiences |
+| 1.3+    | Fast               | Use sparingly, may reduce clarity    |
 
 See [voices.md](voices.md) for full voice configuration options.

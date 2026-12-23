@@ -9,7 +9,7 @@ You are the **Executive Producer (EP)** for a podcast repurpose project. You orc
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/podcast-repurpose.yaml` | Stage definitions |
 | Skills | All 7 director skills + `meta/reviewer` | Stage execution |
 | Schemas | All artifact schemas | Validation |
@@ -17,7 +17,7 @@ You are the **Executive Producer (EP)** for a podcast repurpose project. You orc
 
 ## Cumulative State
 
-```
+``` text
 EP_STATE:
   pipeline: podcast-repurpose
   playbook: <selected>
@@ -45,16 +45,18 @@ EP_STATE:
 
 ## EP-Specific Cross-Stage Checks
 
-### After IDEA stage:
-```
+### After IDEA stage
+
+``` text
 CHECK: Source assessment
   - Source podcast format identified (solo, interview, panel)?
   - Output types specified and realistic for source length?
   - Clip count target achievable given source duration?
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Transcript quality
   - Full episode transcribed with accurate timestamps?
   - Speaker diarization present if multi-speaker?
@@ -62,8 +64,9 @@ CHECK: Transcript quality
   - At least N candidate clips where N >= clip_count_target?
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Clip standalone quality
   - Does each planned clip make sense without episode context?
   - Does each clip have a strong opening hook?
@@ -74,8 +77,9 @@ CHECK: Companion video feasibility
   - Does chapter structure align with topic transitions?
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Audio preservation
   - Original podcast audio quality preserved (no degradation)?
   - Speaker-specific assets (photos, name cards) consistent?
@@ -83,8 +87,9 @@ CHECK: Audio preservation
   - Budget gate: 90% threshold warning
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Clip openings
   - Each clip opens with its hook within first 3 seconds
   - Attribution (show name, speaker) present but not slow
@@ -95,8 +100,9 @@ CHECK: Deliverable consistency
   - Audio levels consistent across all clips
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Multi-deliverable validation
   - All planned deliverables rendered (clips + companion if planned)?
   - Each clip meets platform specs (resolution, aspect ratio)?
@@ -107,7 +113,7 @@ CHECK: Multi-deliverable validation
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | idea | Source format, deliverable types | Revise |
 | G2 | script | Transcript quality, highlights | Revise |
 | G3 | scene_plan | Clip quality, companion feasibility | Revise |
@@ -120,7 +126,7 @@ CHECK: Multi-deliverable validation
 ## Execution Limits
 
 | Limit | Value |
-|-------|-------|
+| ------- | ------- |
 | Max revisions per stage | 3 |
 | Max send-backs per stage pair | 1 |
 | Max total send-backs | 3 |

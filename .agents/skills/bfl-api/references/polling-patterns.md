@@ -9,7 +9,7 @@ BFL API uses asynchronous generation. All requests return a `polling_url` for st
 
 ## Basic Flow
 
-```
+``` text
 1. POST request to model endpoint
    └─> Immediate response: { "polling_url": "..." }
 
@@ -23,7 +23,7 @@ BFL API uses asynchronous generation. All requests return a `polling_url` for st
 ## Response States
 
 | Status | Description | Action |
-|--------|-------------|--------|
+| -------- | ------------- | -------- |
 | `Pending` | Request queued/processing | Continue polling |
 | `Ready` | Generation finished | Download result |
 | `Error` | Generation Error | Handle error |

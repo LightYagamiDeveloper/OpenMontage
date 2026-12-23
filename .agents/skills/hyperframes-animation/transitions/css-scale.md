@@ -1,6 +1,6 @@
-## Scale / Zoom
+# Scale / Zoom
 
-### Zoom Through
+## Zoom Through
 
 Old zooms past camera + blurs, new zooms in from behind.
 

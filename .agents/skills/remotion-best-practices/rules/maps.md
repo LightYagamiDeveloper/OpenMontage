@@ -5,6 +5,8 @@ metadata:
   tags: map, map animation, mapbox
 ---
 
+# Maps
+
 Maps can be added to a Remotion video with Mapbox.  
 The [Mapbox documentation](https://docs.mapbox.com/mapbox-gl-js/api/) has the API reference.
 
@@ -38,7 +40,7 @@ If `pnpm-lock.yaml` is found, use the following command:
 pnpm i mapbox-gl @turf/turf @types/mapbox-gl
 ```
 
-The user needs to create a free Mapbox account and create an access token by visiting https://console.mapbox.com/account/access-tokens/.
+The user needs to create a free Mapbox account and create an access token by visiting <https://console.mapbox.com/account/access-tokens/>.
 
 The mapbox token needs to be added to the `.env` file:
 
@@ -407,6 +409,6 @@ _map.setConfigProperty("basemap", "show3dBuildings", true);
 
 When rendering a map animation, make sure to render with the following flags:
 
-```
+``` text
 npx remotion render --gl=angle --concurrency=1
 ```

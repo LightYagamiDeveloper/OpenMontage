@@ -10,7 +10,7 @@ comparisons and picture-in-picture commentary.
 ## Tools
 
 | Tool | Role |
-|------|------|
+| ------ | ------ |
 | `video_trimmer` | Cut segments to precise in/out points, concatenate clips (`concat` operation) |
 | `video_compose` | Full composition with overlays, subtitles, audio mixing, spatial layouts |
 | `frame_sampler` | Inspect frames at stitch boundaries for visual continuity |
@@ -19,7 +19,7 @@ comparisons and picture-in-picture commentary.
 
 ## When to Stitch — Decision Tree
 
-```
+``` text
 Do you have multiple clips that need to become one video?
 ├── YES: Are they sequential (play one after another)?
 │   ├── YES: Are they from the same shoot / same scene?
@@ -42,6 +42,7 @@ Clips play one after another in timeline order. This is the most common strategy
 **When:** Narrative videos, multi-section explainers, compiled takes.
 
 **Process:**
+
 1. Order clips by narrative sequence (not filename)
 2. Trim each clip to precise in/out points via `video_trimmer` (operation: `cut`)
 3. Select transition type for each junction (see Transition Selection below)
@@ -49,6 +50,7 @@ Clips play one after another in timeline order. This is the most common strategy
 5. Verify audio continuity across all stitch points
 
 **Audio continuity rules:**
+
 - Match audio levels across clips before stitching (normalize to -16 LUFS)
 - If background music spans multiple clips, mix it as a single track via `audio_mixer` and mux post-concat
 - Never let music cut abruptly at a stitch point — crossfade or duck instead
@@ -60,14 +62,15 @@ Multiple clips visible simultaneously on screen.
 **When:** Reactions, comparisons, commentary, multi-angle coverage.
 
 | Layout | FFmpeg Filter | Use Case |
-|--------|---------------|----------|
+| -------- | --------------- | ---------- |
 | Side-by-side (duet) | `hstack` or `xstack` | Reaction videos, before/after |
 | Vertical stack | `vstack` or `xstack` | Comparison (top vs bottom) |
 | Picture-in-picture (PIP) | `overlay=x:y` via `video_compose` | Commentary, webcam + screen |
 | Grid (2x2, 3x3) | `xstack` with layout string | Multi-angle, compilation |
 
 **Spatial layout decision tree:**
-```
+
+``` text
 What relationship do the clips have?
 ├── Reaction / response → Side-by-side (duet), main clip 70% width
 ├── Before / after → Side-by-side, equal 50/50 split
@@ -78,6 +81,7 @@ What relationship do the clips have?
 ```
 
 **PIP placement rules:**
+
 - Default position: bottom-right with 20px padding
 - Size: 20-25% of frame width for commentary, 30-35% for equal importance
 - Always ensure PIP does not cover critical content (subtitles, key visuals)
@@ -89,6 +93,7 @@ AI video generators produce short clips (LTX-2: ~8 seconds max). Stitching them
 into longer sequences requires special care to maintain visual continuity.
 
 **Process:**
+
 1. Generate clips with overlapping prompts — last frame description of clip N should match first frame description of clip N+1
 2. Use `frame_sampler` to extract the last frame of clip N and first frame of clip N+1
 3. Visually inspect the pair for continuity breaks (color shift, subject position, background change)
@@ -97,6 +102,7 @@ into longer sequences requires special care to maintain visual continuity.
 6. After stitching, apply a global color grade to unify the visual tone across clips
 
 **AI clip chaining pitfalls:**
+
 - AI clips may have inconsistent FPS — normalize all clips to the same FPS before stitching
 - Color temperature often shifts between generations — apply consistent color grade post-stitch
 - Motion direction may not match — review last/first frames for jarring movement reversals
@@ -110,6 +116,7 @@ Sequential flow with spatial inserts at specific moments.
 shows PIP during demonstrations, documentary with occasional split-screen.
 
 **Process:**
+
 1. Plan the timeline: mark which segments are sequential and which are spatial
 2. Render each spatial segment as a standalone composed clip via `video_compose` (overlay operation)
 3. Treat the rendered spatial clips as regular clips in the sequential stitch
@@ -119,7 +126,7 @@ shows PIP during demonstrations, documentary with occasional split-screen.
 
 ### Decision Tree
 
-```
+``` text
 What is the relationship between clip N and clip N+1?
 │
 ├── Same scene, continuous action?
@@ -148,7 +155,7 @@ What is the relationship between clip N and clip N+1?
 ### Transition Reference
 
 | Transition | Duration | Implementation | Best For |
-|-----------|----------|----------------|----------|
+| ----------- | ---------- | ---------------- | ---------- |
 | Hard cut | 0ms | `video_trimmer` concat (codec: copy) | Same scene, fast pace, continuation |
 | Crossfade | 0.5-1.5s | `video_compose` with `xfade` filter | Topic change, time passage, mood shift |
 | Fade through black | 0.5-1.0s each | `video_compose`: fade out → black → fade in | Major section break, intro/outro |
@@ -158,7 +165,7 @@ What is the relationship between clip N and clip N+1?
 ### Transition Duration by Content Pace
 
 | Pacing | Crossfade | Fade Through Black |
-|--------|-----------|-------------------|
+| -------- | ----------- | ------------------- |
 | Fast (short-form, < 60s) | 0.3-0.5s | 0.3-0.5s |
 | Medium (1-10 min) | 0.5-1.0s | 0.5-0.8s |
 | Slow (documentary, > 10 min) | 1.0-1.5s | 0.8-1.0s |
@@ -167,7 +174,7 @@ What is the relationship between clip N and clip N+1?
 
 ### Audio at Stitch Points
 
-```
+``` text
 What audio exists at the stitch boundary?
 │
 ├── Both clips have narration/dialogue?
@@ -190,7 +197,7 @@ What audio exists at the stitch boundary?
 ### Audio Level Targets
 
 | Content Type | Target LUFS | Headroom |
-|-------------|-------------|----------|
+| ------------- | ------------- | ---------- |
 | Narration / dialogue | -16 LUFS | -1 dB true peak |
 | Background music (under narration) | -28 to -24 LUFS | -1 dB true peak |
 | Music only (no narration) | -14 LUFS | -1 dB true peak |
@@ -221,7 +228,7 @@ encoding parameters forces FFmpeg to re-encode everything during concat.
 **Solution:** Before stitching, probe all clips with `ffprobe`. If codecs differ, re-encode
 the minority clips to match the majority codec. This is faster than re-encoding everything.
 
-```
+``` text
 Check: ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,r_frame_rate -of csv=p=0 input.mp4
 ```
 
@@ -231,6 +238,7 @@ Check: ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,widt
 causing audio to drift out of sync by the end.
 
 **Solution:**
+
 1. Re-encode each clip with constant frame rate before concatenation (`-vsync cfr`)
 2. If using a separate audio track, align it to the final video's duration post-stitch
 3. For AI clip chains, use `-async 1` to resync audio on concatenation

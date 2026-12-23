@@ -46,7 +46,7 @@ dolly ≠ zoom; pan ≠ truck. VEO follows whichever token leads.
 VEO specifically responds to optical effects most models ignore:
 
 | Effect | Prompt Language |
-|--------|----------------|
+| -------- | ---------------- |
 | **Rack focus** | "rack focus from foreground flower to background figure" (snap shift) |
 | **Pull focus** | "slow pull focus from the candle in the foreground to the doorway behind" (gradual, slower than rack) |
 | **Focus tracking** | "focus tracks the runner as she crosses frame; background stays soft" (focus follows a moving subject) |
@@ -59,6 +59,7 @@ These three focus modes (rack, pull, tracking) are different — VEO 3.1 honors 
 ## VEO Art Movement References
 
 VEO responds well to specific art movements as style anchors:
+
 - "Van Gogh-inspired swirling sky"
 - "Surrealist Dalí-esque melting landscape"
 - "Art Deco geometric patterns in the architecture"
@@ -69,11 +70,12 @@ VEO responds well to specific art movements as style anchors:
 ## Subtitle Prevention
 
 VEO may add subtitles by default for dialogue. To prevent:
+
 - Add to negative prompt: "no subtitles, no captions, no text overlays"
 
 ## Example
 
-```
+``` text
 Subject: A lone astronaut in a weathered white spacesuit
 Action: Slowly turns to face the camera, visor reflecting a dying star
 Scene: Surface of a barren moon, cracked grey terrain, massive ringed

@@ -17,6 +17,7 @@ ffmpeg -i input.gif -movflags faststart -pix_fmt yuv420p \
 ```
 
 **Why these flags:**
+
 - `-movflags faststart` - Moves metadata to start for web streaming
 - `-pix_fmt yuv420p` - Ensures compatibility with most players
 - `scale=trunc(...)` - Forces even dimensions (required by most codecs)
@@ -144,7 +145,7 @@ ffprobe -v quiet -print_format json -show_format -show_streams input.mp4
 **When to use FFmpeg vs Remotion `playbackRate`:**
 
 | Scenario | Use FFmpeg | Use Remotion |
-|----------|------------|--------------|
+| ---------- | ------------ | -------------- |
 | Constant speed (1.5x, 2x) | Either works | ✅ Simpler |
 | Extreme speeds (>4x or <0.25x) | ✅ More reliable | May have issues |
 | Variable speed (accelerate over time) | ✅ Pre-process | Complex workaround needed |
@@ -174,11 +175,13 @@ ffmpeg -i long-demo.mp4 -filter:v "setpts=0.1*PTS" -an public/demos/timelapse.mp
 ```
 
 **Calculate speed factor:**
+
 - To fit X seconds of video into Y seconds of scene: `speed = X / Y`
 - setpts multiplier = `1 / speed` (e.g., 3x speed = setpts=0.333*PTS)
 - atempo value = `speed` (e.g., 3x speed = atempo=3.0)
 
 **Extreme speed (>2x audio):** Chain atempo filters (each limited to 0.5-2.0 range):
+
 ```bash
 # 4x speed audio
 -filter_complex "[0:a]atempo=2.0,atempo=2.0[a]"
@@ -223,21 +226,25 @@ done
 ## Common Issues
 
 ### "Height not divisible by 2"
+
 Add scale filter: `-vf "scale=trunc(iw/2)*2:trunc(ih/2)*2"`
 
 ### Video won't play in browser
+
 Use: `-movflags faststart -pix_fmt yuv420p -c:v libx264`
 
 ### Audio out of sync after speed change
+
 Use filter_complex with atempo: `-filter_complex "[0:v]setpts=0.5*PTS[v];[0:a]atempo=2.0[a]"`
 
 ### File too large
+
 Increase CRF (23→28) or reduce resolution
 
 ## Quality Guidelines
 
 | Use Case | CRF | Preset | Notes |
-|----------|-----|--------|-------|
+| ---------- | ----- | -------- | ------- |
 | Archive/Master | 18 | slow | Best quality, large files |
 | Production | 20-22 | medium | Good balance |
 | Web/Preview | 23-25 | fast | Smaller files |
@@ -249,7 +256,7 @@ After Remotion renders your video (typically to `out/video.mp4`), use FFmpeg to 
 
 ### Workflow Integration
 
-```
+``` text
 Remotion render (master)     FFmpeg optimization      Platform upload
        ↓                            ↓                       ↓
    out/video.mp4  ────────→  out/video-youtube.mp4  ───→  YouTube
@@ -351,7 +358,7 @@ ffmpeg -i out/video.mp4 -t 3 \
 ### Platform Requirements Quick Reference
 
 | Platform | Max Resolution | Max Size | Max Duration | Audio |
-|----------|---------------|----------|--------------|-------|
+| ---------- | --------------- | ---------- | -------------- | ------- |
 | YouTube | 8K | 256GB | 12 hours | AAC 48kHz |
 | Twitter/X | 1920x1200 | 512MB | 140s | AAC 44.1kHz |
 | LinkedIn | 4096x2304 | 5GB | 10 min | AAC 48kHz |
@@ -410,7 +417,7 @@ ffmpeg -v error -i input.mp4 -f null - 2>&1 | head -20
 ### Handling Common Failures
 
 | Error | Cause | Fix |
-|-------|-------|-----|
+| ------- | ------- | ----- |
 | "No such file" | Input path wrong | Check path, use quotes for spaces |
 | "Invalid data" | Corrupted input | Re-download or re-record source |
 | "height not divisible by 2" | Odd dimensions | Add scale filter with trunc |

@@ -5,6 +5,8 @@ impactDescription: cleaner composition, better readability
 tags: composition, children, render-props
 ---
 
+# Patterns Children Over Render Props
+
 ## Prefer Children Over Render Props
 
 Use `children` for composition instead of `renderX` props. Children are more

@@ -142,7 +142,6 @@ for f in fonts:
     if f.get("category") == "Handwriting" and f.get("popularity",9999) < 300:
         R["Script & Handwriting"].append(f); seen.add(f["family"])
 
-
 # Randomize the top 5 in each category so the LLM doesn't always pick the same first result
 for cat in R:
     R[cat].sort(key=lambda x: x.get("popularity",9999))

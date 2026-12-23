@@ -1,6 +1,6 @@
-## Grid
+# Grid
 
-### Grid Dissolve
+## Grid Dissolve
 
 Grid of colored cells covers the frame in a ripple from center. Scene swaps at 50% coverage. Cells fade out in ripple.
 

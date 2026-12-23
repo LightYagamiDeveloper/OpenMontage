@@ -54,7 +54,7 @@ Path A tweens the filter's `stdDeviation` attribute (a non-DOM-style numeric att
 </div>
 ```
 
-### Path B — echo / ghost trail
+### Path B — echo / ghost trail (HTML)
 
 ```html
 <div
@@ -153,7 +153,7 @@ Path A tweens the filter's `stdDeviation` attribute (a non-DOM-style numeric att
 </script>
 ```
 
-### Path B — echo / ghost trail
+### Path B — echo / ghost trail (GSAP Timeline)
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>

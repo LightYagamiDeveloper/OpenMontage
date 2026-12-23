@@ -7,7 +7,7 @@ Package the animation so the metadata, thumbnail concept, and platform framing r
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/publish_log.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["compose"]["render_report"]`, `state.artifacts["proposal"]["proposal_packet"]`, `state.artifacts["research"]["research_brief"]`, `state.artifacts["script"]["script"]` | Final outputs and topic framing |
 | Playbook | Active style playbook | Visual naming consistency |

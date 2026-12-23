@@ -26,7 +26,7 @@ self.play(ShowCreation(circle), rate_func=smooth)
 ## Creation Animations
 
 | Animation | Description |
-|-----------|-------------|
+| ----------- | ------------- |
 | `ShowCreation` | Draw a VMobject's path (NOT `Create` like in ManimCE) |
 | `Write` | Write text or LaTeX |
 | `DrawBorderThenFill` | Draw outline then fill |
@@ -50,7 +50,7 @@ self.play(FadeIn(square, shift=UP))
 ## Transform Animations
 
 | Animation | Description |
-|-----------|-------------|
+| ----------- | ------------- |
 | `Transform` | Morph one mobject into another (modifies original) |
 | `ReplacementTransform` | Replace source with target |
 | `TransformMatchingShapes` | Match similar shapes |
@@ -75,7 +75,7 @@ self.play(MoveToTarget(circle))
 ## Indication Animations
 
 | Animation | Description |
-|-----------|-------------|
+| ----------- | ------------- |
 | `Indicate` | Flash/pulse to draw attention |
 | `ShowPassingFlash` | Flash along a path |
 | `Flash` | Burst of light |
@@ -132,7 +132,7 @@ self.play(Succession(
 Common parameters for all animations:
 
 | Parameter | Description |
-|-----------|-------------|
+| ----------- | ------------- |
 | `run_time` | Duration in seconds |
 | `rate_func` | Easing function (smooth, linear, etc.) |
 | `lag_ratio` | Stagger ratio for grouped animations |
@@ -150,6 +150,7 @@ self.play(
 ## Rate Functions
 
 Common rate functions:
+
 - `smooth` - Default smooth easing
 - `linear` - Constant speed
 - `rush_into` - Fast start, slow end

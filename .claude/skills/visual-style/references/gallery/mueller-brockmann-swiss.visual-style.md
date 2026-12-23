@@ -111,7 +111,7 @@ x_heygen:
   orientation: "landscape"
 ---
 
-## Design Principles
+# Design Principles
 
 Typography and the grid are the only design elements needed.
 Mathematical relationships create visual harmony.
@@ -121,18 +121,22 @@ The grid is not a limitation — it is liberation through structure.
 ## Connectors
 
 ### HeyGen Video Agent
+
 Use `style_prompt_full` verbatim. Specify: No avatar, no b-roll — pure motion graphics.
 Hard cuts between scenes. Data visualizations should animate systematically.
 
 ### HTML Slides
+
 CSS variables: `--color-bg: #000`, `--color-text: #FFF`, `--color-accent: #0066FF`.
 All text flush left. 12-column grid. Helvetica or system sans-serif fallback.
 
 ### paper.design
+
 Set up 12-column grid. Background black, text white. Single accent color.
 Every element should snap to grid intersections.
 
 ### Figma
+
 Color styles: `brand/black`, `brand/white`, `accent/electric-blue`, `neutral/grid-gray`.
 Text styles: `heading/display` (Helvetica Bold), `body/default` (Helvetica Regular).
 Layout grid: 12 columns, strict alignment.

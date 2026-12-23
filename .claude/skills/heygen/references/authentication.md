@@ -9,7 +9,7 @@ All HeyGen API requests require authentication using an API key passed in the `X
 
 ## Getting Your API Key
 
-1. Go to https://app.heygen.com/settings?from=&nav=API
+1. Go to <https://app.heygen.com/settings?from=&nav=API>
 2. Log in if prompted
 3. Copy your API key
 
@@ -23,7 +23,7 @@ export HEYGEN_API_KEY="your-api-key-here"
 
 For `.env` files:
 
-```
+``` text
 HEYGEN_API_KEY=your-api-key-here
 ```
 
@@ -173,7 +173,7 @@ Error response example:
 Common authentication errors:
 
 | Status Code | Error | Cause |
-|-------------|-------|-------|
+| ------------- | ------- | ------- |
 | 401 | Invalid API key | API key is missing or incorrect |
 | 403 | Forbidden | API key doesn't have required permissions |
 | 429 | Rate limit exceeded | Too many requests |
@@ -199,6 +199,7 @@ async function makeRequest(endpoint: string) {
 ## Rate Limiting
 
 HeyGen enforces rate limits on API requests:
+
 - Standard rate limits apply per API key
 - Some endpoints (like video generation) have stricter limits
 - Use exponential backoff when receiving 429 errors

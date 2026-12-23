@@ -1,6 +1,6 @@
 # FLUX Best Practices
 
-**Version 1.0.0**  
+**Version 1.0.0**:
 Black Forest Labs  
 January 2026
 
@@ -44,13 +44,13 @@ Comprehensive prompting and workflow guide for BFL FLUX image generation models.
 
 ## 1. Core Principles
 
-**Impact: CRITICAL**
+**Impact:** CRITICAL
 
 Universal prompting principles that apply to all FLUX models. Master these before diving into specific techniques.
 
 ### 1.1 Core FLUX Prompting Principles
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 These principles apply to all FLUX models and form the foundation of effective prompting.
 
@@ -58,19 +58,19 @@ FLUX does NOT support negative prompts. Always describe what you WANT, not what 
 
 Build prompts using this structure for consistent results:
 
-**Wrong Approach:**
+**Wrong Approach**:
 
 ```text
 a portrait of a woman, no glasses, no hat, no makeup
 ```
 
-**Correct Approach:**
+**Correct Approach**:
 
 ```text
 a portrait of a woman with natural skin, clear face, bare head, visible eyes
 ```
 
-**Example:**
+**Example**:
 
 ```text
 A young woman with flowing auburn hair (subject)
@@ -83,13 +83,13 @@ medium shot, shallow depth of field (technical)
 
 More specific prompts yield dramatically better results.
 
-**Vague: Poor Results**
+**Vague:** Poor Results
 
 ```text
 a cat sitting
 ```
 
-**Specific: Excellent Results**
+**Specific:** Excellent Results
 
 ```text
 A fluffy orange tabby cat with bright green eyes sitting regally on a vintage
@@ -99,13 +99,13 @@ golden hour lighting, shallow depth of field, shot on medium format film
 
 Write prompts as descriptive prose rather than keyword lists.
 
-**Keyword Style: Less Effective**
+**Keyword Style:** Less Effective
 
 ```text
 woman, portrait, beautiful, blonde, studio, professional, 8k, detailed
 ```
 
-**Prose Style: More Effective**
+**Prose Style:** More Effective
 
 ```text
 A professional studio portrait of a beautiful blonde woman in her thirties,
@@ -115,7 +115,7 @@ in stunning detail with natural skin texture and subtle catchlights in her eyes
 
 Always specify lighting - it has the single greatest impact on image quality.
 
-**Natural Lighting:**
+**Natural Lighting**:
 
 - Golden hour - warm, soft, directional
 
@@ -125,7 +125,7 @@ Always specify lighting - it has the single greatest impact on image quality.
 
 - Dappled forest light - specular, organic patterns
 
-**Studio Lighting:**
+**Studio Lighting**:
 
 - Softbox - even, professional
 
@@ -135,7 +135,7 @@ Always specify lighting - it has the single greatest impact on image quality.
 
 - Rembrandt lighting - dramatic, classic portraits
 
-**Atmospheric Lighting:**
+**Atmospheric Lighting**:
 
 - Volumetric fog - depth, mystery
 
@@ -145,7 +145,7 @@ Always specify lighting - it has the single greatest impact on image quality.
 
 - Candlelight - warm, intimate
 
-**Mood-Based Lighting:**
+**Mood-Based Lighting**:
 
 - Dramatic shadows - tension, noir
 
@@ -157,13 +157,13 @@ Always specify lighting - it has the single greatest impact on image quality.
 
 FLUX prioritizes elements that appear earlier in the prompt. Front-load important elements.
 
-**Less Effective:**
+**Less Effective**:
 
 ```text
 A forest background with soft lighting where a knight in shining armor stands
 ```
 
-**More Effective:**
+**More Effective**:
 
 ```text
 A knight in shining armor stands in a forest, soft dappled lighting filtering
@@ -198,13 +198,13 @@ Reference: [negative-prompt-alternatives.md](negative-prompt-alternatives.md)
 
 ## 2. Model Selection
 
-**Impact: HIGH**
+**Impact:** HIGH
 
 Choosing the right FLUX model for your use case. Covers both FLUX.2 (latest) and FLUX.1 (legacy) model families.
 
 ### 2.1 FLUX Model Selection Guide
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Decision guide for selecting the optimal FLUX model based on your requirements.
 
@@ -228,7 +228,7 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 **Note:** All FLUX.2 models natively support image-to-image editing via reference images. Simply provide your source image(s) as references and describe the desired changes.
 
-**By Speed:**
+**By Speed**:
 
 | Model             | Relative Speed | Best For                |
 
@@ -244,7 +244,7 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 | FLUX.2 [max]      | Slower         | Final hero images       |
 
-**By Quality:**
+**By Quality**:
 
 | Model             | Quality Level | Trade-off                  |
 
@@ -260,7 +260,7 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 | FLUX.2 [klein] 4B | Moderate      | Fastest, preview quality   |
 
-**By Cost:**
+**By Cost**:
 
 > **Credit pricing:** 1 credit = $0.01 USD. FLUX.2 uses megapixel-based pricing.
 
@@ -302,9 +302,9 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 > Use [bfl.ai/pricing](https://bfl.ai/pricing) calculator for exact costs at different resolutions.
 
-**Creative Exploration / Ideation:**
+**Creative Exploration / Ideation**:
 
-**Recommended: FLUX.2 [klein]**
+**Recommended:** FLUX.2 [klein]
 
 - Fast iterations
 
@@ -314,9 +314,9 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - Exploring prompt variations
 
-**Production Marketing Assets:**
+**Production Marketing Assets**:
 
-**Recommended: FLUX.2 [pro]**
+**Recommended:** FLUX.2 [pro]
 
 - Consistent quality
 
@@ -326,9 +326,9 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - Reliable for automation
 
-**Hero Images / Premium Content:**
+**Hero Images / Premium Content**:
 
-**Recommended: FLUX.2 [max]**
+**Recommended:** FLUX.2 [max]
 
 - Maximum detail
 
@@ -338,9 +338,9 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - Worth the premium for key visuals
 
-**Typography / Signage / Posters:**
+**Typography / Signage / Posters**:
 
-**Recommended: FLUX.2 [flex]**
+**Recommended:** FLUX.2 [flex]
 
 - Superior text rendering
 
@@ -350,9 +350,9 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - UI mockups and infographics
 
-**Character Consistency:**
+**Character Consistency**:
 
-**Recommended: FLUX.2 [max] or [pro]**
+**Recommended:** FLUX.2 [max] or [pro]
 
 - Multi-reference support (up to 8-10 images)
 
@@ -362,9 +362,9 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - Superior quality over FLUX.1 Kontext
 
-**Photo Editing / Retouching:**
+**Photo Editing / Retouching**:
 
-**Recommended: FLUX.2 [klein], [pro], or [max]**
+**Recommended:** FLUX.2 [klein], [pro], or [max]
 
 - Native image-to-image support via references
 
@@ -376,9 +376,9 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - Better results than FLUX.1 Kontext
 
-**Real-Time Information:**
+**Real-Time Information**:
 
-**Recommended: FLUX.2 [max]**
+**Recommended:** FLUX.2 [max]
 
 - Grounding search feature
 
@@ -388,9 +388,9 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - Weather/location data
 
-**Local Development / Testing:**
+**Local Development / Testing**:
 
-**Recommended: FLUX.2 [dev]**
+**Recommended:** FLUX.2 [dev]
 
 - No API costs
 
@@ -400,14 +400,14 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - Offline capability
 
-**Editorial with Typography:**
+**Editorial with Typography**:
 
 ```text
 1. FLUX.2 [max] - Generate base image (highest quality)
 2. FLUX.2 [flex] - Add text overlay pass
 ```
 
-**Character-Consistent Series:**
+**Character-Consistent Series**:
 
 ```text
 1. FLUX.2 [max] - Create character reference
@@ -415,7 +415,7 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 3. FLUX.2 [klein] - Quick iteration on variations if needed
 ```
 
-**E-commerce Product Pipeline:**
+**E-commerce Product Pipeline**:
 
 ```text
 1. FLUX.2 [pro] - Bulk product generations
@@ -423,27 +423,27 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 3. FLUX.2 [flex] - Add promotional text/pricing
 ```
 
-**Limited Budget:**
+**Limited Budget**:
 
 - **High volume**: FLUX.2 [klein] 4B
 
 - **Quality needed**: FLUX.2 [pro] (best value)
 
-**Tight Deadline:**
+**Tight Deadline**:
 
 - **Any task**: FLUX.2 [klein]
 
 - **Quality matters**: FLUX.2 [pro]
 
-**Maximum Quality Required:**
+**Maximum Quality Required**:
 
 - **Always**: FLUX.2 [max]
 
-**Text Must Be Readable:**
+**Text Must Be Readable**:
 
 - **Always**: FLUX.2 [flex]
 
-**Editing Existing Images:**
+**Editing Existing Images**:
 
 - **Fast edits**: FLUX.2 [klein] with reference images
 
@@ -451,7 +451,7 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 - **Alternative**: FLUX.1 Kontext (FLUX.2 preferred)
 
-**Rate Limit Sensitivity:**
+**Rate Limit Sensitivity**:
 
 ```text
 Speed?      → FLUX.2 [klein]
@@ -470,7 +470,7 @@ Free?       → FLUX.2 [dev]
 
 ### 2.2 FLUX.1 Model Family
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 > **Tip:** FLUX.2 models are the latest generation and recommended for most use cases. FLUX.1 models are still available for specific needs.
 
@@ -490,7 +490,7 @@ Guide to FLUX.1 models and their specialized capabilities.
 
 Fast and reliable text-to-image generation.
 
-**Characteristics:**
+**Characteristics**:
 
 - Strong prompt adherence
 
@@ -502,11 +502,11 @@ Fast and reliable text-to-image generation.
 
 - Pricing: $0.04 per image
 
-**Prompting Style:**
+**Prompting Style**:
 
 Standard descriptive prompts with clear subject and style specification.
 
-**Example Prompt:**
+**Example Prompt**:
 
 ```text
 A golden retriever puppy playing in autumn leaves, warm afternoon sunlight,
@@ -518,7 +518,7 @@ pet photography style
 
 Context-aware image-to-image editing model for transformations and modifications.
 
-**Characteristics:**
+**Characteristics**:
 
 - Understands image context
 
@@ -530,7 +530,7 @@ Context-aware image-to-image editing model for transformations and modifications
 
 - Basic to complex transformations
 
-**Prompting Strategies:**
+**Prompting Strategies**:
 
 ```text
 Add the text "OPEN" as a neon sign in the window, red glowing letters
@@ -547,7 +547,7 @@ Reference specific artistic movements:
 
 Describe text placement and integration:
 
-**Tips for Kontext:**
+**Tips for Kontext**:
 
 - Be explicit about what should NOT change
 
@@ -559,7 +559,7 @@ Describe text placement and integration:
 
 Advanced multi-reference editing for complex compositions.
 
-**Characteristics:**
+**Characteristics**:
 
 - Handles up to 10 reference images
 
@@ -571,7 +571,7 @@ Advanced multi-reference editing for complex compositions.
 
 - Rate limit: 6 concurrent requests
 
-**Multi-Reference Prompting:**
+**Multi-Reference Prompting**:
 
 ```text
 Replace the top half of the person in image 1 with the clothing
@@ -582,7 +582,7 @@ Describe relationships between images naturally:
 
 Reference images by number for precision:
 
-**Tips for Kontext Max:**
+**Tips for Kontext Max**:
 
 - Plan your reference images carefully
 
@@ -594,7 +594,7 @@ Reference images by number for precision:
 
 Specialized tool for object removal and area completion.
 
-**Characteristics:**
+**Characteristics**:
 
 - Clean object removal
 
@@ -604,7 +604,7 @@ Specialized tool for object removal and area completion.
 
 - Seamless blending
 
-**Use Cases:**
+**Use Cases**:
 
 - Remove unwanted objects from photos
 
@@ -614,7 +614,7 @@ Specialized tool for object removal and area completion.
 
 - Clean up image artifacts
 
-**Prompting for Fill:**
+**Prompting for Fill**:
 
 ```text
 Complete with matching ocean waves and sandy beach
@@ -622,7 +622,7 @@ Complete with matching ocean waves and sandy beach
 
 Describe what should fill the masked area:
 
-**Tips for Fill:**
+**Tips for Fill**:
 
 - Provide context about surrounding areas
 
@@ -634,7 +634,7 @@ Describe what should fill the masked area:
 
 ### 2.3 FLUX.2 Model Family
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Complete guide to FLUX.2 variants and their optimal prompting strategies.
 
@@ -656,7 +656,7 @@ Complete guide to FLUX.2 variants and their optimal prompting strategies.
 
 Best for rapid prototyping, previews, and high-volume generation.
 
-**Characteristics:**
+**Characteristics**:
 
 - 4B or 9B parameter versions available
 
@@ -668,11 +668,11 @@ Best for rapid prototyping, previews, and high-volume generation.
 
 - Supports up to 4 reference images
 
-**Prompting Style: Narrative Prose:**
+**Prompting Style:** Narrative Prose:
 
 Klein responds best to descriptive, narrative-style prompts with emphasis on lighting and atmosphere.
 
-**Example Prompt:**
+**Example Prompt**:
 
 ```text
 A cozy coffee shop interior bathed in warm afternoon light, steam rising lazily
@@ -681,7 +681,7 @@ bookshelves lining exposed brick walls, the soft atmosphere of a quiet afternoon
 with dust motes floating in sunbeams through tall windows
 ```
 
-**Tips for [klein]:**
+**Tips for [klein]**:
 
 - Write like a novelist describing a scene
 
@@ -693,7 +693,7 @@ with dust motes floating in sunbeams through tall windows
 
 Premium model for final production assets and maximum detail.
 
-**Characteristics:**
+**Characteristics**:
 
 - Highest detail and coherence
 
@@ -707,11 +707,11 @@ Premium model for final production assets and maximum detail.
 
 - Supports up to 8 reference images (API), 10 (playground)
 
-**Prompting Style: Technical + Descriptive:**
+**Prompting Style:** Technical + Descriptive:
 
 [max] excels with detailed technical specifications combined with descriptive prose.
 
-**Example Prompt:**
+**Example Prompt**:
 
 ```text
 Portrait of a weathered fisherman, age 70, deep wrinkles telling stories of
@@ -722,7 +722,7 @@ strong rim lighting, shallow depth of field with soft bokeh from harbor
 lights behind, Kodak Portra 400 color science with natural grain
 ```
 
-**Tips for [max]:**
+**Tips for [max]**:
 
 - Include camera and lens specifications for photorealism
 
@@ -734,7 +734,7 @@ lights behind, Kodak Portra 400 color science with natural grain
 
 Optimal balance of quality and speed for production workflows.
 
-**Characteristics:**
+**Characteristics**:
 
 - Good quality-to-speed ratio
 
@@ -746,11 +746,11 @@ Optimal balance of quality and speed for production workflows.
 
 - Supports up to 8 reference images
 
-**Prompting Style: Balanced Detail:**
+**Prompting Style:** Balanced Detail:
 
 Standard detailed prompts work well without excessive technical specification.
 
-**Example Prompt:**
+**Example Prompt**:
 
 ```text
 A modern minimalist living room with floor-to-ceiling windows overlooking
@@ -759,7 +759,7 @@ statement plant in the corner, warm ambient lighting from hidden sources,
 architectural photography style with clean lines and balanced composition
 ```
 
-**Tips for [pro]:**
+**Tips for [pro]**:
 
 - Balance specificity with generation speed
 
@@ -771,7 +771,7 @@ architectural photography style with clean lines and balanced composition
 
 Optimized for text rendering and typographic content.
 
-**Characteristics:**
+**Characteristics**:
 
 - Superior text rendering quality
 
@@ -783,11 +783,11 @@ Optimized for text rendering and typographic content.
 
 - Supports up to 8 reference images
 
-**Prompting Style: Typography-Focused:**
+**Prompting Style:** Typography-Focused:
 
 Always quote text and specify font characteristics explicitly.
 
-**Example Prompt:**
+**Example Prompt**:
 
 ```text
 A modern minimalist poster design with the headline "DESIGN SUMMIT 2025"
@@ -798,7 +798,7 @@ on a gradient background transitioning from deep purple #4A0080 to
 coral #FF6B6B, clean geometric accent lines, professional print quality
 ```
 
-**Tips for [flex]:**
+**Tips for [flex]**:
 
 - Always quote exact text: `"Your Text Here"`
 
@@ -812,7 +812,7 @@ coral #FF6B6B, clean geometric accent lines, professional print quality
 
 For local development, testing, and non-commercial use.
 
-**Characteristics:**
+**Characteristics**:
 
 - Open weights on Hugging Face
 
@@ -824,11 +824,11 @@ For local development, testing, and non-commercial use.
 
 - Base variants available (undistilled) for fine-tuning
 
-**Prompting Style: Standard:**
+**Prompting Style:** Standard:
 
 Same prompting patterns as [pro] work well.
 
-**Tips for [dev]:**
+**Tips for [dev]**:
 
 - Use for development and testing before production
 
@@ -840,7 +840,7 @@ Same prompting patterns as [pro] work well.
 
 All FLUX.2 models support image editing via reference images. This replaces the need for legacy FLUX.1 Kontext models.
 
-**How It Works:**
+**How It Works**:
 
 1. Provide your source image(s) as reference images
 
@@ -848,7 +848,7 @@ All FLUX.2 models support image editing via reference images. This replaces the 
 
 3. The model preserves context while applying edits
 
-**Example: Style Transfer:**
+**Example:** Style Transfer:
 
 ```text
 Reference: [your source image]
@@ -856,14 +856,14 @@ Prompt: Transform this image into a watercolor painting style,
 maintaining the exact composition and subject positioning
 ```
 
-**Example: Object Modification:**
+**Example:** Object Modification:
 
 ```text
 Reference: [your source image]
 Prompt: Change the car color to red while keeping everything else identical
 ```
 
-**Example: Character Consistency:**
+**Example:** Character Consistency:
 
 ```text
 Reference: [character reference image]
@@ -871,7 +871,7 @@ Prompt: The same person from the reference image walking through
 a busy Tokyo street at night, neon lights reflecting on wet pavement
 ```
 
-**Model Selection for Editing:**
+**Model Selection for Editing**:
 
 | Use Case | Recommended Model |
 
@@ -889,23 +889,23 @@ a busy Tokyo street at night, neon lights reflecting on wet pavement
 
 ## 3. Text-to-Image Prompting
 
-**Impact: HIGH**
+**Impact:** HIGH
 
 Crafting effective prompts for generating images from text descriptions.
 
 ### 3.1 Text-to-Image (T2I) Prompting
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Comprehensive guide to crafting effective text-to-image prompts for FLUX models.
 
-**Basic Formula:**
+**Basic Formula**:
 
 ```text
 [Subject] + [Action] + [Style] + [Context] + [Lighting] + [Technical]
 ```
 
-**Expanded Framework:**
+**Expanded Framework**:
 
 ```text
 [Main Subject] - who/what is the focus
@@ -918,7 +918,7 @@ Comprehensive guide to crafting effective text-to-image prompts for FLUX models.
 [Technical] - camera, lens, film stock
 ```
 
-**People/Portraits:**
+**People/Portraits**:
 
 ```text
 A distinguished professor in his 60s with silver hair and round spectacles,
@@ -926,7 +926,7 @@ wearing a tweed jacket with leather elbow patches, deep-set thoughtful eyes,
 slight smile suggesting hidden wisdom
 ```
 
-**Animals:**
+**Animals**:
 
 ```text
 A majestic snow leopard with piercing blue-grey eyes, thick spotted fur
@@ -934,14 +934,14 @@ dusted with snowflakes, powerful muscular build, alert posture on a
 rocky outcrop
 ```
 
-**Objects/Products:**
+**Objects/Products**:
 
 ```text
 A vintage Leica M3 camera with worn brass edges showing decades of use,
 black leather covering with patina, sitting on weathered wooden table
 ```
 
-**Landscapes:**
+**Landscapes**:
 
 ```text
 A dramatic fjord at dawn, steep granite cliffs rising from mirror-still
@@ -949,7 +949,7 @@ water, wisps of morning mist, distant snow-capped peaks catching first
 golden light
 ```
 
-**Architecture:**
+**Architecture**:
 
 ```text
 A brutalist concrete apartment building in late afternoon light, geometric
@@ -957,19 +957,19 @@ shadows creating abstract patterns, warm sunlight contrasting with cool
 grey concrete
 ```
 
-**Photorealistic:**
+**Photorealistic**:
 
 ```text
 80s film photography, film grain, warm color cast, soft focus, nostalgic
 ```
 
-**Artistic Styles:**
+**Artistic Styles**:
 
 ```text
 anime style, large expressive eyes, clean linework, cel shading, vibrant palette
 ```
 
-**Portrait Lighting:**
+**Portrait Lighting**:
 
 ```text
 Rembrandt lighting - 45 degree key light creating triangle shadow on cheek
@@ -978,7 +978,7 @@ Split lighting - 90 degree side light, half face in shadow
 Loop lighting - slight angle creating small nose shadow
 ```
 
-**Natural Lighting:**
+**Natural Lighting**:
 
 ```text
 Golden hour - warm, soft, directional light 1 hour before sunset
@@ -987,7 +987,7 @@ Overcast - soft, even, diffused lighting
 Harsh midday - strong contrast, defined shadows
 ```
 
-**Atmospheric:**
+**Atmospheric**:
 
 ```text
 Volumetric light - visible light rays through fog/dust
@@ -996,7 +996,7 @@ Practical lighting - visible light sources in scene
 Neon glow - colorful artificial urban lighting
 ```
 
-**Camera Bodies:**
+**Camera Bodies**:
 
 ```text
 Shot on Hasselblad X2D - medium format, exceptional detail
@@ -1005,7 +1005,7 @@ Shot on Leica M10 - rangefinder character, smooth tonality
 Shot on iPhone 15 Pro - computational photography look
 ```
 
-**Lens Characteristics:**
+**Lens Characteristics**:
 
 ```text
 85mm f/1.4 - classic portrait, creamy bokeh
@@ -1016,7 +1016,7 @@ Macro lens - extreme close-up detail
 Tilt-shift lens - miniature effect or architectural correction
 ```
 
-**Technical Settings:**
+**Technical Settings**:
 
 ```text
 f/1.4 - extremely shallow depth of field
@@ -1027,7 +1027,7 @@ ISO 100 - clean, no noise
 ISO 3200 - visible grain, low light
 ```
 
-**Framing:**
+**Framing**:
 
 ```text
 extreme close-up - filling frame with detail
@@ -1038,7 +1038,7 @@ wide shot - subject in environment
 establishing shot - location focus
 ```
 
-**Angles:**
+**Angles**:
 
 ```text
 eye level - natural, relatable
@@ -1049,7 +1049,7 @@ bird's eye - pattern, layout
 worm's eye - dramatic upward view
 ```
 
-**Composition Rules:**
+**Composition Rules**:
 
 ```text
 rule of thirds - subject at intersection points
@@ -1059,7 +1059,7 @@ frame within frame - natural framing elements
 negative space - minimalist, breathing room
 ```
 
-**Editorial Portrait:**
+**Editorial Portrait**:
 
 ```text
 A fashion editorial portrait of a young woman with striking features and
@@ -1068,7 +1068,7 @@ side lighting creating strong shadows, shot on Hasselblad with 100mm lens
 at f/2.8, studio background with subtle gradient, high fashion magazine style
 ```
 
-**Product Photography:**
+**Product Photography**:
 
 ```text
 A premium wireless headphone product shot, matte black finish with rose gold
@@ -1077,7 +1077,7 @@ lighting eliminating harsh shadows, reflection visible on glossy surface below,
 commercial catalog style, ultra sharp focus throughout
 ```
 
-**Landscape:**
+**Landscape**:
 
 ```text
 A misty morning in ancient redwood forest, towering trees disappearing into
@@ -1086,7 +1086,7 @@ golden sunlight breaking through canopy, shot on large format camera, rich
 detail in bark textures, Ansel Adams inspired black and white with deep tones
 ```
 
-**Architectural:**
+**Architectural**:
 
 ```text
 Modern minimalist beach house at golden hour, floor-to-ceiling glass walls
@@ -1099,13 +1099,13 @@ showing full structure, warm evening light
 
 ## 4. Image-to-Image Editing
 
-**Impact: HIGH**
+**Impact:** HIGH
 
 Techniques for editing and transforming existing images using FLUX.2 models.
 
 ### 4.1 Image-to-Image (I2I) Prompting
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Guide to effective image-to-image editing with FLUX models.
 
@@ -1129,7 +1129,7 @@ When you have an image URL, pass it directly to `input_image`:
 
 The API fetches URLs automatically. Both URL and base64 work, but URLs are recommended when available.
 
-**Simple Modifications:**
+**Simple Modifications**:
 
 ```text
 Add snow to the ground
@@ -1137,7 +1137,7 @@ Add snow to the ground
 
 Direct, single-change instructions:
 
-**Attribute Changes:**
+**Attribute Changes**:
 
 ```text
 Age the person to appear 20 years older
@@ -1145,7 +1145,7 @@ Age the person to appear 20 years older
 
 Modifying specific characteristics:
 
-**Explicit Preservation:**
+**Explicit Preservation**:
 
 ```text
 Transform the daytime photo to nighttime, maintaining the exact
@@ -1154,7 +1154,7 @@ composition, colors of the subject's outfit, and lighting direction
 
 When you need to keep specific elements unchanged:
 
-**Style Preservation:**
+**Style Preservation**:
 
 ```text
 Add rain effects to the scene while preserving the painting's
@@ -1163,40 +1163,40 @@ impressionist brushwork and color palette
 
 Preventing unwanted style shifts:
 
-**Environmental Changes:**
+**Environmental Changes**:
 
 ```text
 Change to spring with cherry blossoms, fresh green leaves,
 soft warm lighting
 ```
 
-**Style Transfer:**
+**Style Transfer**:
 
 ```text
 Transform into a watercolor painting with soft edges,
 transparent washes, and paper texture visible
 ```
 
-**Subject Modifications:**
+**Subject Modifications**:
 
 ```text
 Make the subject appear younger, around 25 years old
 ```
 
-**Object Editing:**
+**Object Editing**:
 
 ```text
 Swap the coffee mug for an ornate teacup with floral pattern
 ```
 
-**Adding Text:**
+**Adding Text**:
 
 ```text
 Include a wooden sign with hand-painted text "Welcome Home"
 mounted above the door
 ```
 
-**Modifying Text:**
+**Modifying Text**:
 
 ```text
 Update the poster text to "SUMMER SALE 2025" maintaining the design
@@ -1204,7 +1204,7 @@ Update the poster text to "SUMMER SALE 2025" maintaining the design
 
 For dramatic transformations, consider breaking into steps:
 
-**Step-by-Step Approach:**
+**Step-by-Step Approach**:
 
 ```text
 Transform this modern office into a Victorian library with completely
@@ -1224,14 +1224,14 @@ Try sequential edits:
 
 4. `Apply vintage photograph aesthetic with sepia tones`
 
-**Avoid Vague Instructions:**
+**Avoid Vague Instructions**:
 
 ```text
 Bad: Make it look better
 Good: Increase contrast, add warm color grading, sharpen details
 ```
 
-**Be Specific About Scope:**
+**Be Specific About Scope**:
 
 ```text
 Bad: Change the background
@@ -1239,7 +1239,7 @@ Good: Replace the office background with a tropical beach at sunset,
       maintaining the subject's exact position and lighting direction
 ```
 
-**Explicit Style Preservation:**
+**Explicit Style Preservation**:
 
 ```text
 Bad: Make it nighttime
@@ -1261,13 +1261,13 @@ Good: Transform to nighttime while maintaining the photorealistic style,
 
 ## 5. JSON Structured Prompting
 
-**Impact: MEDIUM-HIGH**
+**Impact:** MEDIUM-HIGH
 
 Using structured JSON for complex multi-element scene composition.
 
 ### 5.1 JSON Structured Prompting
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 For complex scenes with multiple elements, spatial relationships, or production automation, use JSON-structured prompts.
 
@@ -1285,7 +1285,7 @@ For complex scenes with multiple elements, spatial relationships, or production 
 
 Flatten your JSON into flowing prose for the actual prompt:
 
-**From JSON:**
+**From JSON**:
 
 ```json
 {
@@ -1302,7 +1302,7 @@ Flatten your JSON into flowing prose for the actual prompt:
 }
 ```
 
-**To Prompt:**
+**To Prompt**:
 
 ```json
 {
@@ -1350,13 +1350,13 @@ Define explicit spatial relationships:
 
 ## 6. Color Specification
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Precise color control using hex codes for brand-accurate generations.
 
 ### 6.1 Hex Color Prompting
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 FLUX supports hex color codes (#RRGGBB) for precise color specification, essential for brand consistency and exact color matching.
 
@@ -1364,7 +1364,7 @@ Include hex codes directly in your prompt with descriptive names:
 
 Use these keywords to indicate color specification:
 
-**1. Always Pair with Description:**
+**1. Always Pair with Description**:
 
 ```text
 Good: #FF6B6B (coral pink)
@@ -1373,7 +1373,7 @@ Bad: #FF6B6B
 
 Never use hex codes alone - include the color name:
 
-**2. Associate with Specific Objects:**
+**2. Associate with Specific Objects**:
 
 ```text
 A product shot featuring a smartphone with a #1DA1F2 (Twitter blue) case,
@@ -1382,7 +1382,7 @@ resting on a #14171A (near black) matte surface
 
 Clearly connect colors to their targets:
 
-**3. Limit Color Palette:**
+**3. Limit Color Palette**:
 
 ```text
 Color palette for the scene: #2ECC71 (emerald green), #3498DB (sky blue),
@@ -1391,7 +1391,7 @@ Color palette for the scene: #2ECC71 (emerald green), #3498DB (sky blue),
 
 3-5 colors typically work best. Too many can confuse the model:
 
-**Brand Colors:**
+**Brand Colors**:
 
 ```text
 Corporate office reception with brand colors prominently featured:
@@ -1399,7 +1399,7 @@ walls in #0066CC (company blue), accent furniture in #FF6600 (company orange),
 logo displayed in #FFFFFF (white) against the blue backdrop
 ```
 
-**Interior Design:**
+**Interior Design**:
 
 ```text
 Scandinavian minimalist bedroom with #F5F5F5 (warm white) walls,
@@ -1407,7 +1407,7 @@ Scandinavian minimalist bedroom with #F5F5F5 (warm white) walls,
 #708090 (slate gray) linen bedding, and #DAA520 (goldenrod) accent lamp
 ```
 
-**Fashion:**
+**Fashion**:
 
 ```text
 Editorial fashion photo: model wearing #000000 (black) cashmere turtleneck,
@@ -1415,14 +1415,14 @@ Editorial fashion photo: model wearing #000000 (black) cashmere turtleneck,
 against a #F0F0F0 (light gray) studio backdrop
 ```
 
-**Product Design:**
+**Product Design**:
 
 ```text
 Premium headphones product shot: #1C1C1E (space gray) aluminum body,
 #F5F5F7 (silver) mesh ear cups, #FF9500 (iOS orange) accent ring around controls
 ```
 
-**Digital Art:**
+**Digital Art**:
 
 ```text
 Synthwave cityscape: #FF00FF (magenta) and #00FFFF (cyan) neon signs,
@@ -1430,7 +1430,7 @@ Synthwave cityscape: #FF00FF (magenta) and #00FFFF (cyan) neon signs,
 #16213E (dark blue) building silhouettes, rain-slicked streets reflecting lights
 ```
 
-**Data Visualization:**
+**Data Visualization**:
 
 ```text
 Sunset sky gradient from #FF6B6B (coral) at horizon through
@@ -1439,28 +1439,28 @@ Sunset sky gradient from #FF6B6B (coral) at horizon through
 
 Specify gradients with start and end colors:
 
-**Complementary: Opposite on color wheel**
+**Complementary:** Opposite on color wheel
 
 ```text
 Scene using complementary colors: #3498DB (blue) dominant with
 #E67E22 (orange) accents for visual pop
 ```
 
-**Analogous: Adjacent colors**
+**Analogous:** Adjacent colors
 
 ```text
 Harmonious palette using analogous colors: #9B59B6 (purple),
 #8E44AD (deep purple), #3498DB (blue) - flowing naturally together
 ```
 
-**Triadic: Evenly spaced**
+**Triadic:** Evenly spaced
 
 ```text
 Vibrant triadic scheme: #E74C3C (red), #F1C40F (yellow),
 #3498DB (blue) - balanced and dynamic
 ```
 
-**Monochromatic: Single hue variations**
+**Monochromatic:** Single hue variations
 
 ```text
 # Social Media
@@ -1483,7 +1483,7 @@ Behance Blue: #1769FF
 
 For reference only - always verify current brand guidelines:
 
-**Color Not Accurate:**
+**Color Not Accurate**:
 
 - Add the color name alongside hex
 
@@ -1491,13 +1491,13 @@ For reference only - always verify current brand guidelines:
 
 - Use fewer total colors in the prompt
 
-**Color Bleeding:**
+**Color Bleeding**:
 
 - Clearly delineate which objects get which colors
 
 - Use spatial descriptions: "the LEFT chair in #color"
 
-**Muddy Colors:**
+**Muddy Colors**:
 
 - Check hex code accuracy
 
@@ -1509,26 +1509,26 @@ For reference only - always verify current brand guidelines:
 
 ## 7. Typography and Text
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Rendering text and typography within generated images.
 
 ### 7.1 Typography and Text Prompting
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Guide to rendering text in FLUX images. Use FLUX.2 [flex] for best typography results.
 
 Always quote the exact text you want rendered:
 
-**1. Use Quotation Marks:**
+**1. Use Quotation Marks**:
 
 ```text
 Correct: A poster with "HELLO WORLD" in bold letters
 Wrong: A poster with HELLO WORLD in bold letters
 ```
 
-**2. Specify Font Style:**
+**2. Specify Font Style**:
 
 ```text
 "ADVENTURE" in bold sans-serif typography
@@ -1538,13 +1538,13 @@ Wrong: A poster with HELLO WORLD in bold letters
 "SALE!" in decorative display lettering
 ```
 
-**3. Describe Size Hierarchy:**
+**3. Describe Size Hierarchy**:
 
 ```text
 Large headline "BREAKING NEWS" above smaller subtext "Details inside"
 ```
 
-**4. Indicate Placement:**
+**4. Indicate Placement**:
 
 ```text
 "OPEN" sign centered in storefront window
@@ -1552,7 +1552,7 @@ Large headline "BREAKING NEWS" above smaller subtext "Details inside"
 "Page 1" in bottom right corner
 ```
 
-**5. Front-Load Text:**
+**5. Front-Load Text**:
 
 ```text
 Good: A sign reading "FRESH BREAD" in a bakery window...
@@ -1561,7 +1561,7 @@ Less Good: A bakery window with a sign that says "FRESH BREAD"...
 
 Place text descriptions early in the prompt for better accuracy:
 
-**Sans-Serif (Modern/Clean):**
+**Sans-Serif (Modern/Clean)**:
 
 ```text
 "MINIMAL" in clean geometric sans-serif, Swiss modernist style
@@ -1569,7 +1569,7 @@ Place text descriptions early in the prompt for better accuracy:
 "future" in thin uppercase sans-serif, contemporary design
 ```
 
-**Serif: Classic/Elegant**
+**Serif:** Classic/Elegant
 
 ```text
 "The New Yorker" in traditional serif typeface, editorial masthead
@@ -1577,7 +1577,7 @@ Place text descriptions early in the prompt for better accuracy:
 "Wisdom" in old-style serif with subtle bracketed serifs
 ```
 
-**Script/Cursive (Decorative):**
+**Script/Cursive (Decorative)**:
 
 ```text
 "With Love" in flowing calligraphic script with flourishes
@@ -1585,7 +1585,7 @@ Place text descriptions early in the prompt for better accuracy:
 "Romance" in formal copperplate script, wedding invitation style
 ```
 
-**Display/Decorative:**
+**Display/Decorative**:
 
 ```text
 "ROCK CONCERT" in distressed vintage concert poster lettering
@@ -1593,7 +1593,7 @@ Place text descriptions early in the prompt for better accuracy:
 "RETRO" in 1970s rounded bubble letters
 ```
 
-**Handwritten:**
+**Handwritten**:
 
 ```text
 "Note to self" in casual handwritten style, slightly imperfect
@@ -1601,7 +1601,7 @@ Place text descriptions early in the prompt for better accuracy:
 "ideas" in sketchy pencil handwriting
 ```
 
-**Monospace:**
+**Monospace**:
 
 ```text
 "CODE_COMPLETE" in terminal monospace, developer aesthetic
@@ -1609,42 +1609,42 @@ Place text descriptions early in the prompt for better accuracy:
 "DEBUG" in LCD-style digital monospace
 ```
 
-**Neon Signs:**
+**Neon Signs**:
 
 ```text
 Glowing neon sign spelling "OPEN 24/7" in pink neon tubes with
 blue outline, slight glow and reflection, night scene
 ```
 
-**Metallic/3D:**
+**Metallic/3D**:
 
 ```text
 "GOLD" in three-dimensional metallic gold letters with realistic
 reflections and subtle shadows, luxury aesthetic
 ```
 
-**Embossed/Debossed:**
+**Embossed/Debossed**:
 
 ```text
 "PREMIUM" embossed into leather surface, subtle shadows showing
 the raised letterforms
 ```
 
-**Outlined:**
+**Outlined**:
 
 ```text
 "MODERN" in outline-only letters, no fill, thin white stroke
 on dark background
 ```
 
-**Gradient Text:**
+**Gradient Text**:
 
 ```text
 "SUMMER" with gradient fill from #FF6B6B (coral) at top to
 #4ECDC4 (teal) at bottom
 ```
 
-**Poster Design:**
+**Poster Design**:
 
 ```text
 Event poster with "SUMMER FEST 2025" as large headline in bold
@@ -1653,7 +1653,7 @@ in regular weight, "Central Park, NYC" as small body text at
 bottom, all in white text on #FF6B35 (sunset orange) background
 ```
 
-**Book Cover:**
+**Book Cover**:
 
 ```text
 Book cover design: "THE GREAT GATSBY" in elegant art deco gold
@@ -1662,7 +1662,7 @@ in smaller gold caps below, #1A1A2E (midnight blue) background
 with geometric gold accents
 ```
 
-**Magazine Cover:**
+**Magazine Cover**:
 
 ```text
 Fashion magazine cover with "VOGUE" in classic serif masthead at top,
@@ -1670,7 +1670,7 @@ cover line "SPRING COLLECTION" in bold sans-serif, "The New Rules of Style"
 in lighter weight italic, all in white against dramatic portrait
 ```
 
-**Signage:**
+**Signage**:
 
 ```text
 Vintage diner sign: "MEL'S DINER" in red neon script lettering,
@@ -1678,7 +1678,7 @@ Vintage diner sign: "MEL'S DINER" in red neon script lettering,
 1950s Americana aesthetic
 ```
 
-**Business Card:**
+**Business Card**:
 
 ```text
 Minimalist business card with "JOHN SMITH" in medium weight sans-serif,
@@ -1686,54 +1686,54 @@ Minimalist business card with "JOHN SMITH" in medium weight sans-serif,
 type at bottom, #2C3E50 (dark blue) text on white background
 ```
 
-**Centered Composition:**
+**Centered Composition**:
 
 ```text
 Centered text layout: "WELCOME" in large caps at center,
 perfectly balanced with equal margins
 ```
 
-**Left-Aligned:**
+**Left-Aligned**:
 
 ```text
 Left-aligned text block: "Company Name" as header,
 "Tagline goes here" below, flush left alignment
 ```
 
-**Text on Path:**
+**Text on Path**:
 
 ```text
 "GOING IN CIRCLES" text following a circular path around
 the center of the design
 ```
 
-**Text Overlay:**
+**Text Overlay**:
 
 ```text
 "ADVENTURE AWAITS" in bold white text overlaid on landscape
 photograph, positioned in lower third with slight shadow for readability
 ```
 
-**Steps Parameter:**
+**Steps Parameter**:
 
 - Higher steps (30-50) = better text quality
 
 - Lower steps (10-20) = faster, lower quality
 
-**Guidance Parameter:**
+**Guidance Parameter**:
 
 - Higher guidance (6-10) = stricter prompt following
 
 - Lower guidance (1.5-4) = more creative interpretation
 
-**Recommended Settings:**
+**Recommended Settings**:
 
 ```text
 For clean typography: steps=50, guidance=7
 For artistic text: steps=30, guidance=4
 ```
 
-**Misspelled Words:**
+**Misspelled Words**:
 
 - Keep text short (1-4 words work best)
 
@@ -1741,7 +1741,7 @@ For artistic text: steps=30, guidance=4
 
 - Repeat the exact text in the prompt
 
-**Illegible Text:**
+**Illegible Text**:
 
 - Specify larger text size
 
@@ -1751,7 +1751,7 @@ For artistic text: steps=30, guidance=4
 
 - Use [flex] model
 
-**Wrong Font Style:**
+**Wrong Font Style**:
 
 ```text
 Instead of: "text in a nice font"
@@ -1760,7 +1760,7 @@ Use: "text in bold geometric sans-serif similar to Futura"
 
 Be more specific:
 
-**Text Not Appearing:**
+**Text Not Appearing**:
 
 - Front-load text description in prompt
 
@@ -1774,13 +1774,13 @@ Be more specific:
 
 ## 8. Multi-Reference Editing
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Combining multiple reference images for style transfer and composition.
 
 ### 8.1 Multi-Reference Image Editing
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Guide to using multiple reference images for character consistency, style transfer, and complex compositions.
 
@@ -1802,7 +1802,7 @@ Pass image URLs directly to `input_image`, `input_image_2`, etc.:
 
 The API fetches URLs automatically. Both URL and base64 work, but URLs are recommended when available.
 
-**Natural Language Description:**
+**Natural Language Description**:
 
 ```text
 The person from image 1 is sitting at the cafe table from image 2,
@@ -1811,7 +1811,7 @@ wearing the outfit from image 3, with the warm lighting style of image 4
 
 Describe relationships between images naturally:
 
-**Explicit Indexing:**
+**Explicit Indexing**:
 
 ```text
 Combine the face from image 1 with the hairstyle from image 2
@@ -1820,7 +1820,7 @@ on the body pose from image 3
 
 Reference images by number for precision:
 
-**Character Consistency:**
+**Character Consistency**:
 
 ```text
 The same person from image 1, now seated at a desk in a modern office,
@@ -1831,7 +1831,7 @@ Maintain the same character across multiple scenes:
 
 For sequential consistency:
 
-**Style Transfer:**
+**Style Transfer**:
 
 ```text
 Apply the color grading and mood from image 2 to the scene in image 1
@@ -1839,7 +1839,7 @@ Apply the color grading and mood from image 2 to the scene in image 1
 
 Apply the style of one image to another:
 
-**Pose Guidance:**
+**Pose Guidance**:
 
 ```text
 The person from image 1 in the exact pose shown in image 2,
@@ -1848,7 +1848,7 @@ placed in the environment from image 3
 
 Use a reference for body positioning:
 
-**Object Composition:**
+**Object Composition**:
 
 ```text
 Place the product from image 1 on the table setting from image 2,
@@ -1857,14 +1857,14 @@ using the lighting style from image 3
 
 Combine elements from multiple images:
 
-**Background Replacement:**
+**Background Replacement**:
 
 ```text
 Keep the subject from image 1 exactly as shown, replace the background
 with the beach scene from image 2, match the lighting naturally
 ```
 
-**Two Characters:**
+**Two Characters**:
 
 ```text
 Image 1 (person A) and image 2 (person B) having a conversation
@@ -1872,7 +1872,7 @@ at a coffee shop table, person A on the left gesturing, person B
 on the right listening intently
 ```
 
-**Group Composition:**
+**Group Composition**:
 
 ```text
 The three people from images 1, 2, and 3 standing together for a
@@ -1880,14 +1880,14 @@ group photo, arranged left to right in that order, friendly poses,
 outdoor park setting
 ```
 
-**Selective Attribute Transfer:**
+**Selective Attribute Transfer**:
 
 ```text
 The face and expression from image 1, the hairstyle from image 2,
 wearing the outfit from image 3, in the pose from image 4
 ```
 
-**Partial Transfer:**
+**Partial Transfer**:
 
 ```text
 Arrange the scene using the layout shown in the collage input:
@@ -1898,7 +1898,7 @@ Arrange the scene using the layout shown in the collage input:
 
 Use a collage input for layout guidance:
 
-**1. Clear Image Roles:**
+**1. Clear Image Roles**:
 
 ```text
 Image 1: face/identity reference
@@ -1909,7 +1909,7 @@ Image 4: environment/background reference
 
 Specify what each reference provides:
 
-**2. Quality References:**
+**2. Quality References**:
 
 - Use high-quality, clear reference images
 
@@ -1917,7 +1917,7 @@ Specify what each reference provides:
 
 - Avoid heavily processed or filtered images
 
-**3. Consistent Lighting:**
+**3. Consistent Lighting**:
 
 ```text
 ...ensure the lighting direction matches across all elements,
@@ -1926,7 +1926,7 @@ with main light source from the upper left
 
 When combining elements:
 
-**4. Resolution Awareness:**
+**4. Resolution Awareness**:
 
 For [pro] API with 9MP total limit:
 
@@ -1934,7 +1934,7 @@ For [pro] API with 9MP total limit:
 
 - Calculate: input images + output = total MP
 
-**5. Explicit Relationships:**
+**5. Explicit Relationships**:
 
 ```text
 Create a scene combining:
@@ -1950,7 +1950,7 @@ to the right with a thoughtful expression.
 
 Don't assume - specify exactly how elements relate:
 
-**Elements Not Transferring:**
+**Elements Not Transferring**:
 
 - Be more specific about which element from which image
 
@@ -1958,7 +1958,7 @@ Don't assume - specify exactly how elements relate:
 
 - Reduce the number of references and complexity
 
-**Inconsistent Blending:**
+**Inconsistent Blending**:
 
 - Specify lighting consistency
 
@@ -1966,7 +1966,7 @@ Don't assume - specify exactly how elements relate:
 
 - Use style references to unify the composition
 
-**Identity Drift:**
+**Identity Drift**:
 
 - Emphasize key identifying features
 
@@ -1978,13 +1978,13 @@ Don't assume - specify exactly how elements relate:
 
 ## 9. Positive Prompt Alternatives
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 Strategies for achieving results without negative prompts, which FLUX does not support.
 
 ### 9.1 Negative Prompt Alternatives
 
-**Impact: MEDIUM**
+**Impact:** MEDIUM
 
 FLUX does not support negative prompts. This guide provides positive alternatives for common negative prompt patterns.
 
@@ -1998,7 +1998,7 @@ For any unwanted element:
 
 3. Describe the positive alternative
 
-**People/Crowds:**
+**People/Crowds**:
 
 | Instead of | Use |
 
@@ -2010,14 +2010,14 @@ For any unwanted element:
 
 | "without background people" | "isolated subject", "clean background", "solo figure" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: A beach scene, no people
 Good: A deserted beach at dawn, pristine untouched sand, solitary seagull
 ```
 
-**Skin/Appearance:**
+**Skin/Appearance**:
 
 | Instead of | Use |
 
@@ -2029,14 +2029,14 @@ Good: A deserted beach at dawn, pristine untouched sand, solitary seagull
 
 | "no wrinkles" | "youthful skin", "smooth features" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Portrait of woman, no makeup, no blemishes
 Good: Portrait of a woman with natural clear skin, fresh-faced with a healthy glow
 ```
 
-**Accessories:**
+**Accessories**:
 
 | Instead of | Use |
 
@@ -2048,14 +2048,14 @@ Good: Portrait of a woman with natural clear skin, fresh-faced with a healthy gl
 
 | "no jewelry" | "minimal accessories", "understated", "unadorned" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Man portrait, no glasses, no hat
 Good: Portrait of a man with clear direct gaze, wind-swept visible hair
 ```
 
-**Colors:**
+**Colors**:
 
 | Instead of | Use |
 
@@ -2067,14 +2067,14 @@ Good: Portrait of a man with clear direct gaze, wind-swept visible hair
 
 | "no bright colors" | "neutral tones", "earth tones", "soft pastels" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Landscape photo, no bright colors
 Good: Landscape in muted earth tones, soft morning light, desaturated palette
 ```
 
-**Text/Watermarks:**
+**Text/Watermarks**:
 
 | Instead of | Use |
 
@@ -2086,14 +2086,14 @@ Good: Landscape in muted earth tones, soft morning light, desaturated palette
 
 | "no logos" | "unbranded", "plain", "logo-free surface" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Product photo, no watermark, no text
 Good: Clean product photography with pristine unmarked surfaces, minimal unbranded design
 ```
 
-**Style/Era:**
+**Style/Era**:
 
 | Instead of | Use |
 
@@ -2105,14 +2105,14 @@ Good: Clean product photography with pristine unmarked surfaces, minimal unbrand
 
 | "not cartoonish" | "realistic", "lifelike", "naturalistic" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Building design, not modern, no futuristic elements
 Good: Traditional Victorian architecture with classical ornate details and period-accurate features
 ```
 
-**Quality/Artifacts:**
+**Quality/Artifacts**:
 
 | Instead of | Use |
 
@@ -2124,14 +2124,14 @@ Good: Traditional Victorian architecture with classical ornate details and perio
 
 | "no artifacts" | "pristine quality", "clean render", "flawless" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Portrait, no blur, no noise
 Good: Tack-sharp portrait with pristine image quality, smooth skin tones, crisp details
 ```
 
-**Objects:**
+**Objects**:
 
 | Instead of | Use |
 
@@ -2143,14 +2143,14 @@ Good: Tack-sharp portrait with pristine image quality, smooth skin tones, crisp 
 
 | "no furniture" | "empty room", "bare space", "minimalist interior" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Street scene, no cars, no modern buildings
 Good: Historic cobblestone walking street lined with traditional stone buildings from the 1800s
 ```
 
-**Weather/Environment:**
+**Weather/Environment**:
 
 | Instead of | Use |
 
@@ -2162,14 +2162,14 @@ Good: Historic cobblestone walking street lined with traditional stone buildings
 
 | "not dark" | "well-lit", "bright", "daylight", "illuminated" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Outdoor portrait, no rain, no clouds, not dark
 Good: Outdoor portrait under clear blue sky on a bright sunny day, perfect natural lighting
 ```
 
-**Composition:**
+**Composition**:
 
 | Instead of | Use |
 
@@ -2181,21 +2181,21 @@ Good: Outdoor portrait under clear blue sky on a bright sunny day, perfect natur
 
 | "no clutter" | "organized", "tidy", "minimal", "streamlined" |
 
-**Example:**
+**Example**:
 
 ```text
 Bad: Product shot, no distractions, nothing in background
 Good: Product on clean white seamless backdrop, isolated subject, minimal focused composition
 ```
 
-**Original Negative-Heavy Prompt:**
+**Original Negative-Heavy Prompt**:
 
 ```text
 Portrait of a woman, no glasses, no makeup, no wrinkles, no blemishes,
 no bright colors, no distracting background, no harsh lighting
 ```
 
-**Positive Rewrite:**
+**Positive Rewrite**:
 
 ```text
 Portrait of a youthful woman with clear natural skin and visible bright eyes,
@@ -2203,14 +2203,14 @@ fresh-faced with a healthy glow, wearing muted earth tones against a soft
 blurred neutral background, gentle diffused lighting creating soft shadows
 ```
 
-**Original Negative-Heavy Prompt:**
+**Original Negative-Heavy Prompt**:
 
 ```text
 Landscape photo, no people, no buildings, no power lines, no modern elements,
 no overcast sky, no dead trees
 ```
 
-**Positive Rewrite:**
+**Positive Rewrite**:
 
 ```text
 Pristine wilderness landscape with lush green living forest, clear blue sky,

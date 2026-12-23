@@ -14,6 +14,7 @@ Generate a `visual-style.md` from video keyframes.
 ## Keyframe Sampling Strategy
 
 Sample frames at these intervals:
+
 - **0:00-0:02** — Opening/title frame
 - **0:05-0:10** — Early content frame
 - **0:15-0:20** — Middle content frame
@@ -26,7 +27,7 @@ Look for **consistency** across frames — the style is what stays the same.
 
 Use this prompt template when analyzing video frames:
 
-```
+``` text
 Analyze these video keyframes and extract a visual-style.md.
 
 These are [N] frames from a single video. Identify the CONSISTENT visual
@@ -68,18 +69,21 @@ Plus Markdown body sections
 When extracting from video, look for:
 
 ### Colors
+
 - [ ] Background colors (do they change between scenes?)
 - [ ] Primary text/graphic colors
 - [ ] Accent colors for emphasis
 - [ ] Color transitions (do colors shift?)
 
 ### Typography
+
 - [ ] Title treatment (size, weight, animation)
 - [ ] Body text style (if present)
 - [ ] Caption/subtitle style
 - [ ] Text animation (fade, slide, type-on)
 
 ### Motion (Critical)
+
 - [ ] Scene transitions (cut, wipe, dissolve, morph)
 - [ ] Element entrances (fade, slide, pop, scale)
 - [ ] Element exits (how do things leave?)
@@ -88,12 +92,14 @@ When extracting from video, look for:
 - [ ] Looping patterns (if any)
 
 ### Layout
+
 - [ ] Composition style (centered, asymmetric, grid-locked)
 - [ ] Framing (full-bleed, contained, letterboxed)
 - [ ] Text placement (bottom third, centered, dynamic)
 - [ ] Aspect ratio (16:9, 9:16, 1:1)
 
 ### Mood
+
 - [ ] Energy level (calm, energetic, intense)
 - [ ] Tone (serious, playful, dramatic)
 - [ ] Era/genre references

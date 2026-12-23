@@ -6,7 +6,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 TITLE SIZE:       60-90px at 1080p  |  120-180px at 4K
 BODY SIZE:        40-60px at 1080p  |  80-120px at 4K
 SUBTITLE SIZE:    42px+ at 1080p    |  3-5% of video height
@@ -25,7 +25,7 @@ FADE DURATION:    0.3s opacity  |  0.5-1.0s slide/scale
 ### Recommended Video Fonts
 
 | Category | Fonts | Use For |
-|----------|-------|---------|
+| ---------- | ------- | --------- |
 | **Body / Captions** | Inter, Open Sans, Roboto, Source Sans Pro, Lato, DM Sans | All body text, subtitles, captions |
 | **Headlines** | Montserrat Bold, Bebas Neue, Oswald Bold, Poppins Bold | Titles, section headers, key stats |
 | **Editorial** | Playfair Display, Roboto Slab | Luxury, cinematic, documentary |
@@ -43,7 +43,7 @@ FADE DURATION:    0.3s opacity  |  0.5-1.0s slide/scale
 ### Proven Pairings
 
 | Heading | Body | Style |
-|---------|------|-------|
+| --------- | ------ | ------- |
 | Bebas Neue | Open Sans | High-impact, social ads |
 | Montserrat Bold | Lato | Clean modern |
 | Oswald Bold | Raleway | Strong contrast |
@@ -55,7 +55,7 @@ FADE DURATION:    0.3s opacity  |  0.5-1.0s slide/scale
 ### Minimum Readable Sizes
 
 | Element | 1080p (px) | 4K (px) | Notes |
-|---------|-----------|---------|-------|
+| --------- | ----------- | --------- | ------- |
 | Title / Hero text | 60-90 | 120-180 | Must be readable as thumbnail |
 | Body text | 40-60 | 80-120 | Absolute minimum for readability |
 | Subtitles | 42+ | 84+ | Accessibility requirement |
@@ -68,7 +68,7 @@ FADE DURATION:    0.3s opacity  |  0.5-1.0s slide/scale
 ### Broadcast Standard
 
 | Zone | Coverage | Margin at 1080p | Purpose |
-|------|----------|----------------|---------|
+| ------ | ---------- | ---------------- | --------- |
 | **Title Safe** | 80% of frame | 192px H, 108px V | All text must stay within |
 | **Action Safe** | 90% of frame | 96px H, 54px V | All important content |
 
@@ -78,7 +78,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Platform-Specific Safe Zones (Vertical 1080x1920)
 
 | Platform | Safe Zone | Top Dead | Bottom Dead | Right Dead |
-|----------|-----------|----------|-------------|------------|
+| ---------- | ----------- | ---------- | ------------- | ------------ |
 | **TikTok** | 900x1492 | 108px | 320px | 120px |
 | **Instagram Reels** | 996x1400 | 210px | 310px | 84px |
 | **YouTube Shorts** | 984x1500 | 120px | 300px | 96px |
@@ -100,7 +100,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Animation Durations
 
 | Animation Type | Duration | Use Case |
-|---------------|----------|----------|
+| --------------- | ---------- | ---------- |
 | Fade in/out | 0.3-0.5s | Subtle, universal |
 | Slide / scale entrance | 0.5-1.0s | Standard motion graphics |
 | Kinetic text entrance | 1.0-2.0s | Bold, energetic |
@@ -110,7 +110,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Easing Curves
 
 | Easing | Cubic Bezier | Use For |
-|--------|-------------|---------|
+| -------- | ------------- | --------- |
 | **easeOutCubic** | `(0.33, 1, 0.68, 1)` | Text entrances (decelerates into place) — **default choice** |
 | **easeOutQuart** | `(0.25, 1, 0.5, 1)` | Snappier entrance, kinetic type |
 | **easeInOutQuad** | `(0.45, 0, 0.55, 1)` | Smooth position transitions |
@@ -122,7 +122,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Reveal Techniques
 
 | Technique | Feel | Best For |
-|-----------|------|----------|
+| ----------- | ------ | ---------- |
 | Mask reveal | Cinematic | Title cards, premium content |
 | Scale pop | Energetic | Social media, short-form |
 | Character stagger | Natural flow | Kinetic typography |
@@ -134,7 +134,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Specifications
 
 | Parameter | Value | Source |
-|-----------|-------|--------|
+| ----------- | ------- | -------- |
 | Font size | 42px+ at 1080p | Accessibility standard |
 | Max characters per line | 32-42 | Platform dependent (see below) |
 | Max lines | 2 per block | Universal standard |
@@ -148,7 +148,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Character Limits by Platform
 
 | Platform | Max Chars/Line |
-|----------|---------------|
+| ---------- | --------------- |
 | YouTube | 42 |
 | Netflix | 42 |
 | BBC | 37 |
@@ -158,7 +158,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Caption Timing
 
 | Parameter | Value |
-|-----------|-------|
+| ----------- | ------- |
 | Minimum duration | 1 second |
 | Maximum duration | 6-7 seconds |
 | Reading speed | 21 characters/second |
@@ -169,7 +169,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Reading Speed by Platform
 
 | Platform | WPM |
-|----------|-----|
+| ---------- | ----- |
 | TikTok / Instagram Reels | 180-200 |
 | YouTube | 160-180 |
 | LinkedIn | 140-160 |
@@ -188,7 +188,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### Timing
 
 | Phase | Duration |
-|-------|----------|
+| ------- | ---------- |
 | Entrance animation | 1-2 seconds |
 | Display | 3-6 seconds |
 | Exit animation | 0.5-1 second |
@@ -198,7 +198,7 @@ At 3840x2160: Title Safe = inner **3072x1728px**
 ### WCAG Requirements
 
 | Element | Min Ratio | Standard |
-|---------|----------|----------|
+| --------- | ---------- | ---------- |
 | Body text | 4.5:1 | WCAG AA |
 | Large text (>18pt) | 3:1 | WCAG AA |
 | Enhanced body | 7:1 | WCAG AAA |

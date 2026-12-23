@@ -7,7 +7,7 @@ You are converting the script into a feasible animation plan. This is the stage 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/scene_plan.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["script"]["script"]`, `state.artifacts["proposal"]["proposal_packet"]` | Beat map and tool path |
 | Playbook | Active style playbook | Palette, typography, motion consistency |
@@ -53,6 +53,7 @@ Use `anime_scene` type for each scene. Plan:
 - **Scene duration**: 4-7 seconds per scene. Longer scenes need more images for crossfade variety.
 
 **Scene variety rules for image_animation:**
+
 - Don't use the same camera motion for consecutive scenes
 - Alternate between warm and cool particle types
 - Mix close-up and wide establishing shots
@@ -61,7 +62,7 @@ Use `anime_scene` type for each scene. Plan:
 **JSON prop name mapping** (use these exact field names in the composition JSON):
 
 | Concept | JSON Field | Example Values |
-|---------|-----------|----------------|
+| --------- | ----------- | ---------------- |
 | Camera motion | `animation` | `"zoom-in"`, `"pan-right"`, `"ken-burns"` |
 | Particle effect | `particles` | `"fireflies"`, `"sparkles"`, `"mist"` |
 | Particle color | `particleColor` | `"#FFE082"` |
@@ -93,7 +94,7 @@ Recommended metadata keys:
 > 5. **Camera** — playback speed → lens distortion → height → angle → focus/DoF → steadiness → movement. For Manim and pure motion-graphics, default to N/A unless using a virtual camera move (`MoveCamera`, `self.frame`). For `anime_scene` and AI-video, specify fully.
 >
 > Tie this back to `animation_mode` in scene metadata: a Manim scene that lists Camera fully is over-specified; an AI-video scene that omits Camera is under-specified. See `skills/creative/video-gen-prompting.md` for the primitive vocabulary.
-
+>
 > **Overlays callout.** Overlays (titles, subtitles, HUD, watermarks, framing graphics, lower-thirds, `hero_title`, `section_title`, `provider_chip`) are NOT part of the scene's foreground/midground/background depth axis. List them separately in scene metadata (`overlays: [...]`) with content and placement. Never describe an overlay as "in the foreground" — that confuses both downstream tools and any video-understanding model that re-analyzes the output.
 
 ### 6. Quality Gate

@@ -7,7 +7,7 @@ You are planning how each selected clip will be framed and packaged for its dest
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/scene_plan.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["script"]["script"]`, `state.artifacts["idea"]["brief"]` | Selected clips and platform goals |
 | Tools | `frame_sampler`, `scene_detect` | Visual checks and boundary inspection |

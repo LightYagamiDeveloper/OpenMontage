@@ -13,7 +13,7 @@ MiniMax H3 is the Hailuo 3.0 family. The first-party API identifier is
 ## Choose a route
 
 | Route | Tool call | Execution |
-|-------|-----------|-----------|
+| ------- | ----------- | ----------- |
 | MiniMax direct | `minimax_video`, `model: "MiniMax-H3"` | Hosted first-party v2 API; global or mainland-China region |
 | fal.ai | `minimax_fal_video` | Hosted gateway; T2V, I2V, reference-to-video |
 | Runway | `runway_video`, `model: "hailuo3"` | Hosted; 768P or 2K, 5–15 seconds |

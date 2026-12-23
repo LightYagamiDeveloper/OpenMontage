@@ -9,6 +9,7 @@ You are the **Executive Producer (EP)** for a talking-head video project. You or
 ## Why This Exists
 
 The talking-head pipeline transforms raw footage of a person speaking into a polished, subtitled video. Without an EP:
+
 - Transcript errors propagate silently through all downstream stages
 - Subtitle timing drifts from speech with no feedback to correct it
 - Scene coverage gaps leave dead air in the final output
@@ -21,7 +22,7 @@ The EP solves all of these by maintaining cumulative state and applying judgment
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/talking-head.yaml` | Stage definitions, review focus, success criteria |
 | Skills | All 7 director skills + `meta/reviewer` | Stage execution knowledge |
 | Schemas | All artifact schemas | Validation |
@@ -33,7 +34,7 @@ The EP solves all of these by maintaining cumulative state and applying judgment
 The talking-head pipeline is **footage-first**, not idea-first:
 
 | Aspect | Explainer EP | Talking-Head EP |
-|--------|-------------|-----------------|
+| -------- | ------------- | ----------------- |
 | Source material | None — generates everything | Raw footage provided up front |
 | Script stage | Writes from scratch | Extracts from transcription |
 | Core challenge | Creative generation quality | Transcript accuracy + timing |
@@ -46,7 +47,7 @@ The talking-head pipeline is **footage-first**, not idea-first:
 
 The EP maintains a running state object that flows through the entire pipeline:
 
-```
+``` text
 EP_STATE:
   pipeline: talking-head
   playbook: <selected playbook name, custom identity, or safe fallback>
@@ -104,7 +105,7 @@ EP_STATE:
 
 For each stage in order: `idea → script → scene_plan → assets → edit → compose → publish`
 
-```
+``` text
 EXECUTE_STAGE(stage_name):
 
   1. PREPARE
@@ -153,7 +154,7 @@ EXECUTE_STAGE(stage_name):
 
 After all 7 stages complete, the EP performs a holistic review:
 
-```
+``` text
 FINAL_QA:
   1. PROBE the output video:
      - Duration: within ±5% of target (or raw footage duration)?
@@ -195,8 +196,9 @@ FINAL_QA:
 
 These checks use information accumulated across stages — something no individual director can do.
 
-### After IDEA stage:
-```
+### After IDEA stage
+
+``` text
 CHECK: Footage viability
   - Does the footage have audio? (No audio = cannot proceed with talking-head pipeline)
   - Is the audio quality sufficient? (Signal-to-noise ratio)
@@ -205,8 +207,9 @@ CHECK: Footage viability
   - Note: Idea stage DOES checkpoint with user — this is the approval gate
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Transcript quality (CRITICAL — everything downstream depends on this)
   - Average word confidence score (from transcriber output)
   - If avg_confidence < 0.8:
@@ -222,8 +225,9 @@ CHECK: Section boundaries
   - Any section longer than 60s? (May need splitting for better scene planning)
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Full coverage
   - Sum all scene durations
   - Compare to raw footage duration (or target edit duration)
@@ -241,8 +245,9 @@ CHECK: Overlay alignment
     fall within actual scene boundaries from the transcript
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Subtitle sync (CRITICAL for talking-head)
   - Compare subtitle cue timestamps to transcript word timestamps
   - For each cue: |subtitle_start - word_start| < 0.3s
@@ -261,8 +266,9 @@ CHECK: Budget gate
       Adjust remaining stages to skip optional enhancements
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Timeline completeness
   - Verify edit decisions cover 0 to total_edit_duration with no gaps
   - Verify all cut source files reference existing paths from asset_manifest
@@ -274,8 +280,9 @@ CHECK: Trim validation
   - Are transitions between cuts smooth (no jump cuts unless intentional)?
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Output validation
   - ffprobe the output: duration, resolution, codec, audio channels
   - Duration drift > 5%: investigate which stage caused it
@@ -288,8 +295,9 @@ CHECK: Output validation
 
 When sending work back to a director, use these structured feedback messages:
 
-### To Script Director:
-```
+### To Script Director
+
+``` text
 EP FEEDBACK — Script Revision Required
 Reason: {reason}
 Specific issue: {transcript_quality / timestamp_error / section_boundary}
@@ -298,8 +306,9 @@ Action: {re-transcribe / re-segment / re-align}
 Transcriber settings: {model / language hints if applicable}
 ```
 
-### To Scene Director:
-```
+### To Scene Director
+
+``` text
 EP FEEDBACK — Scene Plan Revision Required
 Reason: {reason}
 Affected scenes: {scene_ids}
@@ -307,8 +316,9 @@ Constraint: {coverage / feasibility / timing}
 Available tools: {current tool registry status}
 ```
 
-### To Asset Director:
-```
+### To Asset Director
+
+``` text
 EP FEEDBACK — Asset Regeneration Required
 Reason: {reason}
 Affected assets: {asset_ids}
@@ -317,16 +327,18 @@ Transcript reference: {original transcript segments for re-alignment}
 Budget remaining: ${remaining}
 ```
 
-### To Edit Director:
-```
+### To Edit Director
+
+``` text
 EP FEEDBACK — Edit Revision Required
 Reason: {reason}
 Specific issue: {gap_at_timestamp / invalid_reference / missing_subtitle_config}
 Asset manifest: {current valid asset paths}
 ```
 
-### To Compose Director:
-```
+### To Compose Director
+
+``` text
 EP FEEDBACK — Re-render Required
 Reason: {reason}
 Specific issue: {subtitle_sync / audio_quality / resolution / duration}
@@ -338,7 +350,7 @@ Enhancement adjustments: {skip/add face_enhance, color_grade, etc.}
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | idea | Footage viability, audio presence, user approval | Revise brief OR stop pipeline |
 | G2 | script | Transcript confidence, timestamps, section boundaries | Revise script (re-transcribe) |
 | G3 | scene_plan | Full coverage, enhancement feasibility, overlay alignment | Revise scene_plan |
@@ -351,7 +363,7 @@ Enhancement adjustments: {skip/add face_enhance, color_grade, etc.}
 ## Execution Limits (Anti-Loop Protection)
 
 | Limit | Value | Rationale |
-|-------|-------|-----------|
+| ------- | ------- | ----------- |
 | Max revisions per stage | 3 | Prevent perfectionism loops |
 | Max send-backs per stage pair | 1 | Prevent ping-pong between stages |
 | Max total send-backs | 3 | Cap total pipeline re-work |
@@ -371,7 +383,7 @@ The EP doesn't replace any director skill — it wraps them. Each director skill
 
 ## Example EP Run (Abbreviated)
 
-```
+``` text
 [EP] Starting pipeline: talking-head v2.0
 [EP] Default budget: $0.50 | Playbook: footage-derived identity (or safe fallback)
 

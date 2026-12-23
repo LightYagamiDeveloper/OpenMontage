@@ -26,9 +26,11 @@ class MyScene(Scene):
 ## Scene Lifecycle Methods
 
 ### construct()
+
 The main method where you define your animation. Called automatically when rendering.
 
 ### setup()
+
 Called before `construct()`. Use for initialization that should happen before animation logic.
 
 ```python
@@ -83,9 +85,11 @@ self.wait(2)
 ## Scene Types
 
 ### Scene (Default)
+
 Standard 2D scene for most animations.
 
 ### ThreeDScene
+
 For 3D animations with camera orientation control.
 
 ```python
@@ -98,6 +102,7 @@ class My3DScene(ThreeDScene):
 ```
 
 ### MovingCameraScene
+
 For animations that require camera movement (zoom, pan).
 
 ```python
@@ -111,11 +116,13 @@ class ZoomScene(MovingCameraScene):
 ## Multiple Scenes in One File
 
 Render specific scene:
+
 ```bash
 manim -pql file.py Scene1
 ```
 
 Render all scenes:
+
 ```bash
 manim -pql -a file.py
 ```

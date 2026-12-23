@@ -125,5 +125,5 @@ npx hyperframes validate
 ## Credits And References
 
 - HyperFrames adapter source: `packages/core/src/runtime/adapters/three.ts`.
-- Three.js `WebGLRenderer` docs: https://threejs.org/docs/pages/WebGLRenderer.html
-- Three.js `AnimationMixer.setTime()` docs: https://threejs.org/docs/pages/AnimationMixer.html
+- Three.js `WebGLRenderer` docs: <https://threejs.org/docs/pages/WebGLRenderer.html>
+- Three.js `AnimationMixer.setTime()` docs: <https://threejs.org/docs/pages/AnimationMixer.html>

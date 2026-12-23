@@ -5,6 +5,8 @@ impactDescription: brief description of impact
 tags: composition, components
 ---
 
+# Template
+
 ## Rule Title Here
 
 Brief explanation of the rule and why it matters.
@@ -21,4 +23,4 @@ Brief explanation of the rule and why it matters.
 // Good code example
 ```
 
-Reference: [Link](https://example.com)
+Reference: [example page](https://example.com)

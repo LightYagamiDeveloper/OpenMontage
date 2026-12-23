@@ -20,7 +20,7 @@ This pipeline currently REQUIRES `render_runtime="remotion"`. The end-tag stack 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/render_report.schema.json` | Artifact validation |
 | Prior artifact | `state.artifacts["edit"]["edit_decisions"]` | Cuts, transitions, music, metadata hints |
 | Prior artifact | `state.artifacts["assets"]["asset_manifest"]` | File paths, durations, providers |
@@ -71,7 +71,7 @@ Remotion-first on `operation="render"`, even for footage-led pieces.
 Read `brief.target_platform`:
 
 | Target | Canvas | Letterbox |
-|--------|--------|-----------|
+| -------- | -------- | ----------- |
 | `social_short` (Instagram/TikTok) | 1080x1920 (9:16) | Top/bottom crop; center-anchor each clip |
 | `youtube` / `generic` | 1920x1080 (16:9) | None; optionally 2.35:1 top/bottom bars for cinematic feel |
 | `linkedin` | 1920x1080 (16:9) | None |
@@ -113,7 +113,7 @@ with `renderer_family = "documentary-montage"` preserved intact.
 Read `edit_decisions.metadata.grade_profile`. Map it to a LUT file:
 
 | Profile | LUT | Suits |
-|---------|-----|-------|
+| --------- | ----- | ------- |
 | `warm_film_100` | vintage film warmth, slight lift | elegiac, dreamlike |
 | `cool_archive_60` | cool highlights, crushed blacks | urgent, wry |
 | `neutral_doc_20` | barely-there neutral balance | reverent |
@@ -182,6 +182,7 @@ appears on top of live footage rather than cutting to a black card.
    Save as `projects/<name>/renders/body.mp4`. Note the body fps.
 2. Compute `durationInFrames = round(duration_seconds × body_fps)`.
 3. Render the end-tag with alpha via Remotion CLI:
+
    ```bash
    npx remotion render src/index.tsx EndTagOverlay \
      projects/<name>/renders/end_tag_overlay.mov \
@@ -190,6 +191,7 @@ appears on top of live footage rather than cutting to a black card.
      --props='{"text":"...","palette":"...","overlay":true,
                "fadeInSeconds":1.0,"holdSeconds":3.0,"fadeOutSeconds":1.5}'
    ```
+
    Use the `EndTagOverlay` composition with `overlay: true`. This
    produces a ProRes 4444 MOV with a real alpha channel
    (pix_fmt=yuva444p12le). Canvas must match body canvas.
@@ -198,6 +200,7 @@ appears on top of live footage rather than cutting to a black card.
    - Otherwise auto-compute: `offset = body_duration - tag_duration`.
      The tag's fade-out should align with the body's closing fade-out.
 5. Composite via FFmpeg overlay with `-itsoffset`:
+
    ```bash
    ffmpeg -y \
      -i body.mp4 \
@@ -208,6 +211,7 @@ appears on top of live footage rather than cutting to a black card.
      -c:a aac -b:a 192k \
      projects/<name>/renders/final.mp4
    ```
+
    `eof_action=pass` means the body video continues after the overlay
    ends. The overlay's own alpha handles the fade-in/hold/fade-out.
 
@@ -225,16 +229,20 @@ this only when `end_tag_plan.mode == "concat"`.
 
 1. Compose the body as above.
 2. Render the end-tag as opaque MP4:
+
    ```bash
    npx remotion render src/index.tsx EndTag \
      projects/<name>/renders/end_tag.mp4 \
      --props='{"text":"...","palette":"...","durationInFrames":132}'
    ```
+
    (5.5s at 24fps = 132 frames). Canvas must match body canvas.
 3. Concat body + end_tag:
+
    ```bash
    ffmpeg -f concat -safe 0 -i list.txt -c copy final.mp4
    ```
+
    Or re-encode if codecs don't match.
 
 #### Common Rules (Both Modes)
@@ -245,6 +253,7 @@ If the brief has an end-tag plan but you skipped rendering it, that is
 a contract violation. Stop and surface before finalizing.
 
 Record in `render_report`:
+
 - `end_tag_rendered: true | false`
 - `end_tag_mode: "overlay" | "concat"`
 - `end_tag_path: "projects/<name>/renders/end_tag_overlay.mov"` (or `.mp4` for concat)
@@ -260,7 +269,7 @@ silent. Do NOT add ambient noise "to fill the gap".
 Recommended encoder settings for doc montage:
 
 | Field | Value | Why |
-|-------|-------|-----|
+| ------- | ------- | ----- |
 | Codec | `libx264` (H.264) | Universal, small |
 | Pixel format | `yuv420p` | Universal compatibility |
 | CRF | `18` | Visually lossless for final deliverables |

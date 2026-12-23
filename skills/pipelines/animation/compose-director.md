@@ -23,7 +23,7 @@ The post-render self-review (final_review) is identical across runtimes — same
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/render_report.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["edit"]["edit_decisions"]`, `state.artifacts["assets"]["asset_manifest"]` | Timing plan and asset files |
 | Tools | `video_compose`, `audio_mixer`, `video_stitch` | Final assembly |
@@ -38,7 +38,7 @@ The post-render self-review (final_review) is identical across runtimes — same
 
 **CRITICAL:** Remotion can only access files via `staticFile()`, which resolves from `remotion-composer/public/`. Generated images and music files MUST be copied or symlinked into this directory before rendering.
 
-```
+``` text
 Project structure:
   projects/<name>/assets/images/*.png     ← where images were generated
   remotion-composer/public/<name>/*.png   ← where Remotion reads them
@@ -47,6 +47,7 @@ Required: Copy or symlink images AND music into public/<project-name>/
 ```
 
 Image paths in the composition JSON are relative to `remotion-composer/public/`:
+
 ```json
 "images": ["deep-ocean/scene1-a.png", "deep-ocean/scene1-b.png"]
 "src": "deep-ocean/ambient-music.mp3"
@@ -89,7 +90,7 @@ For `anime_scene` compositions, build a JSON file at `remotion-composer/public/d
 **Prop name reference (JSON field → AnimeScene prop):**
 
 | JSON Field | Type | Values | Required |
-|------------|------|--------|----------|
+| ------------ | ------ | -------- | ---------- |
 | `type` | string | `"anime_scene"` | YES |
 | `images` | string[] | 1-4 image paths relative to `public/` | YES |
 | `animation` | string | `zoom-in`, `zoom-out`, `pan-left`, `pan-right`, `ken-burns`, `drift-up`, `drift-down`, `parallax`, `static` | No (default: `ken-burns`) |
@@ -121,6 +122,7 @@ print(f"Needs loop: {data['needs_loop']}")
 ```
 
 This tool:
+
 1. **Finds the best section** — analyzes per-second loudness and finds the N-second window with highest average energy. Ambient music tracks often have quiet intros (10-30s) before the main melody kicks in.
 2. **Recommends loop** — if the music from the offset is shorter than the video, it tells you to enable looping.
 
@@ -158,6 +160,7 @@ result = CompositionValidator().execute({
 ```
 
 This catches:
+
 - Missing image/audio files that would cause black frames or render errors
 - Invalid cut timings (out ≤ in)
 - Audio longer than video duration
@@ -196,6 +199,7 @@ ffmpeg -y -i final.mp4 \
 ```
 
 **Check each frame for:**
+
 - [ ] Images are visible (not black/dark frames)
 - [ ] Particles are rendering (sparkles, fireflies, etc. visible)
 - [ ] Camera motion is evident (framing differs from static)
@@ -204,9 +208,11 @@ ffmpeg -y -i final.mp4 \
 - [ ] Vignette creates cinematic depth
 
 **Also verify the output file:**
+
 ```bash
 ffprobe -v quiet -print_format json -show_format -show_streams final.mp4
 ```
+
 - Duration within ±5% of target?
 - Resolution matches 1920×1080?
 - Audio stream present?

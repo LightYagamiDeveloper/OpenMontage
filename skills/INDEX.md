@@ -6,7 +6,7 @@ This file lists all available Layer 2 skills and documents the 3-layer knowledge
 
 ## Knowledge Architecture
 
-```
+``` text
 Layer 1: tools/tool_registry.py          "What tools exist and what they can do"
          tools/base_tool.py               Each tool declares: capabilities, tier, status,
                                           dependencies, cost, and agent_skills[]
@@ -25,6 +25,7 @@ Layer 3: .agents/skills/                  "How the technology itself works"
 ```
 
 **How the agent uses this:**
+
 1. The orchestrator queries Layer 1 (`tool_registry.support_envelope()`) to see what's available
 2. Each tool's `agent_skills[]` field names the Layer 3 skills it relies on
 3. Layer 2 skills (this directory) teach the agent OpenMontage-specific conventions
@@ -37,6 +38,7 @@ Every tool declares a `capability` (what it does) and a `provider` (who/what pow
 ### Selector / Provider Pattern
 
 For capability families with multiple providers (TTS, video generation), the architecture uses:
+
 - **Selector tool** (`tts_selector`, `video_selector`, `image_selector`) — routes to the best available provider based on requirements, API key availability, and cost. Selectors auto-discover providers from the registry. Agents should default to selectors when the user hasn't specified a provider.
 - **Provider tools** — call a specific provider directly. Agents use these when the user explicitly requests a provider or when the selector's routing isn't appropriate.
 
@@ -51,7 +53,7 @@ python -c "from tools.tool_registry import registry; import json; registry.disco
 Key capability families to look for in the output:
 
 | Capability | Selector | Discovery |
-|---|---|---|
+| --- | --- | --- |
 | `tts` | `tts_selector` | Auto-discovers all `capability="tts"` tools |
 | `video_generation` | `video_selector` | Auto-discovers all `capability="video_generation"` tools |
 | `image_generation` | `image_selector` | Auto-discovers all `capability="image_generation"` tools |
@@ -83,7 +85,7 @@ Key capability families to look for in the output:
 ## Core Skills
 
 | Skill | File | Trigger | Agent Skills (Layer 3) |
-|-------|------|---------|----------------------|
+| ------- | ------ | --------- | ---------------------- |
 | FFmpeg | `core/ffmpeg.md` | Video encoding, filtering, composition | `ffmpeg`, `video-toolkit` |
 | Remotion | `core/remotion.md` | React-based composition, Phase 3+ | `remotion-best-practices`, `remotion` |
 | HyperFrames | `core/hyperframes.md` | HTML/CSS/GSAP composition runtime — kinetic typography, music-to-video, product promos, website capture. Vendored at v0.7.17 (2026-06-27). | `hyperframes` (router) → `hyperframes-core` (contract), `hyperframes-creative` (palette/type/narration), `hyperframes-media` (TTS/BGM/SFX/captions), `hyperframes-animation` (all motion), `hyperframes-cli`, `hyperframes-registry`, `media-use`, `motion-graphics`, `music-to-video` (beats-driven), `website-to-video`, `remotion-to-hyperframes` (migration), `gsap-core`, `gsap-timeline` |
@@ -96,7 +98,7 @@ Key capability families to look for in the output:
 ## Creative Skills
 
 | Skill | File | Trigger | Agent Skills (Layer 3) |
-|-------|------|---------|----------------------|
+| ------- | ------ | --------- | ---------------------- |
 | Video Editing | `creative/video-editing.md` | Cut decisions, pacing, rhythm | `ffmpeg`, `video-toolkit` |
 | Enhancement Strategy | `creative/enhancement-strategy.md` | Overlay placement and density | `ffmpeg` |
 | Data Visualization | `creative/data-visualization.md` | Chart type selection, animation, label placement | `d3-viz`, `remotion-best-practices` |
@@ -133,7 +135,7 @@ Key capability families to look for in the output:
 Pipeline type skills provide production guidance for specific video formats, independent of the animated-explainer or talking-head pipeline.
 
 | Skill | File | When to Use |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | Short-Form | `creative/short-form.md` | TikTok, Reels, Shorts â€" vertical 9:16, under 60s |
 | Long-Form | `creative/long-form.md` | YouTube 10+ min â€" chapters, retention, end screens |
 | Screen Recording | `creative/screen-recording.md` | Code walkthroughs, tutorials, software demos |
@@ -149,7 +151,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Animated Explainer Pipeline (`pipelines/explainer/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/explainer/executive-producer.md` | `all` | **8-stage serial orchestration, quality gates, cross-stage checks, send-back** |
 | **Research Director** | `pipelines/explainer/research-director.md` | `research` | **Web research methodology, 5 search batches, landscape/trending/data/audience/expert analysis** |
 | **Proposal Director** | `pipelines/explainer/proposal-director.md` | `proposal` | **Concept options from research, production plan, cost estimate, approval gate** |
@@ -165,7 +167,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Talking Head Pipeline (`pipelines/talking-head/`)
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | Idea Director | `pipelines/talking-head/idea-director.md` | `idea` | Footage inspection, content assessment |
 | Script Director | `pipelines/talking-head/script-director.md` | `script` | Transcription, section segmentation |
 | Scene Director | `pipelines/talking-head/scene-director.md` | `scene_plan` | Enhancement planning, overlay placement |
@@ -177,7 +179,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Screen Demo Pipeline (`pipelines/screen-demo/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/screen-demo/executive-producer.md` | `all` | **7-stage serial orchestration, legibility gates, audio clarity, pacing checks** |
 | Idea Director | `pipelines/screen-demo/idea-director.md` | `idea` | Workflow scoping, UI density assessment, output-shape choice |
 | Script Director | `pipelines/screen-demo/script-director.md` | `script` | Action mapping, procedural narration, speed planning |
@@ -190,7 +192,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Clip Factory Pipeline (`pipelines/clip-factory/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/clip-factory/executive-producer.md` | `all` | **7-stage serial orchestration, clip selection gates, batch consistency, hook placement** |
 | Idea Director | `pipelines/clip-factory/idea-director.md` | `idea` | Batch strategy, clip families, yield planning |
 | Script Director | `pipelines/clip-factory/script-director.md` | `script` | Transcript mining, ranking, standalone validation |
@@ -203,7 +205,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Podcast Repurpose Pipeline (`pipelines/podcast-repurpose/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/podcast-repurpose/executive-producer.md` | `all` | **7-stage serial orchestration, audio preservation gates, clip quality, multi-deliverable** |
 | Idea Director | `pipelines/podcast-repurpose/idea-director.md` | `idea` | Deliverable mix by source mode, realistic long-form planning |
 | Script Director | `pipelines/podcast-repurpose/script-director.md` | `script` | Diarized transcript truth, highlight ranking, chapter mapping |
@@ -216,7 +218,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Cinematic Pipeline (`pipelines/cinematic/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/cinematic/executive-producer.md` | `all` | **7-stage serial orchestration, emotional pacing gates, color consistency, audio dynamics** |
 | Idea Director | `pipelines/cinematic/idea-director.md` | `idea` | Emotional arc selection, source truth, delivery-shape planning |
 | Script Director | `pipelines/cinematic/script-director.md` | `script` | Beat mapping, dialogue selects, title-card restraint |
@@ -229,7 +231,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Animation Pipeline (`pipelines/animation/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/animation/executive-producer.md` | `all` | **8-stage serial orchestration, quality gates, motion consistency, math accuracy checks** |
 | **Research Director** | `pipelines/animation/research-director.md` | `research` | **Topic + animation technique research, visual reference scan, mode-informed angles** |
 | **Proposal Director** | `pipelines/animation/proposal-director.md` | `proposal` | **Animation mode selection (Manim/Remotion/AI/diagram), reuse strategy, cost estimate, approval gate** |
@@ -245,7 +247,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Hybrid Pipeline (`pipelines/hybrid/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/hybrid/executive-producer.md` | `all` | **7-stage serial orchestration, source/support balance gates, overlay density, coherence** |
 | Idea Director | `pipelines/hybrid/idea-director.md` | `idea` | Anchor-medium selection, support-layer planning, fallback visibility |
 | Script Director | `pipelines/hybrid/script-director.md` | `script` | Source-vs-support beat mapping, dialogue retention, support justification |
@@ -258,7 +260,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Avatar Spokesperson Pipeline (`pipelines/avatar-spokesperson/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/avatar-spokesperson/executive-producer.md` | `all` | **7-stage serial orchestration, lip-sync quality gates, presenter framing, CTA landing** |
 | Idea Director | `pipelines/avatar-spokesperson/idea-director.md` | `idea` | Avatar-path classification, CTA scoping, capability truth |
 | Script Director | `pipelines/avatar-spokesperson/script-director.md` | `script` | Spoken-copy shaping, scene-safe pacing, text restraint |
@@ -271,7 +273,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 ### Localization Dub Pipeline (`pipelines/localization-dub/`) — v2.0
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/localization-dub/executive-producer.md` | `all` | **7-stage serial orchestration, translation accuracy gates, timing preservation, per-locale QA** |
 | Idea Director | `pipelines/localization-dub/idea-director.md` | `idea` | Scope definition, locale planning, glossary and review capture |
 | Script Director | `pipelines/localization-dub/script-director.md` | `script` | Transcript truth, translated script packaging, term preservation |
@@ -286,7 +288,7 @@ Stage director skills teach the agent HOW to execute each pipeline stage. Each s
 Retrieval-first montage of real footage from free stock and open archives (beta). Unlike most pipelines it gates `edit` for human approval; `compose` auto-proceeds.
 
 | Skill | File | Stage | Key Capabilities |
-|-------|------|-------|-----------------|
+| ------- | ------ | ------- | ----------------- |
 | **Executive Producer** | `pipelines/documentary-montage/executive-producer.md` | `all` | **Serial orchestration idea → scene_plan → assets → edit → compose, gate enforcement, send-back** |
 | Idea Director | `pipelines/documentary-montage/idea-director.md` | `idea` | One-sentence thematic question, tone register, concrete duration and shape, music plan |
 | Scene Director | `pipelines/documentary-montage/scene-director.md` | `scene_plan` | Slot descriptions in concrete noun-and-adjective language, 2-3 search queries per slot, hero slots |
@@ -299,7 +301,7 @@ Retrieval-first montage of real footage from free stock and open archives (beta)
 Cross-cutting skills that apply to all pipelines:
 
 | Skill | File | Purpose |
-|-------|------|---------|
+| ------- | ------ | --------- |
 | Onboarding | `meta/onboarding.md` | First-interaction greeting, capability discovery, starter prompts |
 | Reviewer | `meta/reviewer.md` | Self-review protocol after every stage |
 | Checkpoint Protocol | `meta/checkpoint-protocol.md` | When/how to checkpoint and request human approval |
@@ -313,7 +315,7 @@ Cross-cutting skills that apply to all pipelines:
 Style playbooks (`styles/*.yaml`) define visual language, typography, motion, audio, and asset generation constraints. They are validated against `schemas/styles/playbook.schema.json`.
 
 | Playbook | Category | Mood | Best For |
-|----------|----------|------|----------|
+| ---------- | ---------- | ------ | ---------- |
 | `clean-professional` | motion-graphics | polished, trustworthy | Corporate, educational, SaaS |
 | `premium-minimalist` | minimalist | calm, editorial | Investor updates, expert explainers, product narratives |
 | `flat-motion-graphics` | motion-graphics | energetic, bold | Social media, TikTok, startups |
@@ -331,7 +333,7 @@ All agent skills live in `.agents/skills/` and are managed via `npx skills add`.
 Claude Code accesses them via symlinks in `.claude/skills/`.
 
 | Category | Installed Skills | Source |
-|----------|-----------------|--------|
+| ---------- | ----------------- | -------- |
 | **Video Composition** | `remotion-best-practices`, `remotion`, `hyperframes` (router), `hyperframes-core`, `hyperframes-creative`, `hyperframes-media`, `hyperframes-animation`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `motion-graphics`, `music-to-video`, `remotion-to-hyperframes`, `website-to-video` | `remotion-dev/skills`, `digitalsamba/claude-code-video-toolkit`, `heygen-com/hyperframes` (vendored v0.7.17, see `.agents/skills/hyperframes/PROVENANCE.md`) |
 | **Video Processing** | `ffmpeg`, `video-toolkit` | `digitalsamba/claude-code-video-toolkit` |
 | **TTS & Audio** | `text-to-speech`, `speech-to-text` (whisper, default STT), `azure-speech-to-text` (optional cloud STT), `music`, `sound-effects`, `elevenlabs`, `fish-audio-tts`, `agents`, `setup-api-key` | `elevenlabs/skills`, `digitalsamba/claude-code-video-toolkit`, local OpenMontage skill |

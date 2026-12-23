@@ -30,6 +30,7 @@ class BasicTransform(Scene):
 ### Key Insight
 
 After `Transform(A, B)`:
+
 - Object A remains in the scene
 - Object A now looks like B
 - Object B is not added to the scene

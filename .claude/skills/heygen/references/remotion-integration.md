@@ -30,6 +30,7 @@ const videoId = await generateVideo({
 ## Overview
 
 A typical workflow:
+
 1. Generate avatar video with HeyGen
 2. Wait for completion and get video URL
 3. Download or use URL directly in Remotion
@@ -38,7 +39,7 @@ A typical workflow:
 ## Choosing the Right Output Format
 
 | Your Composition | Recommended | Why |
-|------------------|-------------|-----|
+| ------------------ | ------------- | ----- |
 | Avatar as presenter with overlays | MP4 + background | Simpler, overlays go on top |
 | Loom-style (avatar over screen recording) | WebM + `closeUp`, mask in Remotion | Need transparency, apply circle mask in CSS |
 | Avatar overlaid ON other video/content | WebM (transparent) | Need to see through to content behind |
@@ -563,6 +564,7 @@ fps: 25
 ### 3. URL vs Download: When to Use Each
 
 **Use URL directly** when:
+
 - Previewing in Remotion Studio (`npm run dev`)
 - URL won't expire before render completes
 - You want faster iteration during development
@@ -573,6 +575,7 @@ fps: 25
 ```
 
 **Download first** when:
+
 - URL has expiration (HeyGen URLs expire after ~24 hours)
 - Rendering will happen later or repeatedly
 - Network reliability is a concern
@@ -607,6 +610,7 @@ const localPath = await downloadVideoWithRetry(avatarVideoUrl, "./public/avatar.
 ```
 
 **Hybrid approach** (recommended for production):
+
 ```typescript
 // Save both URL and local path in metadata
 const metadata = {
@@ -636,11 +640,13 @@ const AVATAR_POSITIONS = {
 ## Output Formats
 
 ### HeyGen Output
+
 - Format: MP4 (H.264)
 - Audio: AAC
 - Resolution: As specified in request
 
 ### Remotion Output
+
 - Codec: H.264 (default), VP8, VP9, ProRes
 - Match or exceed HeyGen quality settings
 
@@ -685,6 +691,7 @@ If avatar video appears jittery or stuttery in rendered output:
 
 1. **Use `OffthreadVideo` instead of `Video`** - The basic `Video` component uses the browser's video decoder which isn't frame-accurate
 2. Update imports (no additional install needed - it's in core `remotion`):
+
    ```tsx
    // Before (causes jitter)
    import { Video } from "remotion";
@@ -692,7 +699,9 @@ If avatar video appears jittery or stuttery in rendered output:
    // After (frame-accurate)
    import { OffthreadVideo } from "remotion";
    ```
+
 3. For WebM with transparency, add the `transparent` prop:
+
    ```tsx
    <OffthreadVideo src={avatarWebmUrl} transparent />
    ```
@@ -700,6 +709,7 @@ If avatar video appears jittery or stuttery in rendered output:
 ### Audio Sync Issues
 
 If avatar audio drifts:
+
 - Verify source video frame rate
 - Check for encoding issues
 - Consider re-encoding with consistent settings

@@ -22,7 +22,7 @@ The EP solves all of these by maintaining cumulative state and applying animatio
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/animation.yaml` | Stage definitions, review focus, success criteria |
 | Skills | All 9 director skills + `meta/reviewer` | Stage execution knowledge |
 | Schemas | All artifact schemas | Validation |
@@ -33,7 +33,7 @@ The EP solves all of these by maintaining cumulative state and applying animatio
 
 The EP maintains a running state object that flows through the entire pipeline:
 
-```
+``` text
 EP_STATE:
   pipeline: animation
   playbook: <selected playbook name>
@@ -100,11 +100,13 @@ EP_STATE:
 For each stage in order: `research → proposal → script → scene_plan → assets → edit → compose → publish`
 
 **Pre-production stages (research, proposal)** run before any money is spent:
+
 - **research** gathers topic data AND animation technique references via web search — zero cost
 - **proposal** presents concepts with animation mode selection and costs to the user — zero cost, but contains the **approval gate**
 - The pipeline MUST NOT proceed past proposal without `approval.status == "approved"` or `"approved_with_changes"`
 
 After proposal approval, extract and store in EP_STATE:
+
 - `selected_concept` from `proposal_packet.selected_concept`
 - `animation_mode` from `selected_concept.animation_mode`
 - `reuse_strategy` from `selected_concept.reuse_strategy`
@@ -113,7 +115,7 @@ After proposal approval, extract and store in EP_STATE:
 - `playbook` from `proposal_packet.selected_concept → suggested_playbook`
 - `math_accuracy_notes` from research_brief (if applicable)
 
-```
+``` text
 EXECUTE_STAGE(stage_name):
 
   1. PREPARE
@@ -159,7 +161,7 @@ EXECUTE_STAGE(stage_name):
 
 After all stages complete, the EP performs a holistic review:
 
-```
+``` text
 FINAL_QA:
   1. PROBE the output video:
      - Duration: within ±5% of target?
@@ -206,8 +208,9 @@ FINAL_QA:
 
 These checks use information accumulated across stages — something no individual director can do.
 
-### After RESEARCH stage:
-```
+### After RESEARCH stage
+
+``` text
 CHECK: Research depth
   - At least 3 data_points with source URLs?
   - At least 3 angles_discovered with grounded_in references?
@@ -217,8 +220,9 @@ CHECK: Research depth
   - Note: Do NOT checkpoint with user — research is informational, not a decision point
 ```
 
-### After PROPOSAL stage:
-```
+### After PROPOSAL stage
+
+``` text
 CHECK: Approval gate (CRITICAL)
   - Is approval.status == "approved" or "approved_with_changes"?
   - If "pending" or "rejected": STOP. Present to user and wait.
@@ -240,8 +244,9 @@ CHECK: Reuse strategy validity
   - Is the unique-to-template ratio reasonable (aim for ≤ 3:1)?
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Word count vs. duration target
   - Calculate: total_words / 150 = estimated_minutes
   - If estimated_minutes > target_duration * 1.15:
@@ -260,8 +265,9 @@ CHECK: Mathematical accuracy (if applicable)
   - If inaccurate: REVISE script with specific correction from research
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Total scene duration covers full script
   - Sum all scene durations
   - Compare to script's total duration
@@ -283,8 +289,9 @@ CHECK: Visual variety within constraints
   - If > 3 consecutive: REVISE scene_plan
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Narration duration feedback loop (CRITICAL)
   - For each TTS audio file, probe actual duration
   - Store in EP_STATE.narration_durations
@@ -309,8 +316,9 @@ CHECK: Programmatic asset integrity (if Manim/Remotion)
   - Are output files valid and correctly sized?
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Timeline completeness
   - Verify edit decisions cover 0 to total_duration with no gaps
   - Verify all asset references point to existing files
@@ -326,8 +334,9 @@ CHECK: A/V sync pre-validation
   - For each scene: narration_duration ≤ visual_duration
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Output validation
   - ffprobe the output: duration, resolution, codec, audio channels
   - If duration drift > 5%: investigate which stage caused it
@@ -343,8 +352,9 @@ CHECK: Text and diagram sharpness (ANIMATION-CRITICAL)
 
 ## Feedback Message Templates
 
-### To Script Director:
-```
+### To Script Director
+
+``` text
 EP FEEDBACK — Script Revision Required
 Reason: {reason}
 Specific issue: {detail}
@@ -354,8 +364,9 @@ Keep: {what was good}
 Change: {what specifically needs to change}
 ```
 
-### To Scene Director:
-```
+### To Scene Director
+
+``` text
 EP FEEDBACK — Scene Plan Revision Required
 Reason: {reason}
 Affected scenes: {scene_ids}
@@ -364,8 +375,9 @@ Reuse strategy: {what motifs/templates should be reused}
 Available tools: {current tool registry status}
 ```
 
-### To Asset Director:
-```
+### To Asset Director
+
+``` text
 EP FEEDBACK — Asset Regeneration Required
 Reason: {reason}
 Affected assets: {asset_ids}
@@ -374,8 +386,9 @@ Animation mode: {current mode — affects which tools to use}
 Budget remaining: ${remaining}
 ```
 
-### To Compose Director:
-```
+### To Compose Director
+
+``` text
 EP FEEDBACK — Re-render Required
 Reason: {reason}
 Specific issue: {text_sharpness / motion_timing / audio_sync / etc.}
@@ -386,7 +399,7 @@ Actual: {what was produced}
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | research | Data depth, technique references, angle diversity | Revise research |
 | G2 | proposal | Concept quality, mode feasibility, user approval | Revise proposal OR wait for user |
 | G3 | script | Word count, beat structure, math accuracy | Revise script |
@@ -400,7 +413,7 @@ Actual: {what was produced}
 ## Execution Limits (Anti-Loop Protection)
 
 | Limit | Value | Rationale |
-|-------|-------|-----------|
+| ------- | ------- | ----------- |
 | Max revisions per stage | 3 | Prevent perfectionism loops |
 | Max send-backs per stage pair | 1 | Prevent ping-pong |
 | Max total send-backs | 3 | Cap total re-work |

@@ -116,7 +116,7 @@ The runtime registers these adapters in order; each implements `discover()` / `s
 | light-leak          | Fixed off-frame leak with exponential falloff + accent warmth + ridge flare            | Hard-coded leak anchor                                                                                                             |
 | glitch              | Line displacement + RGB lateral split + scan modulation + posterization + flicker      | Deterministic                                                                                                                      |
 
-### Public API
+### Public API (3. Shader transitions — @hyperframes/shader-transitions)
 
 ```js
 HyperShader.init({
@@ -491,7 +491,7 @@ Plus async URL checks (`lintMediaUrls`, `lintScriptUrls` — HEAD probes).
 
 `src`, `srcdoc`, `width`, `height`, `controls`, `muted`, `volume`, `poster`, `playback-rate`, `audio-src`, `shader-capture-scale`, `shader-loading` (internal|player|none), `loop`, `autoplay`, `speed-presets`
 
-### Public API
+### Public API (15. Player — <hyperframes-player> web component)
 
 `seek(t)` (synchronous when same-origin — uses `iframe.contentWindow.__player.seek` directly), `play()`, `pause()`, `currentTime`, `duration`, `paused`, `ready`, `playbackRate`, `iframeElement`
 

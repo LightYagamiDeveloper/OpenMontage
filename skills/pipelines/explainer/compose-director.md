@@ -21,7 +21,7 @@ Read `edit_decisions.render_runtime` before anything else. It was locked at prop
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/render_report.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["edit"]["edit_decisions"]`, `state.artifacts["assets"]["asset_manifest"]` | What to render |
 | Playbook | Active style playbook | Quality targets |
@@ -35,6 +35,7 @@ Read `edit_decisions.render_runtime` before anything else. It was locked at prop
 Based on the edit decisions, pick the rendering approach:
 
 **Remotion render** (DEFAULT — use this unless explicitly overridden):
+
 - Animated text cards, stat cards, chart scenes
 - Complex transitions (morph, zoom, ken-burns)
 - Programmatic motion graphics
@@ -43,12 +44,14 @@ Based on the edit decisions, pick the rendering approach:
 - Best for: ALL explainer videos, both image-based and animation-heavy
 
 **FFmpeg pipeline** (FALLBACK — only when Remotion is unavailable):
+
 - Static images with Ken Burns
 - Audio layering
 - SRT subtitle burn-in
 - Best for: environments without Node.js/Remotion installed
 
 **IMPORTANT: When using Remotion, ALL of these go through Remotion — not FFmpeg:**
+
 - Audio (narration + music) → Remotion `audio` prop, NOT external audio_mixer
 - Subtitles → Remotion `captions` prop (word-level), NOT SRT burn via FFmpeg
 - Text overlays (CTA, titles) → Remotion `text_card` cut type, NOT AI-generated images
@@ -62,6 +65,7 @@ Before rendering, present the user with audio options and get their preferences.
 > **Audio setup for this video:**
 >
 > **Narration:** I can generate TTS narration using OpenAI TTS (`gpt-4o-mini-tts` — $0.015/min, 6 voices, voice direction). Which voice and tone would you like? I'll propose a voice based on the video topic, or you can choose:
+>
 > - `onyx` — deep, authoritative (documentaries, tech)
 > - `echo` — resonant, futuristic (product ads, sci-fi)
 > - `nova` — bright, energetic (upbeat, explainers)
@@ -84,6 +88,7 @@ Before rendering, present the user with audio options and get their preferences.
    - Verify word count before generating TTS
 
 2. **Generate TTS narration:**
+
    ```python
    from tools.audio.openai_tts import OpenAITTS
    result = OpenAITTS().execute({
@@ -97,6 +102,7 @@ Before rendering, present the user with audio options and get their preferences.
    ```
 
 3. **Download background music:**
+
    ```python
    from tools.audio.pixabay_music import PixabayMusic
    result = PixabayMusic().execute({
@@ -108,6 +114,7 @@ Before rendering, present the user with audio options and get their preferences.
    ```
 
 4. **Generate subtitles via WhisperX:**
+
    ```python
    from tools.analysis.transcriber import Transcriber
    result = Transcriber().execute({
@@ -120,6 +127,7 @@ Before rendering, present the user with audio options and get their preferences.
    ```
 
 5. **Assemble composition JSON** with audio config:
+
    ```json
    {
      "audio": {
@@ -133,11 +141,13 @@ Before rendering, present the user with audio options and get their preferences.
 ### Step 3: Prepare Render Inputs
 
 For each cut in the edit decisions:
+
 1. Verify the source asset exists at its declared path
 2. Check asset dimensions/duration match expectations
 3. Prepare transform parameters (scale, position, crop)
 
 For audio:
+
 1. Verify narration duration fits within video duration (use `audio_probe`)
 2. Verify music duration covers video duration
 3. Prepare ducking parameters from edit decisions
@@ -147,7 +157,7 @@ For audio:
 Read the target platform from the brief artifact. Map to a media profile:
 
 | Platform | Profile | Resolution | Notes |
-|----------|---------|-----------|-------|
+| ---------- | --------- | ----------- | ------- |
 | YouTube | `youtube_landscape` | 1920x1080 | Default for most explainers |
 | TikTok/Reels | `tiktok` | 1080x1920 | Vertical, needs reframing |
 | Twitter/X | `twitter_landscape` | 1280x720 | Shorter format |
@@ -158,7 +168,8 @@ Get the exact encoding parameters via `ffmpeg_output_args(get_profile(name))`.
 ### Step 4: Render Video
 
 Call the `video_compose` tool with:
-```
+
+``` text
 {
   "operation": "render",
   "edit_decisions": <edit_decisions artifact>,
@@ -174,6 +185,7 @@ Call the `video_compose` tool with:
 ```
 
 If using Remotion for animated segments:
+
 1. Generate Remotion composition data from edit decisions
 2. Call `video_compose` with `operation: "remotion_render"` for animated segments
 3. Assemble Remotion outputs with remaining segments via FFmpeg
@@ -189,6 +201,7 @@ for the proven formula — especially the all-dark-background rule for visual co
 
 **Remotion path (DEFAULT):** Skip external audio mixing entirely. Remotion handles all audio
 natively via `<Audio>` components. Pass audio sources in the composition props:
+
 ```json
 {
   "audio": {
@@ -197,11 +210,13 @@ natively via `<Audio>` components. Pass audio sources in the composition props:
   }
 }
 ```
+
 Remotion renders audio and video in a single pass — no external muxing needed.
 Do NOT use `audio_mixer` for ducking/mixing when rendering via Remotion.
 
 **FFmpeg fallback (ONLY when Remotion is unavailable):**
 Call the `audio_mixer` tool to:
+
 1. Layer narration segments in order
 2. Mix background music at playbook volume
 3. Apply ducking (music dips during narration)
@@ -216,6 +231,7 @@ Subtitles are mandatory for all explainer content. Generate them from the narrat
 **Remotion path (DEFAULT — when using Remotion render):**
 
 1. **Transcribe** the full narration using the `transcriber` tool (whisperx):
+
    ```python
    from tools.analysis.transcriber import Transcriber
    result = Transcriber().execute({
@@ -228,6 +244,7 @@ Subtitles are mandatory for all explainer content. Generate them from the narrat
    ```
 
 2. **Convert to Remotion WordCaption format** (NOT SRT):
+
    ```python
    captions = []
    for segment in result.data['segments']:
@@ -240,6 +257,7 @@ Subtitles are mandatory for all explainer content. Generate them from the narrat
    ```
 
 3. **Add captions to composition props** — they go in the `captions` array alongside `cuts` and `audio`:
+
    ```json
    {
      "cuts": [...],
@@ -258,6 +276,7 @@ Subtitles are mandatory for all explainer content. Generate them from the narrat
 **FFmpeg fallback (ONLY when Remotion is unavailable):**
 
 If Remotion is not available, fall back to SRT generation + FFmpeg burn:
+
    ```python
    from tools.subtitle.subtitle_gen import SubtitleGen
    SubtitleGen().execute({
@@ -287,6 +306,7 @@ result = CompositionValidator().execute({
 ```
 
 Common catches:
+
 - Narration audio longer than video (would be cut off)
 - Missing image/audio files (render would fail)
 - Music shorter than video (silence at end)
@@ -302,10 +322,13 @@ The most common agent failure is doing 6a (frames) and 6c (visual) while skippin
 6b (audio transcription) — which misses catastrophic issues like missing audio entirely.**
 
 **6a. Probe rendered file (FIRST — gate for all other checks):**
+
 ```bash
 ffprobe -v quiet -print_format json -show_format -show_streams rendered_video.mp4
 ```
+
 Verify:
+
 - Video stream exists (codec_type: "video") with correct resolution
 - **Audio stream exists (codec_type: "audio")** — if NO audio stream, STOP and fix immediately
 - Duration is within ±5% of target
@@ -315,6 +338,7 @@ Verify:
 the video to the user. Fix the audio configuration and re-render.**
 
 **6b. Extract review frames:**
+
 ```python
 from tools.analysis.frame_sampler import FrameSampler
 midpoints = [(cut['in_seconds'] + cut['out_seconds']) / 2 for cut in cuts]
@@ -328,6 +352,7 @@ FrameSampler().execute({
 ```
 
 **6c. Transcribe rendered audio (MANDATORY — do NOT skip):**
+
 ```python
 from tools.analysis.transcriber import Transcriber
 result = Transcriber().execute({
@@ -341,6 +366,7 @@ result = Transcriber().execute({
 ```
 
 **6d. Visual inspection — review each frame:**
+
 - Does the background color/gradient match intent? (watch for white backgrounds on dark-themed videos)
 - Are images rendering correctly? (not blank, not stretched)
 - Are subtitles/captions visible and properly spaced?
@@ -349,6 +375,7 @@ result = Transcriber().execute({
 - Does the CTA/closing screen show correct text? (AI-generated text in images frequently hallucinates — use Remotion text_card for any text that must be exact)
 
 **6e. Audio inspection — check transcript against script:**
+
 - Is the full narration captured? (compare last transcribed word to last scripted word)
 - Any words cut off at the end? (narration exceeding video duration)
 - Timing alignment — do narration segments roughly match their intended scenes?
@@ -373,17 +400,20 @@ result = Transcriber().execute({
 ### Step 6-old: File and Content Verification
 
 **File verification:**
+
 - [ ] Output file exists at declared path
 - [ ] File size is reasonable (not 0 bytes, not suspiciously small)
 - [ ] File is a valid container (ffprobe succeeds)
 
 **Content verification:**
+
 - [ ] Duration within ±5% of target
 - [ ] Resolution matches selected profile
 - [ ] Audio channels present (stereo)
 - [ ] No audio clipping or silence gaps > 1s
 
 **Quality check (covered by self-review above):**
+
 - [ ] Visual: all scene frames inspected
 - [ ] Audio: full transcription verified
 - [ ] Subtitles: visible and correctly timed
@@ -423,7 +453,7 @@ result = Transcriber().execute({
 Score (1-5):
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Playability** | Does the video play without errors in a standard player? |
 | **Duration accuracy** | Is actual duration within ±5% of target? |
 | **Audio quality** | Is narration clear, music balanced, no clipping? |

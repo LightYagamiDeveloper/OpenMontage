@@ -86,7 +86,7 @@ node <SKILL_DIR>/scripts/resolve.mjs --adopt --project .
 
 After resolve or adopt, read `.media/index.md` for the full inventory:
 
-```
+``` text
 # .media · 4 assets
 
 id         type   dur   dims       path                          description

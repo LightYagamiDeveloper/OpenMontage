@@ -1,9 +1,12 @@
 ---
+
 name: sfx
 description: Including sound effects
 metadata:
   tags: sfx, sound, effect, audio
 ---
+
+# Sfx
 
 To include a sound effect, use the `<Audio>` tag:
 
@@ -23,4 +26,4 @@ The following sound effects are available:
 - `https://remotion.media/shutter-modern.wav`
 - `https://remotion.media/shutter-old.wav`
 
-For more sound effects, search the internet. A good resource is https://github.com/kapishdima/soundcn/tree/main/assets.
+For more sound effects, search the internet. A good resource is <https://github.com/kapishdima/soundcn/tree/main/assets>.

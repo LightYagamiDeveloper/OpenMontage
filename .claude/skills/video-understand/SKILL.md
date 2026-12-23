@@ -46,7 +46,7 @@ python3 skills/video-understand/scripts/understand_video.py video.mp4 -o result.
 ## CLI Options
 
 | Flag | Description |
-|------|-------------|
+| ------ | ------------- |
 | `video` | Input video file (positional, required) |
 | `-m, --mode` | Extraction mode: `scene` (default), `keyframe`, `interval` |
 | `--max-frames` | Maximum frames to keep (default: 20) |
@@ -58,7 +58,7 @@ python3 skills/video-understand/scripts/understand_video.py video.mp4 -o result.
 ## Extraction Modes
 
 | Mode | How it works | Best for |
-|------|-------------|----------|
+| ------ | ------------- | ---------- |
 | `scene` | Detects scene changes via ffmpeg `select='gt(scene,0.3)'` | Most videos, varied content |
 | `keyframe` | Extracts I-frames (codec keyframes) | Encoded video with natural keyframe placement |
 | `interval` | Evenly spaced frames based on duration and max-frames | Fixed sampling, predictable output |
