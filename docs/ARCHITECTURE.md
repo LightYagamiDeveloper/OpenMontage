@@ -520,7 +520,7 @@ tests/
 ## System Dependencies
 
 **Required:**
-- Python >= 3.10
+- Python >= 3.11
 - FFmpeg (used by nearly every video and audio tool)
 
 **Optional (extend capabilities):**
