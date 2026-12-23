@@ -9,6 +9,10 @@ versioned releases.
 
 ## [Unreleased]
 
+### Changes in the fork
+
+- README: full section index in the navigation and this fork's CI badge.
+
 ## [2026-11-21]
 
 ### Changes in the fork
