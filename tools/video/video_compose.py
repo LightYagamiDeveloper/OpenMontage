@@ -1212,9 +1212,11 @@ class VideoCompose(BaseTool):
             try:
                 staging_dir.unlink()
             except (OSError, PermissionError):
-                # Some Windows junctions need rmdir
-                import subprocess as _sp
-                _sp.run(["cmd", "/c", "rmdir", str(staging_dir)], check=True)
+                # A Windows junction is a directory reparse point: unlink
+                # refuses it, rmdir removes the junction itself (never the
+                # target's contents). Never shell out to `cmd /c rmdir` here:
+                # the staging path is derived from user project names.
+                staging_dir.rmdir()
 
         staging_dir.mkdir(parents=True, exist_ok=True)
 
