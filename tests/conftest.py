@@ -87,11 +87,15 @@ def _block_network():
 
     def guarded_connect(self, address, *args, **kwargs):
         if not _is_loopback(address):
+            # Close first: the caller's socket would otherwise leak and warn
+            # (ResourceWarning) whenever the blocked call is not caught as OSError.
+            self.close()
             raise _blocked(address)
         return _real_connect(self, address, *args, **kwargs)
 
     def guarded_connect_ex(self, address, *args, **kwargs):
         if not _is_loopback(address):
+            self.close()
             raise _blocked(address)
         return _real_connect_ex(self, address, *args, **kwargs)
 

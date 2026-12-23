@@ -173,7 +173,8 @@ class CodeSnippet(BaseTool):
             self._add_title_bar(output_path, title, theme, font_size)
 
         elapsed = time.time() - start
-        img = Image.open(output_path)
+        with Image.open(output_path) as img:
+            width, height = img.size
 
         return ToolResult(
             success=True,
@@ -181,8 +182,8 @@ class CodeSnippet(BaseTool):
                 "output": str(output_path),
                 "language": language,
                 "theme": theme_name,
-                "width": img.width,
-                "height": img.height,
+                "width": width,
+                "height": height,
                 "line_count": code.count("\n") + 1,
             },
             artifacts=[str(output_path)],
@@ -195,39 +196,41 @@ class CodeSnippet(BaseTool):
         """Add a title bar to the top of the code image."""
         from PIL import Image, ImageDraw, ImageFont
 
-        img = Image.open(image_path)
-        bar_height = font_size + 20
+        with Image.open(image_path) as img:
+            bar_height = font_size + 20
 
-        new_img = Image.new("RGB", (img.width, img.height + bar_height), theme["bg_color"])
-
-        # Draw title bar
-        draw = ImageDraw.Draw(new_img)
-        draw.rectangle(
-            [(0, 0), (img.width, bar_height)],
-            fill=theme["border_color"],
-        )
-
-        # Draw window dots
-        dot_y = bar_height // 2
-        for i, color in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
-            draw.ellipse(
-                [(15 + i * 22, dot_y - 6), (15 + i * 22 + 12, dot_y + 6)],
-                fill=color,
+            new_img = Image.new(
+                "RGB", (img.width, img.height + bar_height), theme["bg_color"]
             )
 
-        # Draw title text
-        try:
-            font = ImageFont.truetype("arial.ttf", font_size - 4)
-        except (IOError, OSError):
-            font = ImageFont.load_default()
+            # Draw title bar
+            draw = ImageDraw.Draw(new_img)
+            draw.rectangle(
+                [(0, 0), (img.width, bar_height)],
+                fill=theme["border_color"],
+            )
 
-        bbox = draw.textbbox((0, 0), title, font=font)
-        text_width = bbox[2] - bbox[0]
-        text_x = (img.width - text_width) // 2
-        draw.text((text_x, 8), title, fill=theme["text_color"], font=font)
+            # Draw window dots
+            dot_y = bar_height // 2
+            for i, color in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
+                draw.ellipse(
+                    [(15 + i * 22, dot_y - 6), (15 + i * 22 + 12, dot_y + 6)],
+                    fill=color,
+                )
 
-        # Paste original image below title bar
-        new_img.paste(img, (0, bar_height))
+            # Draw title text
+            try:
+                font = ImageFont.truetype("arial.ttf", font_size - 4)
+            except (IOError, OSError):
+                font = ImageFont.load_default()
+
+            bbox = draw.textbbox((0, 0), title, font=font)
+            text_width = bbox[2] - bbox[0]
+            text_x = (img.width - text_width) // 2
+            draw.text((text_x, 8), title, fill=theme["text_color"], font=font)
+
+            # Paste original image below title bar
+            new_img.paste(img, (0, bar_height))
         new_img.save(image_path)
 
     @staticmethod

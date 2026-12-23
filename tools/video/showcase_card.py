@@ -57,6 +57,35 @@ def _validate_font_file(field: str, value: str) -> str:
     return value
 
 
+# Directories scanned for a bare font filename, per platform. FFmpeg's
+# drawtext resolves bare names through fontconfig, which on many Windows
+# installs has no config file at all and crashes instead of falling back;
+# handing it an absolute path avoids fontconfig entirely.
+_FONT_DIRS = (
+    Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts",
+    Path("/System/Library/Fonts"),
+    Path("/Library/Fonts"),
+    Path("/usr/share/fonts"),
+)
+
+
+def _resolve_font_file(name: str) -> str:
+    """Bare font filename -> absolute path when the system has that file."""
+    for directory in _FONT_DIRS:
+        candidate = directory / name
+        if candidate.is_file():
+            return str(candidate)
+    return name
+
+
+def _drawtext_font(name: str) -> str:
+    """Font value ready for drawtext's quoted ``fontfile=`` option."""
+    resolved = _resolve_font_file(name)
+    if resolved == name:
+        return name
+    return _safe_filter_path(Path(resolved))
+
+
 def _validate_int_range(field: str, value: Any, lo: int, hi: int) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValueError(f"{field!r} must be an integer, got {value!r}")
@@ -239,6 +268,11 @@ class ShowcaseCard(BaseTool):
         with tempfile.TemporaryDirectory(prefix="showcase_card_text_") as text_tmp_dir_str:
             text_tmp_dir = Path(text_tmp_dir_str)
 
+            # Absolute font paths when available: drawtext's fontconfig
+            # lookup crashes on Windows installs without a fontconfig config.
+            title_font_ff = _drawtext_font(title_font)
+            body_font_ff = _drawtext_font("segoeui.ttf")
+
             # Build filter chain
             filters = [
                 f"scale={out_w}:{scaled_h}",
@@ -251,7 +285,7 @@ class ShowcaseCard(BaseTool):
             title_path = _write_drawtext_textfile(text_tmp_dir, title)
             filters.append(
                 f"drawtext=textfile='{_safe_filter_path(title_path)}':expansion=none"
-                f":fontfile='{title_font}'"
+                f":fontfile='{title_font_ff}'"
                 f":fontsize={title_font_size}"
                 f":fontcolor={title_color}"
                 f":borderw=3:bordercolor=black"
@@ -263,7 +297,7 @@ class ShowcaseCard(BaseTool):
                 subtitle_path = _write_drawtext_textfile(text_tmp_dir, subtitle)
                 filters.append(
                     f"drawtext=textfile='{_safe_filter_path(subtitle_path)}':expansion=none"
-                    f":fontfile='segoeui.ttf'"
+                    f":fontfile='{body_font_ff}'"
                     f":fontsize={subtitle_font_size}"
                     f":fontcolor=white@0.85"
                     f":x=(w-text_w)/2:y=h-100"
@@ -274,7 +308,7 @@ class ShowcaseCard(BaseTool):
                 watermark_path = _write_drawtext_textfile(text_tmp_dir, watermark)
                 filters.append(
                     f"drawtext=textfile='{_safe_filter_path(watermark_path)}':expansion=none"
-                    f":fontfile='segoeui.ttf'"
+                    f":fontfile='{body_font_ff}'"
                     f":fontsize=36"
                     f":fontcolor=white@0.3"
                     f":x=(w-text_w)/2:y=(h-text_h)/2"

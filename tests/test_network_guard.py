@@ -16,9 +16,9 @@ from tools.video.atlas_video import AtlasVideo
 class TestGuardBlocksOutbound:
 
     def test_raw_socket_connect_is_blocked(self):
-        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        with pytest.raises(Exception) as exc:
-            sock.connect(("api.atlascloud.ai", 443))
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
+            with pytest.raises(Exception) as exc:
+                sock.connect(("api.atlascloud.ai", 443))
         assert "Blocked a network connection" in str(exc.value)
 
     def test_create_connection_is_blocked(self):

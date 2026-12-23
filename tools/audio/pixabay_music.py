@@ -210,7 +210,10 @@ class PixabayMusic(BaseTool):
             try:
                 return open_fn(request, timeout=timeout)
             except urllib.error.HTTPError as e:
+                # HTTPError is also a response object holding an open file:
+                # close it before it goes out of scope (retry or give up).
                 if e.code not in self._RETRYABLE_STATUS or not delays:
+                    e.close()
                     raise
                 delay = delays.pop(0)
                 logging.getLogger(__name__).warning(
@@ -219,6 +222,7 @@ class PixabayMusic(BaseTool):
                     request.full_url,
                     delay,
                 )
+                e.close()
                 time.sleep(delay)
 
     def _build_opener(self) -> urllib.request.OpenerDirector:
