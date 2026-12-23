@@ -6,7 +6,9 @@ Copy this file and modify to create your own scene.
 Render: manim -pql your_file.py YourScene
 """
 
-from manim import *
+from manim import (
+    BLUE, Circle, Create, FadeOut, ORIGIN, RED, Scene, Text, UP, Write,
+)
 
 
 class YourScene(Scene):

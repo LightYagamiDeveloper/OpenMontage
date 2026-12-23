@@ -4,7 +4,12 @@ Shows how a weight matrix transforms an embedding vector step by step,
 demonstrating the row-by-vector dot product pattern.
 """
 
-from manimlib import *
+from manimlib import (
+    BLUE_B, BLUE_E, Brace, DOWN, DecimalMatrix, DecimalNumber, FadeIn, FadeOut, GrowFromCenter,
+    InteractiveScene, LEFT, RED_B, RED_E, RIGHT, SMALL_BUFF, ShowIncreasingSubsets,
+    SurroundingRectangle, TEAL, Tex, Text, UP, UpdateFromAlphaFunc, VGroup, Write, YELLOW, clip,
+    interpolate_color, inverse_interpolate, linear,
+)
 import numpy as np
 
 

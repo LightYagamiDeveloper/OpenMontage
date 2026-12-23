@@ -6,7 +6,12 @@ Based on 3Blue1Brown's transformer visualizations.
 
 Run: manimgl network_block_flow.py NetworkBlockFlow3D -o
 """
-from manimlib import *
+from manimlib import (
+    Arrow, BLACK, BLUE, BLUE_B, BLUE_D, BLUE_E, Brace, Color, Cube, DEGREES, DOWN, FadeIn, FadeOut,
+    GREEN_D, GREEN_E, Group, GrowArrow, GrowFromCenter, LEFT, LaggedStartMap, Line, ORIGIN, OUT,
+    PI, RED_B, RED_E, RIGHT, Rectangle, RoundedRectangle, Scene, Text, TransformFromCopy, UP,
+    VGroup, VShowPassingFlash, WHITE, Write, YELLOW, interpolate_color,
+)
 import numpy as np
 import random
 

@@ -4,7 +4,11 @@ Shows how masking works in transformer attention - lower triangle gets -infinity
 before softmax, producing zeros in the attention pattern.
 """
 
-from manimlib import *
+from manimlib import (
+    Arrow, DecimalNumber, FadeOut, FadeTransform, GREY_B, Group, InteractiveScene, LEFT,
+    LaggedStart, LaggedStartMap, MED_LARGE_BUFF, MoveToTarget, RED, RIGHT, ShowCreation, Square,
+    SurroundingRectangle, Tex, Text, UP, VGroup, interpolate,
+)
 import numpy as np
 
 

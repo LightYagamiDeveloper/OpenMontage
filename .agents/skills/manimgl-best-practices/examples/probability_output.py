@@ -6,7 +6,11 @@ Based on 3Blue1Brown's transformer visualizations.
 
 Run: manimgl probability_output.py ProbabilityOutput -o
 """
-from manimlib import *
+from manimlib import (
+    Arrow, BLUE, BLUE_B, BLUE_E, DOWN, FadeIn, FadeOut, GREEN, GREY_B, GrowArrow, LEFT,
+    LaggedStartMap, RED, RED_B, RED_E, RIGHT, Rectangle, Scene, ShowCreation, SurroundingRectangle,
+    Tex, Text, TransformFromCopy, UP, VGroup, WHITE, Write, YELLOW, interpolate_color, midpoint,
+)
 import numpy as np
 import random
 

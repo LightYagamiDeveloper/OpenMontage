@@ -2,7 +2,10 @@
 Negative Log Loss (Cross-Entropy) cost function visualization.
 Demonstrates: Graph plotting, labeled axes, mathematical expressions
 """
-from manimlib import *
+from manimlib import (
+    Axes, BLUE, DOWN, DashedLine, DecimalNumber, Dot, FadeIn, FadeOut, GREEN, LEFT, RED, RIGHT,
+    Scene, ShowCreation, Tex, Text, UP, UR, VGroup, ValueTracker, Write, YELLOW, always_redraw,
+)
 import numpy as np
 
 

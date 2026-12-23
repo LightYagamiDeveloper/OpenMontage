@@ -3,8 +3,10 @@ Simple ManimGL test without LaTeX
 
 Run: PATH="/Library/TeX/texbin:$PATH" manimgl simple_test.py SimpleTest -w -l
 """
-from manimlib import *
-import numpy as np
+from manimlib import (
+    BLUE, Circle, DEGREES, FadeOut, GREEN, LaggedStart, PI, RED, RIGHT, Scene, ShowCreation,
+    Sphere, Square, Text, ThreeDAxes, Triangle, UP, VGroup, Write,
+)
 
 
 class SimpleTest(Scene):

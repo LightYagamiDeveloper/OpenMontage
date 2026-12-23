@@ -3,7 +3,11 @@ Query-Key Dot Products Grid Visualization
 Shows how queries and keys produce a grid of dot products that form the attention pattern.
 """
 
-from manimlib import *
+import itertools as it
+from manimlib import (
+    DL, DOWN, Dot, FadeIn, GREY_A, GREY_C, GrowFromCenter, InteractiveScene, LEFT, LaggedStartMap,
+    Line, MoveToTarget, RIGHT, ShowCreation, TEAL, Tex, Text, UP, VGroup, WHITE, Write, YELLOW,
+)
 import numpy as np
 
 

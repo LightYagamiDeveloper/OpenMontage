@@ -2,8 +2,10 @@
 Basic Neural Network visualization with animated connections and layers.
 Demonstrates: Custom VGroup class, randomized styling, layer-based animation
 """
-from manimlib import *
-import numpy as np
+from manimlib import (
+    BLUE_B, BLUE_E, DOWN, Dot, FadeIn, LaggedStart, Line, RED_B, RED_E, RIGHT, Scene, ShowCreation,
+    Text, UP, VGroup, WHITE, clip, interpolate_color_by_hsl, inverse_interpolate,
+)
 import random
 import itertools as it
 

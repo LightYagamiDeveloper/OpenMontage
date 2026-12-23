@@ -2,7 +2,12 @@
 MLP Forward Pass Visualization
 Shows data flowing through Linear -> ReLU -> Linear operations.
 """
-from manimlib import *
+from manimlib import (
+    Arrow, BLUE, BLUE_B, BLUE_E, CurvedArrow, DOWN, DecimalNumber, Dot, FadeIn, FadeOut, GREEN,
+    GREY, GrowArrow, InteractiveScene, LEFT, MoveAlongPath, ORANGE, ORIGIN, PINK, RED, RED_B,
+    RED_E, RIGHT, Rectangle, ShowCreation, SurroundingRectangle, TAU, Tex, Text, TransformFromCopy,
+    UP, VGroup, VMobject, Write, YELLOW, clip, interpolate_color_by_hsl,
+)
 import numpy as np
 
 

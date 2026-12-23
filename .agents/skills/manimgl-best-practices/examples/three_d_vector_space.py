@@ -4,7 +4,13 @@ Demonstrates how coordinates create a point in 3D space with animated constructi
 
 Based on: videos/_2024/transformers/embedding.py - ThreeDSpaceExample
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arrow, BLUE, ChangeDecimalToValue, DEGREES, DecimalMatrix, FadeIn, FadeInFromPoint, FadeOut,
+    GREEN, GlowDot, GlowDots, InteractiveScene, LEFT, LaggedStartMap, Line, NumberPlane, OUT, RED,
+    RIGHT, SMALL_BUFF, ShowCreation, SurroundingRectangle, Tex, ThreeDAxes, UR, VGroup, WHITE,
+    there_and_back,
+)
 
 
 class ThreeDVectorSpace(InteractiveScene):

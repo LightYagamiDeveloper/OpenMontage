@@ -47,7 +47,7 @@ def test_later_stage_cannot_skip_a_missing_predecessor(tmp_path) -> None:
 
 
 def test_later_stage_rejects_unapproved_gated_predecessor(tmp_path) -> None:
-    project_dir = init_project(
+    init_project(
         "run",
         title="Run",
         pipeline_type="framework-smoke",

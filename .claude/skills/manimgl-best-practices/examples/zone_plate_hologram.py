@@ -9,7 +9,12 @@ Based on 3Blue1Brown's hologram visualizations.
 
 Run: manimgl zone_plate_hologram.py ZonePlateCreation -w
 """
-from manimlib import *
+from manimlib import (
+    Animation, Annulus, Arrow, BLACK, BLUE, DEGREES, DOWN, DR, Dot, FadeIn, GREY_D, GREY_E, Group,
+    GrowArrow, LaggedStartMap, Line, ORIGIN, OUT, PI, RED, RIGHT, Rectangle, ReplacementTransform,
+    Scene, ShowCreation, Sphere, Square, TAU, TEAL, Tex, Text, ThreeDAxes, Transform, UP, VGroup,
+    ValueTracker, WHITE, Write, YELLOW, always_redraw, interpolate_color, linear,
+)
 import numpy as np
 
 
@@ -20,7 +25,6 @@ class ZonePlateCreation(Scene):
     """
 
     def construct(self):
-        frame = self.camera.frame
 
         # Title
         title = Text("Fresnel Zone Plate", font_size=48)

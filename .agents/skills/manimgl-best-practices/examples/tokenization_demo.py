@@ -4,7 +4,12 @@ Shows how text gets broken into tokens with colored rectangles.
 
 Based on: videos/_2024/transformers/embedding.py - LyingAboutTokens2
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    AnimationGroup, Arrow, Color, DEGREES, DOWN, DR, DecimalNumber, FRAME_WIDTH, FadeIn, FadeOut,
+    GrowArrow, InteractiveScene, LEFT, LaggedStart, LaggedStartMap, RIGHT, Rectangle,
+    ReplacementTransform, Tex, Text, UP, VGroup, WHITE, Write, YELLOW,
+)
 
 
 def break_into_words(phrase_mob):

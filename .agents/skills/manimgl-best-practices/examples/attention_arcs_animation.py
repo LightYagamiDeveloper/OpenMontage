@@ -6,7 +6,12 @@ Based on 3Blue1Brown's transformer visualizations.
 
 Run: manimgl attention_arcs_animation.py AttentionArcsAnimation -o
 """
-from manimlib import *
+from manimlib import (
+    AnimationGroup, BLUE_B, BLUE_E, Color, Cube, DEGREES, DOWN, FRAME_WIDTH, FadeIn, FadeOut,
+    Group, LEFT, LaggedStart, LaggedStartMap, Line, OUT, PI, RED_B, RED_E, RIGHT, Rectangle, Scene,
+    ShowCreation, ShowCreationThenFadeOut, SurroundingRectangle, Tex, Text, UP, VGroup, VMobject,
+    VShowPassingFlash, WHITE, Write, YELLOW, interpolate_color,
+)
 import numpy as np
 import random
 

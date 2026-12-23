@@ -9,7 +9,10 @@ Usage:
     manimgl templates/basic_scene.py BasicSceneTemplate -w  # Write to file
 """
 
-from manimlib import *
+from manimlib import (
+    BLUE, Circle, DOWN, FadeIn, FadeOut, GREEN, RED, RIGHT, Scene, ShowCreation, Square, Text,
+    Transform, UP, VGroup, WHITE, Write, YELLOW,
+)
 
 
 class BasicSceneTemplate(Scene):

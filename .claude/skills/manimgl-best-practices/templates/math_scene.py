@@ -8,7 +8,11 @@ Usage:
     manimgl templates/math_scene.py MathSceneTemplate -l
 """
 
-from manimlib import *
+from manimlib import (
+    Axes, BLUE, Circle, ComplexPlane, DOWN, Dot, FadeIn, FadeOut, GREEN, LEFT, Matrix, ORANGE, PI,
+    RED, RIGHT, Rotate, Scene, ShowCreation, Tex, Text, TransformMatchingTex, UP, VGroup, WHITE,
+    Write, YELLOW,
+)
 
 
 class MathSceneTemplate(Scene):

@@ -9,7 +9,12 @@ Usage:
     manimgl templates/3d_scene.py ThreeDSceneTemplate -se 20  # Interactive at line 20
 """
 
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLACK, BLUE, Cube, DEGREES, FadeOut, GREEN, LEFT, ParametricSurface, RIGHT, Scene,
+    ShowCreation, Sphere, SurfaceMesh, Text, TexturedSurface, ThreeDAxes, Torus, UP, WHITE, YELLOW,
+    linear,
+)
 
 
 class ThreeDSceneTemplate(Scene):

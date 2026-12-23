@@ -4,7 +4,11 @@ Shows how words map to vectors via an embedding matrix lookup.
 
 Based on: videos/_2024/transformers/embedding.py - IntroduceEmbeddingMatrix
 """
-from manimlib import *
+from manimlib import (
+    Arrow, Brace, DEGREES, DOWN, FRAME_HEIGHT, FRAME_WIDTH, FadeIn, FadeOut, GrowFromCenter,
+    GrowFromPoint, InteractiveScene, LEFT, LaggedStart, LaggedStartMap, MoveToTarget, PI, RIGHT,
+    SurroundingRectangle, Tex, Text, UL, UP, VGroup, VMobject, WHITE, WeightMatrix, Write,
+)
 
 
 class EmbeddingMatrixScene(InteractiveScene):
