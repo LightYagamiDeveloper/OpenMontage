@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import re
 import shutil
 import subprocess
@@ -37,6 +36,7 @@ from tools.base_tool import (
     ToolStability,
     ToolStatus,
     ToolTier,
+    node_cli_argv,
 )
 
 
@@ -1393,13 +1393,7 @@ class HyperFramesCompose(BaseTool):
         want to raise CalledProcessError on non-zero exits — the caller
         parses lint/validate/render exit codes itself.
         """
-        cmd = ["npx", "--yes", "hyperframes", *args]
-        # On Windows, resolve the .cmd wrapper so subprocess can find it
-        # without shell=True.
-        if os.name == "nt":
-            resolved = shutil.which(cmd[0])
-            if resolved:
-                cmd[0] = resolved
+        cmd = node_cli_argv(["npx", "--yes", "hyperframes", *args])
         try:
             return subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                 cmd,

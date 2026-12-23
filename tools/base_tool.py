@@ -23,6 +23,45 @@ from pathlib import Path
 from typing import Any, Callable, Optional
 
 
+def node_cli_argv(argv: list[str]) -> list[str]:
+    """Return ``argv`` so subprocess never hands it to cmd.exe unsafely on Windows.
+
+    ``CreateProcess`` cannot start a ``.cmd``/``.bat`` directly: the OS hands it
+    to ``cmd.exe``, which re-parses the command line. A ``&``, ``|`` or ``%`` in
+    any argument (a project slug, an output path, an option value) then acts as
+    shell syntax, turning user-controlled strings into command injection.
+
+    npm and npx are Node programs behind such shims, so on Windows we invoke
+    ``node.exe`` on the underlying JS entry point instead. For any other batch
+    shim we cannot know its JS entry point: arguments carrying cmd.exe
+    metacharacters are refused (fail closed), benign ones pass through.
+    Non-Windows platforms and real executables are returned unchanged.
+    """
+    if os.name != "nt" or not argv:
+        return argv
+    shim = shutil.which(argv[0]) or argv[0]
+    if Path(shim).suffix.lower() not in {".cmd", ".bat"}:
+        return argv
+    shim_path = Path(shim).resolve()
+    node = shutil.which("node")
+    cli_js = shim_path.parent / "node_modules" / "npm" / "bin" / f"{shim_path.stem.lower()}-cli.js"
+    if node and cli_js.is_file():
+        return [node, str(cli_js), *argv[1:]]
+    unsafe = [a for a in argv[1:] if _CMD_METACHARS.intersection(a)]
+    if unsafe:
+        raise ValueError(
+            f"Refusing to pass cmd.exe metacharacters to the batch shim "
+            f"{shim_path.name} (command-injection risk): {unsafe[0]!r}"
+        )
+    return argv
+
+
+# cmd.exe syntax characters: separators, redirection, escapes, expansion and
+# quoting. An argument carrying one of these could break out of the quoting
+# Python adds when the OS runs a .cmd/.bat through cmd.exe.
+_CMD_METACHARS = frozenset('&|<>^()%!"\r\n\0')
+
+
 def _load_dotenv() -> None:
     """Load .env into os.environ once at import time.
 
@@ -649,6 +688,9 @@ class BaseTool(ABC):
             exe = shutil.which(resolved_cmd[0])
             if exe:
                 resolved_cmd[0] = exe
+            # .cmd/.bat shims (npx, npm) run through cmd.exe, which re-parses
+            # arguments: convert them to node + the JS entry point instead.
+            resolved_cmd = node_cli_argv(resolved_cmd)
         try:
             return subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                 resolved_cmd,
