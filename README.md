@@ -12,6 +12,7 @@
 <h1 align="center">OpenMontage</h1>
 
 <p align="center"><strong>The first open-source, agentic video production system.</strong></p>
+![Linguaggio](https://img.shields.io/badge/Linguaggio-Python-3776AB?logo=python&logoColor=white) ![Licenza](https://img.shields.io/badge/Licenza-AGPL--3.0-blue) ![CI](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/OpenMontage/ci.yml?branch=main&label=CI) ![Versione](https://img.shields.io/badge/Versione-0.1.0-blue)
 
 > **This repository** is a fork of
 > [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage)
