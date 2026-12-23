@@ -9,6 +9,7 @@ in tests/qa/test_09_hyperframes_compose.py and are opt-in.
 from __future__ import annotations
 
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,11 @@ import pytest
 from tools.base_tool import ToolStatus
 from tools.video.hyperframes_compose import HyperFramesCompose
 from tools.video.video_compose import VideoCompose
+
+needs_ffmpeg = pytest.mark.skipif(
+    shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None,
+    reason="FFmpeg and ffprobe are required to build the media fixture",
+)
 
 
 # ------------------------------------------------------------------
@@ -228,6 +234,15 @@ def test_runtime_check_fails_when_npm_package_unresolvable(monkeypatch):
         HyperFramesCompose,
         "_resolve_npm_package",
         classmethod(lambda cls: {"error": "npm package `hyperframes` not found (404)"}),
+    )
+    # Pretend node/ffmpeg/npx are all usable so the npm-resolve branch runs
+    # even on a machine that has none of them installed.
+    monkeypatch.setattr(
+        HyperFramesCompose, "_node_major_version", classmethod(lambda cls: 22)
+    )
+    monkeypatch.setattr(
+        "tools.video.hyperframes_compose.shutil.which",
+        lambda name: f"/usr/bin/{name}" if name in {"ffmpeg", "npx"} else None,
     )
     rc = HyperFramesCompose()._runtime_check()
     assert rc["runtime_available"] is False, (
@@ -623,6 +638,7 @@ def test_schemas_require_render_runtime_at_the_approval_boundary():
             validate_artifact("proposal_packet", approved)
 
 
+@needs_ffmpeg
 def test_runtime_swap_detected_flips_when_proposal_packet_disagrees(tmp_path):
     """Regression: runtime_swap_detected was previously dead code because the
     check read a metadata field no one writes. The fix accepts
@@ -666,6 +682,7 @@ def test_runtime_swap_detected_flips_when_proposal_packet_disagrees(tmp_path):
     assert any("render_runtime changed" in i for i in pp.get("issues", []))
 
 
+@needs_ffmpeg
 def test_runtime_swap_detected_stays_false_when_proposal_matches(tmp_path):
     import subprocess
 
@@ -911,6 +928,7 @@ def test_transcript_comparison_graceful_when_inputs_missing(tmp_path):
     assert any("not provided" in i for i in result["issues"])
 
 
+@needs_ffmpeg
 def test_run_final_review_includes_transcript_comparison_section(tmp_path):
     """Regression: the `transcript_comparison` section must ALWAYS appear in
     the final_review output — even when the caller doesn't provide a
