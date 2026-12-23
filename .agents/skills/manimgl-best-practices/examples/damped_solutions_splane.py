@@ -9,7 +9,14 @@ Preview: manimgl damped_solutions_splane.py DampedSolutionsDemo -p
 
 Source: Adapted from 3b1b's Laplace transform video (2025)
 """
-from manimlib import *
+import math
+import numpy as np
+from manimlib import (
+    ArrowTip, Axes, BLUE, ComplexPlane, DEG, DL, DOWN, FadeIn, GlowDot, Group, InteractiveScene,
+    LEFT, LaggedStartMap, Line, MED_LARGE_BUFF, NumberLine, PI, Point, RED, RIGHT, SMALL_BUFF,
+    ShowCreation, TEAL, Tex, Text, UL, UP, VFadeIn, VFadeOut, VGroup, ValueTracker, WHITE, Write,
+    YELLOW, interpolate_color_by_hsl,
+)
 
 
 class DampedSolutionsDemo(InteractiveScene):

@@ -16,7 +16,7 @@ import { AnimatedBackground, SlideTransition, Label } from '../../../../lib/comp
 ```
 
 | Component | Purpose |
-|-----------|---------|
+| ----------- | --------- |
 | `AnimatedBackground` | Floating shapes background (variants: subtle, tech, warm, dark) |
 | `SlideTransition` | Scene transitions (fade, zoom, slide-up, blur-fade) |
 | `Label` | Floating label badge with optional JIRA reference |
@@ -58,7 +58,7 @@ import { slide, fade } from '@remotion/transitions/slide';
 ### Available Custom Transitions
 
 | Transition | Options | Best For |
-|------------|---------|----------|
+| ------------ | --------- | ---------- |
 | `glitch()` | `intensity`, `slices`, `rgbShift` | Tech demos, edgy reveals, cyberpunk |
 | `rgbSplit()` | `direction`, `displacement` | Modern tech, energetic transitions |
 | `zoomBlur()` | `direction`, `blurAmount` | CTAs, high-energy moments, impact |
@@ -99,7 +99,7 @@ checkerboard({ pattern: 'center-out', squareAnimation: 'scale' })
 ### Transition Duration Guidelines
 
 | Type | Frames | Notes |
-|------|--------|-------|
+| ------ | -------- | ------- |
 | Quick cut | 15-20 | Fast, punchy |
 | Standard | 30-45 | Most common |
 | Dramatic | 50-60 | Slow reveals |
@@ -128,7 +128,7 @@ cd showcase/transitions && npm run studio
 ## Project Timing Conventions
 
 | Scene Type | Duration | Notes |
-|------------|----------|-------|
+| ------------ | ---------- | ------- |
 | Title | 3-5s (90-150f) | Logo + headline |
 | Overview | 10-20s | 3-5 bullet points |
 | Demo | 10-30s | Adjust playbackRate to fit |
@@ -143,7 +143,7 @@ For detailed API documentation on all hooks, components, renderer, Lambda, and P
 
 ## License Note
 
-Remotion has a special license. Companies may need to obtain a license for commercial use. Check https://remotion.dev/license
+Remotion has a special license. Companies may need to obtain a license for commercial use. Check <https://remotion.dev/license>
 
 ---
 

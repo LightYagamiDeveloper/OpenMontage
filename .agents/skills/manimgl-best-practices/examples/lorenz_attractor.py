@@ -6,7 +6,12 @@ showing sensitivity to initial conditions (chaos theory).
 
 Run: manimgl lorenz_attractor.py LorenzAttractor
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLUE, BLUE_A, BLUE_E, DEGREES, FRAME_WIDTH, GREEN, GlowDot, Group, IN, InteractiveScene, RED,
+    Scene, ShowCreation, TEAL, Tex, ThreeDAxes, TracingTail, UL, VGroup, VMobject, Write, YELLOW,
+    color_gradient, linear,
+)
 from scipy.integrate import solve_ivp
 
 

@@ -3,7 +3,11 @@ Elastic collision visualization with velocity vectors and conservation equations
 Shows how kinetic energy and momentum are conserved during collisions.
 Based on the famous 3b1b pi-computing collision video.
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLACK, BLUE, BLUE_E, DL, DOWN, DecimalNumber, Group, LARGE_BUFF, LEFT, Line, ORIGIN, RED,
+    RIGHT, SMALL_BUFF, Scene, Square, Tex, UL, UP, VGroup, ValueTracker, Vector, WHITE, linear,
+)
 import math
 
 

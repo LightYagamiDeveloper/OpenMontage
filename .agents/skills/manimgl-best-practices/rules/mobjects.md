@@ -2,7 +2,7 @@
 
 ## Mobject Hierarchy
 
-```
+``` text
 Mobject (base class)
 ├── VMobject (vectorized - most common)
 │   ├── VGroup
@@ -120,7 +120,7 @@ group = Group(ImageMobject("photo.png"), Circle())
 ## Common Methods
 
 | Method | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `.move_to(point)` | Move center to point |
 | `.shift(vector)` | Move by vector |
 | `.scale(factor)` | Scale by factor |

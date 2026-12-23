@@ -34,7 +34,7 @@ Seedance is unusually literal about camera language, multi-shot cuts, and quoted
 ## Seedance-specific strengths
 
 | Capability | How to invoke it |
-|---|---|
+| --- | --- |
 | **Native synced audio** | Describe the soundscape in the prompt. Leave `generate_audio=true`. |
 | **Multi-shot in one generation** | Use `Shot 1 (...)`, `Shot 2 (...)` etc. Keep subject description consistent across shots. |
 | **Director-level camera** | Use unambiguous terms: `slow dolly-in`, `arc shot`, `Dutch tilt`, `aerial push-in`, `handheld with micro-shake` |
@@ -48,7 +48,7 @@ Seedance is unusually literal about camera language, multi-shot cuts, and quoted
 
 Seedance honors explicit shot lists:
 
-```
+``` text
 Shot 1 (wide aerial establishing, slow push-in):
 Snow-covered Air Temple at dawn, spires catching first orange light.
 Wind lifting prayer flags.
@@ -83,7 +83,7 @@ Seedance handles four distinct ways a subject can enter or exit a shot. Naming t
 
 ## Lip-sync pattern
 
-```
+``` text
 Aang says: "I won't run anymore."
 Sokka, half a step behind, replies: "Then we fight."
 ```
@@ -95,7 +95,7 @@ Sokka, half a step behind, replies: "Then we fight."
 ## Parameter cheat sheet
 
 | Parameter | Guidance |
-|---|---|
+| --- | --- |
 | `duration` | `5`–`8` s hero, `10`–`12` s multi-shot scenes, `4` s inserts. `auto` when unsure. |
 | `aspect_ratio` | `21:9` trailers, `16:9` broadcast, `9:16` Reels/Shorts/TikTok |
 | `resolution` | `720p` default. `480p` for cost-capped previews only. |
@@ -115,7 +115,7 @@ Sokka, half a step behind, replies: "Then we fight."
 ## What to avoid
 
 | Don't | Why |
-|---|---|
+| --- | --- |
 | Four-plus simultaneous actions in one shot | Motion coherence collapses. Split to multi-shot. |
 | Readable text / logos inside the clip | Text rendering is unreliable. Handle text in Remotion overlay. |
 | Conflicting lighting (`bright noon` + `neon night`) | Model picks one and ignores the other. |
@@ -133,7 +133,7 @@ Sokka, half a step behind, replies: "Then we fight."
 
 ## Example — Airbender trailer hero beat (60 s total trailer, this is shot 3 of 7)
 
-```
+``` text
 Shot 1 (wide aerial, slow push-in, 3s):
 Snow-covered Air Temple at dawn, spires catching orange light,
 prayer flags lifting in wind.

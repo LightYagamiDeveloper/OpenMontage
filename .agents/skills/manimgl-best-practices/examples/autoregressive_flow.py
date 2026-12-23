@@ -6,7 +6,11 @@ showing how text enters and probability distributions emerge.
 
 Run with: manimgl autoregressive_flow.py AutoregressiveFlow
 """
-from manimlib import *
+from manimlib import (
+    Arrow, BLUE, BLUE_B, DOWN, FadeIn, FadeOut, GREY_D, GrowArrow, Integer, InteractiveScene, LEFT,
+    LaggedStart, RIGHT, Rectangle, SMALL_BUFF, TEAL, Text, UP, VGroup, WHITE, Write, YELLOW,
+    there_and_back,
+)
 import numpy as np
 
 

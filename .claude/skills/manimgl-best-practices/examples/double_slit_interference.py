@@ -8,7 +8,11 @@ Based on 3Blue1Brown's diffraction visualizations.
 
 Run: manimgl double_slit_interference.py DoubleSlitExperiment -w
 """
-from manimlib import *
+from manimlib import (
+    Arc, BLACK, BLUE, BLUE_B, DOWN, Dot, DoubleArrow, FadeIn, GREEN, GREY_D, GREY_E, LEFT, Line,
+    PI, PINK, RED, RED_B, RIGHT, Rectangle, Scene, ShowCreation, TAU, TEAL, Tex, Text, UL, UP,
+    VGroup, ValueTracker, WHITE, Write, YELLOW, always_redraw, interpolate_color, linear,
+)
 import numpy as np
 
 
@@ -19,7 +23,6 @@ class DoubleSlitExperiment(Scene):
     """
 
     def construct(self):
-        frame = self.camera.frame
 
         # Create barrier with two slits
         barrier_color = GREY_D
@@ -184,12 +187,12 @@ class PathDifferenceExplanation(Scene):
         path2 = Line(source2.get_center(), target.get_center(), color=BLUE)
 
         # Distance labels
-        d1 = path1.get_length()
-        d2 = path2.get_length()
+        path1.get_length()
+        path2.get_length()
 
-        d1_label = Tex(f"d_1", color=RED, font_size=36)
+        d1_label = Tex("d_1", color=RED, font_size=36)
         d1_label.move_to(path1.get_center() + 0.5 * LEFT)
-        d2_label = Tex(f"d_2", color=BLUE, font_size=36)
+        d2_label = Tex("d_2", color=BLUE, font_size=36)
         d2_label.move_to(path2.get_center() + 0.5 * RIGHT)
 
         # Title
@@ -243,7 +246,6 @@ class DiffractionGratingSimple(Scene):
     """
 
     def construct(self):
-        frame = self.camera.frame
 
         # Parameters
         n_slits = 8

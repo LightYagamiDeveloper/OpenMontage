@@ -7,7 +7,7 @@ This stage creates the transcript truth, speaker attribution, highlight set, and
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/script.schema.json` | Artifact validation |
 | Prior artifact | `state.artifacts["idea"]["brief"]` | Deliverable mix and source truth |
 | Tools | `transcriber`, `audio_enhance` | Diarized transcript and cleanup |
@@ -66,6 +66,7 @@ Use `sections[]` for the structured production-facing segments and put the riche
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during script writing:
+
 - Use `web_search` to verify factual claims before committing them to the script
 - Use `web_search` to find reference images for visual accuracy
 - Log verification in the decision log: `category="visual_accuracy_check"`

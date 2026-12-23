@@ -5,6 +5,7 @@
 ## User Query Scenarios
 
 This example addresses queries like:
+
 - "Visualize e^(it) on the complex plane"
 - "Show Euler's formula animation"
 - "Demonstrate how cosine comes from rotating exponentials"
@@ -14,22 +15,26 @@ This example addresses queries like:
 ## Scene Thinking Process (3b1b Style)
 
 ### 1. Core Concept
+
 **Euler's Formula**: `e^(it) = cos(t) + i·sin(t)` - a rotating unit vector in the complex plane. Two counter-rotating exponentials sum to give real cosine.
 
 ### 2. Visual Design Decisions
 
 **Why use ComplexPlane?**
+
 - Natural coordinate system for complex numbers
 - Built-in grid and labels
 - `n2p()` method converts complex to point
 
 **Why show the traced path?**
+
 - Reveals the unit circle emerges naturally
 - Shows the relationship between angle and position
 
 ### 3. Technical Implementation
 
 #### Rotating Vector with TracedPath
+
 ```python
 time_tracker = ValueTracker(0)
 
@@ -46,6 +51,7 @@ traced = TracedPath(tip_dot.get_center, stroke_color=BLUE)
 ```
 
 #### Counter-Rotating for Cosine
+
 ```python
 # e^(it) rotates counter-clockwise
 v1.add_updater(lambda v: v.put_start_and_end_on(
@@ -61,7 +67,7 @@ v2.add_updater(lambda v: v.put_start_and_end_on(
 ### 4. Scene Variants
 
 | Scene | Purpose |
-|-------|---------|
+| ------- | --------- |
 | `RotatingExponential` | Basic e^(it) visualization |
 | `CounterRotatingExponentials` | Shows e^(it) + e^(-it) = 2cos(t) |
 | `EulersFormula` | Famous e^(iπ) = -1 |
@@ -70,6 +76,7 @@ v2.add_updater(lambda v: v.put_start_and_end_on(
 ## Key Patterns
 
 ### Pattern: always_redraw for Arcs
+
 ```python
 angle_arc = always_redraw(lambda: Arc(
     start_angle=0,
@@ -80,6 +87,7 @@ angle_arc = always_redraw(lambda: Arc(
 ```
 
 ### Pattern: Complex Number to Point
+
 ```python
 # Using ComplexPlane.n2p() (number to point)
 point = plane.n2p(1 + 2j)  # Complex number

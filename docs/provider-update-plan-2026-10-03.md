@@ -48,7 +48,7 @@ Baseline: `main` fast-forwarded from `51330d17` to `08e2151f` (123 commits). Reg
 ## 1. Additions beyond the requested models
 
 | Priority | Model | Release evidence | Provider path | Work and value |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | P1 | **Qwen Image 2.1** | September 20, official Qwen announcement | Evaluate official weights through local/ComfyUI first. Verify a named DashScope or aggregator endpoint before advertising cloud support. | Unified generation/editing and native transparency: useful for reusable foreground assets, overlays and targeted edits. Current `dashscope_image` lists 2.0 Pro; no explicit 2.1 integration found. |
 | P1 | **Gemini 3.8 Flash TTS + Flash-Lite TTS** | September 22 GA, Gemini changelog | Google Gemini API | Add `gemini_tts` as a distinct adapter. Current `google_tts` uses Cloud Text-to-Speech, so changing a model string there is insufficient. Add voice discovery, speaker turns, delivery controls and audio-format handling. |
 | P1 | **Lyria 3.5** | September 3 GA, Gemini changelog | Google Gemini API | Upgrade `google_music`, currently built around `lyria-3-pro-preview`. Add explicit model selection; validate duration, structure, vocals, image conditioning, output encoding and costs against the new contract. |
@@ -62,7 +62,7 @@ Kling caveat: fal explicitly says its showcased clips came from Kling, not the f
 ## 2. Requested models: concrete integration map
 
 | Family | Verified provider surface | Repository gap | Implementation |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **HeyGen Avatar V** | HeyGen developer index documents Avatar V and v3 rendering | Registry has no HeyGen avatar adapter. `heygen_video` is a general video-model gateway, not an Avatar V implementation. | New `tools/avatar/heygen_avatar.py`; discover eligible avatars/looks, explicitly select engine, submit/poll/download v3 jobs, support supplied audio and scripts. Validate look eligibility and refuse silent IV fallback. |
 | **Eleven v4 + v4 Turbo** | ElevenLabs direct API; fal documents `elevenlabs/tts/eleven-v4` | Direct adapter accepts arbitrary model IDs but defaults to v2; that is not verified v4 support. fal adapter catalogs v3/v2/v2.5 only. | Update `elevenlabs_tts` and `fal_elevenlabs_tts`: exact model IDs, per-model settings, pricing, voice compatibility, long-form stitching. Direct Turbo is confirmed by release; fal Turbo remains a separate verification task. |
 | **Wan 3.0** | fal, Replicate, Atlas Cloud | `wan_video` is a local GPU path. Atlas catalog lacks Wan 3. | Add `wan_fal_video` and `wan_replicate_video`; extend `atlas_models.py`/`atlas_video.py`. Keep the local Wan tool separate. Validate text/image/reference routes individually, including native audio and long durations. |
@@ -84,7 +84,7 @@ Primary references:
 **P1 provider map:** Google direct first (`google_imagen` already has a Gemini backend, but its declared Gemini model is only `gemini-2.5-flash-image` and its request passes a text prompt). Add explicit Pro support, reference-image editing, resolution controls, and per-model validation/pricing. Add Pro generation/edit routes to Atlas's catalog; Nano Banana 2 already being cataloged does not cover Pro. Offer fal and Replicate adapters as additional host coverage: [fal Pro API](https://fal.ai/models/fal-ai/nano-banana-pro/api), [Replicate Pro](https://replicate.com/google/nano-banana-pro), [Atlas model index](https://www.atlascloud.ai/docs/en/openapi-index). Confirm generation/edit parity on each host. Do not conflate Nano Banana Pro with Nano Banana 2, even where old aggregator marketing uses those names interchangeably.
 
 | Priority | Model | Provider | Recommendation |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | P1 | **MiniMax H3 Max** | fal | Add a distinct variant to `minimax_fal_video`; current code targets Hailuo-03 routes. Max is a separate post-trained model, not an alias for base H3. [Announcement dated August 27](https://blog.fal.ai/introducing-h3-max-by-fal/); [exact API route](https://fal.ai/models/minimax/h3-max/text-to-video/api). |
 | P2 | **LTX-2.5 Fast / Pro** | LTX direct; local/ComfyUI after workflow validation | New direct LTX adapter; update local model/runtime contracts separately. Current local/Modal tools expose LTX-2. [Model docs](https://docs.ltx.io/models/ltx-2-5); [September 2 update](https://docs.ltx.io/api-changelog/2026/9/2) adds resolution/frame-rate options, not the initial model release. |
 | P2 | **Cartesia Sonic 3.6** | Cartesia direct | New TTS provider for an additional narration option; measure quality/latency/cost before recommending it over existing voices. [Official blog](https://www.cartesia.ai/ja/blog) has a September listing, but the [original announcement](https://t.co/lYA5Ym6hCX) says August 27. Do not label this a new September model. |

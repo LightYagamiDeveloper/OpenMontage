@@ -9,8 +9,8 @@ scene analysis from dialogue.
 
 ## Tool
 
-| Tool | Capability |
-|------|-----------|
+| Tool          | Capability                                                                    |
+| ------------- | ----------------------------------------------------------------------------- |
 | `transcriber` | Speech-to-text with word timestamps, language detection, optional diarization |
 
 ## How It Works
@@ -21,13 +21,13 @@ scene analysis from dialogue.
 
 ## Model Size Guide
 
-| Model | RAM | Speed (CPU) | Quality | When to Use |
-|-------|-----|-------------|---------|-------------|
-| `tiny` | ~1 GB | ~10x real-time | Low | Quick drafts, iteration |
-| `base` | ~1 GB | ~5x real-time | Good | Default for development |
-| `small` | ~2 GB | ~3x real-time | Better | Short content |
-| `medium` | ~5 GB | ~1.5x real-time | High | Important content |
-| `large-v3` | ~10 GB | ~0.5x real-time | Best | Final production |
+| Model      | RAM    | Speed (CPU)     | Quality | When to Use             |
+| ---------- | ------ | --------------- | ------- | ----------------------- |
+| `tiny`     | ~1 GB  | ~10x real-time  | Low     | Quick drafts, iteration |
+| `base`     | ~1 GB  | ~5x real-time   | Good    | Default for development |
+| `small`    | ~2 GB  | ~3x real-time   | Better  | Short content           |
+| `medium`   | ~5 GB  | ~1.5x real-time | High    | Important content       |
+| `large-v3` | ~10 GB | ~0.5x real-time | Best    | Final production        |
 
 ## Key Patterns
 
@@ -41,7 +41,7 @@ scene analysis from dialogue.
 
 The transcriber produces word-level timestamps with confidence scores. The `subtitle_gen` tool consumes these directly:
 
-```
+``` text
 word_timestamps: [
   {"word": "Hello", "start": 0.5, "end": 0.8, "probability": 0.95},
   {"word": "world", "start": 0.9, "end": 1.2, "probability": 0.92},

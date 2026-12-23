@@ -9,7 +9,14 @@ Preview: manimgl laplace_integral.py LaplaceIntegral -p
 
 Source: Adapted from 3b1b's Laplace transform video (2025)
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Animation, Arrow, ArrowTip, Axes, BLUE, BLUE_E, DEG, DL, DOWN, DashedLine, FadeIn, FadeOut,
+    GREEN, GrowArrow, InteractiveScene, LEFT, LaggedStart, LaggedStartMap, MED_LARGE_BUFF,
+    NumberLine, PI, RIGHT, Rectangle, SMALL_BUFF, ShowCreation, TEAL_E, Tex, Text,
+    TransformFromCopy, TransformMatchingTex, UP, UR, UpdateFromFunc, VFadeIn, VGroup, ValueTracker,
+    WHITE, Write, YELLOW, color_gradient,
+)
 
 
 class LaplaceIntegral(InteractiveScene):

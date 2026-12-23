@@ -30,7 +30,7 @@ curl -X GET "https://api.heygen.com/v2/avatars" \
 If HeyGen MCP tools are available (`mcp__heygen__*`), **prefer them** over direct HTTP API calls — they handle authentication and request formatting automatically.
 
 | Task | MCP Tool | Fallback (Direct API) |
-|------|----------|----------------------|
+| ------ | ---------- | ---------------------- |
 | Check video status / get URL | `mcp__heygen__get_video` | `GET /v2/videos/{video_id}` |
 | List account videos | `mcp__heygen__list_videos` | `GET /v2/videos` |
 | Delete a video | `mcp__heygen__delete_video` | `DELETE /v2/videos/{video_id}` |
@@ -48,7 +48,7 @@ Video generation (`POST /v2/video/generate`) and avatar/voice listing are done v
 ## Quick Reference
 
 | Task | Read |
-|------|------|
+| ------ | ------ |
 | List and preview avatars | [avatars.md](references/avatars.md) |
 | List and select voices | [voices.md](references/voices.md) |
 | Write and structure scripts | [scripts.md](references/scripts.md) |
@@ -71,7 +71,7 @@ This skill is for **precise control** — you choose the avatar, write the exact
 If the user just wants to **describe a video idea** and let AI handle the rest (script, avatar, visuals), use the **create-video** skill instead.
 
 | User Says | Create Video Skill | This Skill |
-|-----------|:------------------:|:----------:|
+| ----------- | :------------------: | :----------: |
 | "Make me a video about X" | ✓ | |
 | "Create a product demo" | ✓ | |
 | "I want avatar Y to say exactly Z" | | ✓ |
@@ -83,25 +83,30 @@ If the user just wants to **describe a video idea** and let AI handle the rest (
 ## Reference Files
 
 ### Core Video Creation
+
 - [references/avatars.md](references/avatars.md) - Listing avatars, styles, avatar_id selection
 - [references/voices.md](references/voices.md) - Listing voices, locales, speed/pitch
 - [references/scripts.md](references/scripts.md) - Writing scripts, pauses, pacing
 - [references/video-generation.md](references/video-generation.md) - POST /v2/video/generate and multi-scene videos
 
 ### Video Customization
+
 - [references/backgrounds.md](references/backgrounds.md) - Solid colors, images, video backgrounds
 - [references/text-overlays.md](references/text-overlays.md) - Adding text with fonts and positioning
 - [references/captions.md](references/captions.md) - Auto-generated captions and subtitles
 
 ### Advanced Features
+
 - [references/templates.md](references/templates.md) - Template listing and variable replacement
 - [references/photo-avatars.md](references/photo-avatars.md) - Creating avatars from photos
 - [references/webhooks.md](references/webhooks.md) - Webhook endpoints and events
 
 ### Integration
+
 - [references/remotion-integration.md](references/remotion-integration.md) - Using HeyGen in Remotion compositions
 
 ### Foundation
+
 - [references/video-status.md](references/video-status.md) - Polling patterns and download URLs
 - [references/assets.md](references/assets.md) - Uploading images, videos, audio
 - [references/dimensions.md](references/dimensions.md) - Resolution and aspect ratios

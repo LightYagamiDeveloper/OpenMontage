@@ -9,7 +9,7 @@ This connector maps `visual-style.md` fields to Figma's style system: color styl
 ## Field Mapping
 
 | visual-style.md field | Figma output |
-|-----------------------|--------------|
+| ----------------------- | -------------- |
 | `colors.primary` | Color styles (`brand/primary`, `brand/secondary`) |
 | `colors.accent` | Color styles (`accent/primary`, `accent/secondary`) |
 | `colors.neutral` | Color styles (`neutral/100`, `neutral/200`, etc.) |
@@ -26,7 +26,7 @@ This connector maps `visual-style.md` fields to Figma's style system: color styl
 
 Generate Figma color styles from the `colors` object:
 
-```
+``` text
 Folder: brand/
   - brand/black         → colors.primary[0].hex
   - brand/white         → colors.primary[1].hex
@@ -46,7 +46,7 @@ Folder: neutral/
 
 Generate Figma text styles from `typography`:
 
-```
+``` text
 Folder: heading/
   - heading/display
     Font: typography.display.family
@@ -70,7 +70,7 @@ Folder: label/
 
 Generate layout grid presets from `layout.grid`:
 
-```
+``` text
 "12 columns" →
   Columns: 12
   Type: Stretch
@@ -89,7 +89,7 @@ Generate layout grid presets from `layout.grid`:
 
 Create a style guide frame that documents the system:
 
-```
+``` text
 ┌─────────────────────────────────────────────────────┐
 │  [name]                                             │
 │  [style_prompt_short]                               │

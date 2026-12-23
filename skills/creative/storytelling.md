@@ -8,7 +8,7 @@
 
 For a **3-minute explainer video** (scale proportionally for other lengths):
 
-```
+``` text
 [0:00 - 0:08]  HOOK
                Pattern interrupt or counterintuitive claim. 1-2 sentences max.
                Visual: striking image or animation that creates curiosity.
@@ -51,7 +51,7 @@ For a **3-minute explainer video** (scale proportionally for other lengths):
 ## Scaling by Duration
 
 | Length | Concepts | Hook | Tension | Core | Proof | Close |
-|--------|----------|------|---------|------|-------|-------|
+| -------- | ---------- | ------ | --------- | ------ | ------- | ------- |
 | 1 min | 1-2 | 5s | 10s | 30s | 10s | 5s |
 | 2 min | 2-3 | 8s | 15s | 60s | 25s | 12s |
 | 3 min | 3-5 | 8s | 22s | 100s | 30s | 15s |
@@ -62,7 +62,7 @@ For a **3-minute explainer video** (scale proportionally for other lengths):
 > Hooks, beats, and section descriptions in OpenMontage scripts must describe the **visual cause** of the emotion, not the emotion itself. The CMU/Harvard CHAI study showed that subjective phrasing varies wildly across annotators and across model interpretations — so it does not constrain pixels and it doesn't reliably guide downstream generation tools.
 >
 > | Avoid | Use instead |
-> |---|---|
+> | --- | --- |
 > | "epic reveal" | "wide aerial pull-back; subject silhouetted against rising sun" |
 > | "inspiring moment" | "low angle on the subject's face; light catches the edge of a tear" |
 > | "moody atmosphere" | "low-key key light, lifted shadows by 2 stops, fog volumetrics" |
@@ -75,7 +75,7 @@ For a **3-minute explainer video** (scale proportionally for other lengths):
 When a script beat introduces a new subject, kills one off, or hands focus from one subject to another, **name the transition explicitly** so the scene-director doesn't have to infer it. The CMU/Harvard taxonomy uses four labels:
 
 | Label | What it means |
-|---|---|
+| --- | --- |
 | **revealing** | A new subject enters frame or is uncovered (door opens, camera pans to find them, fog clears). |
 | **disappearing** | An existing subject leaves frame or is removed (walks out, fades, eclipsed). |
 | **switching** | Focus jumps from subject A to subject B (cut, rack focus, camera whip). |
@@ -86,7 +86,7 @@ Add 1-2 sentences in the beat describing the mechanism (cut, pan, reveal-by-ligh
 ## Hook Types
 
 | Type | Pattern | Best For |
-|------|---------|----------|
+| ------ | --------- | ---------- |
 | **Contrarian** | "Everything you've been told about X is wrong." | Veritasium-style science/myth-busting |
 | **Outcome** | "By the end of this video, you'll understand X." | 3Blue1Brown-style math/concept |
 | **Mystery** | "In 1987, something impossible happened..." | Kurzgesagt-style story-driven |
@@ -108,7 +108,8 @@ Never connect sections with "and then." Always use **"but"** or **"therefore."**
 completely new model..."
 
 Applied structure:
-```
+
+``` text
 SETUP:     Here's what you think you know about X.
 BUT:       Here's why that's wrong / incomplete / surprising.
 THEREFORE: We need to understand Y (the real mechanism).
@@ -146,7 +147,7 @@ When writing a beat, attach one line of camera intent so the scene-director does
 
 Example beat:
 
-```
+``` text
 [0:30] Concept 1 — atoms aren't tiny planets
 Narration: "We grew up imagining electrons as tiny planets orbiting the nucleus..."
 Camera intent: medium shot of stylized atom; slow rotation; deep focus.
@@ -157,7 +158,7 @@ The camera-intent line is consumed verbatim by the scene-director's 5-aspect spe
 ## Pacing Rules
 
 | Rule | Value | Source |
-|------|-------|--------|
+| ------ | ------- | -------- |
 | Narration speed | 150-160 wpm | Kurzgesagt standard (conversational is 170-190) |
 | New visual element | Every 3-5 seconds | Kurzgesagt production rules |
 | Concept density | Max 1 new concept per 30-45 seconds | Mayer's Segmenting Principle |

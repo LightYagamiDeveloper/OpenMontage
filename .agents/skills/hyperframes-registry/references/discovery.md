@@ -14,7 +14,7 @@ Each entry has `name` and `type` (`hyperframes:example`, `hyperframes:block`, or
 
 Each item has a `registry-item.json` with full metadata:
 
-```
+``` text
 <base>/<type-dir>/<name>/registry-item.json
 ```
 

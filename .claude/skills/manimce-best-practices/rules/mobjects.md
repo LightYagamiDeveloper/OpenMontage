@@ -11,7 +11,7 @@ Mobject (Mathematical Object) is the base class for all displayable objects in M
 
 ## Mobject Hierarchy
 
-```
+``` text
 Mobject (base class)
 ├── VMobject (Vectorized Mobject - most common)
 │   ├── Circle, Square, Rectangle, Polygon

@@ -17,39 +17,39 @@ This creates a floating button that users can click to start a voice conversatio
 
 ### Required
 
-| Attribute | Description |
-|-----------|-------------|
-| `agent-id` | Your ElevenLabs agent ID |
+| Attribute    | Description                                      |
+| ------------ | ------------------------------------------------ |
+| `agent-id`   | Your ElevenLabs agent ID                         |
 | `signed-url` | Alternative to `agent-id` when using signed URLs |
 
 ### Appearance
 
-| Attribute | Description | Default |
-|-----------|-------------|---------|
-| `avatar-image-url` | URL for agent avatar image | ElevenLabs logo |
-| `avatar-orb-color-1` | Primary orb gradient color | `#2792dc` |
-| `avatar-orb-color-2` | Secondary orb gradient color | `#9ce6e6` |
+| Attribute            | Description                  | Default         |
+| -------------------- | ---------------------------- | --------------- |
+| `avatar-image-url`   | URL for agent avatar image   | ElevenLabs logo |
+| `avatar-orb-color-1` | Primary orb gradient color   | `#2792dc`       |
+| `avatar-orb-color-2` | Secondary orb gradient color | `#9ce6e6`       |
 
 ### Text Labels
 
-| Attribute | Description | Default |
-|-----------|-------------|---------|
-| `action-text` | Tooltip when hovering | "Talk to AI" |
-| `start-call-text` | Button to start call | "Start call" |
-| `end-call-text` | Button to end call | "End call" |
-| `expand-text` | Expand chat button | "Open" |
-| `collapse-text` | Collapse chat button | "Close" |
-| `listening-text` | Listening state label | "Listening..." |
-| `speaking-text` | Speaking state label | "Assistant speaking" |
+| Attribute         | Description           | Default              |
+| ----------------- | --------------------- | -------------------- |
+| `action-text`     | Tooltip when hovering | "Talk to AI"         |
+| `start-call-text` | Button to start call  | "Start call"         |
+| `end-call-text`   | Button to end call    | "End call"           |
+| `expand-text`     | Expand chat button    | "Open"               |
+| `collapse-text`   | Collapse chat button  | "Close"              |
+| `listening-text`  | Listening state label | "Listening..."       |
+| `speaking-text`   | Speaking state label  | "Assistant speaking" |
 
 ### Behavior
 
-| Attribute | Description | Default |
-|-----------|-------------|---------|
-| `variant` | Widget style: `compact` or `expanded` | `compact` |
-| `server-location` | Server region (`us`, `eu-residency`, `in-residency`, `global`) | `us` |
-| `dismissible` | Allow the user to minimize the widget | `false` |
-| `disable-banner` | Hide "Powered by ElevenLabs" | `false` |
+| Attribute         | Description                                                    | Default   |
+| ----------------- | -------------------------------------------------------------- | --------- |
+| `variant`         | Widget style: `compact` or `expanded`                          | `compact` |
+| `server-location` | Server region (`us`, `eu-residency`, `in-residency`, `global`) | `us`      |
+| `dismissible`     | Allow the user to minimize the widget                          | `false`   |
+| `disable-banner`  | Hide "Powered by ElevenLabs"                                   | `false`   |
 
 ## Examples
 

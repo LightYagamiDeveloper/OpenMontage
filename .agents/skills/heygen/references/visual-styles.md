@@ -16,7 +16,7 @@ Named visual styles for Video Agent prompts. Each is inspired by a real graphic 
 ## Quick Reference
 
 | # | Style | Artist | Mood | Best For |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | Soft Signal | Sagmeister | Intimate, warm | Personal stories, wellness |
 | 2 | Warm Grain | Eksell | Organic, friendly | Environmental, sustainability |
 | 3 | Quiet Drama | Ray | Humanist, contemplative | Profiles, biographical |
@@ -41,7 +41,7 @@ Named visual styles for Video Agent prompts. Each is inspired by a real graphic 
 ## Mood-to-Style Guide
 
 | Content feels... | Use... |
-|---|---|
+| --- | --- |
 | Personal, intimate | Soft Signal, Quiet Drama |
 | Natural, earthy | Warm Grain, Earth Pulse |
 | Nostalgic, historical | Heritage Reel |
@@ -67,7 +67,7 @@ Named visual styles for Video Agent prompts. Each is inspired by a real graphic 
 - Close-up framing: hands, faces, textures. Macro lens feel
 - Slow drifts and floats, never snaps. Soft dissolves, warm light leaks
 
-```
+``` text
 STYLE — SOFT SIGNAL (Sagmeister): Warm amber/cream, dusty rose, sage green.
 Handwritten-style text. Close-up framing. Slow drifts and floats.
 Soft dissolves with warm light leaks.
@@ -82,7 +82,7 @@ Soft dissolves with warm light leaks.
 - 16mm film grain, slightly desaturated. Natural textures: wood, linen, stone
 - Gentle wipes, soft cuts, unhurried
 
-```
+``` text
 STYLE — WARM GRAIN (Eksell): Earth tones — ochre, forest green, terracotta, cream.
 Organic rounded compositions. 16mm film grain. Rounded sans-serif.
 Gentle wipes and soft cuts.
@@ -97,7 +97,7 @@ Gentle wipes and soft cuts.
 - Strong single-source contrast: window light, single lamp
 - Deliberate pacing, longer holds. Slow fades to black
 
-```
+``` text
 STYLE — QUIET DRAMA (Ray): Muted warm — sepia, deep brown, soft gold.
 Portrait framing. Clean serif. Strong single-source contrast.
 Slow fades to black.
@@ -112,7 +112,7 @@ Slow fades to black.
 - Vignetting, softened edges. Film grain, light scratches, gentle jitter
 - Iris wipes, film reel flicker
 
-```
+``` text
 STYLE — HERITAGE REEL (Cassandre): Faded gold, burgundy, navy, sepia wash.
 Elegant centered serif. Vignetting and aged film grain.
 Iris wipe transitions.
@@ -127,7 +127,7 @@ Iris wipe transitions.
 - Layered compositions — foreground, midground, background all active
 - Flowing dissolves, smooth morphs
 
-```
+``` text
 STYLE — SILK ROUTE (Abedini): Jewel tones — deep teal, burgundy, gold, lapis blue.
 Layered compositions, all depths active. Elegant spaced type.
 Flowing dissolves and smooth morphs.
@@ -143,7 +143,7 @@ Flowing dissolves and smooth morphs.
 - Animated counters COUNT UP from 0. Diagonal compositions on key moments
 - Grid wipes, hard cuts. No dissolves
 
-```
+``` text
 STYLE — SWISS PULSE (Müller-Brockmann): Black/white + electric blue #0066FF.
 Grid-locked. Helvetica Bold. Animated counters. Diagonal accents.
 Grid wipe transitions.
@@ -158,7 +158,7 @@ Grid wipe transitions.
 - Asymmetric composition, 60% negative space minimum. Single focal point
 - Clean cuts on beat, no effects
 
-```
+``` text
 STYLE — GEOMETRIC BOLD (Tanaka): Max 3 flat colors per frame.
 60% negative space. Bold type as primary element.
 Single focal point. Clean cuts on beat.
@@ -173,7 +173,7 @@ Single focal point. Clean cuts on beat.
 - Generous negative space. Symmetrical, centered, architectural precision
 - Slow, deliberate. Sequential reveals. Elegant cross-dissolves
 
-```
+``` text
 STYLE — VELVET STANDARD (Vignelli): Black, white, one accent: gold #c9a84c.
 Thin ALL CAPS, wide spacing. Generous negative space.
 Slow elegant cross-dissolves.
@@ -189,7 +189,7 @@ Slow elegant cross-dissolves.
 - Grid nodes light up sequentially. Scan-line effects, cursor blinks
 - Clean wipe transitions
 
-```
+``` text
 STYLE — DIGITAL GRID (Crouwel): Monospaced type. Dark #0a0a0a with cyan #00E5FF, amber #FFB300.
 Pixel grid overlays. Terminal aesthetic. Clean wipe transitions.
 ```
@@ -204,7 +204,7 @@ Pixel grid overlays. Terminal aesthetic. Clean wipe transitions.
 - Raw grain, imperfect focus. Tight crops on faces and hands
 - Hard cuts on beat, snap-zooms
 
-```
+``` text
 STYLE — CONTACT SHEET (Brodovitch): High contrast B&W, desaturated accents.
 Photo-editorial framing. Bold sans-serif annotations. Raw grain.
 Hard cuts on beat. Snap-zooms.
@@ -219,7 +219,7 @@ Hard cuts on beat. Snap-zooms.
 - Rich textures: woven fabrics, painted surfaces, ceramic, handmade
 - Colorful wipes, quick cuts on festive rhythm
 
-```
+``` text
 STYLE — FOLK FREQUENCY (Terrazas): Vivid folk — hot pink, cobalt blue, sun yellow, emerald.
 Bold rounded type. Folk art rhythms. Rich handmade textures.
 Colorful wipes on festive rhythm.
@@ -234,7 +234,7 @@ Colorful wipes on festive rhythm.
 - Rhythmic editing timed to musical beats
 - Rhythmic cuts on beat, freeze-frames for emphasis
 
-```
+``` text
 STYLE — EARTH PULSE (Ghariokwu): Warm saturated — burnt orange, deep green, rich yellow.
 Bold expressive type. Wide community framing.
 Rhythmic cuts on beat. Freeze-frames.
@@ -249,7 +249,7 @@ Rhythmic cuts on beat. Freeze-frames.
 - Unusual juxtapositions. Dreamlike quality: soft edges, atmospheric haze
 - Slow morph dissolves. NEVER hard cuts
 
-```
+``` text
 STYLE — DREAM STATE (Tomaszewski): Muted palette + one surreal accent.
 Thin elegant floating type. Soft edges, atmospheric haze.
 Slow morph dissolves — NEVER hard cuts.
@@ -265,7 +265,7 @@ Slow morph dissolves — NEVER hard cuts.
 - Bouncy spring physics — text overshoots and settles, screen shakes
 - Pop cuts, whip pans, bounce effects
 
-```
+``` text
 STYLE — PLAY MODE (Ahn Sang-soo): Electric blue, hot pink, lime green.
 Bouncy spring physics. Oversized tilted text. Score cards, XP bars.
 Pop cuts, bounce effects.
@@ -280,7 +280,7 @@ Pop cuts, bounce effects.
 - Rapid 1-2 second clips. Confetti, lights, constant energy
 - Smash cuts, flash frames, rapid-fire montage
 
-```
+``` text
 STYLE — CARNIVAL SURGE (Lins): Max color — hot pink #FF1493, yellow #FFE000, teal #00CED1.
 Collage layering. Text MASSIVE at ANGLES. Confetti bursts.
 Smash cuts, flash frames.
@@ -296,7 +296,7 @@ Smash cuts, flash frames.
 - Slow creeping push-ins, slow reveals, tension
 - Iris to black, slow fade from darkness, hard cuts to silence
 
-```
+``` text
 STYLE — SHADOW CUT (Hillmann): Deep blacks, cold greys + blood red accent.
 Sharp angular text. Heavy shadow. Slow creeping push-ins.
 Hard cuts to black. Film noir tension.
@@ -312,7 +312,7 @@ Hard cuts to black. Film noir tension.
 - Text SLAMS, SHATTERS, PUNCHES. Letters scramble then snap
 - Smash cuts, glitch transitions, white flash frames
 
-```
+``` text
 STYLE — DECONSTRUCTED (Brody): Dark grey #1a1a1a, rust orange #D4501E.
 Type at angles, overlapping. Gritty textures, scan-line glitch.
 Smash cuts with flash frames.
@@ -328,7 +328,7 @@ Smash cuts with flash frames.
 - Text layered OVER footage — never empty backgrounds
 - Smash cuts, text slamming from edges, flash frames
 
-```
+``` text
 STYLE — MAXIMALIST TYPE (Scher): Red, yellow, black, white — max contrast.
 Text IS the visual. Overlapping at different scales, 50-80% of frame.
 Kinetic everything. Smash cuts, flash frames.
@@ -344,7 +344,7 @@ Kinetic everything. Smash cuts, flash frames.
 - Particles coalesce into numbers, light traces data paths
 - Liquid dissolves, particles dispersing and reforming
 
-```
+``` text
 STYLE — DATA DRIFT (Anadol): Iridescent — purple #7c3aed, cyan #06b6d4, deep black.
 Fluid morphing compositions. Thin futuristic type.
 Liquid dissolves. Particles coalesce into numbers.
@@ -360,7 +360,7 @@ Liquid dissolves. Particles coalesce into numbers.
 - Multiple text elements simultaneously. Handheld energy
 - Snap cuts, flash frames, zero breathing room
 
-```
+``` text
 STYLE — RED WIRE (Tartakover): Red, black, white, emergency yellow.
 Bold condensed all-caps. Split screens, tickers, timestamps.
 Snap cuts, flash frames. Zero breathing room.

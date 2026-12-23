@@ -7,7 +7,12 @@ Adapted from 3b1b patterns for ManimCE.
 Run with: manim -pql 3d_visualization.py SceneName
 """
 
-from manim import *
+from manim import (
+    Arrow3D, BLUE, BLUE_E, Cone, Create, Cube, Cylinder, DEGREES, DOWN, Dot3D, GREEN, LEFT,
+    LaggedStart, Line3D, MathTex, ORANGE, PI, PURPLE, ParametricFunction, RED, RIGHT, Sphere,
+    Surface, TEAL, Text, ThreeDAxes, ThreeDScene, Torus, UL, UP, UR, VGroup, ValueTracker, Write,
+    YELLOW, always_redraw, interpolate_color, linear,
+)
 import numpy as np
 
 

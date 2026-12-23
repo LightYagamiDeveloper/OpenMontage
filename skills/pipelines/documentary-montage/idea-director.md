@@ -16,7 +16,7 @@ Per AGENT_GUIDE.md → "Present Both Composition Runtimes (HARD RULE)": do NOT s
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/brief.schema.json` | Artifact validation |
 | User input | Conversation history | The raw ask |
 | Meta | `skills/meta/reviewer.md` | Self-review pass |
@@ -61,7 +61,7 @@ Common registers for this pipeline:
 Duration matters because it caps the number of beats.
 
 | Duration | Beats | Use |
-|----------|-------|-----|
+| ---------- | ------- | ----- |
 | 30-45s | 8-12 cuts | Social/Instagram/reel — one feeling, no arc |
 | 60-90s | 15-25 cuts | Standard short — mini arc with a turn |
 | 2-3 min | 30-50 cuts | Proper essay montage — 3-act arc possible |
@@ -133,6 +133,7 @@ Expected shape:
 ```
 
 Fields:
+
 - `text` — 3-9 words. A thesis, not a summary.
 - `palette` — `"cool_offwhite_on_black"` or `"warm_ivory_on_black"`.
 - `duration_seconds` — total tag screen time (fade-in + hold + fade-out).

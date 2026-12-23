@@ -18,10 +18,12 @@ Before asking the user for a key, check for an existing `ELEVENLABS_API_KEY`:
 1. Check whether `ELEVENLABS_API_KEY` exists in the current environment.
 2. If it's not in the environment, check `.env` for `ELEVENLABS_API_KEY=<value>`.
 3. If an existing key is found, **validate it**:
-   ```
+
+   ``` text
    GET https://api.elevenlabs.io/v1/user
    Header: xi-api-key: <existing-api-key>
    ```
+
 4. **If existing key validation succeeds:**
    - Tell the user ElevenLabs is already configured and working
    - Skip the setup flow
@@ -34,11 +36,12 @@ Before asking the user for a key, check for an existing `ELEVENLABS_API_KEY`:
 
 Tell the user:
 
-> To set up ElevenLabs, open the API keys page: https://elevenlabs.io/app/settings/api-keys
+> To set up ElevenLabs, open the API keys page: <https://elevenlabs.io/app/settings/api-keys>
 >
-> (Need an account? Create one at https://elevenlabs.io/app/sign-up first)
+> (Need an account? Create one at <https://elevenlabs.io/app/sign-up> first)
 >
 > If you don't have an API key yet:
+>
 > 1. Click "Create key"
 > 2. Name it (or use the default)
 > 3. Set permission for your key. If you provide a key with "User" permission set to "Read" this skill will automatically verify if your key works
@@ -54,7 +57,8 @@ Then wait for the user's next message which should contain the API key.
 Once the user provides the API key:
 
 1. **Validate the key** by making a request:
-   ```
+
+   ``` text
    GET https://api.elevenlabs.io/v1/user
    Header: xi-api-key: <the-api-key>
    ```
@@ -62,13 +66,15 @@ Once the user provides the API key:
 2. **If validation fails:**
    - Tell the user the API key appears to be invalid
    - Ask them to try again
-   - Remind them of the URL: https://elevenlabs.io/app/settings/api-keys
+   - Remind them of the URL: <https://elevenlabs.io/app/settings/api-keys>
    - If it fails a second time, display an error and exit
 
 3. **If validation succeeds**, save the API key in a `.env` file:
-   ```
+
+   ``` text
    ELEVENLABS_API_KEY=<the-api-key>
    ```
+
    - If `.env` already has `ELEVENLABS_API_KEY=...`, replace that line
    - Otherwise add a new line for `ELEVENLABS_API_KEY`
 

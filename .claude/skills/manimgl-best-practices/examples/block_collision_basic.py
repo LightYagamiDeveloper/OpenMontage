@@ -2,7 +2,11 @@
 Basic block collision simulation demonstrating elastic collisions.
 Based on the famous 3b1b pi-computing collision video.
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLACK, BLUE_E, DL, DOWN, Group, LEFT, Line, ORIGIN, RIGHT, SMALL_BUFF, Scene, Square, Tex, UL,
+    UP, VGroup, ValueTracker, WHITE, interpolate_color, linear,
+)
 import math
 
 

@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DEFAULT MODEL:    RealESRGAN_x4plus — real-world photos and video frames
 DEFAULT SCALE:    4x (480p→1080p, 720p→4K)
 ANIME MODEL:     RealESRGAN_x4plus_anime_6B — flat color areas, illustrations
@@ -15,29 +15,29 @@ DENOISE:         0.5 default, raise to 0.8 for very noisy inputs
 
 ## When to Upscale
 
-| Situation | Upscale? | Notes |
-|-----------|----------|-------|
-| User-provided footage is 480p or 720p, target is 1080p/4K | Yes | Most common use case |
-| Generated images need higher resolution for video frames | Yes | AI image output is often 512-1024px |
-| Thumbnail or still frames need crisp detail | Yes | Single-frame upscale is fast |
-| Old/archival footage restoration | Yes | Combine with higher denoise_strength |
-| Source is already 1080p+ and target is 1080p | **No** | Wastes compute, can introduce artifacts |
-| Source is already 4K | **No** | Over-sharpening degrades quality |
+| Situation                                                 | Upscale? | Notes                                   |
+| --------------------------------------------------------- | -------- | --------------------------------------- |
+| User-provided footage is 480p or 720p, target is 1080p/4K | Yes      | Most common use case                    |
+| Generated images need higher resolution for video frames  | Yes      | AI image output is often 512-1024px     |
+| Thumbnail or still frames need crisp detail               | Yes      | Single-frame upscale is fast            |
+| Old/archival footage restoration                          | Yes      | Combine with higher denoise_strength    |
+| Source is already 1080p+ and target is 1080p              | **No**   | Wastes compute, can introduce artifacts |
+| Source is already 4K                                      | **No**   | Over-sharpening degrades quality        |
 
 ## Model Selection
 
-| Model | Best For | Notes |
-|-------|----------|-------|
-| `RealESRGAN_x4plus` | Real-world photos, video frames | Default choice |
-| `RealESRGAN_x4plus_anime_6B` | Anime, illustrations, motion graphics | Preserves flat color areas |
-| `RealESRNet_x4plus` | Fastest option, slightly lower quality | When speed matters |
+| Model                        | Best For                               | Notes                      |
+| ---------------------------- | -------------------------------------- | -------------------------- |
+| `RealESRGAN_x4plus`          | Real-world photos, video frames        | Default choice             |
+| `RealESRGAN_x4plus_anime_6B` | Anime, illustrations, motion graphics  | Preserves flat color areas |
+| `RealESRNet_x4plus`          | Fastest option, slightly lower quality | When speed matters         |
 
 ## Scale Factor Guidance
 
-| Scale | Use Case | Example |
-|-------|----------|---------|
-| 4x | Standard upscale for low-res sources | 480p→1080p, 720p→4K |
-| 2x | Moderate upscale when 4x is overkill | 720p→1080p |
+| Scale | Use Case                             | Example             |
+| ----- | ------------------------------------ | ------------------- |
+| 4x    | Standard upscale for low-res sources | 480p→1080p, 720p→4K |
+| 2x    | Moderate upscale when 4x is overkill | 720p→1080p          |
 
 - **4x** is the most common choice. Use it for 480p sources targeting 1080p, or 720p targeting 4K.
 - **2x** is appropriate when the source is already 720p and the target is 1080p — avoids unnecessary processing and potential artifacts.
@@ -52,12 +52,12 @@ DENOISE:         0.5 default, raise to 0.8 for very noisy inputs
 
 ## Denoising Strength
 
-| Source Quality | denoise_strength | Rationale |
-|---------------|-----------------|-----------|
-| Clean digital source | 0.5 (default) | Minimal denoising needed |
-| Slight compression artifacts | 0.6 | Light cleanup without over-smoothing |
-| Old/noisy footage | 0.7-0.8 | Aggressive denoising for archival content |
-| Very noisy / low-light footage | 0.8 | Maximum practical denoising |
+| Source Quality                 | denoise_strength | Rationale                                 |
+| ------------------------------ | ---------------- | ----------------------------------------- |
+| Clean digital source           | 0.5 (default)    | Minimal denoising needed                  |
+| Slight compression artifacts   | 0.6              | Light cleanup without over-smoothing      |
+| Old/noisy footage              | 0.7-0.8          | Aggressive denoising for archival content |
+| Very noisy / low-light footage | 0.8              | Maximum practical denoising               |
 
 Do not exceed 0.8 — higher values destroy legitimate detail.
 
@@ -73,7 +73,7 @@ Do not exceed 0.8 — higher values destroy legitimate detail.
 
 ### Workflow 1 — User-Provided Low-Res Footage
 
-```
+``` text
 1. Assess source resolution (e.g., 480p webcam recording)
 2. Choose scale factor: 4x for 480p→1080p, 2x for 720p→1080p
 3. Enable face_enhance if footage contains people
@@ -83,7 +83,7 @@ Do not exceed 0.8 — higher values destroy legitimate detail.
 
 ### Workflow 2 — AI-Generated Image Frames
 
-```
+``` text
 1. Generate images at native model resolution (512-1024px)
 2. Upscale with RealESRGAN_x4plus to target video resolution
 3. Keep denoise_strength at 0.5 — AI output is clean
@@ -92,7 +92,7 @@ Do not exceed 0.8 — higher values destroy legitimate detail.
 
 ### Workflow 3 — Manim / Motion Graphics Frames
 
-```
+``` text
 1. Render Manim at default resolution
 2. Upscale with RealESRGAN_x4plus_anime_6B (preserves flat colors)
 3. Keep denoise_strength at 0.5
@@ -101,7 +101,7 @@ Do not exceed 0.8 — higher values destroy legitimate detail.
 
 ### Workflow 4 — Archival Footage Restoration
 
-```
+``` text
 1. Assess noise level and resolution
 2. Set denoise_strength to 0.7-0.8
 3. Enable face_enhance for footage with people

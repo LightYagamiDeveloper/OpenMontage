@@ -189,7 +189,7 @@ class BgmMontageLite(BaseTool):
 
     def check_dependencies(self) -> None:
         super().check_dependencies()
-        root = self._engine_root()
+        self._engine_root()
         python = self._python_executable()
         code = (
             "import importlib.util, json, sys; "

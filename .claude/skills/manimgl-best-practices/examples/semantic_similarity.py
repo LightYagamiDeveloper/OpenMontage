@@ -4,7 +4,12 @@ Shows how similar words cluster together in embedding space.
 
 Based on: videos/_2024/transformers/embedding.py - ShowNearestNeighbors
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arrow, BLACK, Circle, Color, DEGREES, DOWN, FadeIn, FadeOut, GREY, InteractiveScene, LEFT,
+    LaggedStartMap, NumberPlane, RED, ShowCreation, Text, ThreeDAxes, UR, Underline, VGroup,
+    VectorizedPoint, Write, YELLOW, normalize,
+)
 
 
 class SemanticSimilarity(InteractiveScene):

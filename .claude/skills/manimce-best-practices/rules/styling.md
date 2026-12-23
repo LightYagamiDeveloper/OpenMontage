@@ -29,6 +29,7 @@ class FillExample(Scene):
 ```
 
 ### Fill Methods
+
 ```python
 mobject.set_fill(color=RED)                    # Color only
 mobject.set_fill(RED, opacity=0.5)             # Color and opacity
@@ -55,6 +56,7 @@ class StrokeExample(Scene):
 ```
 
 ### Stroke Methods
+
 ```python
 mobject.set_stroke(color=RED)                  # Color only
 mobject.set_stroke(RED, width=4)               # Color and width
@@ -66,6 +68,7 @@ mobject.set_stroke_opacity(0.5)                # Opacity only (alternative)
 ```
 
 ### Stroke Width Reference
+
 ```python
 # Common stroke widths
 DEFAULT_STROKE_WIDTH = 4
@@ -87,6 +90,7 @@ class CombinedStyling(Scene):
 ```
 
 ### Method Chaining
+
 ```python
 square = Square().set_fill(RED, 0.5).set_stroke(WHITE, 4)
 ```

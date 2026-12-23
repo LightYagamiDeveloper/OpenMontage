@@ -40,7 +40,6 @@ def test_chromakey_filter_scales_background_to_frame():
     orig = GreenScreenProcessor.run_command
     GreenScreenProcessor.run_command = fake_run
     try:
-        frames_dir = Path(PROJECT_ROOT) / "tests" / "tools"  # any dir; glob may be empty
         # Drive the filter build directly with a temp frame present.
         import tempfile
 

@@ -10,7 +10,10 @@ Preview: manimgl parallax_starfield.py ParallaxStarfield -p
 
 Source: Adapted from 3b1b's cosmic_distance video (2025)
 """
-from manimlib import *
+from manimlib import (
+    Arrow, BLUE, BLUE_E, DOWN, FadeIn, GREEN, GlowDots, Group, IN, InteractiveScene, LEFT, ORIGIN,
+    RED, RIGHT, ShowCreation, Sphere, Text, UL, VCube, VGroup, WHITE, YELLOW, smooth,
+)
 import numpy as np
 
 

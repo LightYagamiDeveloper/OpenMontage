@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DEFAULT MODEL:    wav2lip (faster, good sync accuracy)
 HIGHER QUALITY:   wav2lip_gan (better visual quality, slower)
 FACE PADDING:     [0, 10, 0, 0] (top, bottom, left, right)
@@ -25,19 +25,19 @@ Lip sync is a **post-production** step. Use it after generating replacement audi
 
 ## CRITICAL DISTINCTION -- lip_sync vs talking_head
 
-| | `lip_sync` | `talking_head` |
-|---|---|---|
-| **Input** | Existing VIDEO + new audio | Still PHOTO + audio |
-| **Output** | Video with synced lips | New video from photo |
+|              | `lip_sync`                 | `talking_head`                  |
+| ------------ | -------------------------- | ------------------------------- |
+| **Input**    | Existing VIDEO + new audio | Still PHOTO + audio             |
+| **Output**   | Video with synced lips     | New video from photo            |
 | **Use Case** | Dubbing, audio replacement | Avatar generation, spokesperson |
 
 **Decision rule:** If you already have video footage of the person speaking, use `lip_sync`. If you only have a photograph and want to make it talk, use `talking_head`.
 
 ## Model Selection Guide
 
-| Model | Quality | Speed | Best For |
-|-------|---------|-------|----------|
-| `wav2lip` | Good lip sync, may blur chin | Faster | Quick dubbing, drafts |
+| Model         | Quality                            | Speed  | Best For                 |
+| ------------- | ---------------------------------- | ------ | ------------------------ |
+| `wav2lip`     | Good lip sync, may blur chin       | Faster | Quick dubbing, drafts    |
 | `wav2lip_gan` | Better visual quality around mouth | Slower | Final renders, close-ups |
 
 **Decision rule:** Use `wav2lip` for iteration and drafts. Switch to `wav2lip_gan` for final renders or any shot where the face is prominent (close-ups, medium shots). The quality difference is most visible in the mouth and chin region.
@@ -54,22 +54,22 @@ Lip sync is a **post-production** step. Use it after generating replacement audi
 
 Face padding controls how much area around the detected face is included in the sync region. Format: `[top, bottom, left, right]`.
 
-| Scenario | Padding | Reason |
-|----------|---------|--------|
-| Default talking-head shot | `[0, 10, 0, 0]` | Works for 90% of footage |
-| Chin being cut off | Increase index 1 (bottom) | Extends the mask below the chin |
-| Forehead getting cropped | Increase index 0 (top) | Extends the mask above the forehead |
-| Face off-center in frame | Adjust indices 2, 3 (left, right) | Compensates for lateral offset |
+| Scenario                  | Padding                           | Reason                              |
+| ------------------------- | --------------------------------- | ----------------------------------- |
+| Default talking-head shot | `[0, 10, 0, 0]`                   | Works for 90% of footage            |
+| Chin being cut off        | Increase index 1 (bottom)         | Extends the mask below the chin     |
+| Forehead getting cropped  | Increase index 0 (top)            | Extends the mask above the forehead |
+| Face off-center in frame  | Adjust indices 2, 3 (left, right) | Compensates for lateral offset      |
 
 Keep left/right at 0 unless the face is noticeably off-center in the frame.
 
 ## Resize Factor
 
-| Value | Resolution | Quality | Speed | Use Case |
-|-------|-----------|---------|-------|----------|
-| 1 | Full | Best | Slowest | Final renders |
-| 2 | Half | Good | Faster | Drafts, iteration |
-| 3+ | Reduced | Degraded | Fastest | Quick previews only |
+| Value | Resolution | Quality  | Speed   | Use Case            |
+| ----- | ---------- | -------- | ------- | ------------------- |
+| 1     | Full       | Best     | Slowest | Final renders       |
+| 2     | Half       | Good     | Faster  | Drafts, iteration   |
+| 3+    | Reduced    | Degraded | Fastest | Quick previews only |
 
 **Recommendation:** Use `resize_factor=2` during iteration, `resize_factor=1` for final output.
 
@@ -79,7 +79,7 @@ Keep left/right at 0 unless the face is noticeably off-center in the frame.
 
 Translate a video into another language with matched lip movements.
 
-```
+``` text
 transcriber(video) --> transcript
   --> translate script to target language
 --> tts_selector(translated_script, target_language_voice)
@@ -90,7 +90,7 @@ transcriber(video) --> transcript
 
 Replace narration audio and re-sync the speaker's lips.
 
-```
+``` text
 new_audio_recording
   --> lip_sync(original_video, new_audio)
   --> face_enhance (post-sync cleanup)
@@ -101,7 +101,7 @@ new_audio_recording
 
 Produce multiple language versions from a single source video.
 
-```
+``` text
 source_video
   --> lip_sync(source_video, english_audio)   --> english_output
   --> lip_sync(source_video, spanish_audio)   --> spanish_output

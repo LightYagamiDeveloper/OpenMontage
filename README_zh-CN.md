@@ -1,3 +1,5 @@
+# OpenMontage
+
 [English](README.md) | [Português (Brasil)](README_pt-BR.md) | [Español](README_es.md) | **简体中文**
 
 <p align="center">
@@ -8,8 +10,6 @@
 </p>
 
 <p align="center"><sub><em>Monty the Clapper — OpenMontage 官方吉祥物</em></sub></p>
-
-<h1 align="center">OpenMontage</h1>
 
 <p align="center"><strong>首个开源的，代理化（agentic）的视频制作系统</strong></p>
 
@@ -132,7 +132,7 @@ make setup
 
 在您的 AI 编程助手中打开该项目，然后告诉它您的需求：
 
-```
+``` text
 "制作一个 60 秒的动画解说视频，讲解神经网络是如何学习的"
 ```
 
@@ -162,10 +162,12 @@ make setup
    OpenMontage 是流水线驱动的。实际工作通过 `pipeline_defs/` 进行，阶段导演技能在 `skills/pipelines/` 中，工具发现通过 registry（注册表）完成。
 3. **检查实际的能力范围**
    运行：
+
    ```bash
    python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.support_envelope(), indent=2))"
    python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.provider_menu(), indent=2))"
    ```
+
 4. **将每个视频请求视为一个流水线选择问题**
    首先选择正确的流水线，然后阅读清单（manifest），接着阅读阶段技能（stage skill），最后再使用工具。
 
@@ -217,7 +219,7 @@ VIDEO_GEN_LOCAL_MODEL=wan2.2-ti2v-5b  # 或 wan2.1-1.3b, wan2.1-14b, hunyuan-1.5
 您不需要付费 API 密钥就能制作出真正的视频。开箱即用的 `make setup` 会为您提供：
 
 | 能力 | 免费工具 | 功能 |
-|-----------|-----------|-------------|
+| ----------- | ----------- | ------------- |
 | **旁白配音** | Piper TTS | 免费离线文本转语音 — 逼真的真人发音旁白 |
 | **开源影像素材** | Archive.org + NASA + Wikimedia Commons | 免费/开源档案影像、教育媒体及纪录片素材 |
 | **额外素材库** | Pexels + Unsplash + Pixabay | 免费库存影像/图片（开发者密钥可免费获取） |
@@ -245,41 +247,41 @@ OpenMontage 会在提案阶段在 Remotion 和 HyperFrames 之间进行选择（
 ### 从参考视频开始
 
 > "Here's a YouTube short I love. Make me something like this, but about CRISPR for high school students."（这是一个我非常喜欢的 YouTube 短片。请给我制作一个类似的视频，但主题是面向高中生的 CRISPR 基因编辑技术。）
-
+>
 > "Analyze this Reel and give me 3 original variants I could make for my own product launch."（分析这个 Reel 视频并给我 3 个原创变体，我可以用它来发布我自己的产品。）
-
+>
 > "I like the pacing and hook in this video. Keep that energy, but turn it into a 45-second explainer about black holes."（我喜欢这个视频的节奏和钩子。保持这种能量，但把它变成一个 45 秒的关于黑洞的解说视频。）
 
 ### 零密钥需求
 
 > "Make a 45-second animated explainer about why the sky is blue"（制作一个 45 秒的动画解说视频，解释为什么天空是蓝色的）
-
+>
 > "Create a 60-second video about the history of the internet, with narration and captions"（制作一个 60 秒关于互联网历史的视频，包含旁白和字幕）
-
+>
 > "Make a data-driven explainer about coffee consumption around the world"（制作一个关于全球咖啡消费情况的数据驱动型解说视频）
 
 ### 免费的真实素材纪录片路径
 
 > "Make a 90-second documentary montage about what a city feels like at 4am. Use real footage only, no narration, elegiac tone."（制作一部 90 秒的纪录片蒙太奇，展现凌晨 4 点城市的感觉。只使用真实素材，无旁白，挽歌般的基调。）
-
+>
 > "Create a 60-second Adam-Curtis-style archival collage about 1950s consumer optimism. Prefer Archive.org and Wikimedia footage."（制作一部 60 秒 Adam Curtis 风格的档案拼贴画，探讨 20 世纪 50 年代的消费乐观主义。优先使用 Archive.org 和 Wikimedia 的素材。）
-
+>
 > "Cut together a dreamlike montage about coming home in the rain using real stock footage only. Music yes, narration no."（用纯真实素材剪辑一个关于雨中归家的梦幻般蒙太奇。需要音乐，不需要旁白。）
 
 ### 配置了图像/视频提供商 (~0.15 美元–1.50 美元)
 
 > "Create a 30-second Ghibli-style animated video of a magical floating library in the clouds at golden hour"（制作一部 30 秒的吉卜力风格动画视频，展示黄金时刻云端上一座神奇的漂浮图书馆）
-
+>
 > "Make a 30-second anime-style animation of an underwater temple with bioluminescent coral and ancient ruins"（制作一部 30 秒动漫风格的水下神庙动画，内含发光珊瑚和古代遗迹）
-
+>
 > "Create an animated explainer about how CRISPR gene editing works, using AI-generated visuals"（使用 AI 生成视觉效果，制作一部关于 CRISPR 基因编辑原理的动画解说视频）
-
+>
 > "Make a product launch teaser for a fictional smart water bottle called AquaPulse"（为一款虚构的名为 AquaPulse 的智能水瓶制作一个产品发布预告片）
 
 ### 完整设置 (~1 美元–3 美元)
 
 > "Create a cinematic 30-second trailer for a sci-fi concept: humanity receives a warning from 1000 years in the future"（为一个科幻概念制作一部 30 秒的电影级预告片：人类收到了来自 1000 年后的警告）
-
+>
 > "Make a 90-second animated explainer about quantum computing for middle school students, with a fun narrator voice and custom soundtrack"（制作一部面向中学生的 90 秒量子计算动画解说视频，配有有趣的旁白声音和定制的背景音乐）
 
 想了解更多？查看完整的 **[提示词画廊](PROMPT_GALLERY.md)** 获取经过测试的提示词、预期成本和输出示例，或者运行 `make demo` 立即渲染零密钥的演示视频。
@@ -291,7 +293,7 @@ OpenMontage 会在提案阶段在 Remotion 和 HyperFrames 之间进行选择（
 每条流水线都是一个完整的制作工作流，从创意直到成品视频。
 
 | 流水线 | 产出内容 | 最适用场景 |
-|----------|-----------------|----------|
+| ---------- | ----------------- | ---------- |
 | **动画解说 (Animated Explainer)** | 包含研究、旁白、视觉效果、音乐的 AI 生成解说 | 教育内容、教程、主题解析 |
 | **动画 (Animation)** | 动态图形、动态排版、动画序列 | 社交媒体、产品演示、抽象概念 |
 | **化身代言 (Avatar Spokesperson)** | 数字人驱动的演讲者视频 | 企业通讯、培训、公告 |
@@ -306,7 +308,7 @@ OpenMontage 会在提案阶段在 Remotion 和 HyperFrames 之间进行选择（
 
 每个流水线都遵循相同的结构化流程：
 
-```
+``` text
 研究 -> 提案 -> 脚本 -> 场景规划 -> 资产生成 -> 剪辑 -> 合成
 ```
 
@@ -341,7 +343,7 @@ OpenMontage 会在提案阶段在 Remotion 和 HyperFrames 之间进行选择（
 
 OpenMontage 采用 **智能体优先 (agent-first) 的架构**。这里没有代码编排器。您的 AI 编程助手本身就是编排器。
 
-```
+``` text
 您："制作一个关于黑洞是如何形成的解说视频"
  |
  v
@@ -381,7 +383,7 @@ OpenMontage 采用 **智能体优先 (agent-first) 的架构**。这里没有代
 
 ## 架构
 
-```
+``` text
 OpenMontage/
 ├── tools/              # 48 个 Python 工具（智能体的“手”）
 │   ├── video/          # 13 个视频生成工具 + 合成、拼接、裁剪
@@ -408,7 +410,7 @@ OpenMontage/
 
 ### 三层知识架构
 
-```
+``` text
 第 1 层: tools/ + pipeline_defs/     "存在什么" — 可执行功能 + 编排
 第 2 层: skills/                     "如何使用它" — OpenMontage 的约定和质量门槛
 第 3 层: .agents/skills/             "如何工作" — 外部技术知识包
@@ -426,7 +428,7 @@ OpenMontage/
 <summary><strong>视频生成 — 15 家提供商</strong></summary>
 
 | 提供商 | 类型 | 备注 |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **Kling** | 云端 API | 高质量，速度快 |
 | **Seedance 2.0（火山方舟）** | 云端 API | 独立的 `seedance_ark` 官方直连接口 |
 | **Runway Gen-4** | 云端 API | 电影级质量，Gen-3 Alpha Turbo / Gen-4 Turbo / Gen-4 Aleph |
@@ -449,7 +451,7 @@ OpenMontage/
 <summary><strong>图像生成 — 10 种工具/提供商</strong></summary>
 
 | 提供商 | 类型 | 备注 |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **FLUX** | 云端 API | 业界顶尖质量 |
 | **Google Imagen** | 云端 API | Imagen 4 — 高质量、多种长宽比 |
 | **Grok Imagine Image** | 云端 API | 强大的图像编辑、风格转换和多图合成 |
@@ -467,7 +469,7 @@ OpenMontage/
 <summary><strong>文本转语音 (TTS) — 4 家提供商</strong></summary>
 
 | 提供商 | 类型 | 备注 |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **ElevenLabs** | 云端 API | 顶级的语音质量 |
 | **Google TTS** | 云端 API | 700+ 种声音，50+ 种语言 — 最适合本地化 |
 | **OpenAI TTS** | 云端 API | 快速且价格实惠 |
@@ -481,7 +483,7 @@ OpenMontage/
 **音乐与音效：**
 
 | 提供商 | 类型 | 备注 |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **Suno AI** | 云端 API | 生成带人声、歌词的完整歌曲，涵盖所有流派。长达 8 分钟。 |
 | **ElevenLabs Music** | 云端 API | AI 音乐生成 |
 | **ElevenLabs SFX** | 云端 API | 音效生成 |
@@ -489,7 +491,7 @@ OpenMontage/
 **后期制作（始终可用，完全免费）：**
 
 | 工具 | 功能 |
-|------|-------------|
+| ------ | ------------- |
 | **FFmpeg** | 视频合成、编码、字幕烧录、音频混音 |
 | **Video Stitch** | 多片段组装、交叉淡化、画中画、空间布局 |
 | **Video Trimmer** | 精确剪切和提取 |
@@ -501,7 +503,7 @@ OpenMontage/
 **画面增强：**
 
 | 工具 | 功能 |
-|------|-------------|
+| ------ | ------------- |
 | **Upscale** | Real-ESRGAN 图像/视频放大 |
 | **Background Remove** | rembg / U2Net 移除背景 |
 | **Face Enhance** | 面部质量增强 |
@@ -510,7 +512,7 @@ OpenMontage/
 **分析：**
 
 | 工具 | 功能 |
-|------|-------------|
+| ------ | ------------- |
 | **Transcriber** | 带有词级时间戳的 WhisperX 语音转文本 |
 | **Scene Detect** | 自动检测场景边界 |
 | **Frame Sampler** | 智能帧提取 |
@@ -519,14 +521,14 @@ OpenMontage/
 **化身与唇形同步：**
 
 | 工具 | 功能 |
-|------|-------------|
+| ------ | ------------- |
 | **Talking Head** | SadTalker / MuseTalk 数字人动画 |
 | **Lip Sync** | Wav2Lip 音频驱动的唇形同步 |
 
 **合成与渲染：**
 
 | 引擎 | 类型 | 功能 |
-|--------|------|-------------|
+| -------- | ------ | ------------- |
 | **Remotion** | 本地 (Node.js) | 基于 React 的编程式视频 — 带有弹簧动画的图片场景、数据揭示、章节标题、展示卡片、TikTok 风格的逐词字幕、场景过渡（淡入淡出/滑动/擦除/翻转）、Google Fonts、带淡化曲线的音频，以及 TalkingHead 虚拟人物合成。**当未配置视频生成提供商时，智能体会生成静态图片并由 Remotion 将它们转化为具有完整动画效果的视频。** |
 | **HyperFrames** | 本地 (Node.js ≥ 22) | 基于 HTML/CSS/GSAP 的编程式视频 — 动态排版、产品宣传片、发布短片、自定义动态图形、注册区块（数据图表、噪点覆盖、着色器过渡）、网站转视频工作流，以及绑定的 SVG 角色动画。通过 `npx hyperframes` 调用；无需拉取整个 monorepo 代码。 |
 | **FFmpeg** | 本地 | 核心视频组装、编码、字幕烧录、音频混音、色彩调色 |
@@ -542,7 +544,7 @@ OpenMontage/
 风格剧本 (Style playbooks) 为您的制作定义了视觉语言：
 
 | 剧本 | 最适用场景 |
-|----------|----------|
+| ---------- | ---------- |
 | **干净专业 (Clean Professional)** | 企业、教育、SaaS |
 | **扁平动态图形 (Flat Motion Graphics)** | 社交媒体、TikTok、初创公司 |
 | **极简图解 (Minimalist Diagram)** | 技术深度解析、架构 |
@@ -556,7 +558,7 @@ OpenMontage/
 为所有主流平台内置的渲染配置：
 
 | 配置 | 分辨率 | 宽高比 |
-|---------|-----------|--------------|
+| --------- | ----------- | -------------- |
 | YouTube 宽屏 (Landscape) | 1920x1080 | 16:9 |
 | YouTube 4K | 3840x2160 | 16:9 |
 | YouTube 短片 (Shorts) | 1080x1920 | 9:16 |
@@ -609,7 +611,7 @@ OpenMontage 像对待真正的工程开发一样对待视频制作——在每�
 OpenMontage 兼容所有能够读取文件并执行 Python 的 AI 编程助手。项目中已包含专用的指令文件：
 
 | 平台 | 配置文件 |
-|----------|------------|
+| ---------- | ------------ |
 | **Claude Code** | `CLAUDE.md` |
 | **Cursor** | `CURSOR.md` + `.cursor/rules/` |
 | **GitHub Copilot** | `COPILOT.md` + `.github/copilot-instructions.md` |

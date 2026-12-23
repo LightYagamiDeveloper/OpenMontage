@@ -1,6 +1,5 @@
 """Bria Fibo 2 generation/editing with preserved structured result metadata."""
 
-import os
 from pathlib import Path
 import requests
 from jsonschema import validate

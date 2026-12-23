@@ -13,7 +13,7 @@ good as the slot descriptions you write.
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/scene_plan.schema.json` | Artifact validation |
 | Prior artifact | `state.artifacts["idea"]["brief"]` | Thematic question, tone, duration, shape |
 | Reference | `skills/pipelines/documentary-montage/executive-producer.md` | Cross-stage rules |
@@ -42,7 +42,7 @@ Read the brief's `duration_seconds` and `shape`. Derive the number of
 slots. Use these defaults unless the tone says otherwise:
 
 | Tone | Average hold | Slots per 60s |
-|------|--------------|---------------|
+| ------ | -------------- | --------------- |
 | elegiac | 4.0s | ~15 |
 | reverent | 3.5s | ~17 |
 | dreamlike | 3.0s | ~20 |
@@ -63,7 +63,7 @@ Write the beat count down before writing any slot.
 Take the ONE thematic question from the brief and answer it in
 sensory language. Not themes — textures.
 
-**Example — "What does rain show you about a city?"**
+#### Example - "What does rain show you about a city?"
 
 Bad decomposition (abstract, unsearchable):
 
@@ -96,7 +96,7 @@ embed and rank against. Write it like a good stock-footage tag string
 
 **Template:**
 
-```
+``` text
 <subject>, <action/pose>, <environment>, <lighting>, <era/texture hint>
 ```
 
@@ -143,7 +143,7 @@ Read `brief.era_mix`. Assign each slot one or more `preferred_sources`
 based on what footage lives where:
 
 | Source | Strengths | Use when |
-|--------|-----------|----------|
+| -------- | ----------- | ---------- |
 | `pexels` | Modern HD footage, clean shots, people, cities, nature | Default for modern/any era |
 | `pixabay_video` | Large community library, nature, people, technology, lifestyle | Gap-fills when Pexels misses; broad general footage |
 | `coverr` | Curated cinematic B-roll, nature, urban, abstract backgrounds | High-quality establishing shots, mood-setters, modern lifestyle |
@@ -182,7 +182,7 @@ that dramatically outperform real footage for children's engagement.
 **Query rewriting rules for children's content:**
 
 | Slot intent | Real-footage query | Fantasy rewrite |
-|-------------|-------------------|-----------------|
+| ------------- | ------------------- | ----------------- |
 | Garden / nature | `garden flowers morning` | `enchanted fairy tale garden glowing magical` |
 | Insects / creatures | `caterpillar leaf close up` | `fairy tale caterpillar magical forest glowing` |
 | Transformation / cocoon | `chrysalis butterfly cocoon` | `magical chrysalis enchanted tree glowing` |

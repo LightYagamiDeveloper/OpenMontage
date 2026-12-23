@@ -55,7 +55,7 @@ curl -X POST "https://api.elevenlabs.io/v1/sound-generation" \
 ## Parameters
 
 | Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
+| ----------- | ------ | --------- | ------------- |
 | `text` | string (required) | — | Description of the desired sound effect |
 | `model_id` | string | `eleven_text_to_sound_v2` | Model to use |
 | `duration_seconds` | number \| null | null (auto) | Duration 0.5–30s; auto-calculated if null |
@@ -86,7 +86,7 @@ audio = client.text_to_sound_effects.convert(
 Pass `output_format` as a query parameter (cURL) or SDK parameter:
 
 | Format | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `mp3_44100_128` | MP3 44.1kHz 128kbps (default) |
 | `pcm_44100` | Raw uncompressed CD quality |
 | `opus_48000_128` | Opus 48kHz 128kbps — efficient compressed |
@@ -111,6 +111,7 @@ except Exception as e:
 ```
 
 Common errors:
+
 - **401**: Invalid API key
 - **422**: Invalid parameters (check duration range, prompt_influence range)
 - **429**: Rate limit exceeded

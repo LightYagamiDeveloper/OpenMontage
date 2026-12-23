@@ -9,7 +9,7 @@ When you add a new component, append it here and in `src/components/index.ts`.
 ## Cut types (`cut.type`)
 
 | `type` | Component | Required fields | Common fields | Purpose |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | *(none — video)* | `OffthreadVideo` | `source` (path to mp4) | `source_in_seconds`, `animation` (zoom-in, ken-burns), `in_seconds`, `out_seconds` | Play an MP4 clip directly |
 | *(none — image)* | `Img` | `source` (path to png/jpg) | `animation`, `in_seconds`, `out_seconds` | Play a still with Ken Burns |
 | `text_card` | `TextCard` | `text` | `fontSize`, `backgroundVideo`, `backgroundOverlay`, `color` | Large-typography beat |
@@ -31,7 +31,7 @@ When you add a new component, append it here and in `src/components/index.ts`.
 ## Overlay types (`overlay.type`)
 
 | `type` | Component | Required fields | Common fields | Purpose |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `section_title` | `SectionTitle` | `text` | `accentColor`, `position` (top-left, etc.) | Tiny section label |
 | `stat_reveal` | `StatReveal` | `text` | `subtitle`, `accentColor`, `position` | Corner stat badge |
 | `hero_title` | `HeroTitle` (as overlay) | `text` | `subtitle` | Full-frame title overlay |
@@ -45,11 +45,13 @@ When you add a new component, append it here and in `src/components/index.ts`.
 2. Export it in `src/components/index.ts`.
 3. Add the `type` to the `Cut` interface in `src/Explainer.tsx` (and any new prop fields).
 4. Add a dispatch case in `SceneRenderer`:
+
    ```tsx
    if (cut.type === "my_scene" && cut.mySceneData) {
      return maybeWrapWithBg(<MyScene ... />);
    }
    ```
+
 5. Document it in this file. That's what makes it discoverable to the next agent.
 
 ## Existing synthetic-UI components

@@ -13,7 +13,7 @@ A `visual-style.md` file is a Markdown document with YAML frontmatter that defin
 
 ## File Structure
 
-```
+``` text
 ---
 [YAML frontmatter]
 ---
@@ -23,33 +23,34 @@ A `visual-style.md` file is a Markdown document with YAML frontmatter that defin
 
 ## Required Fields
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `name` | string | Display name for the style |
-| `version` | string | Spec version (currently `1.0`) |
-| `style_prompt_short` | string | 1-2 sentence elevator pitch |
-| `style_prompt_full` | string | Full natural language generation prompt — **the most important field** |
-| `colors.primary` | array | At least 2 colors, each with `name`, `hex`, `role` |
+| Field                | Type   | Description                                                            |
+| -------------------- | ------ | ---------------------------------------------------------------------- |
+| `name`               | string | Display name for the style                                             |
+| `version`            | string | Spec version (currently `1.0`)                                         |
+| `style_prompt_short` | string | 1-2 sentence elevator pitch                                            |
+| `style_prompt_full`  | string | Full natural language generation prompt — **the most important field** |
+| `colors.primary`     | array  | At least 2 colors, each with `name`, `hex`, `role`                     |
 
 ## Optional Fields
 
 ### Metadata
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `tags` | array | Categorical tags (e.g., "iconic design", "retro tech") |
-| `author` | string | Credit for the style creator |
-| `source_url` | string | URL this style was extracted from |
-| `created` | string | ISO date (YYYY-MM-DD) |
+| Field        | Type   | Description                                            |
+| ------------ | ------ | ------------------------------------------------------ |
+| `tags`       | array  | Categorical tags (e.g., "iconic design", "retro tech") |
+| `author`     | string | Credit for the style creator                           |
+| `source_url` | string | URL this style was extracted from                      |
+| `created`    | string | ISO date (YYYY-MM-DD)                                  |
 
 ### Colors
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `colors.accent` | array | Accent colors with name/hex/role |
+| Field            | Type  | Description                       |
+| ---------------- | ----- | --------------------------------- |
+| `colors.accent`  | array | Accent colors with name/hex/role  |
 | `colors.neutral` | array | Neutral colors with name/hex/role |
 
 **Color object schema:**
+
 ```yaml
 - name: "Descriptive Name"
   hex: "#RRGGBB"
@@ -58,14 +59,15 @@ A `visual-style.md` file is a Markdown document with YAML frontmatter that defin
 
 ### Typography
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `typography.display` | object | Display/heading typography |
-| `typography.body` | object | Body text typography |
-| `typography.caption` | object | Caption/label typography |
-| `typography.rules` | array | Typography rules and constraints |
+| Field                | Type   | Description                      |
+| -------------------- | ------ | -------------------------------- |
+| `typography.display` | object | Display/heading typography       |
+| `typography.body`    | object | Body text typography             |
+| `typography.caption` | object | Caption/label typography         |
+| `typography.rules`   | array  | Typography rules and constraints |
 
 **Typography object schema:**
+
 ```yaml
 display:
   family: "Font Family Name"
@@ -75,49 +77,50 @@ display:
 
 ### Layout
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `layout.grid` | string | Grid system description |
-| `layout.alignment` | string | Alignment approach |
+| Field                 | Type   | Description                         |
+| --------------------- | ------ | ----------------------------------- |
+| `layout.grid`         | string | Grid system description             |
+| `layout.alignment`    | string | Alignment approach                  |
 | `layout.aspect_ratio` | string | Default aspect ratio (e.g., "16:9") |
-| `layout.notes` | array | Additional layout guidelines |
+| `layout.notes`        | array  | Additional layout guidelines        |
 
 ### Motion
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `motion.transitions` | array | Transition types used |
+| Field                    | Type   | Description                |
+| ------------------------ | ------ | -------------------------- |
+| `motion.transitions`     | array  | Transition types used      |
 | `motion.animation_style` | string | Overall animation approach |
-| `motion.pacing` | string | Timing/rhythm description |
-| `motion.audio_cues` | array | Sound design notes |
+| `motion.pacing`          | string | Timing/rhythm description  |
+| `motion.audio_cues`      | array  | Sound design notes         |
 
 ### Mood
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `mood.keywords` | array | Mood/feeling keywords |
-| `mood.era` | string | Time period reference |
-| `mood.cultural_reference` | string | Cultural/historical context |
-| `mood.avoid` | array | **Anti-patterns** — things to explicitly avoid |
+| Field                     | Type   | Description                                    |
+| ------------------------- | ------ | ---------------------------------------------- |
+| `mood.keywords`           | array  | Mood/feeling keywords                          |
+| `mood.era`                | string | Time period reference                          |
+| `mood.cultural_reference` | string | Cultural/historical context                    |
+| `mood.avoid`              | array  | **Anti-patterns** — things to explicitly avoid |
 
 ### Assets
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `assets.reference_images` | array | URLs to reference images |
-| `assets.gsep_elements` | array | URLs to overlay/graphic elements |
-| `assets.html_snippets` | array | URLs to HTML component examples |
+| Field                        | Type   | Description                        |
+| ---------------------------- | ------ | ---------------------------------- |
+| `assets.reference_images`    | array  | URLs to reference images           |
+| `assets.gsep_elements`       | array  | URLs to overlay/graphic elements   |
+| `assets.html_snippets`       | array  | URLs to HTML component examples    |
 | `assets.color_palette_image` | object | URL to color palette visualization |
 
 **Important:** Assets are always URLs, never embedded binary data.
 
 ### Extensions
 
-| Field | Type | Description |
-|-------|------|-------------|
+| Field | Type   | Description                         |
+| ----- | ------ | ----------------------------------- |
 | `x_*` | object | Namespaced tool-specific extensions |
 
 Example:
+
 ```yaml
 x_heygen:
   video_id: "abc123"

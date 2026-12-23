@@ -1,9 +1,12 @@
 ---
+
 name: animations
 description: Fundamental animation skills for Remotion
 metadata:
   tags: animations, transitions, frames, useCurrentFrame
 ---
+
+# Animations
 
 All animations MUST be driven by the `useCurrentFrame()` hook.  
 Write animations in seconds and multiply them by the `fps` value from `useVideoConfig()`.

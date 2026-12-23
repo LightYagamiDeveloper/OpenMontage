@@ -12,7 +12,7 @@ Write effective prompts for the HeyGen Video Agent API. Based on patterns from 4
 ## Reference Files
 
 | File | Load when... |
-|------|-------------|
+| ------ | ------------- |
 | [visual-styles.md](visual-styles.md) | Choosing a visual style (20 styles with full specs) |
 | [prompt-examples.md](prompt-examples.md) | Writing a prompt from scratch (full production example + templates) |
 
@@ -33,7 +33,7 @@ Write effective prompts for the HeyGen Video Agent API. Based on patterns from 4
 
 Every production-quality prompt follows this structure:
 
-```
+``` text
 FORMAT:    What kind of video, how long, what energy
 TONE:      Emotional register, references
 AVATAR:    Detailed physical + environment description (60-100 words)
@@ -46,14 +46,14 @@ NARRATION STYLE:  How to deliver the voiceover
 
 ### FORMAT
 
-```
+``` text
 FORMAT: 75-second high-energy tech daily briefing. Think: a creator who just got amazing news.
 FORMAT: Bloomberg-style strategy briefing. 100-120 seconds. CEO-delivered.
 ```
 
 ### TONE
 
-```
+``` text
 TONE: Confident, direct, data-backed. Highlights hit hard. Lowlights are honest — no spin.
 TONE: Edgy, punk tech commentary. Vice News meets The Face magazine — raw, confrontational.
 ```
@@ -62,7 +62,7 @@ TONE: Edgy, punk tech commentary. Vice News meets The Face magazine — raw, con
 
 List every exact string that must appear on screen. Without this, the agent may summarize, round numbers, or rephrase quotes.
 
-```
+``` text
 CRITICAL ON-SCREEN TEXT (display literally):
 - "$141M ARR — All-Time High"
 - "1.85M Signups — +28% MoM"
@@ -72,7 +72,7 @@ CRITICAL ON-SCREEN TEXT (display literally):
 
 ### MUSIC & NARRATION
 
-```
+``` text
 MUSIC: Driving electronic, heavy bass drops on key numbers. Run the Jewels meets
 a tech keynote. Builds relentlessly, only softens for customer stories.
 
@@ -89,7 +89,7 @@ then deliver hard. Customer stories get warmth. The close should feel like a mic
 The avatar's outfit and environment MUST match the content's emotional/cultural context:
 
 | Content Type | Avatar Design | NOT This |
-|---|---|---|
+| --- | --- | --- |
 | Chinese New Year | Red qipao with gold embroidery, lantern-lit courtyard | "Reporter in a blazer" |
 | Breaking tech news | Field reporter, windswept hair, earpiece, city skyline | "Anchor at a desk" |
 | Sleep science | Oversized cream knit, cross-legged on bed, warm lamp | "Analyst in a lab" |
@@ -98,7 +98,7 @@ The avatar's outfit and environment MUST match the content's emotional/cultural 
 ### What to Specify
 
 | Element | Weak | Strong |
-|---------|------|--------|
+| --------- | ------ | -------- |
 | Clothing | "Business casual" | "Black ribbed merino turtleneck, high collar framing jaw" |
 | Environment | "An office" | "Glass-walled conference room. Whiteboard with hand-drawn tier pyramid" |
 | Monitor content | "Computer screens" | "Monitor shows scrolling green terminal text and red security alerts" |
@@ -106,7 +106,7 @@ The avatar's outfit and environment MUST match the content's emotional/cultural 
 
 ### Template
 
-```
+``` text
 AVATAR: [Clothing — fabric, color, fit, accessories, posture].
 [Setting — specific props, brand logos, what's on the walls].
 [Monitors/desk — content visible on screens, items on desk].
@@ -117,7 +117,7 @@ AVATAR: [Clothing — fabric, color, fit, accessories, posture].
 ## Scene Types
 
 | Type | Format | When to Use |
-|------|--------|-------------|
+| ------ | -------- | ------------- |
 | **A-ROLL** | Avatar speaking to camera | Intros, key insights, CTAs, emotional beats |
 | **FULL SCREEN B-ROLL** | No avatar — motion graphics only | Data visualization, information-dense content |
 | **A-ROLL + OVERLAY** | Split frame: avatar + content | Presenting data while maintaining human connection |
@@ -129,7 +129,8 @@ AVATAR: [Clothing — fabric, color, fit, accessories, posture].
 ### Scene Anatomy
 
 **A-ROLL:**
-```
+
+``` text
 SCENE 1 — A-ROLL (10s)
 [Avatar center-frame, excited, hands gesturing]
 VOICEOVER: "The exact script for this scene."
@@ -137,7 +138,8 @@ Lower-third: "TITLE TEXT" white on blue bar.
 ```
 
 **B-ROLL with layers:**
-```
+
+``` text
 SCENE 2 — FULL SCREEN B-ROLL (12s)
 [NO AVATAR — motion graphic only]
 VOICEOVER: "The exact script for this scene."
@@ -150,7 +152,8 @@ Hard cut.
 ```
 
 **A-ROLL + OVERLAY:**
-```
+
+``` text
 SCENE 3 — A-ROLL + OVERLAY (10s)
 [SPLIT — Avatar LEFT 35%. Content RIGHT 65%. NO overlap.]
 Avatar gestures toward content side.
@@ -165,7 +168,7 @@ Alternate which side the avatar appears on between overlay scenes.
 Break B-roll into 5 stacked layers. This is the most powerful technique for motion graphics scenes.
 
 | Layer | Purpose | Examples |
-|-------|---------|---------|
+| ------- | --------- | --------- |
 | **L1** | Background | Textured surface, grid, gradient, color field |
 | **L2** | Hero content | Main headline/number that dominates the frame |
 | **L3** | Supporting data | Cards, stats, bullet points, secondary information |
@@ -177,8 +180,9 @@ Every B-roll: 4+ layers. Every overlay content side: 3+ layers. **Every element 
 ## Motion Vocabulary
 
 ### High Energy
+
 | Verb | Example |
-|------|---------|
+| ------ | --------- |
 | **SLAMS** | `"$95M" SLAMS in from left at -5 degrees` |
 | **CRASHES** | `Title CRASHES in from right, screen-shake on impact` |
 | **PUNCHES** | `Quote card PUNCHES up from bottom` |
@@ -186,8 +190,9 @@ Every B-roll: 4+ layers. Every overlay content side: 3+ layers. **Every element 
 | **SHATTERS** | `Text SHATTERS after 1.5s, revealing number underneath` |
 
 ### Medium Energy
+
 | Verb | Example |
-|------|---------|
+| ------ | --------- |
 | **CASCADE** | `Three cards CASCADE from top, staggered 0.3s` |
 | **SLIDES** | `Ticker SLIDES in from right — continuous scroll` |
 | **DROPS** | `"TIER 1" DROPS in with white flash` |
@@ -195,8 +200,9 @@ Every B-roll: 4+ layers. Every overlay content side: 3+ layers. **Every element 
 | **DRAWS** | `Chart line DRAWS itself left to right` |
 
 ### Low Energy
+
 | Verb | Example |
-|------|---------|
+| ------ | --------- |
 | **types on** | `Quote types on word by word in italic white` |
 | **fades in** | `Logo fades in at center, held for 3 seconds` |
 | **FLOATS** | `Bokeh orbs FLOAT across frame at different speeds` |
@@ -206,7 +212,7 @@ Every B-roll: 4+ layers. Every overlay content side: 3+ layers. **Every element 
 ## Transition Types
 
 | Transition | Energy | Styles It Fits |
-|------------|--------|---------------|
+| ------------ | -------- | --------------- |
 | Smash cut | Aggressive | Deconstructed, Maximalist, Carnival Surge |
 | White flash frame | Punchy | Deconstructed, Maximalist |
 | Grid wipe | Systematic | Swiss Pulse, Digital Grid |
@@ -221,7 +227,7 @@ Every B-roll: 4+ layers. Every overlay content side: 3+ layers. **Every element 
 ## Timing Guidelines
 
 | Content Type | Duration |
-|--------------|----------|
+| -------------- | ---------- |
 | Hook/Intro (A-roll) | 6-10 seconds |
 | Data-heavy B-roll | 10-15 seconds (NEVER ≤5s — causes black frames) |
 | A-roll + Overlay | 8-12 seconds |
@@ -236,14 +242,16 @@ Every B-roll: 4+ layers. Every overlay content side: 3+ layers. **Every element 
 Patterns that consistently produce poor results:
 
 **Layout language** — Screen coordinates cause empty/black B-roll:
-```
+
+``` text
 ❌ "UPPER-LEFT: headline in 48pt Helvetica"
 ❌ "CENTER-SCREEN: display at coordinates (400, 300)"
 ✅ "135K" SLAMS in from left, white Impact 120pt, fills 40% of frame.
 ```
 
 **Named artists without specs** — "Ikko Tanaka style" means nothing to Video Agent. Translate to concrete rules:
-```
+
+``` text
 ❌ "Use an Ikko Tanaka style"
 ✅ "Flat color blocks, maximum 3 colors per frame, 60% negative space, typography as primary element"
 ```
@@ -259,7 +267,7 @@ Patterns that consistently produce poor results:
 ### Style Performance (from 40+ videos)
 
 | Rank | Style | Strength |
-|------|-------|----------|
+| ------ | ------- | ---------- |
 | 1 | Deconstructed (Brody) | Most reliable across all topics |
 | 2 | Swiss Pulse (Müller-Brockmann) | Best for data-heavy content |
 | 3 | Digital Grid (Crouwel) | Strong for tech topics |
@@ -269,7 +277,7 @@ Patterns that consistently produce poor results:
 ### Duration by Approach
 
 | Approach | Avg Duration | Quality |
-|----------|-------------|---------|
+| ---------- | ------------- | --------- |
 | Natural storyboard + custom avatar | ~106s | Best |
 | Natural storyboard, no custom avatar | ~69s | Good |
 | Forced short scenes + custom avatar | ~71s | Mixed |

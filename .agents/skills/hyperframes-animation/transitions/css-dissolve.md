@@ -1,6 +1,6 @@
-## Dissolve
+# Dissolve
 
-### Crossfade
+## Crossfade
 
 Simple opacity swap. The baseline.
 

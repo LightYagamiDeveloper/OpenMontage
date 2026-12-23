@@ -15,7 +15,7 @@
 ### Common Video Filters
 
 | Filter | Syntax | Example |
-|--------|--------|---------|
+| -------- | -------- | --------- |
 | scale | `scale=w:h` | `scale=1920:1080` or `scale=1280:-1` (auto height) |
 | crop | `crop=w:h:x:y` | `crop=1280:720:320:180` |
 | fps | `fps=N` | `fps=30` |
@@ -28,7 +28,7 @@
 ### Common Audio Filters (-af)
 
 | Filter | Syntax | Example |
-|--------|--------|---------|
+| -------- | -------- | --------- |
 | volume | `volume=N` | `volume=1.5` or `volume=0.5` |
 | afade | `afade=t=in/out:st=N:d=N` | `afade=t=in:st=0:d=1` |
 | atempo | `atempo=N` | `atempo=2.0` (2x speed, range 0.5-2.0) |
@@ -39,7 +39,7 @@
 ### Video Codecs (-c:v)
 
 | Codec | Use Case | Notes |
-|-------|----------|-------|
+| ------- | ---------- | ------- |
 | libx264 | Universal H.264 | Best compatibility |
 | libx265 | H.265/HEVC | Better compression, less compatible |
 | libvpx-vp9 | WebM | Good for web |
@@ -49,7 +49,7 @@
 ### Audio Codecs (-c:a)
 
 | Codec | Use Case | Notes |
-|-------|----------|-------|
+| ------- | ---------- | ------- |
 | aac | MP4 container | Most compatible |
 | libmp3lame | MP3 | Universal |
 | libvorbis | WebM/OGG | Open source |
@@ -61,7 +61,7 @@
 ### CRF (Constant Rate Factor) for x264/x265
 
 | CRF | Quality | Use Case |
-|-----|---------|----------|
+| ----- | --------- | ---------- |
 | 0 | Lossless | Archive |
 | 17-18 | Visually lossless | Master |
 | 19-22 | High quality | Production |
@@ -78,7 +78,7 @@ Faster presets = larger files, quicker encoding
 ## Container Formats
 
 | Format | Extension | Best For |
-|--------|-----------|----------|
+| -------- | ----------- | ---------- |
 | MP4 | .mp4 | Universal, web, mobile |
 | MOV | .mov | Apple ecosystem, ProRes |
 | WebM | .webm | Web (VP9) |
@@ -90,7 +90,7 @@ Faster presets = larger files, quicker encoding
 ### Input Options (before -i)
 
 | Option | Purpose | Example |
-|--------|---------|---------|
+| -------- | --------- | --------- |
 | -ss | Seek to time | `-ss 00:01:30` |
 | -t | Duration limit | `-t 00:00:30` |
 | -r | Input framerate | `-r 30` |
@@ -99,7 +99,7 @@ Faster presets = larger files, quicker encoding
 ### Output Options (after -i)
 
 | Option | Purpose | Example |
-|--------|---------|---------|
+| -------- | --------- | --------- |
 | -y | Overwrite output | `-y` |
 | -n | Never overwrite | `-n` |
 | -movflags faststart | Web streaming | `-movflags faststart` |

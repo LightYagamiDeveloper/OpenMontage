@@ -9,7 +9,11 @@ Preview: manimgl vector_fields.py SimpleVectorField -p
 
 Source: Inspired by 3b1b's vector field visualizations
 """
-from manimlib import *
+from manimlib import (
+    Arrow, BLACK, BLUE, BLUE_E, Dot, FadeIn, GrowArrow, InteractiveScene, LaggedStartMap,
+    NumberPlane, RED, RIGHT, TAU, Tex, TracedPath, UL, UP, VGroup, WHITE, Write, YELLOW,
+    interpolate_color,
+)
 import numpy as np
 
 

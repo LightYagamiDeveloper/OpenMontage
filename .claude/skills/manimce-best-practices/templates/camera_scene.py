@@ -6,7 +6,10 @@ Use this for scenes that require zooming, panning, or following objects.
 Render: manim -pql your_file.py YourCameraScene
 """
 
-from manim import *
+from manim import (
+    BLUE, Circle, Dot, FadeOut, GREEN, LEFT, MovingCameraScene, ORIGIN, PURPLE, RED, RIGHT,
+    Restore, Text, UP, VGroup, Write, YELLOW,
+)
 
 
 class YourCameraScene(MovingCameraScene):

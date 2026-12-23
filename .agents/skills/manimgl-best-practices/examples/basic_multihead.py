@@ -3,7 +3,10 @@ Basic Multi-Head Attention - ManimGL (using Scene, not InteractiveScene)
 
 Run with: manimgl basic_multihead.py MultiHeadBasic -w -l
 """
-from manimlib import *
+from manimlib import (
+    BLACK, BLUE, DEGREES, DOWN, Dot, FadeIn, GREEN, GREY_B, Group, LEFT, LaggedStart, OUT, RIGHT,
+    Scene, Square, SurroundingRectangle, Text, UP, VGroup, WHITE, Write, YELLOW,
+)
 import numpy as np
 
 

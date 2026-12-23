@@ -5,7 +5,12 @@ This file demonstrates fundamental animation techniques adapted from 3b1b patter
 Run with: manim -pql basic_animations.py SceneName
 """
 
-from manim import *
+from manim import (
+    BLUE, Circle, Create, DOWN, Dot, DrawBorderThenFill, FadeIn, GREEN, GREY, GrowFromCenter, LEFT,
+    LaggedStart, LaggedStartMap, MathTex, MoveAlongPath, ORANGE, ORIGIN, PINK, PURPLE, RED, RIGHT,
+    Scene, Square, Succession, Text, Transform, TransformMatchingTex, Triangle, UP, VGroup,
+    VMobject, WHITE, Write, YELLOW, interpolate_color, smooth, there_and_back,
+)
 
 
 class ShapeCreation(Scene):
@@ -18,7 +23,7 @@ class ShapeCreation(Scene):
         triangle = Triangle(color=GREEN, fill_opacity=0.8)
 
         # Arrange shapes
-        shapes = VGroup(circle, square, triangle).arrange(RIGHT, buff=1)
+        VGroup(circle, square, triangle).arrange(RIGHT, buff=1)
 
         # Different creation animations
         self.play(Create(circle))  # Draw outline progressively

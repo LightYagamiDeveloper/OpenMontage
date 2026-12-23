@@ -21,7 +21,7 @@ Other documented routes are available when the direct Google key is not the
 chosen provider:
 
 | Route | OpenMontage call | Important limitation |
-|-------|------------------|----------------------|
+| ------- | ------------------ | ---------------------- |
 | fal.ai | `gemini_omni_fal` | T2V, I2V, reference video, and edit endpoints; no Google interaction ID is returned |
 | Runway | `runway_video`, `model: "gemini_omni_flash"` | T2V/I2V/V2V; video edits accept up to five image references |
 | ComfyUI Partner Node | Not a stable 1.1 fallback in this adapter | The existing `GeminiVideoOmni` mapping targets the legacy preview node; migrate it separately to `GeminiVideoOmniV2` before claiming Omni 1.1 support |
@@ -34,7 +34,7 @@ by feeding each output video URL into the next edit call.
 ## When to pick it (and when not)
 
 | Use it for | Prefer another provider for |
-|---|---|
+| --- | --- |
 | Iterative refinement — generate, review, then edit the same clip in layers | One-shot cinematic hero clips (→ Seedance 2.0, see `seedance-2-0`) |
 | Editing an existing/uploaded clip (restyle, add/remove objects, change text) | Clips longer than 10s or above 720p |
 | On-screen rendered text and word-by-word text beats | Seed-reproducible generations (no seed support) |
@@ -64,7 +64,7 @@ Describe **scene + camera + lighting + motion + audio**. Official example:
 
 Schedule beats with bracketed ranges or natural language — this maps directly onto OpenMontage scene-plan timings:
 
-```
+``` text
 [0-3s] A person is walking [3-6s] They stop and turn around
 ```
 
@@ -80,11 +80,11 @@ Audio is synthesized automatically; direct it in the prompt: "Include calm backg
 
 Pass local images via `reference_image_paths` (they are sent in order), then bind them to roles **inside the prompt** with tags. `<IMAGE_REF_N>` indexes from 0 in the order supplied:
 
-```
+``` text
 in the style of <IMAGE_REF_0> a woman <IMAGE_REF_1> is walking
 ```
 
-```
+``` text
 [0-3s] A studio fashion sequence. Starting with woman <IMAGE_REF_0>, she is
 holding <IMAGE_REF_1> [3-6s] Then we see the man <IMAGE_REF_2> holding <IMAGE_REF_3>
 ```
@@ -105,7 +105,7 @@ holding <IMAGE_REF_1> [3-6s] Then we see the man <IMAGE_REF_2> holding <IMAGE_RE
 Official good/bad pairs:
 
 | Avoid | Instead |
-|---|---|
+| --- | --- |
 | "In the video of the man sitting on the sofa, please add a small black cat..." | "Add a cat that jumps onto his lap, he begins to pet it. Keep everything else the same." |
 | "Please remove the cell phone... and fill in the background so it looks like..." | "Make the phone invisible. Keep everything else the same." |
 
@@ -129,7 +129,7 @@ Other working edit prompts: "Make this video anime" / "Put a fashionable hat on 
 
 ## Sources
 
-- Generation & editing guide: https://ai.google.dev/gemini-api/docs/omni
-- Model card: https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash
-- Pricing: https://ai.google.dev/gemini-api/docs/pricing
-- Announcement: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/
+- Generation & editing guide: <https://ai.google.dev/gemini-api/docs/omni>
+- Model card: <https://ai.google.dev/gemini-api/docs/models/gemini-omni-flash>
+- Pricing: <https://ai.google.dev/gemini-api/docs/pricing>
+- Announcement: <https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/>

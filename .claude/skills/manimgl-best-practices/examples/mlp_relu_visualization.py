@@ -2,7 +2,11 @@
 ReLU Activation Function Visualization
 Shows the ReLU and GELU activation functions used in neural networks.
 """
-from manimlib import *
+from manimlib import (
+    Arrow, Axes, BLUE, DOWN, DecimalNumber, FadeIn, FadeTransform, Flash, GREEN, GREY, GrowArrow,
+    InteractiveScene, LEFT, RED, RIGHT, ShowCreation, Tex, Text, Transform, UP, VGroup, Write,
+    YELLOW,
+)
 from scipy.stats import norm
 
 

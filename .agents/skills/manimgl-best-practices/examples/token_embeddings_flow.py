@@ -3,7 +3,12 @@ Token Embeddings Flow Visualization
 Shows tokens being converted to embeddings and then updated through attention.
 """
 
-from manimlib import *
+from manimlib import (
+    Arrow, BLUE, BLUE_B, BLUE_E, DEGREES, DOWN, DecimalMatrix, DrawBorderThenFill, FadeIn, GREY,
+    GREY_A, GREY_C, GrowArrow, InteractiveScene, LaggedStartMap, ORANGE, RED_B, RED_E, RIGHT,
+    ShowCreation, SurroundingRectangle, TEAL, Tex, Text, UL, UP, VGroup, WHITE, Write, YELLOW,
+    clip, interpolate_color, inverse_interpolate,
+)
 import numpy as np
 
 

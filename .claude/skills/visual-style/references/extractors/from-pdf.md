@@ -14,7 +14,7 @@ Generate a `visual-style.md` from a PDF brand guide or style document.
 ## Common Brand Guide Sections
 
 | Brand Guide Section | Maps To |
-|--------------------|---------|
+| -------------------- | --------- |
 | Brand Overview / Mission | `style_prompt_short`, `mood.keywords` |
 | Color Palette | `colors.*` |
 | Primary Colors | `colors.primary` |
@@ -33,7 +33,7 @@ Generate a `visual-style.md` from a PDF brand guide or style document.
 
 Use this prompt when parsing a brand guide PDF:
 
-```
+``` text
 Parse this brand guide PDF and generate a visual-style.md.
 
 Map the brand guide sections to visual-style.md fields:
@@ -83,7 +83,7 @@ Plus Markdown body sections (## Design Principles from brand philosophy)
 Brand guides often specify colors in multiple formats:
 
 | Format | Example | Hex Conversion |
-|--------|---------|----------------|
+| -------- | --------- | ---------------- |
 | Hex | #FF5500 | Use directly |
 | RGB | 255, 85, 0 | → #FF5500 |
 | CMYK | 0, 67, 100, 0 | Approximate to hex |

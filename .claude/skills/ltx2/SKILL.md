@@ -30,7 +30,7 @@ python3 tools/ltx2.py --prompt "..." --seed 42 --output reproducible.mp4
 ## Parameters
 
 | Parameter | Default | Description |
-|-----------|---------|-------------|
+| ----------- | --------- | ------------- |
 | `--prompt` | (required) | Text description of the video |
 | `--input` | - | Input image for image-to-video |
 | `--width` | 768 | Video width (divisible by 64) |
@@ -50,7 +50,7 @@ python3 tools/ltx2.py --prompt "..." --seed 42 --output reproducible.mp4
 ## Common Resolutions
 
 | Resolution | Ratio | Notes |
-|------------|-------|-------|
+| ------------ | ------- | ------- |
 | 768x512 | 3:2 | Default, good balance |
 | 512x512 | 1:1 | Square, fastest |
 | 1024x576 | 16:9 | Widescreen |
@@ -70,7 +70,7 @@ Keep prompts under 200 words. Be specific about the scene.
 
 ### Good Prompts
 
-```
+``` text
 # Atmospheric b-roll
 "Aerial drone shot slowly flying over turquoise ocean waves breaking on white sand, golden hour sunlight, cinematic"
 
@@ -89,7 +89,7 @@ Keep prompts under 200 words. Be specific about the scene.
 
 ### Bad Prompts
 
-```
+``` text
 # Too vague
 "A cool video"
 
@@ -103,26 +103,34 @@ Keep prompts under 200 words. Be specific about the scene.
 ## Video Production Use Cases
 
 ### B-Roll Clips
+
 Generate atmospheric 5s shots for cutaways between narrated scenes:
+
 ```bash
 python3 tools/ltx2.py --prompt "Futuristic holographic interface, glowing data visualizations, clean workspace, cinematic" --output broll_tech.mp4
 python3 tools/ltx2.py --prompt "Aerial view of European city at golden hour, modern architecture" --output broll_europe.mp4
 ```
 
 ### Animated Slide Backgrounds
+
 Feed a slide screenshot and add subtle motion:
+
 ```bash
 python3 tools/ltx2.py --prompt "Gentle particle effects, soft ambient light shifts, very slight camera drift" --input slide.png --output animated_slide.mp4
 ```
 
 ### Animated Portraits
+
 Bring still headshots to life:
+
 ```bash
 python3 tools/ltx2.py --prompt "Subtle natural head movement, warm expression, professional lighting" --input headshot.png --output animated_portrait.mp4
 ```
 
 ### Branded Intro/Outro
+
 Generate abstract motion backgrounds for title cards:
+
 ```bash
 python3 tools/ltx2.py --prompt "Dark moody background with flowing blue and coral light streaks, bokeh particles, cinematic tech atmosphere, no text" --output intro_bg.mp4
 ```
@@ -132,7 +140,7 @@ python3 tools/ltx2.py --prompt "Dark moody background with flowing blue and cora
 LTX-2 generates raw clips. Combine with the rest of the toolkit:
 
 | Workflow | Tools |
-|----------|-------|
+| ---------- | ------- |
 | Generate clip → upscale | `ltx2.py` → `upscale.py` |
 | Generate clip → add to Remotion | `ltx2.py` → use as `<OffthreadVideo>` in composition |
 | Generate image → animate | `flux2.py` → `ltx2.py --input` |

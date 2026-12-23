@@ -16,7 +16,17 @@ Available scenes:
 - QueryMap
 - MultiHeadedAttention
 """
-from manimlib import *
+from manimlib import (
+    Animation, Arrow, BLACK, BLUE, BLUE_B, BLUE_E, Brace, DEGREES, DOWN, DR, DecimalMatrix,
+    DecimalNumber, Dot, FRAME_HEIGHT, FRAME_WIDTH, FadeIn, FadeInFromPoint, FadeOut, FadeTransform,
+    FadeTransformPieces, FlashAround, FullScreenRectangle, GREY, GREY_A, GREY_B, GREY_C, Group,
+    GrowArrow, GrowFromCenter, IN, LEFT, LaggedStart, LaggedStartMap, Line, MED_LARGE_BUFF,
+    MED_SMALL_BUFF, MoveToTarget, NumberPlane, OUT, PI, PINK, RED, RED_B, RED_C, RED_E, RIGHT,
+    Rectangle, SMALL_BUFF, Scene, ScreenRectangle, ShowCreation, Square, SurroundingRectangle,
+    TEAL, Tex, TexText, Text, ThreeDAxes, TransformFromCopy, UL, UP, UR, VGroup, VShowPassingFlash,
+    Vector, WHITE, YELLOW, clip, interpolate, interpolate_color_by_hsl, inverse_interpolate,
+    random_bright_color, rush_from,
+)
 import numpy as np
 import re
 import itertools as it

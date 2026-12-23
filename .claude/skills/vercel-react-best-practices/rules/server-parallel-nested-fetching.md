@@ -5,6 +5,8 @@ impactDescription: eliminates server-side waterfalls
 tags: server, rsc, parallel-fetching, promise-chaining
 ---
 
+# Server Parallel Nested Fetching
+
 ## Parallel Nested Data Fetching
 
 When fetching nested data in parallel, chain dependent fetches within each item's promise so a slow item doesn't block the rest.

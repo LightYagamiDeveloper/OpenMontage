@@ -7,7 +7,7 @@ This stage converts the long-form source into a ranked candidate list and then i
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/script.schema.json` | Artifact validation |
 | Prior artifact | `state.artifacts["idea"]["brief"]` | Batch goals and platform targets |
 | Tools | `transcriber`, `scene_detect` | Transcript-first selection and visual checks |
@@ -85,6 +85,7 @@ Each candidate should record:
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during script writing:
+
 - Use `web_search` to verify factual claims before committing them to the script
 - Use `web_search` to find reference images for visual accuracy
 - Log verification in the decision log: `category="visual_accuracy_check"`

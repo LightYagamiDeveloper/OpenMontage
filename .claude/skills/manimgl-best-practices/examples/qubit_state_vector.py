@@ -11,7 +11,14 @@ Key concepts demonstrated:
 - DecimalMatrix for live coordinate display
 - Distribution bars showing measurement probabilities
 """
-from manimlib import *
+import math
+import numpy as np
+from manimlib import (
+    Arrow, BLACK, BLUE_D, Circle, DEG, DOWN, DR, DecimalMatrix, FadeIn, GREEN, Integer,
+    InteractiveScene, LEFT, NumberPlane, RIGHT, Rectangle, SMALL_BUFF, ShowCreation, TAU, TEAL,
+    Tex, Text, UP, UR, VGroup, ValueTracker, WHITE, Write, YELLOW, always_redraw, interpolate,
+    interpolate_color, normalize,
+)
 
 
 class QubitStateVector(InteractiveScene):

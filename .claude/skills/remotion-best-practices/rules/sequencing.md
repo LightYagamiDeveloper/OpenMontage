@@ -5,6 +5,8 @@ metadata:
   tags: sequence, series, timing, delay, trim
 ---
 
+# Sequencing
+
 Use `<Sequence>` to delay when an element appears in the timeline.
 
 ```tsx

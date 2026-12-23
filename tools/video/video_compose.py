@@ -1393,8 +1393,8 @@ class VideoCompose(BaseTool):
             theme["captionHighlightColor"] = primary
             # Caption background: semi-transparent version of the bg color
             theme["captionBackgroundColor"] = (
-                f"rgba(255, 255, 255, 0.85)" if bg.upper() in ("#FFFFFF", "#FAFAFA", "#F9FAFB")
-                else f"rgba(15, 23, 42, 0.75)"
+                "rgba(255, 255, 255, 0.85)" if bg.upper() in ("#FFFFFF", "#FAFAFA", "#F9FAFB")
+                else "rgba(15, 23, 42, 0.75)"
             )
 
             # Motion style from playbook. `pace` is an identity field in the
@@ -2869,6 +2869,10 @@ class VideoCompose(BaseTool):
                 h = int(ov["height"])
                 filter_parts.append(f"[{overlay_input}]scale={w}:{h}[ov_scaled_{i}]")
                 overlay_input = f"ov_scaled_{i}"
+
+            if opacity < 1.0:
+                filter_parts.append(f"[{overlay_input}]format=rgba,colorchannelmixer=aa={opacity}[ov_alpha_{i}]")
+                overlay_input = f"ov_alpha_{i}"
 
             # Build enable expression for timed overlays
             enable = f"between(t,{start},{end})" if end else f"gte(t,{start})"

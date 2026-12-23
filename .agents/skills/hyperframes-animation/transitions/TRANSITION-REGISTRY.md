@@ -156,7 +156,7 @@ types only** (the 5 in the registry above); the Tier-A `shared-element` morph is
 worker-authored bridge driven by narrative `intent: morph` — it is **exempt and
 does not count** toward the 2-3. Name the entering transition on each scene:
 
-```
+``` text
 **Transition:** blur-crossfade
 **Transition:** push-slide LEFT
 **Transition:** zoom-through 0.3s

@@ -8,7 +8,6 @@ are scoped to pytest's ``tmp_path`` so nothing escapes the test session.
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 

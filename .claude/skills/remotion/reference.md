@@ -3,12 +3,15 @@
 ## Core Hooks
 
 ### useCurrentFrame()
+
 ```tsx
 const frame = useCurrentFrame();
 ```
+
 Returns current frame (0-indexed). Inside `<Sequence>`, returns relative frame.
 
 ### useVideoConfig()
+
 ```tsx
 const { width, height, fps, durationInFrames, id, defaultProps } = useVideoConfig();
 ```
@@ -29,6 +32,7 @@ interpolate(
 ```
 
 **Examples:**
+
 ```tsx
 // Basic interpolation
 interpolate(15, [0, 30], [0, 100]); // 50
@@ -65,6 +69,7 @@ spring({
 ```
 
 **Config presets:**
+
 - High bounce: `{ damping: 5, stiffness: 200 }`
 - No bounce: `{ damping: 20, stiffness: 100, overshootClamping: true }`
 - Slow: `{ damping: 20, mass: 2 }`
@@ -72,6 +77,7 @@ spring({
 ## measureSpring()
 
 Get the duration of a spring animation:
+
 ```tsx
 import { measureSpring } from 'remotion';
 
@@ -122,6 +128,7 @@ Easing.poly(n)       // Power of n
 ## Components
 
 ### Composition
+
 ```tsx
 <Composition
   id="MyVideo"
@@ -140,6 +147,7 @@ Easing.poly(n)       // Power of n
 ```
 
 ### Sequence
+
 ```tsx
 <Sequence
   from={30}                    // Start frame
@@ -152,6 +160,7 @@ Easing.poly(n)       // Power of n
 ```
 
 ### Series
+
 ```tsx
 <Series>
   <Series.Sequence durationInFrames={30} offset={-5}>
@@ -164,6 +173,7 @@ Easing.poly(n)       // Power of n
 ```
 
 ### Loop
+
 ```tsx
 <Loop
   durationInFrames={30}
@@ -175,6 +185,7 @@ Easing.poly(n)       // Power of n
 ```
 
 ### AbsoluteFill
+
 ```tsx
 <AbsoluteFill style={{ backgroundColor: '#000' }}>
   {/* Position: absolute, full width/height */}
@@ -184,11 +195,13 @@ Easing.poly(n)       // Power of n
 ### Media Components
 
 **Img** (waits for load):
+
 ```tsx
 <Img src={staticFile('photo.jpg')} style={{ width: '100%' }} />
 ```
 
 **Video/Html5Video:**
+
 ```tsx
 <Video
   src={staticFile('clip.mp4')}
@@ -203,6 +216,7 @@ Easing.poly(n)       // Power of n
 ```
 
 **OffthreadVideo** (better performance):
+
 ```tsx
 <OffthreadVideo
   src={staticFile('clip.mp4')}
@@ -213,6 +227,7 @@ Easing.poly(n)       // Power of n
 ```
 
 **Audio:**
+
 ```tsx
 <Audio
   src={staticFile('music.mp3')}
@@ -224,6 +239,7 @@ Easing.poly(n)       // Power of n
 ```
 
 **AnimatedImage** (GIF/APNG):
+
 ```tsx
 <AnimatedImage src={staticFile('animation.gif')} />
 ```
@@ -244,6 +260,7 @@ cancelRender(new Error('Failed to load'));
 ```
 
 **With timeout:**
+
 ```tsx
 const handle = delayRender('Loading...', { timeoutInMilliseconds: 30000 });
 ```
@@ -285,6 +302,7 @@ const env = getRemotionEnvironment();
 ## random()
 
 Deterministic random for consistent renders:
+
 ```tsx
 import { random } from 'remotion';
 
@@ -469,6 +487,7 @@ playerRef.current?.isFullscreen();
 ## calculateMetadata
 
 Dynamic composition properties:
+
 ```tsx
 export const calculateMetadata: CalculateMetadataFunction<Props> = async ({ 
   props, 

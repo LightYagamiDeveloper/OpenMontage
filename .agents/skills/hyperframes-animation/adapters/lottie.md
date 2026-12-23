@@ -107,6 +107,6 @@ npx hyperframes validate
 ## Credits And References
 
 - HyperFrames adapter source: `packages/core/src/runtime/adapters/lottie.ts`.
-- lottie-web by Airbnb: https://github.com/airbnb/lottie-web
-- lottie-web `loadAnimation` options: https://github.com/airbnb/lottie-web/wiki/loadAnimation-options
-- dotLottie web player methods by LottieFiles: https://developers.lottiefiles.com/docs/dotlottie-player/dotlottie-web/methods
+- lottie-web by Airbnb: <https://github.com/airbnb/lottie-web>
+- lottie-web `loadAnimation` options: <https://github.com/airbnb/lottie-web/wiki/loadAnimation-options>
+- dotLottie web player methods by LottieFiles: <https://developers.lottiefiles.com/docs/dotlottie-player/dotlottie-web/methods>

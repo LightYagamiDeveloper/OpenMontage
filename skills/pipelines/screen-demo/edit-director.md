@@ -7,7 +7,7 @@ This stage turns the plan into a concrete, schema-valid edit: trims, speeds, ove
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/edit_decisions.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["assets"]["asset_manifest"]`, `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]` | Assets, visual plan, timing |
 | Playbook | Active style playbook | Overlay and pacing rules |
@@ -60,22 +60,26 @@ Use `cuts[]` for actual source segments and speed changes. Use `overlays[]`, `su
 ### 6. Quality Gate
 
 **Timeline integrity:**
+
 - [ ] Cuts cover the full intended timeline
 - [ ] No accidental black gaps
 - [ ] Speed ramps don't overlap
 - [ ] Effective duration matches the brief closely
 
 **Overlay integrity:**
+
 - [ ] Every planned callout or mask is represented
 - [ ] No overlay collisions
 - [ ] UI-anchored overlays are documented clearly enough to position during compose
 
 **Audio integrity:**
+
 - [ ] Primary audio or narration covers the entire timeline
 - [ ] Speed-up segments have intentional audio treatment
 - [ ] Music, if present, will not compete with instruction
 
 **Subtitle integrity:**
+
 - [ ] Subtitles are present for all narrated sections
 - [ ] Position overrides protect important UI content
 - [ ] Subtitle timing still works after planned speed changes

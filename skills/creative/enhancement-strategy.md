@@ -9,7 +9,7 @@ enhancement visibility with naturalness.
 ## Enhancement Tools
 
 | Tool | What It Does | Recommended Preset |
-|------|-------------|-------------------|
+| ------ | ------------- | ------------------- |
 | `face_enhance` | Skin smoothing, sharpening, tone correction | `talking_head_standard` |
 | `color_grade` | Cinematic color look with intensity control | `cinematic_warm` at 0.85 |
 | `audio_enhance` | Loudness normalization, noise reduction, EQ | `clean_speech` |
@@ -21,7 +21,7 @@ enhancement visibility with naturalness.
 
 Apply in this order — each step is optional and gracefully skipped on failure:
 
-```
+``` text
 raw footage
   → subtitle burn (video_compose)
   → face enhance (face_enhance)
@@ -33,7 +33,7 @@ raw footage
 ### Face Enhancement Presets
 
 | Preset | When to Use |
-|--------|-------------|
+| -------- | ------------- |
 | `talking_head_standard` | Default for any talking head — smoothing + sharpening + warm |
 | `soft_skin` | Webcam footage with visible pores — gentle smoothing |
 | `sharpen` | Soft/blurry camera — adds edge definition |
@@ -43,7 +43,7 @@ raw footage
 ### Color Grade Profiles
 
 | Profile | Look | Intensity |
-|---------|------|-----------|
+| --------- | ------ | ----------- |
 | `cinematic_warm` | Warm highlights, lifted shadows, slight saturation | 0.85 |
 | `cinematic_cool` | Teal shadows, orange highlights | 0.7 |
 | `bright_clean` | Vivid, lifted, YouTube-style | 0.8 |
@@ -53,7 +53,7 @@ raw footage
 ### Audio Enhancement Presets
 
 | Preset | When to Use | Target |
-|--------|-------------|--------|
+| -------- | ------------- | -------- |
 | `clean_speech` | Default talking head — full processing chain | -16 LUFS |
 | `voice_clarity` | Speaker sounds muddy — boosts 3kHz/5kHz presence | -16 LUFS |
 | `podcast` | Interview/podcast — heavier compression | -16 LUFS |
@@ -63,7 +63,7 @@ raw footage
 ## Overlay Enhancement Types
 
 | Type | When to Use | Tool | Placement |
-|------|-------------|------|-----------|
+| ------ | ------------- | ------ | ----------- |
 | **Text overlay** | Key terms, statistics, quotes | video_compose overlay | Upper or lower third |
 | **Code snippet** | Technical content, API examples | code_snippet → overlay | Side of frame or full-screen |
 | **Diagram** | Explaining a concept visually | diagram_gen → overlay | Side of frame or full-screen |
@@ -72,15 +72,18 @@ raw footage
 ## Overlay Density Guidelines
 
 ### Short-form (< 60 seconds)
+
 - High density: overlay every 3-5 seconds
 - Quick visual changes, bold text
 - Subtitles **mandatory** (most viewers watch muted)
 
 ### Medium-form (1-10 minutes)
+
 - Moderate density: overlay every 10-20 seconds
 - Let the speaker carry sections without visual competition
 
 ### Long-form (> 10 minutes)
+
 - Low density: overlay every 30-60 seconds
 - Only enhance when the content benefits (key points, complex topics)
 

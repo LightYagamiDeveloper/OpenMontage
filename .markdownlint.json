@@ -1,0 +1,66 @@
+{
+  "MD013": false,
+  "MD025": {
+    "front_matter_title": ""
+  },
+  "MD033": {
+    "allowed_elements": [
+      "a",
+      "ai-tracking-box",
+      "ambient-glow-bloom",
+      "asr-keyword-glow",
+      "avatar-cloud-network",
+      "blueprint",
+      "blueprints",
+      "camera-cursor-tracking",
+      "card-morph-anchor",
+      "center-outward-expansion",
+      "context-sensitive-cursor",
+      "coordinate-target-zoom",
+      "counting-dynamic-scale",
+      "css-marker-patterns",
+      "cursor-click-ripple",
+      "depth-of-field-blur",
+      "depth-scatter-assemble",
+      "details",
+      "discrete-text-sequence",
+      "div",
+      "dynamic-content-sequencing",
+      "em",
+      "gsap-effects",
+      "hacker-flip-3d",
+      "hyperframes-player",
+      "img",
+      "kinetic-beat-slam",
+      "motion-blur-streak",
+      "multi-phase-camera",
+      "orbit-3d-entry",
+      "p",
+      "physics-press-reaction",
+      "picture",
+      "press-release-spring",
+      "reactive-displacement",
+      "rules",
+      "scale-swap-transition",
+      "sine-wave-loop",
+      "source",
+      "split-tilt-cards",
+      "spring-pop-entrance",
+      "stat-bars-and-fills",
+      "strong",
+      "sub",
+      "summary",
+      "svg-icon-enrichment",
+      "svg-path-draw",
+      "vertical-spring-ticker",
+      "video",
+      "viewport-change"
+    ]
+  },
+  "MD043": {
+    "headings": [
+      "?",
+      "*"
+    ]
+  }
+}

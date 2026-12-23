@@ -13,12 +13,14 @@ ffprobe -v quiet -print_format json -show_format -show_streams video.mp4
 ```
 
 **Key flags:**
+
 - `-v quiet` — suppress banner/log noise, output only the requested data.
 - `-print_format json` — output as JSON (easy to parse). Also accepts `csv`, `flat`, `ini`.
 - `-show_format` — container-level info: duration, bitrate, format name, size.
 - `-show_streams` — per-stream info: codec, resolution, frame rate, sample rate, channels.
 
 **Variations:**
+
 ```bash
 # Duration only (seconds, as plain text)
 ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 video.mp4
@@ -38,6 +40,7 @@ ffmpeg -y -ss 00:00:30 -to 00:01:45 -i video.mp4 -c copy trimmed.mp4
 ```
 
 **Key flags:**
+
 - `-ss <time>` — seek to start position. Placed before `-i` for fast input seeking.
 - `-to <time>` — stop at this timestamp (absolute). Alternative: `-t <duration>` for relative duration.
 - `-c copy` — copy streams without re-encoding. Fast but cuts only on keyframes (may be off by a few frames).
@@ -45,6 +48,7 @@ ffmpeg -y -ss 00:00:30 -to 00:01:45 -i video.mp4 -c copy trimmed.mp4
 **Timestamps** accept `HH:MM:SS`, `HH:MM:SS.mmm`, `MM:SS`, or raw seconds (`90`, `90.5`).
 
 **Variations:**
+
 ```bash
 # By duration instead of end time
 ffmpeg -y -ss 00:00:30 -t 75 -i video.mp4 -c copy trimmed.mp4
@@ -68,11 +72,13 @@ ffmpeg -y -f concat -safe 0 -i list.txt -c copy joined.mp4
 ```
 
 **Key flags:**
+
 - `-f concat` — use the concat demuxer.
 - `-safe 0` — allow absolute paths in the file list.
 - `-c copy` — copy streams without re-encoding. Requires all inputs to share the same codec, resolution, and frame rate.
 
 **Variations:**
+
 ```bash
 # Re-encode to normalize mismatched clips (slower)
 ffmpeg -y -f concat -safe 0 -i list.txt -c:v libx264 -c:a aac joined.mp4
@@ -94,12 +100,14 @@ ffmpeg -y -i video.mp4 \
 ```
 
 **Key flags:**
+
 - `-vf` — video filter chain.
 - `scale=W:H:force_original_aspect_ratio=decrease` — scale down to fit within WxH, preserving aspect ratio.
 - `pad=W:H:(ow-iw)/2:(oh-ih)/2:black` — pad to exact WxH with centered black bars.
 - `-c:a copy` — copy audio without re-encoding.
 
 **Variations:**
+
 ```bash
 # Scale to width, auto-calculate height (maintains aspect ratio)
 ffmpeg -y -i video.mp4 -vf "scale=1280:-2" -c:a copy resized.mp4
@@ -126,10 +134,12 @@ ffmpeg -y -i video.mp4 -filter:v "setpts=2.0*PTS" -filter:a "atempo=0.5" slow.mp
 ```
 
 **Key flags:**
+
 - `-filter:v "setpts=N*PTS"` — multiply presentation timestamps. `0.5` = 2x faster, `2.0` = half speed. Formula: `N = 1 / speed_factor`.
 - `-filter:a "atempo=F"` — adjust audio speed. Preserves pitch. Only supports values between 0.5 and 2.0.
 
 **For factors outside 0.5-2.0**, chain multiple atempo filters:
+
 ```bash
 # 4x faster
 ffmpeg -y -i video.mp4 -filter:v "setpts=0.25*PTS" -filter:a "atempo=2.0,atempo=2.0" fast4x.mp4
@@ -149,19 +159,21 @@ ffmpeg -y -i video.mp4 -vn -acodec libmp3lame audio.mp3
 ```
 
 **Key flags:**
+
 - `-vn` — disable video (audio only output).
 - `-acodec <codec>` — audio codec to use.
 
 **Audio codec map:**
 
-| Format | Codec flag       |
-|--------|------------------|
-| mp3    | `libmp3lame`     |
-| wav    | `pcm_s16le`      |
-| aac    | `aac`            |
-| flac   | `flac`           |
+| Format | Codec flag   |
+| ------ | ------------ |
+| mp3    | `libmp3lame` |
+| wav    | `pcm_s16le`  |
+| aac    | `aac`        |
+| flac   | `flac`       |
 
 **Variations:**
+
 ```bash
 # Extract as WAV (lossless)
 ffmpeg -y -i video.mp4 -vn -acodec pcm_s16le audio.wav
@@ -184,6 +196,7 @@ ffmpeg -y -i video.mp4 -i audio.mp3 -c:v copy -map 0:v:0 -map 1:a:0 -shortest ou
 ```
 
 **Key flags:**
+
 - `-i video.mp4 -i audio.mp3` — two inputs: video (index 0) and audio (index 1).
 - `-c:v copy` — copy video stream without re-encoding.
 - `-map 0:v:0` — take video from the first input.
@@ -191,6 +204,7 @@ ffmpeg -y -i video.mp4 -i audio.mp3 -c:v copy -map 0:v:0 -map 1:a:0 -shortest ou
 - `-shortest` — stop when the shorter input ends.
 
 **Variations:**
+
 ```bash
 # Remove audio entirely (silent video)
 ffmpeg -y -i video.mp4 -c:v copy -an silent.mp4
@@ -214,22 +228,24 @@ ffmpeg -y -i video.mp4 -i logo.png \
 ```
 
 **Key flags:**
+
 - `-filter_complex "overlay=X:Y"` — position the overlay image at coordinates X,Y.
 - `-c:a copy` — copy audio without re-encoding.
 
 **Position expressions:**
 
-| Position     | Expression              |
-|--------------|-------------------------|
-| Top-left     | `overlay=10:10`         |
-| Top-right    | `overlay=W-w-10:10`     |
-| Bottom-left  | `overlay=10:H-h-10`    |
-| Bottom-right | `overlay=W-w-10:H-h-10` |
+| Position     | Expression                |
+| ------------ | ------------------------- |
+| Top-left     | `overlay=10:10`           |
+| Top-right    | `overlay=W-w-10:10`       |
+| Bottom-left  | `overlay=10:H-h-10`       |
+| Bottom-right | `overlay=W-w-10:H-h-10`   |
 | Center       | `overlay=(W-w)/2:(H-h)/2` |
 
 `W`/`H` = video dimensions, `w`/`h` = overlay image dimensions.
 
 **Variations:**
+
 ```bash
 # With opacity (semi-transparent watermark)
 ffmpeg -y -i video.mp4 -i logo.png \
@@ -254,6 +270,7 @@ ffmpeg -y -i video.mp4 -crf 23 -preset medium -c:a copy compressed.mp4
 ```
 
 **Key flags:**
+
 - `-crf <int>` — Constant Rate Factor. Lower = better quality, larger file. 0 = lossless, 18 = visually lossless, 23 = default, 28 = smaller/lower quality.
 - `-preset <speed>` — encoding speed/compression tradeoff: `ultrafast`, `superfast`, `veryfast`, `faster`, `fast`, `medium`, `slow`, `slower`, `veryslow`. Slower = smaller file at same quality.
 - `-c:a copy` — copy audio as-is.
@@ -274,6 +291,7 @@ ffmpeg -y -i video.mp4 \
 ```
 
 **Variations:**
+
 ```bash
 # Aggressive compression (smaller, lower quality)
 ffmpeg -y -i video.mp4 -crf 28 -preset slow -c:a copy small.mp4
@@ -311,6 +329,7 @@ rm palette.png
 ```
 
 **Variations:**
+
 ```bash
 # Quick GIF (lower quality, single pass)
 ffmpeg -y -i video.mp4 -vf "fps=10,scale=320:-1" output.gif

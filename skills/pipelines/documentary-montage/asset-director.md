@@ -51,7 +51,7 @@ clip with full provenance.
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/asset_manifest.schema.json` | Artifact validation |
 | Prior artifact | `state.artifacts["scene_plan"]["scene_plan"]` | Slot descriptions + queries + preferred_sources |
 | Prior artifact | `state.artifacts["idea"]["brief"]` | `era_mix`, `sources_allowed`, `music_plan` |
@@ -146,6 +146,7 @@ direct_clip_search.execute({
 ```
 
 **Key parameters:**
+
 - `clips_per_query=3` is the sweet spot. Enough choice, fast download.
 - Omit `sources` to search all available providers automatically.
 - Set `skip_existing=true` (default) to avoid re-downloading on retry.
@@ -172,6 +173,7 @@ to new slots before running new searches.
 ### F4. Fill Gaps With Targeted Searches
 
 If specific slots have no good match after the initial search:
+
 1. Rewrite the query (more concrete nouns, different vocabulary).
 2. Run `direct_clip_search` with just those queries.
 3. If still no match, fall back to `corpus_builder` + `clip_search`
@@ -193,7 +195,7 @@ CLIP-based ranking, or when the fast path yields poor matches.
 
 Decide where the corpus lives. Convention:
 
-```
+``` text
 projects/<project-name>/corpus/
 ```
 

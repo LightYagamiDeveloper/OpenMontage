@@ -2,7 +2,7 @@
 
 The 12 HyperFrames-family skills under `.agents/skills/` are vendored from the upstream HyperFrames monorepo:
 
-- **Source**: https://github.com/heygen-com/hyperframes
+- **Source**: <https://github.com/heygen-com/hyperframes>
 - **Vendored commit**: `3351fb1a` (`chore: release v0.7.17`, 2026-06-27)
 - **Vendored tag**: `v0.7.17`
 - **Vendor date**: 2026-06-27
@@ -13,7 +13,7 @@ The 12 HyperFrames-family skills under `.agents/skills/` are vendored from the u
 **Re-vendored from prior 0.4.2-era copies (renamed/restructured upstream):**
 
 | Skill | Notes |
-|---|---|
+| --- | --- |
 | `hyperframes` | Slim entry-point in 0.7; deep content moved to focused skills below. |
 | `hyperframes-cli` | Greatly expanded in 0.7 (was 1 file, now 7). Now covers `validate`, `inspect`, `snapshot`, `benchmark`, `lambda`, etc. natively — the old OM-local patch teaching `validate` is obsolete and was dropped. |
 | `hyperframes-registry` | Block/component registry workflow. |
@@ -22,7 +22,7 @@ The 12 HyperFrames-family skills under `.agents/skills/` are vendored from the u
 **Newly vendored (strategic additions in 0.5–0.7):**
 
 | Skill | Why we want it in OpenMontage |
-|---|---|
+| --- | --- |
 | `hyperframes-core` | The composition contract — `data-*` timing, tracks, sub-compositions. The split-out core of what was in `hyperframes` 0.4. |
 | `hyperframes-creative` | Non-animation creative direction — palette, type, narration, beat planning. |
 | `hyperframes-media` | Audio + media assets — TTS, BGM, SFX, transcription, captions, background removal. |

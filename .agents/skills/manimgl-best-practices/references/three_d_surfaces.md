@@ -5,6 +5,7 @@
 ## User Query Scenarios
 
 This example addresses queries like:
+
 - "Create a 3D surface visualization"
 - "Show a parametric surface"
 - "Animate camera rotation around object"
@@ -14,11 +15,13 @@ This example addresses queries like:
 ## Scene Thinking Process (3b1b Style)
 
 ### 1. Core Concept
+
 **Parametric Surfaces**: Define surfaces as functions (u,v) → (x,y,z). Camera movement reveals 3D structure.
 
 ### 2. Technical Implementation
 
 #### Basic Parametric Surface
+
 ```python
 surface = ParametricSurface(
     lambda u, v: [u, v, np.sin(u) * np.cos(v)],
@@ -31,6 +34,7 @@ surface.set_opacity(0.8)
 ```
 
 #### Camera Setup and Movement
+
 ```python
 frame = self.frame
 frame.reorient(-30, 70, 0)  # phi, theta, gamma
@@ -41,6 +45,7 @@ self.play(frame.animate.reorient(30, 60, 0), run_time=3)
 ```
 
 #### Sphere with Latitude/Longitude Lines
+
 ```python
 # Latitude lines
 for phi in np.linspace(-PI/2 + 0.3, PI/2 - 0.3, 6):
@@ -55,6 +60,7 @@ for phi in np.linspace(-PI/2 + 0.3, PI/2 - 0.3, 6):
 ```
 
 #### Torus Parameterization
+
 ```python
 R, r = 2, 0.7  # Major and minor radius
 torus = ParametricSurface(
@@ -71,7 +77,7 @@ torus = ParametricSurface(
 ### 3. Scene Variants
 
 | Scene | Purpose |
-|-------|---------|
+| ------- | --------- |
 | `ParametricSurface3D` | z = sin(x)cos(y) with camera orbit |
 | `SphereSurface` | Sphere with grid lines, rotating |
 | `ConeUnfolding` | 3D cone visualization |
@@ -81,6 +87,7 @@ torus = ParametricSurface(
 ## Key Patterns
 
 ### Pattern: ThreeDAxes
+
 ```python
 axes = ThreeDAxes(
     x_range=(-3, 3, 1),
@@ -90,6 +97,7 @@ axes = ThreeDAxes(
 ```
 
 ### Pattern: Rotating Objects
+
 ```python
 self.play(
     Rotate(surface, TAU, axis=UP, run_time=6, rate_func=linear),
@@ -97,6 +105,7 @@ self.play(
 ```
 
 ### Pattern: Frame Reorientation
+
 ```python
 # reorient(phi, theta, gamma, center, height)
 frame.reorient(-30, 70, 0)  # Just angles

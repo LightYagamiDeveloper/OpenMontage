@@ -9,7 +9,7 @@
 
 Sora responds best to a structured format with prose + cinematography block + action beats:
 
-```
+``` text
 [Prose scene description — characters, costumes, scenery, weather, details.
  Be as descriptive as possible to match your vision.]
 
@@ -33,7 +33,7 @@ Dialogue:
 Sora uniquely responds to these production-level details that most models ignore:
 
 | Field | Example |
-|-------|---------|
+| ------- | --------- |
 | **Lens spec** | "40mm spherical", "85mm", "Anamorphic 2.0x" |
 | **Filtration** | "Black Pro-Mist 1/4", "slight CPL rotation" |
 | **Grade / palette** | "Warm Kodak-inspired grade", "teal-and-orange LUT" |
@@ -57,6 +57,7 @@ Sora uniquely responds to these production-level details that most models ignore
 ## Color Palette Technique
 
 Name 3-5 anchor colors instead of vague "warm tones":
+
 - "Amber, cream, walnut brown" (vintage warmth)
 - "Teal, sand, rust" (coastal desert)
 - "Cool blues with warm tungsten accents" (noir)
@@ -69,7 +70,7 @@ Name 3-5 anchor colors instead of vague "warm tones":
 
 ## Example
 
-```
+``` text
 Style: Hand-painted 2D/3D hybrid animation with soft brush textures,
 warm tungsten lighting, tactile stop-motion feel. Subtle watercolor wash;
 warm-cool balance; filmic motion blur.

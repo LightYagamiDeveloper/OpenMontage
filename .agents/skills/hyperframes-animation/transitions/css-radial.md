@@ -1,6 +1,6 @@
-## Radial / Shape
+# Radial / Shape
 
-### Circle Iris
+## Circle Iris
 
 Expanding circle from center reveals new scene.
 

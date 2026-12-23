@@ -31,7 +31,7 @@ elevenlabs agents push
 
 **Available templates:** `complete`, `minimal`, `voice-only`, `text-only`, `customer-service`, `assistant`
 
-### Python
+### Python (Quick Start with CLI)
 
 ```python
 from elevenlabs import ElevenLabs
@@ -56,7 +56,7 @@ agent = client.conversational_ai.agents.create(
 )
 ```
 
-### JavaScript
+### JavaScript (Quick Start with CLI)
 
 ```javascript
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
@@ -80,7 +80,7 @@ const agent = await client.conversationalAi.agents.create({
 });
 ```
 
-### cURL
+### cURL (Quick Start with CLI)
 
 ```bash
 curl -X POST "https://api.elevenlabs.io/v1/convai/agents/create?enable_versioning=true" \
@@ -91,6 +91,7 @@ curl -X POST "https://api.elevenlabs.io/v1/convai/agents/create?enable_versionin
 ## Starting Conversations
 
 **Server-side (Python):** Get signed URL for client connection:
+
 ```python
 signed_url = client.conversational_ai.conversations.get_signed_url(
     agent_id="your-agent-id",
@@ -99,6 +100,7 @@ signed_url = client.conversational_ai.conversations.get_signed_url(
 ```
 
 **Client-side (JavaScript):**
+
 ```javascript
 import { Conversation } from "@elevenlabs/client";
 
@@ -112,6 +114,7 @@ const conversation = await Conversation.startSession({
 ```
 
 **React Hook:**
+
 ```typescript
 import { useConversation } from "@elevenlabs/react";
 
@@ -123,7 +126,7 @@ await conversation.startSession({ signedUrl: token });
 ## Configuration
 
 | Provider | Models |
-|----------|--------|
+| ---------- | -------- |
 | OpenAI | `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-4o`, `gpt-4o-mini`, `gpt-4-turbo` |
 | Anthropic | `claude-sonnet-4-6`, `claude-sonnet-4-5`, `claude-sonnet-4`, `claude-haiku-4-5`, `claude-3-7-sonnet`, `claude-3-5-sonnet`, `claude-3-haiku` |
 | Google | `gemini-3.1-flash-lite-preview`, `gemini-3-pro-preview`, `gemini-3-flash-preview`, `gemini-2.5-flash`, `gemini-2.5-flash-lite`, `gemini-2.0-flash`, `gemini-2.0-flash-lite` |
@@ -165,6 +168,7 @@ Workspace environment variables can resolve per-environment server tool URLs, he
 ```
 
 **Client tools** run in browser:
+
 ```javascript
 clientTools: {
   show_product: async ({ productId }) => {
@@ -191,7 +195,7 @@ See [Widget Embedding Reference](references/widget-embedding.md) for all options
 
 Make outbound phone calls using your agent via Twilio integration:
 
-### Python
+### Python (Outbound Calls)
 
 ```python
 response = client.conversational_ai.twilio.outbound_call(
@@ -203,7 +207,7 @@ response = client.conversational_ai.twilio.outbound_call(
 print(f"Call initiated: {response.conversation_id}")
 ```
 
-### JavaScript
+### JavaScript (Outbound Calls)
 
 ```javascript
 const response = await client.conversationalAi.twilio.outboundCall({
@@ -214,7 +218,7 @@ const response = await client.conversationalAi.twilio.outboundCall({
 });
 ```
 
-### cURL
+### cURL (Outbound Calls)
 
 ```bash
 curl -X POST "https://api.elevenlabs.io/v1/convai/twilio/outbound-call" \
@@ -250,7 +254,7 @@ elevenlabs tools add-client "UI Tool"
 
 The CLI creates a project structure for managing agents:
 
-```
+``` text
 your_project/
 ├── agents.json       # Agent definitions
 ├── tools.json        # Tool configurations

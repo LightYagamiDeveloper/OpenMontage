@@ -18,13 +18,13 @@ npm install @elevenlabs/elevenlabs-js dotenv
 
 Store your API key in a `.env` file:
 
-```
+``` text
 ELEVENLABS_API_KEY=<your_api_key_here>
 ```
 
 ## Stream from URL
 
-### Python
+### Python (Stream from URL)
 
 ```python
 from dotenv import load_dotenv
@@ -74,7 +74,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-### JavaScript
+### JavaScript (Stream from URL)
 
 ```javascript
 import "dotenv/config";
@@ -109,7 +109,7 @@ connection.on(RealtimeEvents.CLOSE, () => {
 
 For local files or custom audio streams, convert to PCM format and send in chunks.
 
-### Python
+### Python (Manual Audio Chunking)
 
 ```python
 import asyncio
@@ -207,7 +207,7 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-### JavaScript
+### JavaScript (Manual Audio Chunking)
 
 ```javascript
 import "dotenv/config";
@@ -282,7 +282,7 @@ async function sendAudio() {
 
 For cases where the SDK cannot be used:
 
-```
+``` text
 wss://api.elevenlabs.io/v1/speech-to-text/realtime?model_id=scribe_v2_realtime
 ```
 
@@ -308,7 +308,7 @@ wss://api.elevenlabs.io/v1/speech-to-text/realtime?model_id=scribe_v2_realtime
 ## Audio Requirements
 
 | Parameter | Value |
-|-----------|-------|
+| ----------- | ------- |
 | Format | PCM 16-bit |
 | Sample Rate | 16000 Hz (recommended) |
 | Channels | Mono |

@@ -13,7 +13,7 @@ its job, you have the raw material. The edit is the thinking.
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/edit_decisions.schema.json` | Artifact validation |
 | Prior artifact | `state.artifacts["assets"]["asset_manifest"]` | Picked clips + music bed |
 | Prior artifact | `state.artifacts["scene_plan"]["scene_plan"]` | Slot order, hero flags, target holds |
@@ -62,7 +62,7 @@ Read `brief.tone` and `brief.duration_seconds`. Compute the hold
 table from the scene director's tone chart:
 
 | Tone | Base hold | Min hold | Max hold |
-|------|-----------|----------|----------|
+| ------ | ----------- | ---------- | ---------- |
 | elegiac | 4.0s | 2.5s | 7.0s |
 | reverent | 3.5s | 2.0s | 6.0s |
 | dreamlike | 3.0s | 1.5s | 5.5s |
@@ -156,7 +156,7 @@ Documentary montage uses maybe four transitions total across the
 entire piece:
 
 | Transition | Use |
-|------------|-----|
+| ------------ | ----- |
 | `cut` (hard) | Default. Most cuts are hard cuts. |
 | `dissolve` (0.5-1.0s) | Emotional sibling clips, time passage |
 | `fade_to_black` (0.5s, then back up) | Act breaks in 3-act shape, or once near the end |

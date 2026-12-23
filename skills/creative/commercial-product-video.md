@@ -9,7 +9,7 @@ This is cross-stage guidance for the selected pipeline. Start from the supplied 
 ## Prerequisites
 
 | Input | What to establish |
-|---|---|
+| --- | --- |
 | Brief and product assets | Deliverable duration/aspect ratio, intended message, actual SKU/colorway, supplied product angles, exact logo/label artwork, and any demonstrated operation. Flag missing views before promising them. |
 | Selected pipeline and proposal | Read its stage directors. Resolve the available image/video controls through the registry and the selected tools' `agent_skills`; carry the approved motion promise, provider/model, runtime, and budget forward. |
 | Art direction | For hero work, read `skills/meta/taste-direction.md`. Set material, environment, lighting, and motion rules that make this product's treatment distinctive. |
@@ -32,7 +32,7 @@ Write a treatment as an observable visual event: “A broad light reflection tra
 Build a sequence with a deliberate visual peak and landing. Choose only the roles the brief needs; this table is not a mandatory five-shot template.
 
 | Intent | Shot type | Lens / framing | Camera motion | Lighting | Control / reference | Avoid |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Reveal silhouette | Hero three-quarter | Start around 50–85 mm equivalent; preserve recognizable proportions | Restrained dolly or static camera with moving light | Rim separation plus readable surfaces | Approved hero angle; identity reference or first frame where supported | Wide-angle swelling, unverified full orbit |
 | Make material tangible | Detail / insert | Tight crop; focus covers the relevant texture | Short lateral move or controlled focus shift | Reflection shaped for metal/glass; grazing light for texture | Actual finish reference and exact detail location | Turning brushed metal into chrome; unrelated decorative macro |
 | Show operation | Use / interaction | Frame hand, contact point, and outcome together | Stable enough to read the mechanism | Clear contact and mechanism visibility | Supplied operation footage, known states, or verified model | Hiding the operation behind speed ramps or occlusion |
@@ -120,7 +120,7 @@ Judge the exported aspect ratio, not just the uncropped source. Product identity
 Let sound reinforce the physical event: a clasp click belongs at visible closure; a stylized reveal can have an expressive sound. Do not add operational sounds that suggest a mechanism the product lacks. Allow the visual peak and final packshot enough screen time for their actual content; avoid fixed pacing rules detached from the treatment.
 
 | Dimension | 1 — Fail | 3 — Revise | 5 — Ready |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Product identity | Wrong SKU or changing geometry | Minor drift visible at delivery size | Approved features remain recognizable throughout |
 | Motion / operation | Broken contact or impossible literal action | Action obscured or awkward | Intended event reads with coherent state changes |
 | Art direction | Generic effects overwhelm product | Attractive shots without a shared treatment | Material, light, environment, and motion express one treatment |

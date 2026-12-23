@@ -10,7 +10,12 @@ Preview: manimgl transit_animation.py TransitOfVenus -p
 
 Source: Adapted from 3b1b's cosmic_distance video (2025)
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Axes, BLACK, BLUE, Circle, DOWN, Dot, Ellipse, InteractiveScene, LEFT, Line, ORANGE, ORIGIN,
+    PI, RIGHT, TAU, TracedPath, Transform, VGroup, ValueTracker, WHITE, YELLOW, YELLOW_E,
+    always_redraw, linear,
+)
 
 
 class TransitOfVenus(InteractiveScene):

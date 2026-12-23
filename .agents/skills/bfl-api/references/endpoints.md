@@ -29,7 +29,7 @@ x-key: YOUR_API_KEY
 
 ### FLUX.2 [klein] 4B
 
-```
+``` text
 POST /v1/flux-2-klein-4b
 ```
 
@@ -37,7 +37,7 @@ Fastest generation, 4B parameters.
 
 ### FLUX.2 [klein] 9B
 
-```
+``` text
 POST /v1/flux-2-klein-9b
 ```
 
@@ -45,7 +45,7 @@ Fast generation with better quality, 9B parameters.
 
 ### FLUX.2 [max]
 
-```
+``` text
 POST /v1/flux-2-max
 ```
 
@@ -53,7 +53,7 @@ Highest quality, supports grounding search.
 
 ### FLUX.2 [pro]
 
-```
+``` text
 POST /v1/flux-2-pro
 ```
 
@@ -61,7 +61,7 @@ Production balanced quality and speed.
 
 ### FLUX.2 [flex]
 
-```
+``` text
 POST /v1/flux-2-flex
 ```
 
@@ -71,7 +71,7 @@ Typography optimized, adjustable steps/guidance.
 
 ### FLUX1.1 [pro]
 
-```
+``` text
 POST /v1/flux-pro-1.1
 ```
 
@@ -79,19 +79,19 @@ Text-to-image generation.
 
 ### FLUX.1 Kontext
 
-```
+``` text
 POST /v1/flux-kontext
 ```
 
 ### FLUX.1 Kontext Max
 
-```
+``` text
 POST /v1/flux-kontext-max
 ```
 
 ### FLUX.1 Fill
 
-```
+``` text
 POST /v1/flux-fill
 ```
 
@@ -115,7 +115,7 @@ Inpainting and object removal - you can achieve inpainting and object removal wi
 ### Image-to-Image (I2I)
 
 > **Important:** All FLUX.2 models (klein, pro, max, flex) support image-to-image editing via the `input_image` parameter. FLUX.2 is recommended over FLUX.1 Kontext for editing.
-
+>
 > **Preferred: Use URLs directly** - The API fetches URLs automatically, which is simpler and more convenient than downloading and encoding to base64. Both URL and base64 work, but URLs are recommended when available.
 
 | Parameter                         | Type    | Required | Description                                                    |
@@ -248,7 +248,7 @@ curl -X POST "https://api.bfl.ai/v1/flux-2-flex" \
 
 ### Get Result
 
-```
+``` text
 GET /v1/get_result?id={generation_id}
 ```
 

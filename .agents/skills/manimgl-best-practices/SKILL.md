@@ -8,39 +8,46 @@ description: |
   NOT for Manim Community Edition (which uses `manim` imports and `manim` CLI).
 ---
 
-## How to use
+# How to use
 
 Read individual rule files for detailed explanations and code examples:
 
-### Core Concepts
+## Core Concepts
+
 - [rules/scenes.md](rules/scenes.md) - InteractiveScene, Scene types, and construct method
 - [rules/mobjects.md](rules/mobjects.md) - Mobject types, VMobject, Groups, and positioning
 - [rules/animations.md](rules/animations.md) - Animation classes, playing animations, and timing
 
 ### Creation & Transformation
+
 - [rules/creation-animations.md](rules/creation-animations.md) - ShowCreation, Write, FadeIn, DrawBorderThenFill
 - [rules/transform-animations.md](rules/transform-animations.md) - Transform, ReplacementTransform, TransformMatchingTex
 - [rules/animation-groups.md](rules/animation-groups.md) - LaggedStart, Succession, AnimationGroup
 
 ### Text & Math
+
 - [rules/tex.md](rules/tex.md) - Tex class, raw strings R"...", and LaTeX rendering
 - [rules/text.md](rules/text.md) - Text mobjects, fonts, and styling
 - [rules/t2c.md](rules/t2c.md) - tex_to_color_map (t2c) for coloring math expressions
 
 ### Styling & Appearance
+
 - [rules/colors.md](rules/colors.md) - Color constants, gradients, RGB, hex, GLSL coloring
 - [rules/styling.md](rules/styling.md) - Fill, stroke, opacity, backstroke, gloss, shadow
 
 ### 3D & Camera
+
 - [rules/3d.md](rules/3d.md) - 3D objects, surfaces, Sphere, Torus, parametric surfaces, lighting
 - [rules/camera.md](rules/camera.md) - frame.reorient(), Euler angles, fix_in_frame(), camera animations
 
 ### Interactive Development
+
 - [rules/interactive.md](rules/interactive.md) - Interactive mode with `-se` flag, checkpoint_paste()
 - [rules/frame.md](rules/frame.md) - self.frame, camera control, reorient, and zooming
 - [rules/embedding.md](rules/embedding.md) - self.embed() for IPython debugging, touch() mode
 
 ### Configuration & CLI
+
 - [rules/cli.md](rules/cli.md) - manimgl command, flags (-w, -o, -se, -l, -h), rendering options
 - [rules/config.md](rules/config.md) - custom_config.yml, directories, camera settings, quality presets
 
@@ -66,6 +73,7 @@ Copy and modify these templates to start new projects:
 ## Quick Reference
 
 ### Basic Scene Structure
+
 ```python
 from manimlib import *
 
@@ -85,6 +93,7 @@ class MyScene(InteractiveScene):
 ```
 
 ### Render Command
+
 ```bash
 # Render and preview
 manimgl scene.py MyScene
@@ -102,7 +111,7 @@ manimgl scene.py MyScene -l
 ### Key Differences from ManimCE
 
 | Feature | ManimGL (3b1b) | Manim Community |
-|---------|----------------|-----------------|
+| --------- | ---------------- | ----------------- |
 | Import | `from manimlib import *` | `from manim import *` |
 | CLI | `manimgl` | `manim` |
 | Math text | `Tex(R"\pi")` | `MathTex(r"\pi")` |
@@ -122,6 +131,7 @@ manimgl scene.py MyScene -se 20
 ```
 
 In interactive mode:
+
 ```python
 # Copy code to clipboard, then run:
 checkpoint_paste()           # Run with animations
@@ -165,6 +175,7 @@ formula.set_color_by_tex("n", BLUE)
 ### Common Patterns
 
 #### Embedding for debugging
+
 ```python
 def construct(self):
     circle = Circle()
@@ -173,11 +184,13 @@ def construct(self):
 ```
 
 #### Set floor plane for 3D
+
 ```python
 self.set_floor_plane("xz")  # Makes xy the viewing plane
 ```
 
 #### Backstroke for text readability
+
 ```python
 text = Text("Label")
 text.set_backstroke(BLACK, 5)  # Black outline behind text

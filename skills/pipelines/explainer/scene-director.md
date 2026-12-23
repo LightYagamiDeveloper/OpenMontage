@@ -9,7 +9,7 @@ This is where words become visuals. A great script with a bad scene plan produce
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/scene_plan.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["script"]["script"]`, `state.artifacts["proposal"]["proposal_packet"]` | Script sections and proposal packet |
 | Playbook | Active style playbook | Visual language, transitions, motion rules |
@@ -20,6 +20,7 @@ This is where words become visuals. A great script with a bad scene plan produce
 ### Step 1: Analyze the Script
 
 Read every section. For each, note:
+
 - What concept is being explained?
 - What enhancement cues did the script writer embed?
 - What's the emotional beat? (curiosity, revelation, emphasis, humor, conclusion)
@@ -74,7 +75,7 @@ not valid scene-plan types. During scene planning, use `text_card` or
 description; the Edit stage converts that intent into `cut.type`.
 
 | Render template or scene type | Best For | Available Tools | Duration Guidance |
-|------|----------|-----------------|-------------------|
+| ------ | ---------- | ----------------- | ------------------- |
 | `hero_title` | Opening titles, dramatic reveals | Remotion HeroTitle (theme-driven title treatment) | 3-5s |
 | `stat_card` | Big dramatic numbers, impactful metrics | Remotion StatCard (large stat + subtitle) | 4-6s |
 | `bar_chart` | Category comparisons, rankings | Remotion BarChart (animated grow-up/slide-in/pop) | 5-7s |
@@ -104,42 +105,50 @@ These are proven patterns for explainer visuals. Reference them by name in scene
 
 **Diagram Reveal**
 Build a diagram progressively — start empty, add components with labels as the narrator describes each part. Perfect for architecture, processes, and systems.
+
 - Tools: Mermaid + Remotion animation or FLUX-generated diagram
 - Example: "Show the vector database architecture. Add the encoder node when narrator says 'embeddings'. Add the index when narrator says 'search'."
 
 **Analogy Visualization**
 Show the abstract concept alongside its real-world analogy. Split screen or side-by-side.
+
 - Tools: `image_selector` for both sides
 - Example: "Left: actual vector space with dots. Right: a library with books sorted by topic."
 
 **Stat Card Punch**
 Full-screen number with impact animation (scale up, slight bounce). Use `stat_card` type with a background and accent treatment chosen for the video's identity. Hold for 4-5 seconds.
+
 - Tools: Remotion StatCard component
 - Example: stat="1ms", subtitle="vs 500ms with traditional search", accentColor="<theme_accent>"
 
 **Data Dashboard Sequence**
 A series of data visualization scenes that tell a story through numbers. Start with a KPI overview, then drill into specific charts. Use section_title overlays to group related data. This pattern works with zero external tools.
+
 - Tools: Remotion chart components (bar_chart, line_chart, pie_chart, kpi_grid)
 - Example: kpi_grid (4 key stats) → bar_chart (breakdown) → line_chart (trend) → pie_chart (distribution)
 - Choose the background treatment from the visual identity: dark for dramatic/technical subjects, light for approachable/educational, textured or warm when the topic calls for it.
 
 **Before/After Split**
 Show the problem, then the solution using `comparison` type. The comparison card shows dual values side-by-side with animated entrance.
+
 - Tools: Remotion ComparisonCard component
 - Example: leftLabel="Before", leftValue="500ms", rightLabel="After", rightValue="1ms"
 
 **Timeline Progression**
 Left-to-right or top-to-bottom sequence showing evolution or process steps. Each step appears as narrator describes it.
+
 - Tools: Remotion with animated elements or Mermaid timeline
 - Example: "1990: keyword search → 2010: semantic search → 2020: vector databases → 2024: multimodal search"
 
 **Zoom and Focus**
 Start with a wide view of a system, then zoom into a specific component to explain it in detail. Creates spatial context.
+
 - Tools: Remotion with scale animation on a generated image
 - Example: "Show full system architecture. Zoom into the 'embedding model' component."
 
 **Code Walkthrough**
 Show code with syntax highlighting. Highlight specific lines as the narrator explains them. Can animate typing or progressive reveal.
+
 - Tools: `code_snippet` tool + Remotion
 - Example: "Python code: `results = collection.query(embedding, n_results=5)`. Highlight `embedding` parameter when narrator says 'vector'."
 
@@ -148,22 +157,26 @@ Show code with syntax highlighting. Highlight specific lines as the narrator exp
 If the video includes narration, the script **must** be written to fit the video duration.
 
 **Duration budgeting formula:**
+
 1. Calculate total video duration from scene timings (last cut's `out_seconds`).
 2. Target narration at **85-90%** of video duration to leave breathing room at intro/outro.
 3. Budget words: **2.0-2.5 words/second** for documentary style with natural pauses; **2.5-3.0 words/second** for energetic/fast-paced delivery.
 4. Example: 53s video → target 45-48s of narration → 90-120 words max (documentary) or 112-144 words (energetic).
 
 **Per-scene word budgets:**
+
 - Allocate words proportionally to each scene's duration.
 - A 5s scene gets ~10-12 words. A 6s scene gets ~12-15 words.
 - Leave 0.5-1s of silence between scene transitions for visual breathing room.
 
 **Validation (mandatory before TTS generation):**
+
 - [ ] Total word count is within budget for the target duration
 - [ ] No single scene's narration exceeds its time slot
 - [ ] Opening and closing scenes have brief narration (let visuals breathe)
 
 **After TTS generation:**
+
 - The TTS tool returns `audio_duration_seconds` — compare it against video duration.
 - If narration exceeds video by >1s, either trim the script and regenerate, or extend the video's closing scene.
 - Always run `composition_validator` before rendering to catch mismatches automatically.
@@ -179,7 +192,7 @@ If the video includes narration, the script **must** be written to fit the video
 > 5. **Camera** — playback speed → lens distortion → height → angle → focus/DoF → steadiness → movement. Mark N/A for native-Remotion scenes; specify fully for `generated`/`broll`/`image_animation` scenes.
 >
 > See `skills/creative/video-gen-prompting.md` for the primitive vocabulary.
-
+>
 > **Overlays callout.** Overlays (titles, subtitles, HUD, watermarks, framing graphics, lower-thirds, section_title bars, stat_reveal chips, hero_title overlays, provider chips) are NOT part of the scene's foreground/midground/background depth axis. List them separately in scene metadata (`overlays: [...]`) with content and placement. Never describe an overlay as "in the foreground" — that confuses both downstream tools and any video-understanding model that re-analyzes the output.
 
 ### Step 5: Validate Against Playbook
@@ -187,7 +200,7 @@ If the video includes narration, the script **must** be written to fit the video
 The style playbook constrains your visual choices:
 
 | Playbook Field | Scene Impact |
-|----------------|-------------|
+| ---------------- | ------------- |
 | `visual_language.color_palette` | All generated images and diagrams must use these colors |
 | `visual_language.composition` | Framing rules (rule-of-thirds, centered, etc.) |
 | `motion.transitions` | Allowed transition types (e.g., `gentle-fade`, `soft-dissolve`) |
@@ -197,6 +210,7 @@ The style playbook constrains your visual choices:
 | `asset_generation.consistency_anchors` | What must stay consistent across all images (color palette, lighting, style) |
 
 **Checklist before submitting:**
+
 - [ ] Every scene uses playbook-compatible transitions
 - [ ] All required_asset descriptions include style cues from the playbook
 - [ ] No scene violates pacing rules (min/max duration)
@@ -205,17 +219,20 @@ The style playbook constrains your visual choices:
 ### Step 6: Verify Coverage and Variety
 
 **Coverage check:**
+
 - [ ] Scenes span the full script duration (first scene starts at 0s, last scene ends at total_duration)
 - [ ] Every script section has at least one corresponding scene
 - [ ] No gaps > 1s between scenes (unless intentional beat)
 - [ ] All enhancement cues from the script are addressed by a scene or required_asset
 
 **Variety check:**
+
 - [ ] No more than 3 consecutive scenes of the same type
 - [ ] At least 3 different scene types used in the video
 - [ ] Visual pacing alternates between high-information scenes (diagrams, animations) and breathing room (text cards, generated images)
 
 **Feasibility check:**
+
 - [ ] Every `required_asset` with `source: "generate"` is achievable with available tools
 - [ ] Diagram descriptions are specific enough for Mermaid syntax generation
 - [ ] Image descriptions are specific enough for FLUX/GPT Image prompt engineering
@@ -226,7 +243,7 @@ The style playbook constrains your visual choices:
 Score (1-5):
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Visual storytelling** | Does each scene advance understanding, not just decorate? |
 | **Script alignment** | Does every scene match what the narrator is saying at that moment? |
 | **Technique variety** | Did you use multiple visual techniques, not just one? |

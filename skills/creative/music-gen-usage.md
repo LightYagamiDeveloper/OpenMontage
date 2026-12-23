@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 API MODEL:        music_v1
 MIN DURATION:     3,000ms (3s)
 MAX DURATION:     600,000ms (10 min)
@@ -17,7 +17,7 @@ KEY RULE:         Music must be 18-20 dB below narration (see sound-design.md)
 ## BPM Selection by Video Type
 
 | Video Type | BPM Range | Prompt Fragment |
-|-----------|-----------|-----------------|
+| ----------- | ----------- | ----------------- |
 | Educational explainer | 80-100 | "gentle ambient electronic, 90 BPM" |
 | Corporate / tech | 100-120 | "upbeat corporate pop, 110 BPM, positive" |
 | Epic / dramatic reveal | 60-80 | "cinematic orchestral, 70 BPM, building tension" |
@@ -30,7 +30,7 @@ KEY RULE:         Music must be 18-20 dB below narration (see sound-design.md)
 ## Key and Mood Mapping
 
 | Mood | Key | Musical Characteristics |
-|------|-----|----------------------|
+| ------ | ----- | ---------------------- |
 | Happy / upbeat | C major, G major | Bright, resolved, energetic |
 | Serious / professional | D minor, A minor | Grounded, authoritative |
 | Mysterious / curious | E minor, B minor | Tension, anticipation |
@@ -42,26 +42,29 @@ KEY RULE:         Music must be 18-20 dB below narration (see sound-design.md)
 
 ### Structure
 
-```
+``` text
 [GENRE/STYLE], [BPM], [KEY/MOOD], [INSTRUMENTS], [ENERGY LEVEL], [PURPOSE]
 ```
 
 ### Examples
 
 **Educational explainer:**
-```
+
+``` text
 Gentle lo-fi ambient electronic, 90 BPM, C major, soft synth pads and light
 percussion, calm and steady energy, background music for narration
 ```
 
 **Corporate product demo:**
-```
+
+``` text
 Modern upbeat corporate pop, 110 BPM, G major, acoustic guitar and light drums,
 positive energy building gradually, underscore for product walkthrough
 ```
 
 **Technical deep-dive:**
-```
+
+``` text
 Minimal ambient electronic, 80 BPM, A minor, soft Rhodes piano and subtle
 bass, contemplative and focused, background music for technical explanation
 ```
@@ -91,7 +94,7 @@ result = music_gen.execute({
 For videos with distinct acts, generate sections separately:
 
 | Video Section | Duration | Music Style |
-|--------------|----------|-------------|
+| -------------- | ---------- | ------------- |
 | Intro / hook | 8-10s | Soft, building |
 | Main explanation | 90-120s | Steady, neutral |
 | Key reveal | 20-30s | Intensified, fuller |
@@ -105,9 +108,11 @@ For videos longer than the generated track:
 
 1. Generate a track 30-60% of video length
 2. Use FFmpeg to create a seamless loop:
+
    ```bash
    ffmpeg -stream_loop 2 -i music.mp3 -c copy music_looped.mp3
    ```
+
 3. Add a 2-3 second crossfade at loop points in `audio_mixer`
 
 **Better approach:** Generate at the exact video duration. ElevenLabs supports up to 10 minutes per generation.

@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 RESOLUTION:       1920x1080 at 2x display (record at 3840x2160, deliver at 1080p)
 FRAME RATE:       60fps for UI/scrolling, 30fps for static code
 CURSOR:           Enlarged (1.5-2x), highlighted with ring or glow
@@ -20,7 +20,7 @@ FONT SIZE (IDE):  18-22px minimum for readability at 1080p delivery
 ### Resolution Strategy
 
 | Approach | Record At | Deliver At | Why |
-|----------|----------|-----------|-----|
+| ---------- | ---------- | ----------- | ----- |
 | **Recommended** | 3840x2160 (4K) | 1920x1080 | Enables 2x zoom into code without quality loss |
 | Budget | 1920x1080 | 1920x1080 | Direct capture, limited zoom headroom |
 | Vertical | 2160x3840 | 1080x1920 | Short-form screen recording |
@@ -28,7 +28,7 @@ FONT SIZE (IDE):  18-22px minimum for readability at 1080p delivery
 ### Frame Rate
 
 | Content Type | FPS | Why |
-|-------------|-----|-----|
+| ------------- | ----- | ----- |
 | Code editing (mostly static) | 30 | Smaller file size, no visible difference |
 | UI interaction, scrolling | 60 | Smooth scrolling and cursor movement |
 | Animation/demo with motion | 60 | Motion clarity |
@@ -49,7 +49,7 @@ FONT SIZE (IDE):  18-22px minimum for readability at 1080p delivery
 ### Visibility
 
 | Setting | Value |
-|---------|-------|
+| --------- | ------- |
 | Cursor size | 1.5-2x default system size |
 | Highlight | Yellow or white ring/glow (50px radius) |
 | Click indicator | Brief flash or ripple on click |
@@ -67,7 +67,7 @@ FONT SIZE (IDE):  18-22px minimum for readability at 1080p delivery
 ### Zoom Levels
 
 | Context | Zoom | Duration of Transition |
-|---------|------|----------------------|
+| --------- | ------ | ---------------------- |
 | Full screen overview | 1.0x (100%) | — |
 | Code focus | 1.5-2.0x | 0.8s ease-in-out |
 | Terminal focus | 1.5x | 0.6s ease-in-out |
@@ -86,7 +86,7 @@ FONT SIZE (IDE):  18-22px minimum for readability at 1080p delivery
 ### Speed Ramping
 
 | Action | Speed | Notes |
-|--------|-------|-------|
+| -------- | ------- | ------- |
 | Typing boilerplate | 2-3x | Viewers don't need to watch you type imports |
 | File navigation | 1.5-2x | Opening files, switching tabs |
 | Package install / build | 2-4x or cut | Show start + end, skip the wait |

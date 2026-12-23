@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 FLUX RESOLUTION:  1920x1088 (16:9) | 1088x1920 (9:16) — must be multiples of 16
 MAX TOTAL:        4 megapixels (width x height)
 CONSISTENCY:      Use hero image as input_image for subsequent frames
@@ -18,7 +18,7 @@ BATCH STRATEGY:   Hero at max quality → iterate with klein → final pass with
 All FLUX dimensions **must be multiples of 16**. Maximum total is 4MP.
 
 | Target | FLUX Resolution | Cost (FLUX.2 pro) |
-|--------|----------------|-------------------|
+| -------- | ---------------- | ------------------- |
 | YouTube 16:9 | `1920x1088` | $0.03/image |
 | YouTube 4K | `3840x2160` | Requires pro/max |
 | TikTok/Reels 9:16 | `1088x1920` | $0.03/image |
@@ -48,7 +48,7 @@ verbatim into every prompt. Distill it into a shorter scene-appropriate anchor.
 1. Generate one "hero" image at maximum quality (`FLUX.2 [max]`, $0.07)
 2. Use it as `input_image` for all subsequent frames:
 
-```
+``` text
 Frame 1: T2I with detailed prompt → hero.png
 Frame 2: I2I with hero.png + "Same style, camera pans right to show..."
 Frame 3: I2I with hero.png + "Same style, zoomed in on..."
@@ -67,7 +67,8 @@ Use the same `seed` parameter across generations with similar prompts. Produces 
 ### Part 1: Scene-Specific Style Direction (from shot_language + texture_keywords)
 
 Use the scene's `shot_language` fields to set camera and lighting:
-```
+
+``` text
 [SHOT SIZE from shot_language.shot_size, e.g., "medium close-up"].
 [LIGHTING from shot_language.lighting_key, e.g., "golden hour warm light"].
 [DEPTH from shot_language.depth_of_field, e.g., "shallow depth of field with bokeh"].
@@ -79,6 +80,7 @@ If the scene has no shot_language, fall back to the template below.
 ### Part 2: Playbook Consistency Anchor (adapted, not verbatim)
 
 Extract the ESSENCE of the playbook's visual language — don't copy the prefix. For example:
+
 - Playbook says "Clean, minimal illustration with soft shadows, muted color palette" → Adapt to: "muted color palette, soft shadows"
 - Playbook says "Bold flat motion graphics, vibrant gradients" → Adapt to: "vibrant flat style"
 
@@ -93,7 +95,7 @@ The actual content of the scene. Be specific — replace generic words with conc
 
 ### Full Prompt Example (with shot_language)
 
-```
+``` text
 Medium close-up, golden hour warm lighting, shallow depth of field.
 Muted earth tones, soft shadows.
 Beekeeper in white protective gear lifting a frame dripping with honey,
@@ -104,7 +106,7 @@ in the background. Film grain, warm amber tones.
 
 ### Fallback Template (when no shot_language is available)
 
-```
+``` text
 [ADAPTED STYLE ANCHOR from playbook — 5-10 words, not the full prefix].
 [SCENE DESCRIPTION: specific subject, action, environment].
 [LIGHTING: golden hour / overcast / studio softbox / dramatic side-light].
@@ -128,7 +130,7 @@ optimized for image/video generation providers.
 ### Style-Specific Prompt Patterns
 
 | Style | Prompt Pattern |
-|-------|---------------|
+| ------- | --------------- |
 | **Flat illustration** | "Flat vector illustration, bold colors, clean edges, no gradients, white background" |
 | **Isometric** | "Isometric 3D illustration, 30-degree angle, clean geometric shapes, soft shadows" |
 | **Photorealistic** | "Photorealistic, shot on Canon EOS R5 with 85mm f/1.4, shallow depth of field" |
@@ -138,7 +140,7 @@ optimized for image/video generation providers.
 ## Batch Generation Strategy
 
 | Phase | Model | Cost/Image | Purpose |
-|-------|-------|-----------|---------|
+| ------- | ------- | ----------- | --------- |
 | 1. Style guide | FLUX.2 [max] | $0.07 | One hero image, maximum quality |
 | 2. Storyboard iteration | FLUX.2 [klein] 9B | $0.015 | Rapid variations during planning |
 | 3. Final frames | FLUX.2 [pro] | $0.03 | Re-generate finals with hero as reference |

@@ -8,7 +8,7 @@ OpenMontage is an **agent-orchestrated video production platform**. An LLM codin
 
 ## High-Level Flow
 
-```
+``` text
 User gives topic/idea
         |
         v
@@ -30,7 +30,7 @@ Final video output
 
 ## Repository Layout
 
-```
+``` text
 OpenMontage/
 ├── lib/                    # Core runtime infrastructure (Python)
 │   ├── config_model.py     # Pydantic config: LLM, budget, checkpoint, output, paths
@@ -90,6 +90,7 @@ OpenMontage/
 ### 1. Agent-First Orchestration
 
 There is **no Python orchestrator**. The LLM agent:
+
 - Reads the pipeline manifest to know the stage order
 - Reads each stage-director skill for detailed instructions
 - Calls tools, evaluates results, makes creative decisions
@@ -114,7 +115,7 @@ Every capability must support both **API providers** (cloud, paid) and **local/o
 All tools inherit from `BaseTool` (ABC) and declare:
 
 | Field | Purpose |
-|-------|---------|
+| ------- | --------- |
 | `name`, `version` | Identity |
 | `tier` | CORE, VOICE, ENHANCE, GENERATE, SOURCE, ANALYZE, PUBLISH |
 | `capability` | What it does (e.g., `tts`, `image_generation`, `video_post`) |
@@ -137,6 +138,7 @@ All tools inherit from `BaseTool` (ABC) and declare:
 `ToolRegistry` is a singleton that auto-discovers all `BaseTool` subclasses via `pkgutil.walk_packages()`. No manual registration.
 
 Key queries:
+
 - `get_by_capability("tts")` — all TTS tools
 - `get_by_provider("elevenlabs")` — all ElevenLabs tools
 - `get_available()` — tools whose dependencies are satisfied
@@ -149,7 +151,7 @@ Key queries:
 Three selector tools abstract multi-provider capabilities:
 
 | Selector | Capability | How selection works |
-|----------|-----------|---------------------|
+| ---------- | ----------- | --------------------- |
 | `tts_selector` | Text-to-speech | Ranks discovered providers by task fit, quality, control, reliability, cost, latency, and continuity |
 | `image_selector` | Image generation | Ranks discovered providers from the live registry; no hardcoded provider order |
 | `video_selector` | Video generation | Ranks discovered providers from the live registry; user preference is respected when explicitly provided |
@@ -162,7 +164,7 @@ Selectors route based on: user preference when explicitly set, then scored ranki
 Module counts per package as of 2026-10-25 (private helpers and `__init__.py` excluded). Do not treat this as a tool list — run `registry.capability_catalog()` or `registry.provider_catalog()` for the live grouping.
 
 | Package | Modules | What lives there |
-|---------|---------|------------------|
+| --------- | --------- | ------------------ |
 | `tools/analysis/` | 15 | Transcription (Whisper, Azure, Mistral, DashScope), scene detection, frame sampling, video analysis/understanding, visual QA, face tracking, audio probes, composition validator |
 | `tools/audio/` | 32 | 18 TTS providers + `tts_selector`, 6 music generators plus royalty-free search and the local `music_library`, `audio_mixer`, `audio_enhance`, realtime audio |
 | `tools/avatar/` | 5 | HeyGen and Kling avatars, Kling lip sync, local `lip_sync` (Wav2Lip) and `talking_head` (SadTalker) |
@@ -213,7 +215,7 @@ stages:
 ### Available Pipelines
 
 | Pipeline | Category | Description |
-|----------|----------|-------------|
+| ---------- | ---------- | ------------- |
 | `animated-explainer` | generated | AI-produced explainer with research, narration, visuals, music |
 | `animation` | animation | Motion graphics, kinetic typography |
 | `avatar-spokesperson` | talking_head | Avatar-driven presenter videos |
@@ -232,11 +234,12 @@ stages:
 
 Most production pipelines follow a canonical 8-stage flow:
 
-```
+``` text
 research → proposal → script → scene_plan → assets → edit → compose → publish
 ```
 
 Each stage:
+
 1. Has a **stage-director skill** (Markdown instructions for the agent)
 2. Declares **tools_available** (what the agent can call)
 3. **Produces** one or more canonical artifacts
@@ -273,6 +276,7 @@ Checkpoints persist pipeline state as JSON in the project's `pipeline/` director
 **Status values:** `pending` | `in_progress` | `awaiting_human` | `completed` | `failed`
 
 **Checkpoint policies:**
+
 - `guided` — checkpoint at key creative stages, auto-proceed on mechanical ones
 - `manual_all` — human approval at every stage
 - `auto_noncreative` — auto-proceed unless stage is creative (assets, edit)
@@ -282,7 +286,7 @@ Checkpoints persist pipeline state as JSON in the project's `pipeline/` director
 ### Canonical Artifacts (20 schemas in `schemas/artifacts/`, all JSON-schema validated)
 
 | Artifact | Stage | Contains |
-|----------|-------|----------|
+| ---------- | ------- | ---------- |
 | `research_brief` | research | Landscape analysis, data points, audience insights, angles |
 | `proposal_packet` | proposal | Concept options, production plan, cost estimates, approval gate |
 | `brief` | idea | Title, hook, key points, tone, style, platform, duration |
@@ -312,7 +316,7 @@ The `CostTracker` enforces spending controls across the pipeline.
 
 ### Lifecycle
 
-```
+``` text
 estimate(tool, operation, $) → entry_id
         |
 reserve(entry_id)          # locks budget
@@ -323,12 +327,13 @@ reconcile(entry_id, $)     # records actual spend
 ### Budget Modes
 
 | Mode | Behavior |
-|------|----------|
+| ------ | ---------- |
 | `observe` | Track costs, no enforcement |
 | `warn` | Log warnings on overruns, allow execution |
 | `cap` | Reject operations that exceed remaining budget |
 
 ### Controls
+
 - **Total budget** (default: $10.00)
 - **Reserve holdback** (default: 10%) — kept as safety margin
 - **Single-action approval threshold** (default: $0.50) — pause for approval above this
@@ -339,7 +344,7 @@ reconcile(entry_id, $)     # records actual spend
 
 ## 3-Layer Knowledge Architecture
 
-```
+``` text
 Layer 3: .agents/skills/          External technology knowledge (92 skills)
          "How the technology works"    FFmpeg, ElevenLabs API, FLUX, Remotion, Three.js, etc.
               ^
@@ -355,6 +360,7 @@ Layer 1: tools/ + pipeline_defs/  Executable capabilities + orchestration defini
 ```
 
 Each tool's `agent_skills[]` field links Layer 1 to Layers 2 and 3. For example:
+
 - `video_compose.agent_skills = ["remotion-best-practices", "remotion", "ffmpeg"]`
 - `tts_selector.agent_skills = ["text-to-speech", "elevenlabs", "openai-docs"]`
 
@@ -401,7 +407,7 @@ All config is validated via Pydantic models in `lib/config_model.py`.
 ### Environment Variables (.env)
 
 | Variable | Used By | Purpose |
-|----------|---------|---------|
+| ---------- | --------- | --------- |
 | `ELEVENLABS_API_KEY` | elevenlabs_tts, music_gen | TTS, music, sound effects |
 | `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` | azure_stt, azure_tts | Azure AI Speech cloud transcription + neural TTS (one resource, both directions) |
 | `OPENAI_API_KEY` | openai_tts, openai_image | TTS fallback, GPT Image 2 |
@@ -450,7 +456,7 @@ Loaded by `styles/playbook_loader.py`. Each pipeline declares `compatible_playbo
 Platform-specific render configurations in `lib/media_profiles.py`:
 
 | Profile | Resolution | Aspect | Notes |
-|---------|-----------|--------|-------|
+| --------- | ----------- | -------- | ------- |
 | `youtube_landscape` | 1920x1080 | 16:9 | Standard YouTube |
 | `youtube_4k` | 3840x2160 | 16:9 | 4K YouTube |
 | `youtube_shorts` | 1080x1920 | 9:16 | Max 60s |
@@ -496,7 +502,7 @@ Consumed via `npx hyperframes` (no monorepo checkout needed). Runtime floor: Nod
 
 ## Test Architecture
 
-```
+``` text
 tests/
 ├── backlot/                # Backlot board server, state derivation, UI bug-bash
 ├── contracts/              # Phase 0-3: tool contract validation, schema checks, registry tests
@@ -520,10 +526,12 @@ tests/
 ## System Dependencies
 
 **Required:**
+
 - Python >= 3.11
 - FFmpeg (used by nearly every video and audio tool)
 
 **Optional (extend capabilities):**
+
 - Node.js (Remotion composer; Node >= 22 for HyperFrames via `npx hyperframes`)
 - GPU + CUDA (for local video/image generation)
 - Piper (offline TTS)

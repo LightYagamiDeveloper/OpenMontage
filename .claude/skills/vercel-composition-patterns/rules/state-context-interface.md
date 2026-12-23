@@ -5,6 +5,8 @@ impactDescription: enables dependency-injectable state across use-cases
 tags: composition, context, state, typescript, dependency-injection
 ---
 
+# State Context Interface
+
 ## Define Generic Context Interfaces for Dependency Injection
 
 Define a **generic interface** for your component context with three parts:

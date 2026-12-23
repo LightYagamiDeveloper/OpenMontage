@@ -6,7 +6,12 @@ input context -> model processing -> probability distribution -> sampled output.
 
 Run with: manimgl llm_prediction_pipeline.py LLMPredictionPipeline
 """
-from manimlib import *
+from manimlib import (
+    Arrow, BLUE, BLUE_B, BLUE_E, DEGREES, DOWN, Dot, FadeIn, FadeOut, GREEN, GREY_D, GrowArrow,
+    Integer, InteractiveScene, LEFT, LaggedStart, MoveToTarget, RIGHT, Rectangle, SMALL_BUFF,
+    ShowCreation, SurroundingRectangle, TEAL, Text, UL, UP, VGroup, WHITE, Write, YELLOW,
+    interpolate_color, random_bright_color, rush_into, there_and_back,
+)
 import numpy as np
 
 

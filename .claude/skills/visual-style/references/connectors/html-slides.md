@@ -9,7 +9,7 @@ This connector maps `visual-style.md` fields to CSS variables and styling rules 
 ## Field Mapping
 
 | visual-style.md field | CSS output |
-|-----------------------|------------|
+| ----------------------- | ------------ |
 | `colors.primary[0].hex` | `--color-bg` |
 | `colors.primary[1].hex` | `--color-text` |
 | `colors.accent[0].hex` | `--color-accent` |

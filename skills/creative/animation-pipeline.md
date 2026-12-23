@@ -25,7 +25,7 @@ be locked in `edit_decisions.render_runtime` and preserved through compose.
 
 ## Quick Reference Card
 
-```
+``` text
 FRAME RATE:       30fps for web video | 24fps for cinematic feel | 60fps for UI/smooth motion
 EASE DEFAULT:     easeInOutCubic (0.65, 0, 0.35, 1) — never use linear
 TRANSITION:       0.5-1.0s between scenes
@@ -39,7 +39,7 @@ EXPORT:           H.264 CRF 18-20 for web, ProRes 422 for editing
 ## Frame Rate Selection
 
 | Style | FPS | When to Use |
-|-------|-----|-------------|
+| ------- | ----- | ------------- |
 | **Cinematic animation** | 24 | Film-like feel, character animation, organic motion |
 | **Web/explainer standard** | 30 | Default for YouTube/web video. OpenMontage default. |
 | **Smooth UI animation** | 60 | Software demos, UI transitions, scrolling |
@@ -52,7 +52,7 @@ EXPORT:           H.264 CRF 18-20 for web, ProRes 422 for editing
 ### The 4 Most Important Principles
 
 | Principle | Application | Timing |
-|-----------|------------|--------|
+| ----------- | ------------ | -------- |
 | **Ease In/Out** | Every movement starts slow, ends slow | Use cubic or quart easing, never linear |
 | **Anticipation** | Brief movement opposite to the main action | 2-3 frames (66-100ms at 30fps) |
 | **Overshoot** | Object passes target, bounces back | 10-15% past target, settle in 3-5 frames |
@@ -61,7 +61,7 @@ EXPORT:           H.264 CRF 18-20 for web, ProRes 422 for editing
 ### Easing Curves
 
 | Curve | Cubic Bezier | Use For |
-|-------|-------------|---------|
+| ------- | ------------- | --------- |
 | **easeOutCubic** | `(0.33, 1, 0.68, 1)` | Objects entering the scene |
 | **easeInCubic** | `(0.32, 0, 0.67, 0)` | Objects leaving the scene |
 | **easeInOutCubic** | `(0.65, 0, 0.35, 1)` | Position changes within scene |
@@ -74,7 +74,7 @@ EXPORT:           H.264 CRF 18-20 for web, ProRes 422 for editing
 After a movement completes, **hold the pose** before the next animation:
 
 | Context | Hold Duration |
-|---------|--------------|
+| --------- | -------------- |
 | Key information on screen | 1.0-2.0s (narration dependent) |
 | Between animation beats | 0.3-0.5s (8-15 frames at 30fps) |
 | After a reveal | 1.5-3.0s (let it register) |
@@ -83,7 +83,7 @@ After a movement completes, **hold the pose** before the next animation:
 ## Scene Transitions
 
 | Transition | Duration | When to Use |
-|-----------|----------|-------------|
+| ----------- | ---------- | ------------- |
 | **Hard cut** | Instant | Same topic, different angle/zoom |
 | **Crossfade** | 0.5-1.0s | Topic change, gentle shift |
 | **Wipe/slide** | 0.5-0.8s | Sequential steps, progression |
@@ -118,6 +118,7 @@ After a movement completes, **hold the pose** before the next animation:
 ### Stagger and Choreography
 
 When multiple elements enter:
+
 - Stagger entry by **3-6 frames** (100-200ms) between elements
 - Enter from the same direction for grouped elements
 - Use `LaggedStart` (Manim) or staggered `delay` (Remotion) with `lag_ratio=0.1-0.2`
@@ -125,7 +126,7 @@ When multiple elements enter:
 ## Export Settings
 
 | Target | Codec | Settings |
-|--------|-------|----------|
+| -------- | ------- | ---------- |
 | YouTube/web final | H.264 | CRF 18-20, `-pix_fmt yuv420p`, `-movflags +faststart` |
 | Editing intermediate | ProRes 422 | For further editing/compositing |
 | Transparent overlay | ProRes 4444 | When compositing over other footage |

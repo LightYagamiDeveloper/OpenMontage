@@ -2,7 +2,11 @@
 Visualization of sqrt(rand()) process showing how the square root
 transforms a uniform distribution.
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Animation, Arrow, ArrowTip, BLACK, BLUE, DEGREES, DOWN, GREY, GlowDot, Group, InteractiveScene,
+    LEFT, RIGHT, TEAL, Tex, Text, UP, UnitInterval, VGroup, ValueTracker, YELLOW, rotate_vector,
+)
 import random
 import math
 

@@ -20,7 +20,7 @@ Silent swaps between runtimes are CRITICAL governance violations. If the locked 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/render_report.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["edit"]["edit_decisions"]`, `state.artifacts["assets"]["asset_manifest"]` | What to render |
 | Tools | `video_compose`, `audio_mixer`, `video_trimmer` | Rendering capabilities |
@@ -40,7 +40,7 @@ Prefer the simplest reliable render chain:
 ### 2. Choose Output Shapes Pragmatically
 
 | Platform | Aspect Ratio | Resolution | Notes |
-|----------|--------------|------------|-------|
+| ---------- | -------------- | ------------ | ------- |
 | YouTube / docs | `16:9` | 1920x1080 or higher | safest default for dense UI |
 | LinkedIn feed | `1:1` | 1080x1080 | good compromise when vertical is too tight |
 | Shorts / Reels / TikTok | `9:16` | 1080x1920 | only if crop plan is actually readable |
@@ -68,11 +68,13 @@ Use sharp scaling and avoid aggressive compression. Screen text is the first thi
 ### 5. Verify Every Output
 
 **File checks:**
+
 - [ ] Output file exists and is a valid MP4 container
 - [ ] Duration matches effective target within +/-5%
 - [ ] Resolution matches selected profile
 
 **Visual spot checks:**
+
 - [ ] Text is sharp and readable at sampled frames
 - [ ] Crop transitions are smooth enough to follow
 - [ ] Callout overlays appear and disappear cleanly
@@ -81,6 +83,7 @@ Use sharp scaling and avoid aggressive compression. Screen text is the first thi
 - [ ] Subtitles do not sit on top of critical UI
 
 **Audio spot checks:**
+
 - [ ] Narration/voiceover is clear and consistent volume
 - [ ] Music, if used, is not competing with speech
 - [ ] No obvious audio glitches at speed boundaries

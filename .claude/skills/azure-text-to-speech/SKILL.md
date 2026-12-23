@@ -66,7 +66,7 @@ chain: `elevenlabs_tts` → `openai_tts` → `piper_tts`.
 Curated shortlist (aliases accepted by the `voice` param):
 
 | Alias | Voice | Character |
-|-------|-------|-----------|
+| ------- | ------- | ----------- |
 | `andrew` | en-US-AndrewMultilingualNeural | warm, confident, conversational — the default; founder/explainer register |
 | `brandon` | en-US-BrandonMultilingualNeural | deeper, measured |
 | `ava` | en-US-AvaMultilingualNeural | confident, bright female |

@@ -17,26 +17,26 @@ Asset uploads are a single-step process: POST the raw file binary directly to th
 
 ### Request
 
-| Header | Required | Description |
-|--------|:--------:|-------------|
-| `X-Api-Key` | ✓ | Your HeyGen API key |
-| `Content-Type` | ✓ | MIME type of the file (e.g. `image/jpeg`) |
+| Header         | Required | Description                               |
+| -------------- | :------: | ----------------------------------------- |
+| `X-Api-Key`    | ✓        | Your HeyGen API key                       |
+| `Content-Type` | ✓        | MIME type of the file (e.g. `image/jpeg`) |
 
 The request body is the raw binary file data. No JSON or form fields are needed.
 
 ### Response
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `code` | number | Status code (`100` = success) |
-| `data.id` | string | Unique asset ID for use in video generation |
-| `data.name` | string | Asset name |
-| `data.file_type` | string | `image`, `video`, or `audio` |
-| `data.url` | string | Accessible URL for the uploaded file |
-| `data.image_key` | string \| null | Key for creating uploaded photo avatars (images only) |
-| `data.folder_id` | string | Folder ID (empty if not in a folder) |
-| `data.meta` | string \| null | Asset metadata |
-| `data.created_ts` | number | Unix timestamp of creation |
+| Field             | Type           | Description                                           |
+| ----------------- | -------------- | ----------------------------------------------------- |
+| `code`            | number         | Status code (`100` = success)                         |
+| `data.id`         | string         | Unique asset ID for use in video generation           |
+| `data.name`       | string         | Asset name                                            |
+| `data.file_type`  | string         | `image`, `video`, or `audio`                          |
+| `data.url`        | string         | Accessible URL for the uploaded file                  |
+| `data.image_key`  | string \| null | Key for creating uploaded photo avatars (images only) |
+| `data.folder_id`  | string         | Folder ID (empty if not in a folder)                  |
+| `data.meta`       | string \| null | Asset metadata                                        |
+| `data.created_ts` | number         | Unix timestamp of creation                            |
 
 ### curl
 
@@ -154,7 +154,6 @@ def upload_asset(file_path: str, content_type: str) -> dict:
 
     return data["data"]
 
-
 # Usage
 asset = upload_asset("./background.jpg", "image/jpeg")
 print(f"Uploaded asset: {asset['id']}")
@@ -163,14 +162,14 @@ print(f"Asset URL: {asset['url']}")
 
 ## Supported Content Types
 
-| Type | Content-Type | Use Case |
-|------|--------------|----------|
+| Type | Content-Type | Use Case                    |
+| ---- | ------------ | --------------------------- |
 | JPEG | `image/jpeg` | Backgrounds, talking photos |
-| PNG | `image/png` | Backgrounds, overlays |
-| MP4 | `video/mp4` | Video backgrounds |
-| WebM | `video/webm` | Video backgrounds |
-| MP3 | `audio/mpeg` | Custom audio input |
-| WAV | `audio/wav` | Custom audio input |
+| PNG  | `image/png`  | Backgrounds, overlays       |
+| MP4  | `video/mp4`  | Video backgrounds           |
+| WebM | `video/webm` | Video backgrounds           |
+| MP3  | `audio/mpeg` | Custom audio input          |
+| WAV  | `audio/wav`  | Custom audio input          |
 
 ## Uploading from URL
 

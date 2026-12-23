@@ -9,7 +9,13 @@ Preview: manimgl complex_s_plane.py SPlaneVisualization -p
 
 Source: Adapted from 3b1b's Laplace transform video (2025)
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Axes, BLACK, BLUE, ComplexPlane, ComplexValueTracker, DL, DOWN, DR, Dot, FadeIn, GREEN,
+    GlowDot, Group, InteractiveScene, LEFT, LaggedStartMap, Line, MED_LARGE_BUFF, ORIGIN, RED,
+    RIGHT, Rectangle, SMALL_BUFF, ShowCreation, TAU, TEAL, Tex, Text, TrueDot, UL, UP, UR, VGroup,
+    VMobject, ValueTracker, WHITE, Write, YELLOW, linear,
+)
 
 
 class SPlaneVisualization(InteractiveScene):

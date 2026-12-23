@@ -25,7 +25,7 @@ Read [references/api-and-prompting.md](references/api-and-prompting.md) when cho
 ## Choose The Model Deliberately
 
 | Need | Model | Contract |
-|---|---|---|
+| --- | --- | --- |
 | Prompt iteration, preview, loop, exact 30-second source | `lyria-3-clip-preview` | Always generates a 30-second MP3; currently $0.04/request |
 | Full song, vocals, longer structure, image-conditioned score | `lyria-3.5` | Prompt-influenced duration; currently $0.08/request |
 | Explicitly requested legacy Pro workflow | `lyria-3-pro-preview` | Legacy model; verify availability before use; currently $0.08/request |

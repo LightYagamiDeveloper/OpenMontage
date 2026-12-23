@@ -45,23 +45,23 @@ gsap.to(scrollContainer, { duration: 1, scrollTo: { x: "max" } });
 **ScrollToPlugin — key config (scrollTo object):**
 
 | Option | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `x`, `y` | Target scroll position (number), or `"max"` for maximum |
 | `element` | Selector or element to scroll to (for scroll-into-view) |
 | `offsetX`, `offsetY` | Offset in pixels from the target position |
 
 ### ScrollSmoother
 
-Smooth scroll wrapper (smooths native scroll). Requires ScrollTrigger and a specific DOM structure (content wrapper + smooth wrapper). Use when smooth, momentum-style scroll is needed. See GSAP docs for setup; register after ScrollTrigger. DOM structure would look like: 
+Smooth scroll wrapper (smooths native scroll). Requires ScrollTrigger and a specific DOM structure (content wrapper + smooth wrapper). Use when smooth, momentum-style scroll is needed. See GSAP docs for setup; register after ScrollTrigger. DOM structure would look like:
 
 ```html
 <body>
-	<div id="smooth-wrapper">
-		<div id="smooth-content">
-			<!--- ALL YOUR CONTENT HERE --->
-		</div>
-	</div>
-	<!-- position: fixed elements can go outside --->
+ <div id="smooth-wrapper">
+  <div id="smooth-content">
+   <!--- ALL YOUR CONTENT HERE --->
+  </div>
+ </div>
+ <!-- position: fixed elements can go outside --->
 </body>
 ```
 
@@ -82,7 +82,7 @@ Flip.from(state, { duration: 0.5, ease: "power2.inOut" });
 **Flip — key config (Flip.from vars):**
 
 | Option | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `absolute` | Use `position: absolute` during the flip (default: `false`) |
 | `nested` | When true, only the first level of children is measured (better for nested transforms) |
 | `scale` | When true, scale elements to fit (avoids stretch); default `true` |
@@ -91,7 +91,7 @@ Flip.from(state, { duration: 0.5, ease: "power2.inOut" });
 
 #### More information
 
-https://gsap.com/docs/v3/Plugins/Flip
+<https://gsap.com/docs/v3/Plugins/Flip>
 
 ### Draggable
 
@@ -107,7 +107,7 @@ Draggable.create(".knob", { type: "rotation" });
 **Draggable — key config options:**
 
 | Option | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `type` | `"x"`, `"y"`, `"x,y"`, `"rotation"`, `"scroll"` |
 | `bounds` | Element, selector, or `{ minX, maxX, minY, maxY }` to constrain drag |
 | `inertia` | `true` to enable throw/momentum (requires InertiaPlugin) |
@@ -125,12 +125,13 @@ gsap.registerPlugin(Draggable, InertiaPlugin);
 Draggable.create(".box", { type: "x,y", inertia: true });
 ```
 
-Or track velocity of a property: 
+Or track velocity of a property:
+
 ```javascript
 InertiaPlugin.track(".box", "x");
 ```
 
-Then use `"auto"` to continue the current velocity and glide to a stop: 
+Then use `"auto"` to continue the current velocity and glide to a stop:
 
 ```javascript
 gsap.to(obj, { inertia: { x: "auto" } });
@@ -156,7 +157,7 @@ Observer.create({
 **Observer — key config options:**
 
 | Option | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `target` | Element or selector to observe |
 | `onUp`, `onDown`, `onLeft`, `onRight` | Callbacks when swipe/scroll passes tolerance in that direction |
 | `tolerance` | Pixels before direction is detected; default 10 |
@@ -191,7 +192,7 @@ SplitText.create(".split", {
 **SplitText — key config (SplitText.create vars):**
 
 | Option | Description |
-|--------|-------------|
+| -------- | ------------- |
 | **type** | Comma-separated: `"chars"`, `"words"`, `"lines"`. Default `"chars,words,lines"`. Only split what is needed (e.g. `"words, chars"` if not using lines) for performance. Avoid chars-only without words/lines or use **smartWrap: true** to prevent odd line breaks. |
 | **charsClass**, **wordsClass**, **linesClass** | CSS class on each split element. Append `"++"` to add an incremented class (e.g. `linesClass: "line++"` → `line1`, `line2`, …). |
 | **aria** | `"auto"` (default), `"hidden"`, or `"none"`. Accessibility: `"auto"` adds `aria-label` on the split element and `aria-hidden` on line/word/char elements so screen readers read the label; `"hidden"` hides all from readers; `"none"` leaves aria unchanged. Use `"none"` plus a screen-reader-only duplicate if nested links/semantics must be exposed. |
@@ -231,7 +232,7 @@ gsap.to(".text", {
 
 Reveals or hides the stroke of SVG elements by animating `stroke-dashoffset` / `stroke-dasharray`. Works on `<path>`, `<line>`, `<polyline>`, `<polygon>`, `<rect>`, `<ellipse>`. Use when “drawing” or “erasing” strokes.
 
-**drawSVG value:** Describes the **visible segment** of the stroke along the path (start and end positions), not “animate from A to B over time.” Format: `"start end"` in percent or length. Examples: `"0% 100%"` = full stroke; `"20% 80%"` = stroke only between 20% and 80% (gaps at both ends). The tween animates from the element’s **current** segment to the **target** segment — e.g. `gsap.to("#path", { drawSVG: "0% 100%" })` goes from whatever it is now to full stroke. Single value (e.g. `0`, `"100%"`) means start is 0: `"100%"` is equivalent to `"0% 100%"`. 
+**drawSVG value:** Describes the **visible segment** of the stroke along the path (start and end positions), not “animate from A to B over time.” Format: `"start end"` in percent or length. Examples: `"0% 100%"` = full stroke; `"20% 80%"` = stroke only between 20% and 80% (gaps at both ends). The tween animates from the element’s **current** segment to the **target** segment — e.g. `gsap.to("#path", { drawSVG: "0% 100%" })` goes from whatever it is now to full stroke. Single value (e.g. `0`, `"100%"`) means start is 0: `"100%"` is equivalent to `"0% 100%"`.
 
 **Required:** The element must have a visible stroke — set `stroke` and `stroke-width` in CSS or as SVG attributes; otherwise nothing is drawn.
 
@@ -274,7 +275,7 @@ gsap.to("#diamond", {
 **MorphSVG — key config (morphSVG object):**
 
 | Option | Description |
-|--------|-------------|
+| -------- | ------------- |
 | **shape** | _(Required.)_ Target shape: selector, element, or raw path string. |
 | **type** | `"linear"` (default) or `"rotational"`. Rotational uses angle/length interpolation and can avoid kinks mid-morph; try it when linear looks wrong. |
 | **map** | How segments are matched: `"size"` (default), `"position"`, or `"complexity"`. Use when start/end segments don’t line up; if none work, split into multiple paths and morph each. |
@@ -309,7 +310,7 @@ gsap.to(".dot", {
 **MotionPath — key config (motionPath object):**
 
 | Option | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `path` | SVG path element, selector, or path data string |
 | `align` | Path element or selector to align the target to |
 | `alignOrigin` | `[x, y]` origin (0–1); default `[0.5, 0.5]` |
@@ -423,4 +424,4 @@ gsap.to(sprite, { pixi: { x: 200, y: 100, scale: 1.5 }, duration: 1 });
 
 ### Learn More
 
-https://gsap.com/docs/v3/Plugins/
+<https://gsap.com/docs/v3/Plugins/>

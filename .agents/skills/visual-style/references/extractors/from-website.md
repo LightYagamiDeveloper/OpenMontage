@@ -15,7 +15,7 @@ Generate a `visual-style.md` from a website URL.
 
 Use this prompt template when analyzing a website:
 
-```
+``` text
 Analyze this website and extract a visual-style.md following the spec.
 
 URL: [URL]
@@ -66,6 +66,7 @@ Plus Markdown body sections (## Design Principles, ## Extraction Notes)
 When extracting, look for:
 
 ### Colors
+
 - [ ] Background colors (primary surfaces)
 - [ ] Text colors (headings vs body)
 - [ ] Accent/CTA button colors
@@ -74,6 +75,7 @@ When extracting, look for:
 - [ ] Gradient usage (if any)
 
 ### Typography
+
 - [ ] Heading font family
 - [ ] Body font family
 - [ ] Font weights used (light, regular, bold, etc.)
@@ -83,6 +85,7 @@ When extracting, look for:
 - [ ] Text transform (uppercase, lowercase)
 
 ### Layout
+
 - [ ] Max content width
 - [ ] Grid columns (if visible)
 - [ ] Spacing rhythm (consistent gaps)
@@ -91,6 +94,7 @@ When extracting, look for:
 - [ ] Negative space usage
 
 ### Motion
+
 - [ ] Page transitions
 - [ ] Hover effects
 - [ ] Scroll animations
@@ -98,6 +102,7 @@ When extracting, look for:
 - [ ] Micro-interactions
 
 ### Mood
+
 - [ ] Overall feeling (professional, playful, minimal, bold)
 - [ ] Design era (modern, retro, timeless)
 - [ ] Brand personality (serious, friendly, technical)

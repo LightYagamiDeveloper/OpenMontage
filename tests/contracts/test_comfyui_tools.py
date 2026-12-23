@@ -1532,7 +1532,6 @@ class TestCompactExecutionError:
         assert "other_event" in text
 
     def test_history_entry_raises_compact_error_with_prompt_id(self, monkeypatch):
-        from tools._comfyui import client as client_module
         from tools._comfyui.client import ComfyUIClient, ComfyUIError
 
         class FakeResponse:

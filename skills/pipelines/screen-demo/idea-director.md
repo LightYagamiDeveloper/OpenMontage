@@ -5,7 +5,7 @@
 Lock `render_runtime` at the idea stage alongside the production mode. Which runtimes are viable depends on the mode:
 
 | Production mode | Viable runtimes |
-|-----------------|-----------------|
+| ----------------- | ----------------- |
 | `real_capture` (actual screen recording) | `remotion` (preferred — mix capture with overlays), `ffmpeg` (pure concat/trim) |
 | `synthetic_terminal` (Remotion `TerminalScene`) | `remotion` only |
 | `synthetic_ui` (custom HTML UI demo) | `remotion` OR `hyperframes` — real choice, present both |
@@ -17,7 +17,7 @@ Per AGENT_GUIDE.md → "Present Both Composition Runtimes (HARD RULE)": when the
 Use this pipeline whenever the deliverable is a screen-recording-style demo. There are **two production modes** — pick one in the brief:
 
 | Mode | Source material | Pick when |
-|---|---|---|
+| --- | --- | --- |
 | **`real_capture`** | An actual screen recording (MP4) captured via `screen_recorder`, `cap_recorder`, or `playwright-recording` | Real app UI, live behavior, browser flows, IDE plugins, user asked for their own screen |
 | **`synthetic_terminal`** | None — nothing is captured. You author a `terminal_scene` cut for Remotion | CLI / terminal / install flow / make targets / git clone / API key config — anything scriptable where every command and output is predictable |
 
@@ -40,6 +40,7 @@ Screen-demo best practices are consistent:
 - optimize for legibility before style.
 
 Reference docs:
+
 - `skills/creative/screen-recording.md`
 
 ## Process

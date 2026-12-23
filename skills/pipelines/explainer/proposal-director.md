@@ -33,7 +33,7 @@ A `render_runtime_selection` decision with only one option considered when both 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/proposal_packet.schema.json` | Artifact validation |
 | Prior artifact | `research_brief` from Research Director | Raw research findings |
 | Pipeline manifest | `pipeline_defs/animated-explainer.yaml` | Stage and tool definitions |
@@ -52,6 +52,7 @@ Before starting proposal work, check if a VideoAnalysisBrief exists for this pro
 **When a VideoAnalysisBrief is present — Reference-Aware Concept Design:**
 
 **HARD RULE: No carbon copies.** Each concept option MUST:
+
 1. Name at least ONE element it keeps from the reference (pacing, structure, tone, hook style)
 2. Name at least ONE element it changes (topic angle, visual treatment, narration approach)
 3. Explain WHY the change makes the output better, not just different
@@ -59,7 +60,7 @@ Before starting proposal work, check if a VideoAnalysisBrief exists for this pro
 **Differentiation patterns:**
 
 | Pattern | Example |
-|---------|---------|
+| --------- | --------- |
 | **Same structure, different subject** | Reference: "How black holes work" → Ours: "How neutron stars work" with same pacing |
 | **Same subject, different angle** | Reference: "Kubernetes explained" → Ours: "Kubernetes from a security engineer's POV" |
 | **Same tone, different visual treatment** | Reference: stock footage + voiceover → Ours: animated motion graphics + voiceover |
@@ -68,6 +69,7 @@ Before starting proposal work, check if a VideoAnalysisBrief exists for this pro
 
 **Mandatory Sample Protocol:** After the user approves a concept, BEFORE entering the
 script stage, produce a 10-15 second sample:
+
 1. The opening hook (first 5-7 seconds) + one representative middle scene
 2. Actual TTS voice, actual visual style, music bed snippet
 3. Present with: "Here's a preview. Does this feel right?"
@@ -101,6 +103,7 @@ python -c "from tools.tool_registry import registry; import json; registry.disco
 ```
 
 Record:
+
 - Which TTS providers are available — run `registry.get_by_capability("tts")` and check status
 - Which video generation providers are available — run `registry.get_by_capability("video_generation")` and check status
 - Which enhancement tools are available
@@ -139,7 +142,7 @@ The title and hook are the most important two lines. They determine whether the 
 **Hook construction patterns** (use the research to fill these):
 
 | Pattern | Template | When to Use |
-|---------|----------|-------------|
+| --------- | ---------- | ------------- |
 | **Surprising stat** | "[Counterintuitive number]. Here's why." | When you have a data point with high surprise factor |
 | **Misconception flip** | "You've been told [myth]. The truth is [reality]." | When audience_insights.misconceptions has a strong entry |
 | **Recency** | "[Thing] just changed everything about [topic]. Here's what happened." | When trending.recent_developments has a timely event |
@@ -148,6 +151,7 @@ The title and hook are the most important two lines. They determine whether the 
 | **Insider knowledge** | "The thing about [topic] that nobody explains." | When landscape.underserved_gaps reveals a strong gap |
 
 **Rules:**
+
 - Hook must be under 20 words
 - Hook must create an information gap — the viewer needs to watch to close it
 - Hook must be grounded in a specific research finding (cite it in `grounded_in`)
@@ -158,7 +162,7 @@ The title and hook are the most important two lines. They determine whether the 
 Choose the structure that best fits the research findings:
 
 | Structure | Best When | Research Signal |
-|-----------|-----------|-----------------|
+| ----------- | ----------- | ----------------- |
 | `myth_busting` | Strong misconceptions found | `audience_insights.misconceptions` has 2+ entries |
 | `problem_solution` | Clear pain points | `audience_insights.pain_points` is rich |
 | `data_narrative` | Strong surprising data | Multiple data_points with high surprise_factor |
@@ -196,6 +200,7 @@ Before choosing or generating a playbook, read `skills/meta/taste-direction.md` 
 6. **Generate a custom playbook when presets don't match.** Use `lib/playbook_generator.py` to create one from your design decisions. The Remotion theme system will automatically derive colors, fonts, and motion from whatever playbook you create — including custom ones.
 
 **Record your visual identity choices in the proposal_packet:**
+
 - `production_plan.playbook`: name of preset OR "custom"
 - `production_plan.taste_profile`: design read, taste dials, reference strategy, and anti-patterns
 - If custom, include color choices and font choices in the concept's `visual_approach`
@@ -205,6 +210,7 @@ Before choosing or generating a playbook, read `skills/meta/taste-direction.md` 
 **Check Remotion availability** — if `video_compose` reports `render_engines.remotion: true`, design for animated components (text cards, stat cards, charts, spring transitions). This is a major quality upgrade.
 
 **Remotion components available** (when Remotion engine is active):
+
 - `text_card` — animated text with spring entrance
 - `stat_card` — number + label with count-up animation
 - `callout` — highlighted explanation box
@@ -220,7 +226,7 @@ Before choosing or generating a playbook, read `skills/meta/taste-direction.md` 
 Set realistic duration based on platform and content depth:
 
 | Platform | Duration Range | Word Budget (150 WPM) |
-|----------|---------------|----------------------|
+| ---------- | --------------- | ---------------------- |
 | TikTok | 30-60s | 65-150 words |
 | Instagram Reels | 30-90s | 65-225 words |
 | YouTube Shorts | 30-60s | 65-150 words |
@@ -232,6 +238,7 @@ Set realistic duration based on platform and content depth:
 The hook patterns and narrative structures above are starting points, not templates. Here are signs you should invent something new:
 
 **Signs your concepts are cosmetically diverse but conceptually identical:**
+
 - All three hooks create the same type of curiosity gap
 - Swapping the hooks between concepts would barely change anything
 - All three would produce roughly the same script if you wrote them blind
@@ -240,6 +247,7 @@ The hook patterns and narrative structures above are starting points, not templa
 **Anti-formula rule:** Write the hook in your own words first. Then check if a pattern helps sharpen it. If you start FROM the pattern, you'll produce pattern-shaped content instead of research-shaped content.
 
 **When to deviate from the 6 hook templates:**
+
 - The research reveals a unique framing that doesn't fit any template
 - The audience is sophisticated enough that template hooks feel condescending
 - The topic's best angle is emotional rather than informational
@@ -250,11 +258,13 @@ The hook patterns and narrative structures above are starting points, not templa
 This is two checks, not one:
 
 **Structural diversity (necessary but not sufficient):**
+
 - [ ] No two concepts use the same narrative structure
 - [ ] No two concepts use the same hook pattern
 - [ ] Each concept's `grounded_in` references different research findings
 
 **Conceptual diversity (the actual test):**
+
 - [ ] Each concept offers a genuinely different INSIGHT, not just a different title for the same insight
 - [ ] At least one concept takes a creative risk (unusual structure, unexpected angle, provocative framing)
 - [ ] If you removed the titles and hooks, the concepts would still be distinguishable by their content structure
@@ -269,6 +279,7 @@ Up to 20% of scenes in the final video may intentionally deviate from the playbo
 #### 3h: Voice Selection
 
 Surface the voice/TTS decision at proposal time:
+
 - What voice provider and voice ID will be used
 - Why this voice fits the concept's tone
 - Cost implications
@@ -287,6 +298,7 @@ Don't dump the full proposal at once. Build understanding step by step:
 **4c. Concept options** (3+ directions):
 
 For each concept, show:
+
 1. **Title** and **hook** — the creative pitch
 2. **Why this works** — the research backing, in one sentence
 3. **What it'll look like** — visual approach in plain language
@@ -300,6 +312,7 @@ After presenting concepts, always say something like:
 If the user mixes, create a new hybrid concept entry in the proposal_packet with clear attribution: "Hook from Concept A, visual approach from Concept C, narrative structure from Concept B."
 
 Let the user:
+
 - Select one as-is
 - Combine elements from multiple concepts (hybrid)
 - Request modifications
@@ -325,6 +338,7 @@ For each stage in the pipeline manifest (`animated-explainer.yaml`), specify:
 5. **Fallback if unavailable** — what happens if the primary tool is down
 
 **Tool selection rationale must be honest:**
+
 - If using a free/local tool because the cloud tool is unavailable, say so
 - If using a cloud tool when a local alternative exists, explain the quality tradeoff
 - If a capability is entirely missing, say what the video will lack
@@ -333,7 +347,7 @@ For each stage in the pipeline manifest (`animated-explainer.yaml`), specify:
 
 For each meaningful choice, present the tradeoff:
 
-```
+``` text
 TRADEOFF: TTS Provider
 ├── Premium: ElevenLabs ($0.18-0.30) — natural voice, emotional delivery
 ├── Standard: OpenAI TTS ($0.05-0.15) — good quality, less expressive
@@ -357,7 +371,7 @@ TRADEOFF: Render Path (check video_compose render_engines)
 Also present **alternative production paths** — complete packages at different price points:
 
 | Path | Quality | Cost | What Changes |
-|------|---------|------|-------------|
+| ------ | --------- | ------ | ------------- |
 | Premium | Best TTS + video clips + music | ~$1.50-2.50 | Full production value |
 | Standard | Good TTS + images + music | ~$0.50-1.00 | Static visuals, still professional |
 | Budget | Local TTS + images | ~$0.05-0.15 | Robotic voice, image-only |
@@ -375,7 +389,7 @@ Music is a critical part of the video's feel. **Surface the music situation to t
 
 **Present to the user:**
 
-```
+``` text
 MUSIC PLAN
 ├── Your music library: 3 tracks available
 │   ├── cosmic_interstellar_space.mp3 (3:13) — ambient, cosmic
@@ -397,6 +411,7 @@ Would you like to:
 **If no music source is available:** Tell the user explicitly. Do NOT let this surface as a surprise at the asset stage. Offer the `music_library/` path so they can add a track before production starts.
 
 **Rules:**
+
 - Always check `music_library/` first — user-provided music is free and intentional
 - Always report music API status (available, unavailable, quota remaining if checkable)
 - Record the music decision in `proposal_packet.production_plan.music_source`
@@ -406,7 +421,7 @@ Would you like to:
 
 Itemize every paid operation:
 
-```
+``` text
 COST ESTIMATE
 ├── TTS Narration: tts_selector × 1 run (~150 words)       $0.18
 ├── Image Generation: image_selector × 6 scenes                  $0.24
@@ -420,6 +435,7 @@ COST ESTIMATE
 ```
 
 **Rules:**
+
 - Always show per-item costs, not just the total
 - Always show the budget cap comparison
 - If over budget, list specific savings options (e.g., "Switch to a cheaper TTS provider: saves $0.18" — check each provider's `estimate_cost` via the registry)
@@ -429,7 +445,7 @@ COST ESTIMATE
 
 The approval section is where the user commits. Present it as a clear decision point:
 
-```
+``` text
 ────────────────────────────────────────
 PROPOSAL READY FOR APPROVAL
 
@@ -453,7 +469,7 @@ Validate the `proposal_packet` artifact against `schemas/artifacts/proposal_pack
 ## How This Connects Downstream
 
 | Downstream Stage | What It Takes From proposal_packet |
-|------------------|------------------------------------|
+| ------------------ | ------------------------------------ |
 | Script Director | `selected_concept` (title, hook, key_points, core_message, tone, narrative_structure) + research_brief data points |
 | Scene Director | `selected_concept.visual_approach` + `production_plan.playbook` |
 | Asset Director | `production_plan.stages[assets].tools` — knows exactly which providers to use |
@@ -475,7 +491,8 @@ The `selected_concept` in the proposal_packet effectively replaces what the old 
 
 ### Input: research_brief on "How DNS Works"
 
-**Concept 1: "The 200ms Journey" (data_driven)**
+#### Concept 1: "The 200ms Journey" (data_driven)
+
 - Hook: "Every website you visit starts with a 200-millisecond treasure hunt across the internet."
 - Structure: journey — follow a DNS query step by step
 - Visual: custom signal-map identity — midnight background, electric route traces, packet-flow motion language
@@ -483,7 +500,8 @@ The `selected_concept` in the proposal_packet effectively replaces what the old 
 - Grounded in: recursive resolution timing data, audience gap about multi-step process
 - Why it works: Most viewers think DNS is instant and singular. Showing the real journey is the aha moment.
 
-**Concept 2: "Your ISP Knows Everything" (contrarian)**
+#### Concept 2: "Your ISP Knows Everything" (contrarian)
+
 - Hook: "Your internet provider logs every website you visit. Here's the 40-year-old system that makes it possible."
 - Structure: myth_busting — challenge "private browsing = private" belief
 - Visual: custom surveillance-noir identity — low-key contrast, privacy-warning accents, restrained typography
@@ -491,7 +509,8 @@ The `selected_concept` in the proposal_packet effectively replaces what the old 
 - Grounded in: DNS privacy misconception (audience research), DoH trending signal
 - Why it works: Privacy is emotionally charged. The misconception that HTTPS = full privacy is widespread.
 
-**Concept 3: "The Internet's Phone Book" (analogy)**
+#### Concept 3: "The Internet's Phone Book" (analogy)
+
 - Hook: "DNS is a phone book designed in 1983 that somehow still runs the modern internet."
 - Structure: analogy — phone book metaphor through historical evolution
 - Visual: custom retro-systems identity — off-white paper base, archival type, neon-modern contrast for present-day beats
@@ -500,7 +519,8 @@ The `selected_concept` in the proposal_packet effectively replaces what the old 
 - Why it works: Simplest on-ramp for non-technical audience. The "still works after 40 years" angle is inherently surprising.
 
 **Production plan (for selected concept 1, Remotion available):**
-```
+
+``` text
 script   → no tools, no cost
 scene    → no tools, no cost — design 4 Remotion component scenes + 4 AI image scenes
 assets   → tts_selector ($0.22), image_selector × 4 ($0.16), music_gen ($0.10)
@@ -513,7 +533,8 @@ TOTAL: $0.48 of $2.00 budget (saved $0.16 by using Remotion components instead o
 ```
 
 **Production plan (for selected concept 1, FFmpeg only):**
-```
+
+``` text
 script   → no tools, no cost
 scene    → no tools, no cost
 assets   → tts_selector ($0.22), image_selector × 8 ($0.32), music_gen ($0.10)
@@ -524,10 +545,10 @@ TOTAL: $0.64 of $2.00 budget
 ```
 
 **Alternative paths:**
+
 - Premium (Remotion): Best available TTS + 4 AI images + 4 Remotion animated scenes = $0.48
 - Standard: Mid-tier TTS + images = $0.40
 - Free: Local TTS + Remotion component scenes only = $0.00 (no images, pure motion graphics)
-
 
 ## When You Do Not Know How
 
@@ -540,6 +561,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

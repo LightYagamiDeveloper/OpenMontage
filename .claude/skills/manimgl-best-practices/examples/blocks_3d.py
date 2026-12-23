@@ -3,7 +3,11 @@
 Demonstrates 3D scene setup with physics simulation.
 Based on the famous 3b1b pi-computing collision video.
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLACK, BLUE_E, Cube, DEGREES, DL, DOWN, GREY_D, Group, LEFT, RIGHT, SMALL_BUFF, Scene,
+    Square3D, Tex, UL, UP, VCube, ValueTracker, WHITE, linear,
+)
 import math
 
 

@@ -11,7 +11,7 @@ Unlike explainer research (which focuses on facts, data, and content gaps), cine
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/research_brief.schema.json` | Artifact validation |
 | User input | Subject, mood hints, footage situation, references | Research scope |
 | Tools | Web search, web fetch | Research execution |
@@ -67,7 +67,7 @@ Before searching, extract from the user's request:
 
 **Goal:** Find real cinematic precedents that match the mood and subject.
 
-```
+``` text
 SEARCH BATCH 1 — Visual References (run all in parallel)
 
 Q1: "[subject] cinematic [mood hint]" site:youtube.com
@@ -84,6 +84,7 @@ Q4: "[subject] [mood hint]" (short film OR brand film OR trailer) award OR festi
 ```
 
 **For each reference, record:**
+
 - Title and URL
 - What works visually (framing, color, movement, texture)
 - What works emotionally (pacing, reveal structure, tension arc)
@@ -93,7 +94,7 @@ Q4: "[subject] [mood hint]" (short film OR brand film OR trailer) award OR festi
 
 **Goal:** Understand the audio palette for this mood.
 
-```
+``` text
 SEARCH BATCH 2 — Audio References (run in parallel)
 
 Q5: "[mood hint] [subject] soundtrack" OR "[mood hint] film score reference"
@@ -104,6 +105,7 @@ Q6: "[mood hint] sound design" (cinematic OR film OR trailer)
 ```
 
 **Record:**
+
 - Music mood direction (not specific tracks — the energy and texture)
 - Sound design notes (atmospheric, minimal, industrial, organic)
 - Whether dialogue or narration is expected or if the piece is music-driven
@@ -112,7 +114,7 @@ Q6: "[mood hint] sound design" (cinematic OR film OR trailer)
 
 **Goal:** Gather factual or contextual depth that grounds the visual choices.
 
-```
+``` text
 SEARCH BATCH 3 — Subject Depth (run in parallel)
 
 Q7: "[subject]" (story OR history OR origin OR significance)
@@ -129,7 +131,7 @@ Q9: "[subject]" "[current year]" (trend OR development OR news)
 
 **Goal:** Find specific cinematic techniques that suit this mood.
 
-```
+``` text
 SEARCH BATCH 4 — Technique Research (run in parallel)
 
 Q10: "[mood hint] camera movement" (technique OR cinematography)
@@ -144,7 +146,7 @@ Q12: "[delivery shape] structure" (beat sheet OR pacing OR breakdown)
 
 ### Step 6: Audience and Distribution Context
 
-```
+``` text
 SEARCH BATCH 5 — Audience (run in parallel)
 
 Q13: "[subject] [platform]" (best OR viral OR most watched)
@@ -161,7 +163,7 @@ Using everything from Steps 2-6, identify at least 3 genuinely different cinemat
 For each direction, specify:
 
 | Field | What | Quality Bar |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `name` | Short direction title (5-8 words) | Specific mood, not just the subject |
 | `hook` | One-sentence emotional pitch | Must evoke a feeling, not explain |
 | `type` | `mood_piece`, `tension_arc`, `reveal`, `intimate`, `epic`, `raw` | Categorize honestly |
@@ -171,6 +173,7 @@ For each direction, specify:
 | `grounded_in` | Which research findings support this direction | Cross-reference your findings |
 
 **Direction diversity checklist:**
+
 - [ ] At least one direction uses a different emotional arc than the others
 - [ ] At least one direction emphasizes texture/intimacy over spectacle
 - [ ] No two directions use the same primary camera approach
@@ -192,7 +195,7 @@ Validate against `schemas/artifacts/research_brief.schema.json` before submittin
 ## Execution Constraints
 
 | Constraint | Value | Why |
-|------------|-------|-----|
+| ------------ | ------- | ----- |
 | Max time on research | 3-5 minutes | Research is valuable but has diminishing returns |
 | Max searches | 20 | Prevent infinite rabbit holes |
 | Min searches | 8 | Ensure adequate coverage |

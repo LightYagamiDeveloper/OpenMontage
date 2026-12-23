@@ -5,6 +5,8 @@ metadata:
   tags: spring, bounce, easing, interpolation
 ---
 
+# Timing
+
 A simple linear interpolation is done using the `interpolate` function.
 
 ```ts title="Going from 0 to 1 over 100 frames"
@@ -40,7 +42,7 @@ const scale = spring({
 });
 ```
 
-### Physical properties
+## Physical properties
 
 The default configuration is: `mass: 1, damping: 10, stiffness: 100`.  
 This leads to the animation having a bit of bounce before it settles.

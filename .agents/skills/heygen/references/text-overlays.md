@@ -71,7 +71,7 @@ interface TextOverlay {
 For a 1920x1080 video:
 
 | Position | X | Y | Description |
-|----------|---|---|-------------|
+| ---------- | --- | --- | ------------- |
 | Top-left | 50 | 50 | Upper left corner |
 | Top-center | 960 | 50 | Top center |
 | Top-right | 1870 | 50 | Upper right corner |
@@ -125,7 +125,7 @@ const textStyle = {
 ### Common Font Families
 
 | Font | Style | Use Case |
-|------|-------|----------|
+| ------ | ------- | ---------- |
 | Arial | Sans-serif | Clean, universal |
 | Helvetica | Sans-serif | Modern, professional |
 | Times New Roman | Serif | Traditional, formal |

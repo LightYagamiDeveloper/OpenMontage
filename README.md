@@ -1,3 +1,5 @@
+# OpenMontage
+
 **English** | [Português (Brasil)](README_pt-BR.md) | [Español](README_es.md) | [简体中文](README_zh-CN.md)
 
 <p align="center">
@@ -8,8 +10,6 @@
 </p>
 
 <p align="center"><sub><em>Monty the Clapper — the official mascot of OpenMontage</em></sub></p>
-
-<h1 align="center">OpenMontage</h1>
 
 <p align="center"><strong>The first open-source, agentic video production system.</strong></p>
 ![Linguaggio](https://img.shields.io/badge/Linguaggio-Python-3776AB?logo=python&logoColor=white) ![Licenza](https://img.shields.io/badge/Licenza-AGPL--3.0-blue) ![CI](https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/OpenMontage/ci.yml?branch=main&label=CI) ![Versione](https://img.shields.io/badge/Versione-0.1.0-blue)
@@ -220,7 +220,7 @@ make setup
 
 Open the project in your AI coding assistant and tell it what you want:
 
-```
+``` text
 "Make a 60-second animated explainer about how neural networks learn"
 ```
 
@@ -250,10 +250,12 @@ This repo is built for agentic operation. If you're an OpenClaw-style agent, her
    OpenMontage is pipeline-driven. Real work goes through `pipeline_defs/`, stage director skills in `skills/pipelines/`, and tool discovery via the registry.
 3. **Check the actual capability envelope**
    Run:
+
    ```bash
    python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.support_envelope(), indent=2))"
    python -c "from tools.tool_registry import registry; import json; registry.discover(); print(json.dumps(registry.provider_menu(), indent=2))"
    ```
+
 4. **Treat every video request as a pipeline selection problem**
    Pick the right pipeline first, then read the manifest, then read the stage skill, then use tools.
 
@@ -310,7 +312,7 @@ VIDEO_GEN_LOCAL_MODEL=wan2.2-ti2v-5b  # or wan2.1-1.3b, wan2.1-14b, hunyuan-1.5,
 You don't need paid API keys to make real videos. Out of the box, `make setup` gives you:
 
 | Capability | Free Tool | What It Does |
-|-----------|-----------|-------------|
+| ----------- | ----------- | ------------- |
 | **Narration** | Piper TTS | Free offline text-to-speech — real human-sounding narration |
 | **Open footage** | Archive.org + NASA + Wikimedia Commons | Free/open archival footage, educational media, and documentary texture |
 | **Extra stock** | Pexels + Unsplash + Pixabay | Free stock footage/images (developer keys are free to get) |
@@ -338,41 +340,41 @@ Copy any of these into your AI coding assistant after setup. Each one runs a ful
 ### Start from a reference video
 
 > "Here's a YouTube short I love. Make me something like this, but about CRISPR for high school students."
-
+>
 > "Analyze this Reel and give me 3 original variants I could make for my own product launch."
-
+>
 > "I like the pacing and hook in this video. Keep that energy, but turn it into a 45-second explainer about black holes."
 
 ### Zero keys needed
 
 > "Make a 45-second animated explainer about why the sky is blue"
-
+>
 > "Create a 60-second video about the history of the internet, with narration and captions"
-
+>
 > "Make a data-driven explainer about coffee consumption around the world"
 
 ### Free real-footage documentary path
 
 > "Make a 90-second documentary montage about what a city feels like at 4am. Use real footage only, no narration, elegiac tone."
-
+>
 > "Create a 60-second Adam-Curtis-style archival collage about 1950s consumer optimism. Prefer Archive.org and Wikimedia footage."
-
+>
 > "Cut together a dreamlike montage about coming home in the rain using real stock footage only. Music yes, narration no."
 
 ### With an image/video provider configured (~$0.15–$1.50)
 
 > "Create a 30-second Ghibli-style animated video of a magical floating library in the clouds at golden hour"
-
+>
 > "Make a 30-second anime-style animation of an underwater temple with bioluminescent coral and ancient ruins"
-
+>
 > "Create an animated explainer about how CRISPR gene editing works, using AI-generated visuals"
-
+>
 > "Make a product launch teaser for a fictional smart water bottle called AquaPulse"
 
 ### Full setup (~$1–$3)
 
 > "Create a cinematic 30-second trailer for a sci-fi concept: humanity receives a warning from 1000 years in the future"
-
+>
 > "Make a 90-second animated explainer about quantum computing for middle school students, with a fun narrator voice and custom soundtrack"
 
 Want more? See the full **[Prompt Gallery](PROMPT_GALLERY.md)** for tested prompts with expected costs and output examples, or run `make demo` to render zero-key demo videos instantly.
@@ -384,7 +386,7 @@ Want more? See the full **[Prompt Gallery](PROMPT_GALLERY.md)** for tested promp
 Each pipeline is a complete production workflow, from idea to finished video.
 
 | Pipeline | What It Produces | Best For |
-|----------|-----------------|----------|
+| ---------- | ----------------- | ---------- |
 | **Animated Explainer** | AI-generated explainer with research, narration, visuals, music | Educational content, tutorials, topic breakdowns |
 | **Animation** | Motion graphics, kinetic typography, animated sequences | Social media, product demos, abstract concepts |
 | **Avatar Spokesperson** | Avatar-driven presenter videos | Corporate comms, training, announcements |
@@ -399,7 +401,7 @@ Each pipeline is a complete production workflow, from idea to finished video.
 
 Every pipeline follows the same structured flow:
 
-```
+``` text
 research -> proposal -> script -> scene_plan -> assets -> edit -> compose
 ```
 
@@ -435,7 +437,7 @@ Edit your own talking-head footage. Generate a fully animated explainer from scr
 
 OpenMontage uses an **agent-first architecture**. There is no code orchestrator. Your AI coding assistant IS the orchestrator.
 
-```
+``` text
 You: "Make an explainer video about how black holes form"
  |
  v
@@ -475,7 +477,7 @@ Final video output -- only if self-review passes
 
 ## Architecture
 
-```
+``` text
 OpenMontage/
 ├── tools/              # 100+ registered production tools (the agent's hands)
 │   ├── video/          # 20+ generation providers + compose, stitch, trim
@@ -502,7 +504,7 @@ OpenMontage/
 
 ### Three-Layer Knowledge Architecture
 
-```
+``` text
 Layer 1: tools/ + pipeline_defs/     "What exists" — executable capabilities + orchestration
 Layer 2: skills/                     "How to use it" — OpenMontage conventions and quality bars
 Layer 3: .agents/skills/             "How it works" — external technology knowledge packs
@@ -520,7 +522,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 <summary><strong>Video Generation — 20+ providers</strong></summary>
 
 | Provider | Type | Notes |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **Kling (fal.ai)** | Cloud API | High quality, fast via fal.ai gateway |
 | **Kling Official** | Cloud API | Official direct API with separate `kling_official` provider |
 | **Atlas Cloud** | Cloud API | Unified gateway for Seedance, MiniMax, Hunyuan, and other multimodal models |
@@ -547,7 +549,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 <summary><strong>Image Generation — 15+ providers</strong></summary>
 
 | Provider | Type | Notes |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **FLUX** | Cloud API | State-of-the-art quality |
 | **Google Imagen** | Cloud API | Imagen 4 — high-quality, multiple aspect ratios |
 | **Grok Imagine Image** | Cloud API | Strong image edits, style transfer, and multi-image compositing |
@@ -569,7 +571,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 <summary><strong>Text-to-Speech — 10+ providers</strong></summary>
 
 | Provider | Type | Notes |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **ElevenLabs** | Cloud API | Premium voice quality |
 | **Google TTS** | Cloud API | 700+ voices, 50+ languages — best for localization |
 | **Kling Official TTS** | Cloud API | Official Kling narration when a `voice_id` is known |
@@ -586,7 +588,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 **Music & Sound:**
 
 | Provider | Type | Notes |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | **Suno AI** | Cloud API | Full song generation with vocals, lyrics, any genre. Up to 8 minutes. |
 | **ElevenLabs Music** | Cloud API | AI music generation |
 | **ElevenLabs SFX** | Cloud API | Sound effect generation |
@@ -594,7 +596,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 **Post-Production (always available, always free):**
 
 | Tool | What It Does |
-|------|-------------|
+| ------ | ------------- |
 | **FFmpeg** | Video composition, encoding, subtitle burn-in, audio muxing |
 | **Video Stitch** | Multi-clip assembly, crossfades, picture-in-picture, spatial layouts |
 | **Video Trimmer** | Precision cutting and extraction |
@@ -606,7 +608,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 **Enhancement:**
 
 | Tool | What It Does |
-|------|-------------|
+| ------ | ------------- |
 | **Upscale** | Real-ESRGAN image/video upscaling |
 | **Background Remove** | rembg / U2Net background removal |
 | **Face Enhance** | Face quality enhancement |
@@ -615,7 +617,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 **Analysis:**
 
 | Tool | What It Does |
-|------|-------------|
+| ------ | ------------- |
 | **Transcriber** | WhisperX speech-to-text with word-level timestamps |
 | **Scene Detect** | Automatic scene boundary detection |
 | **Frame Sampler** | Intelligent frame extraction |
@@ -624,7 +626,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 **Avatar & Lip Sync:**
 
 | Tool | What It Does |
-|------|-------------|
+| ------ | ------------- |
 | **Talking Head** | SadTalker / MuseTalk avatar animation |
 | **Lip Sync** | Wav2Lip audio-driven lip synchronization |
 | **Kling Avatar** | Official Kling cloud avatar presenter generation |
@@ -633,7 +635,7 @@ Each tool declares which Layer 3 skills it relies on. The agent reads Layer 1 to
 **Composition & Rendering:**
 
 | Engine | Type | What It Does |
-|--------|------|-------------|
+| -------- | ------ | ------------- |
 | **Remotion** | Local (Node.js) | React-based programmatic video — spring-animated image scenes, stat reveals, section titles, hero cards, TikTok-style word-by-word captions, scene transitions (fade/slide/wipe/flip), Google Fonts, audio with fade curves, and the TalkingHead avatar composition. **When no video generation providers are configured, the agent generates still images and Remotion turns them into fully animated video.** |
 | **HyperFrames** | Local (Node.js ≥ 22) | HTML/CSS/GSAP programmatic video — kinetic typography, product promos, launch reels, custom motion graphics, registry blocks (data charts, grain overlays, shader transitions), website-to-video workflows, and rigged SVG character animation. Consumed via `npx hyperframes`; no monorepo checkout needed. |
 | **FFmpeg** | Local | Core video assembly, encoding, subtitle burn, audio muxing, color grading |
@@ -649,7 +651,7 @@ Runtime is chosen at proposal (`render_runtime`) and locked through `edit_decisi
 Style playbooks define the visual language for your productions:
 
 | Playbook | Best For |
-|----------|----------|
+| ---------- | ---------- |
 | **Clean Professional** | Corporate, educational, SaaS |
 | **Flat Motion Graphics** | Social media, TikTok, startups |
 | **Minimalist Diagram** | Technical deep-dives, architecture |
@@ -663,7 +665,7 @@ Playbooks control typography, color palettes, motion styles, audio profiles, and
 Built-in render profiles for every major platform:
 
 | Profile | Resolution | Aspect Ratio |
-|---------|-----------|--------------|
+| --------- | ----------- | -------------- |
 | YouTube Landscape | 1920x1080 | 16:9 |
 | YouTube 4K | 3840x2160 | 16:9 |
 | YouTube Shorts | 1080x1920 | 9:16 |
@@ -717,7 +719,7 @@ No surprise bills. The agent tells you what it will cost before it spends.
 OpenMontage works with any AI coding assistant that can read files and execute Python. Dedicated instruction files are included for:
 
 | Platform | Config File |
-|----------|------------|
+| ---------- | ------------ |
 | **Claude Code** | `CLAUDE.md` |
 | **Cursor** | `CURSOR.md` + `.cursor/rules/` |
 | **GitHub Copilot** | `COPILOT.md` + `.github/copilot-instructions.md` |
