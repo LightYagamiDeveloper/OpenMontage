@@ -37,7 +37,28 @@
 </p>
 
 <p align="center">
+  <a href="#watch-it-happen--the-backlot-living-storyboard">The Backlot</a> &nbsp;·&nbsp;
+  <a href="#what-you-get-with-zero-api-keys">Zero API Keys</a> &nbsp;·&nbsp;
+  <a href="#why-openmontage">Why OpenMontage</a> &nbsp;·&nbsp;
+  <a href="#architecture">Architecture</a> &nbsp;·&nbsp;
+  <a href="#supported-providers">Supported Providers</a> &nbsp;·&nbsp;
+  <a href="#style-system">Style System</a>
+</p>
+
+<p align="center">
+  <a href="#platform-output-profiles">Output Profiles</a> &nbsp;·&nbsp;
+  <a href="#production-governance">Governance</a> &nbsp;·&nbsp;
+  <a href="#agent-compatibility">Agent Compatibility</a> &nbsp;·&nbsp;
+  <a href="#contributing">Contributing</a> &nbsp;·&nbsp;
+  <a href="#testing">Testing</a> &nbsp;·&nbsp;
+  <a href="#star-history">Star History</a> &nbsp;·&nbsp;
+  <a href="#contact">Contact</a> &nbsp;·&nbsp;
+  <a href="#license">License</a>
+</p>
+
+<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPLv3-blue.svg" alt="License"></a>
+  <a href="https://github.com/LightYagamiDeveloper/OpenMontage/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/LightYagamiDeveloper/OpenMontage/ci.yml?logo=github&label=ci" alt="CI"></a>
 </p>
 
 <p align="center">
