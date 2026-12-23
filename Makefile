@@ -1,4 +1,4 @@
-PYTHON_VERSION ?= 3.10
+PYTHON_VERSION ?= 3.11
 VENV_DIR ?= .venv
 BASE_PYTHON ?= $(shell command -v python$(PYTHON_VERSION) 2>/dev/null || command -v python3 2>/dev/null || command -v python 2>/dev/null)
 # RUN_PYTHON is quoted at every use below: the checkout path may contain

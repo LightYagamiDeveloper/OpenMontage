@@ -6,7 +6,7 @@ expands to that path, so every command-position use has to be quoted. Unquoted,
 sh word-splits it and ensure-venv fails while blaming the interpreter:
 
     /bin/sh: /Volumes/Some Drive/repo/.venv/bin/python: not found
-    ERROR: OpenMontage requires Python 3.10+.
+    ERROR: OpenMontage requires Python 3.11+.
     Current interpreter is unavailable: /Volumes/Some Drive/repo/.venv/bin/python
 
 The interpreter is fine. Every make target fails, and the reported cause is
@@ -46,6 +46,13 @@ def test_run_python_is_quoted_in_every_command_position():
 
 
 @pytest.mark.skipif(shutil.which("make") is None, reason="make is not installed")
+@pytest.mark.skipif(
+    sys.platform == "win32" and shutil.which("sh") is None,
+    reason=(
+        "GNU make on Windows runs recipes in cmd.exe when sh is not on PATH; "
+        "the Makefile recipes and the .venv/bin/python fixture are POSIX sh"
+    ),
+)
 def test_ensure_venv_succeeds_when_the_venv_path_contains_spaces(tmp_path):
     """End-to-end: run a real make target from a path with a space in it."""
     workdir = tmp_path / "dir with spaces"
