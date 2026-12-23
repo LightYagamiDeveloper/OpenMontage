@@ -25,10 +25,27 @@ from tools.base_tool import (
 from tools.provider_jobs import request_json, download, poll, save_job
 
 
+# Windows' mimetypes database does not know every image suffix (notably .webp),
+# so rely on it only for suffixes missing from this explicit map.
+_IMAGE_MIME_BY_SUFFIX = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+    ".gif": "image/gif",
+    ".bmp": "image/bmp",
+    ".tif": "image/tiff",
+    ".tiff": "image/tiff",
+}
+
+
 def local_image(path):
+    mime = _IMAGE_MIME_BY_SUFFIX.get(Path(path).suffix.lower())
+    if mime is None:
+        mime = mimetypes.guess_type(path)[0] or "image/png"
     return (
         "data:"
-        + (mimetypes.guess_type(path)[0] or "image/png")
+        + mime
         + ";base64,"
         + base64.b64encode(Path(path).read_bytes()).decode()
     )
