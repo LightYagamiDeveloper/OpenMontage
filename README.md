@@ -13,6 +13,14 @@
 
 <p align="center"><strong>The first open-source, agentic video production system.</strong></p>
 
+> **This repository** is a fork of
+> [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage)
+> (formerly `calesthio/OpenMontage`), the original project by calesthio and
+> contributors, licensed AGPL-3.0. The official website, releases and community
+> links belong to the upstream project; this fork carries local changes
+> (security hardening, CI fixes) and its `main` may be out of sync with
+> upstream. See [License](#license).
+
 <p align="center">
   <a href="https://openmontage.video"><img src="https://img.shields.io/badge/Website-openmontage.video-d14a28?style=for-the-badge" alt="openmontage.video"></a>
 </p>
