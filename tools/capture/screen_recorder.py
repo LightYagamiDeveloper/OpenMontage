@@ -198,7 +198,7 @@ class ScreenRecorder(BaseTool):
         start_time = time.time()
         try:
             safe_cmd = [str(x) for x in cmd]
-            proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (argv list from internal builder, no shell)
+            proc = subprocess.run(
                 safe_cmd, capture_output=True, text=True,
                 timeout=duration + 30,  # grace period
             )

@@ -522,7 +522,7 @@ async function checkBeatDurationConsistency() {
       // OR derive from end - start (columns 2 and 3). Match a row that starts
       // with `| <num> |` and has at least 2 time cells.
       // Allow optional leading `>` (blockquote) before the pipe.
-      const tableRe = new RegExp( // nosemgrep: javascript_dos_rule-non-literal-regexp (num is digits-only)
+      const tableRe = new RegExp(
         `^\\s*>?\\s*\\|\\s*${num}\\s*\\|\\s*(\\d+(?:\\.\\d+)?)s?\\s*\\|\\s*(\\d+(?:\\.\\d+)?)s`,
         "im",
       );

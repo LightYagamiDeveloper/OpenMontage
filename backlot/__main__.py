@@ -52,7 +52,7 @@ def _spawn_server(port: int) -> None:
         )
     else:
         kwargs["start_new_session"] = True
-    subprocess.Popen(cmd, **kwargs)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (fixed argv; port validated as int; no shell)
+    subprocess.Popen(cmd, **kwargs)
 
 
 def cmd_open(project_id: str | None) -> int:

@@ -121,7 +121,7 @@ class ToolRegistry:
         self._load_dotenv()
         if not isinstance(package_name, str) or not package_name.replace('.', '').replace('_', '').isalnum():
             raise ValueError(f"Invalid package name: {package_name!r}")
-        package = importlib.import_module(package_name)  # nosemgrep: python.lang.security.audit.non-literal-import.non-literal-import (validated internal package name)
+        package = importlib.import_module(package_name)
         discovered: list[str] = []
         package_paths = getattr(package, "__path__", None)
         if package_paths is None:
@@ -133,7 +133,7 @@ class ToolRegistry:
             mod_name = module_info.name
             if not mod_name.startswith(f"{package.__name__}."):
                 continue
-            module = importlib.import_module(mod_name)  # nosemgrep: python.lang.security.audit.non-literal-import.non-literal-import (module discovered under validated package)
+            module = importlib.import_module(mod_name)
             discovered.extend(self.register_module(module))
 
         self._discovered_packages.add(package_name)

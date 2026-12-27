@@ -136,7 +136,7 @@ class BlenderWorld(BaseTool):
         operation = str(inputs.get("operation") or "")
         if operation == "doctor":
             blender_cmd = [str(blender), "--background", "--python-expr", "import bpy; print('OPENMONTAGE_BLENDER=' + bpy.app.version_string)"]
-            process = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (fixed argv, resolved executable path, no shell)
+            process = subprocess.run(
                 blender_cmd,
                 capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
             )
@@ -282,7 +282,7 @@ class BlenderWorld(BaseTool):
         try:
             # Command is an argv list (no shell). Numeric args are cast to int; paths are resolved.
             safe_command = [str(x) for x in command]
-            process = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (argv list, no shell; numeric args cast, paths resolved)
+            process = subprocess.run(
                 safe_command, capture_output=True, text=True, encoding="utf-8", errors="replace",
                 timeout=max(120, int(self.estimate_runtime(inputs) * 2.5)),
             )

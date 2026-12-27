@@ -88,7 +88,7 @@ def compare_images(
 
 def run_stage() -> None:
     cmd = [sys.executable, "scripts/backlot_screenshot_stage.py", "--stage-only"]
-    subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+    subprocess.run(
         cmd,
         cwd=REPO_ROOT,
         check=True,
@@ -101,7 +101,7 @@ def start_server() -> subprocess.Popen:
     env = dict(os.environ)
     env["OPENMONTAGE_PROJECTS_DIR"] = str(STAGE_DIR)
     cmd = [sys.executable, "-m", "backlot", "serve", "--port", str(PORT)]
-    server = subprocess.Popen(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+    server = subprocess.Popen(
         cmd,
         cwd=REPO_ROOT,
         env=env,
@@ -141,7 +141,7 @@ def capture_screenshot(url: str, output: Path, width: int, height: int, wait_ms:
         "--wait-for-timeout", str(wait_ms),
         url, str(output),
     )
-    subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+    subprocess.run(
         cmd,
         cwd=REPO_ROOT,
         check=True,

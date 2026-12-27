@@ -199,7 +199,7 @@ class BgmMontageLite(BaseTool):
         )
         try:
             cmd = [str(python), "-c", code]
-            result = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args (fixed code string, resolved python executable, no shell)
+            result = subprocess.run(
                 cmd, capture_output=True, text=True, timeout=30, check=False
             )
         except (OSError, subprocess.TimeoutExpired) as exc:

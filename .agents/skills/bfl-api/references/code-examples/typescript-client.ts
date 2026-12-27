@@ -384,7 +384,7 @@ export class BFLClient {
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
         const safeUrl = this.assertTrustedApiUrl(url);
-        const response = await fetch(safeUrl, { // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, trusted BFL host, no redirects)
+        const response = await fetch(safeUrl, {
           method,
           headers: this.headers,
           body: body ? JSON.stringify(body) : undefined,

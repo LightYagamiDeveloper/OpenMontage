@@ -344,7 +344,7 @@ def _npx_cmd(*args: str) -> list[str]:
 def shoot() -> None:
     env = dict(os.environ)
     server_cmd = [sys.executable, "-m", "backlot", "serve", "--port", str(PORT)]
-    server = subprocess.Popen(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (fixed argv, no shell, local dev server)
+    server = subprocess.Popen(
         server_cmd,
         env=env, cwd=REPO_ROOT,
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -365,7 +365,7 @@ def shoot() -> None:
                 "--wait-for-timeout", str(wait_ms),
                 f"http://127.0.0.1:{PORT}{path}", str(out),
             )
-            subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (fixed argv list, no shell)
+            subprocess.run(
                 screenshot_cmd,
                 check=True, timeout=120, shell=False)
             print(f"[shot] {out}")

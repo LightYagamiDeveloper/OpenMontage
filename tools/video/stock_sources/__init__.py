@@ -59,7 +59,7 @@ def _source_classes() -> list[type]:
         mod_name = module_info.name
         if not mod_name.startswith(f"{__name__}."):
             continue
-        module = importlib.import_module(mod_name)  # nosemgrep: python.lang.security.audit.non-literal-import.non-literal-import (module discovered under this package)
+        module = importlib.import_module(mod_name)
         for _, cls in inspect.getmembers(module, inspect.isclass):
             if not _is_source_adapter_class(cls):
                 continue

@@ -692,7 +692,7 @@ class BaseTool(ABC):
             # arguments: convert them to node + the JS entry point instead.
             resolved_cmd = node_cli_argv(resolved_cmd)
         try:
-            return subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
+            return subprocess.run(
                 resolved_cmd,
                 capture_output=True,
                 text=True,

@@ -115,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
             f"--public-dir={public_dir.resolve()}",
         )
         try:
-            subprocess.run(cmd, cwd=COMPOSER_DIR, check=True, capture_output=True, text=True, timeout=600, shell=False)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
+            subprocess.run(cmd, cwd=COMPOSER_DIR, check=True, capture_output=True, text=True, timeout=600, shell=False)
             ok += 1
             print(f"  {sid}: frame {frame} -> {out.relative_to(REPO_ROOT)}")
         except subprocess.CalledProcessError as e:
