@@ -20,6 +20,10 @@ for (let i = 0; i < rest.length; i++) {
 }
 
 // ---- parse BVH ----
+if (typeof inPath !== "string" || inPath.includes("\0") || typeof outPath !== "string" || outPath.includes("\0")) {
+  throw new Error("invalid input/output path");
+}
+// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool reads an explicit user-provided path
 const text = readFileSync(inPath, "utf8");
 const tokens = text.replace(/\r/g, "").split("\n");
 let li = 0;
@@ -166,6 +170,8 @@ const f0 = frames[0];
 const groundY = Math.max(f0.ftR ? f0.ftR[1] : 0, f0.ftL ? f0.ftL[1] : 0);
 const name = opt.name || inPath.split(/[\\/]/).pop().replace(/\.bvh$/i, "");
 const clip = { name, fps: opt.fps, height: Math.round(520), groundY: Math.round(groundY), frameCount: frames.length, frames };
+// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool writes to an explicit user-provided path
 mkdirSync(dirname(outPath), { recursive: true });
+// eslint-disable-next-line security/detect-non-literal-fs-filename -- CLI tool writes to an explicit user-provided path
 writeFileSync(outPath, JSON.stringify(clip));
 console.log(`${name}: ${frames.length} frames @${opt.fps}fps · upAxis=${upAxis}(${upSign}) · scale=${scale.toFixed(2)} · groundY=${clip.groundY}`);

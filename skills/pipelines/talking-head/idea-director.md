@@ -15,7 +15,7 @@ Per AGENT_GUIDE.md → "Present Both Composition Runtimes (HARD RULE)": do NOT s
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/brief.schema.json` | Artifact validation |
 | Inputs | Raw footage file path | Source material |
 | Tools | `ffprobe` (via shell) | Footage metadata extraction |
@@ -25,6 +25,7 @@ Per AGENT_GUIDE.md → "Present Both Composition Runtimes (HARD RULE)": do NOT s
 ### Step 1: Inspect the Footage
 
 Use ffprobe to extract metadata:
+
 - Duration
 - Resolution
 - Frame rate
@@ -36,6 +37,7 @@ This tells you what you're working with — quality, length, format.
 ### Step 2: Quick Content Assessment
 
 Watch/scan the footage mentally (or sample frames if frame_sampler is available):
+
 - What is the person talking about?
 - How long is the raw footage?
 - What's the intended platform? (Ask the user if unclear)
@@ -44,6 +46,7 @@ Watch/scan the footage mentally (or sample frames if frame_sampler is available)
 ### Step 3: Build the Brief
 
 Create a brief artifact documenting:
+
 - **Title**: Descriptive title based on footage content
 - **Hook**: What makes this worth watching?
 - **Key points**: Main topics covered in the footage
@@ -55,7 +58,7 @@ Create a brief artifact documenting:
 ### Step 4: Self-Evaluate
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Accuracy** | Does the brief reflect what's actually in the footage? |
 | **Completeness** | Are all required brief fields present? |
 | **Platform fit** | Is the target platform appropriate for this content? |

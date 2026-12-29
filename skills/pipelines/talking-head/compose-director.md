@@ -15,7 +15,7 @@ Phase 1 deferred from HyperFrames. `edit_decisions.render_runtime` must be `"rem
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/render_report.schema.json` | Artifact validation |
 | Prior artifacts | Edit decisions, Asset manifest | Render inputs |
 | Tools | `video_compose`, `audio_mixer` | Rendering |
@@ -28,7 +28,8 @@ Phase 1 deferred from HyperFrames. `edit_decisions.render_runtime` must be `"rem
 Before rendering anything, validate the inputs and catch issues that are expensive to fix later.
 
 1. **Silence detection** -- Run `silence_cutter` in mark mode:
-   ```
+
+   ``` text
    silence_cutter.execute({
        "input_path": "<raw_footage>",
        "mode": "mark",
@@ -36,6 +37,7 @@ Before rendering anything, validate the inputs and catch issues that are expensi
        "min_silence_duration": 0.5
    })
    ```
+
    - Report all gaps > 0.5s with timestamps.
    - If total silence > 5s, **recommend cutting before proceeding**. Long silences waste render time and produce dead spots in the final video.
 
@@ -45,6 +47,7 @@ Before rendering anything, validate the inputs and catch issues that are expensi
    - Common misrecognitions to watch for: proper nouns, brand names, domain jargon.
 
 3. **Auto-build corrections dictionary** from common ASR error patterns:
+
    ```python
    corrections = {
        # Indian finance context
@@ -58,6 +61,7 @@ Before rendering anything, validate the inputs and catch issues that are expensi
        "10 -15": "10-15",
    }
    ```
+
    Extend this dict with domain-specific corrections based on the video topic. Present the corrections to the user for review before applying.
 
 4. **Green screen flag** -- Check if scene-director Step 0 flagged green/blue screen footage. If yes, note that Step 3c (Green Screen Composite) will be needed.
@@ -72,7 +76,8 @@ Apply video enhancements in this exact order. **Attempt every step** if the tool
 4. **Audio enhancement** — noise reduction, normalization
 
 **Eye enhancement** — always attempt this after face_enhance. It makes a visible difference on webcam/phone footage:
-```
+
+``` text
 eye_enhance.execute({
     "input_path": "<face_enhanced_video>",
     "output_path": "<project>/assets/video/eye_enhanced.mp4",
@@ -81,12 +86,14 @@ eye_enhance.execute({
     "eye_brighten_intensity": 0.3,
 })
 ```
+
 **Important:** Keep intensities low (0.2-0.5). Over-processing makes eyes look unnatural. If the tool fails (e.g. MediaPipe not installed), log the fallback and continue with the face_enhanced video.
 
 ### Step 1b: Speed Adjustment (if requested)
 
 If the user wants the video sped up or slowed down, use `video_trimmer`:
-```
+
+``` text
 video_trimmer.execute({
     "operation": "speed",
     "input_path": "<enhanced_video>",
@@ -96,8 +103,9 @@ video_trimmer.execute({
 ```
 
 Common speed factors:
+
 | Factor | Use Case |
-|--------|----------|
+| -------- | ---------- |
 | `0.5` | Slow-mo for dramatic effect |
 | `1.0` | Normal (no change) |
 | `1.25` | Slightly faster — tighter pacing without sounding unnatural |
@@ -110,7 +118,7 @@ Apply speed AFTER enhancements, BEFORE reframing.
 
 If the target platform requires a different aspect ratio (e.g. Instagram Reels = 9:16), use `auto_reframe`:
 
-```
+``` text
 auto_reframe.execute({
     "input_path": "<enhanced_video>",
     "output_path": "<project>/renders/reframed.mp4",
@@ -121,8 +129,9 @@ auto_reframe.execute({
 ```
 
 **Aspect ratio presets:**
+
 | Preset | Ratio | Platform |
-|--------|-------|----------|
+| -------- | ------- | ---------- |
 | `portrait` | 9:16 | Instagram Reels, TikTok, YouTube Shorts |
 | `square` | 1:1 | Instagram Feed |
 | `landscape` | 16:9 | YouTube, LinkedIn |
@@ -135,12 +144,14 @@ The tool automatically runs face detection and keeps the speaker centered. If Me
 ### Step 2b: Build ASR Corrections Dictionary
 
 Before burning captions, scan the transcript for likely ASR misrecognitions. Common issues:
+
 - Product/brand names: "cloud" → "Claude", "co-pilot" → "Copilot", "remotion" → "Remotion"
 - Technical terms: "pythonic" misheard as "pathonic", "API" as "a pie"
 - Speaker's name or company name
 - Domain-specific jargon
 
 Build a corrections dict:
+
 ```python
 corrections = {
     "cloud": "Claude",
@@ -156,12 +167,13 @@ Pass this dict to both `subtitle_gen` (if generating SRT) and `remotion_caption_
 **ALWAYS use Remotion TikTok-style captions** (word-by-word highlighting). This is the default and preferred method. Do NOT fall back to FFmpeg ASS subtitles unless Remotion is completely unavailable.
 
 **Remotion caption requirements:**
+
 - **Auto-detect video dimensions** -- do NOT hardcode width/height. Use `visual_qa` probe or ffprobe to get actual dimensions, then pass them to the render.
 - **Set `--frames` based on actual video duration** -- calculate from probe: `frames = duration_seconds * fps`. Never use a hardcoded frame count.
 - Word-by-word highlighting with active word color (`highlight_color`).
 - Captions positioned at the bottom of frame, away from the face.
 
-```
+``` text
 remotion_caption_burn.execute({
     "input_path": "<reframed_or_enhanced_video>",
     "output_path": "<project>/assets/video/captioned.mp4",
@@ -179,7 +191,8 @@ remotion_caption_burn.execute({
 Captions MUST be in the lower 20% of the frame. On a 1920-high frame, that means `MarginV=160` or higher. The default FFmpeg subtitle position is center -- this WILL occlude the face. You MUST override it.
 
 FFmpeg subtitle style string for vertical talking-head:
-```
+
+``` text
 "FontName=Arial,FontSize=22,Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,Outline=2,Shadow=0,MarginV=160,Alignment=2"
 ```
 
@@ -190,12 +203,14 @@ FFmpeg subtitle style string for vertical talking-head:
 If the scene plan includes overlay scenes (text_cards, stat_cards, charts, comparisons, callouts), pass them to `remotion_caption_burn` alongside captions. **Both captions and overlays render in a single Remotion pass** — no separate FFmpeg compositing needed.
 
 **How it works:** The TalkingHead Remotion composition renders three layers:
+
 1. **Video** (bottom) — the talking-head footage
 2. **Overlays** (middle) — positioned charts, stats, callouts with fade in/out
 3. **Captions** (top) — word-by-word highlighting, always visible
 
 **Combine Step 3 and 3b into one `remotion_caption_burn` call:**
-```
+
+``` text
 remotion_caption_burn.execute({
     "input_path": "<reframed_or_enhanced_video>",
     "output_path": "<project>/assets/video/captioned.mp4",
@@ -246,6 +261,7 @@ remotion_caption_burn.execute({
 ```
 
 **Overlay position options:**
+
 - `lower_third` → bottom area, above captions (default — safest for most overlays)
 - `upper_third` → top area (good for stats while speaker is center/lower)
 - `left_panel` → left 45% of frame (side-by-side with speaker)
@@ -255,7 +271,7 @@ remotion_caption_burn.execute({
 **Overlay type → required props** (same as asset-director mapping):
 
 | Type | Required Props |
-|------|---------------|
+| ------ | --------------- |
 | `text_card` | `text` |
 | `stat_card` | `stat`, `subtitle` (optional) |
 | `callout` | `text`, `callout_type` (info/warning/tip/quote) |
@@ -277,25 +293,30 @@ remotion_caption_burn.execute({
 If the footage has a green/blue screen (detected in scene-director Step 0), follow this pipeline:
 
 1. **Run `green_screen_processor` tool** to remove the green/blue screen:
-   ```
+
+   ``` text
    green_screen_processor.execute({
        "input_path": "<enhanced_video>",
        "output_path": "<project>/assets/video/greenscreen_removed.mp4",
        "method": "auto"
    })
    ```
+
    The `auto` method detects whether the background is green or blue and applies the appropriate chroma key.
 
 2. **Render Remotion animated background** using the Explainer composition:
-   ```
+
+   ``` text
    # Render an AnimatedBackground clip (gradient mesh, floating orbs, subtle grid)
    # Use the Explainer composition — NOT a flat #0F172A solid color
    npx remotion render src/index.ts Explainer --props='{"duration":VIDEO_DURATION}' --output=<project>/assets/video/animated_bg.mp4
    ```
+
    The AnimatedBackground provides a professional gradient mesh with floating orbs and a subtle grid pattern. This is far superior to a flat solid color.
 
 3. **Run `green_screen_composite` tool** to layer the speaker onto the animated background:
-   ```
+
+   ``` text
    green_screen_composite.execute({
        "speaker_path": "<greenscreen_removed_video>",
        "background_path": "<animated_bg>",
@@ -303,10 +324,12 @@ If the footage has a green/blue screen (detected in scene-director Step 0), foll
        "layout": "news_anchor"
    })
    ```
+
    Default layout is `news_anchor` (speaker center-bottom, background fills frame). Adjust layout based on speaker position detected in Step 0.
 
 4. **Burn captions via Remotion TalkingHead composition** (NOT FFmpeg ASS subtitles):
-   ```
+
+   ``` text
    remotion_caption_burn.execute({
        "input_path": "<composited_video>",
        "output_path": "<project>/assets/video/captioned.mp4",
@@ -320,7 +343,8 @@ If the footage has a green/blue screen (detected in scene-director Step 0), foll
    ```
 
 5. **Mix background music** (ducked at 15% volume under speech):
-   ```
+
+   ``` text
    audio_mixer.execute({
        "operation": "duck",
        "video_path": "<captioned_video>",
@@ -335,7 +359,8 @@ If the footage has a green/blue screen (detected in scene-director Step 0), foll
 ### Step 3d: Build Showcase Cards (if multi-clip reel)
 
 If the output is a reel with showcase clips, use `showcase_card` for each:
-```
+
+``` text
 showcase_card.execute({
     "input_path": "<showcase_video>",
     "output_path": "<project>/assets/video/sc_<name>.mp4",
@@ -344,12 +369,14 @@ showcase_card.execute({
     "background_color": "0x0A0F1A",
 })
 ```
+
 This creates letterboxed 9:16 cards with typography.
 
 ### Step 4: Assemble Multi-Clip (if applicable)
 
 If the output has multiple segments (e.g. talking head + showcase clips), use `video_stitch`:
-```
+
+``` text
 video_stitch.execute({
     "operation": "stitch",
     "clips": ["intro.mp4", "showcase1.mp4", ..., "outro.mp4"],
@@ -358,7 +385,9 @@ video_stitch.execute({
     "transition_duration": 0.5,
 })
 ```
+
 **Transition guidance:**
+
 - `crossfade` (fade): smooth blend between talking head and showcase
 - `fade` (fade-through-black): brief dip to black between showcase clips
 - Mix transition types: use `crossfade` for talk→showcase, `fade` between showcases
@@ -368,7 +397,8 @@ video_stitch.execute({
 Use `audio_mixer` to layer background music:
 
 **For multi-clip reels** — use `segmented_music` to play music only during talking head sections:
-```
+
+``` text
 audio_mixer.execute({
     "operation": "segmented_music",
     "video_path": "<assembled_video>",
@@ -384,6 +414,7 @@ audio_mixer.execute({
 ```
 
 **For single talking-head videos** — use `duck` or `full_mix`:
+
 - Layer original audio with background music
 - Apply ducking if music is present
 - Normalize final levels
@@ -393,12 +424,14 @@ audio_mixer.execute({
 **Do not skip this step.** Without a final encode, the output will be oversized and may not play correctly on the target platform.
 
 Use `video_compose` with `encode` operation:
+
 - Apply target media profile (youtube_landscape, tiktok, instagram_reels, etc.)
 - Two-pass encoding for quality
 
 **Target file sizes:**
+
 | Platform | Max Duration | Target Size |
-|----------|-------------|-------------|
+| ---------- | ------------- | ------------- |
 | Instagram Reels | 90s | < 50 MB |
 | TikTok | 10 min | < 100 MB |
 | YouTube Shorts | 60s | < 40 MB |
@@ -406,7 +439,7 @@ Use `video_compose` with `encode` operation:
 
 If the output exceeds the target, re-encode with a higher `crf` (smaller file, lower quality). A 66-second Instagram Reel at 76 MB is unacceptable — it should be under 30 MB.
 
-```
+``` text
 video_compose.execute({
     "operation": "encode",
     "input_path": "<mixed_video>",
@@ -419,21 +452,25 @@ video_compose.execute({
 ### Step 7: Visual QA
 
 Use `visual_qa` to verify the output before declaring success:
-```
+
+``` text
 visual_qa.execute({
     "operation": "review",
     "input_path": "<final_video>",
     "timestamps": [3.0, 10.0, 25.0, 50.0, 100.0, 170.0],
 })
 ```
+
 Then **read each extracted frame** to verify:
+
 - Captions are visible and positioned at the bottom (not on the face)
 - Face enhancement is applied (skin looks smooth, not over-processed)
 - Transitions are clean (no artifacts at transition points)
 - Showcase cards have readable typography
 
 Also run probe validation:
-```
+
+``` text
 visual_qa.execute({
     "operation": "probe",
     "input_path": "<final_video>",
@@ -446,13 +483,15 @@ visual_qa.execute({
 ```
 
 And check audio levels:
-```
+
+``` text
 visual_qa.execute({
     "operation": "audio_levels",
     "input_path": "<final_video>",
     "timestamps": [5.0, 50.0, 170.0],
 })
 ```
+
 Verify: speech sections have higher volume than showcase sections (confirms music placement).
 
 ### Step 8: Build Render Report
@@ -462,7 +501,7 @@ Document output: path, format, resolution, duration, file size, QA results.
 ### Step 9: Self-Evaluate
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Playability** | Does the video play without errors? |
 | **Quality** | Are enhancements applied correctly? |
 | **Framing** | If reframed — is the face centered? No important content cropped? |

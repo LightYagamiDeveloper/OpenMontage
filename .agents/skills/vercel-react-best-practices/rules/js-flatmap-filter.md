@@ -5,13 +5,15 @@ impactDescription: eliminates intermediate array
 tags: javascript, arrays, flatMap, filter, performance
 ---
 
+# Js Flatmap Filter
+
 ## Use flatMap to Map and Filter in One Pass
 
-**Impact: LOW-MEDIUM (eliminates intermediate array)**
+**Impact:** LOW-MEDIUM (eliminates intermediate array)
 
 Chaining `.map().filter(Boolean)` creates an intermediate array and iterates twice. Use `.flatMap()` to transform and filter in a single pass.
 
-**Incorrect (2 iterations, intermediate array):**
+**Incorrect (2 iterations, intermediate array)**:
 
 ```typescript
 const userNames = users
@@ -19,7 +21,7 @@ const userNames = users
   .filter(Boolean)
 ```
 
-**Correct (1 iteration, no intermediate array):**
+**Correct (1 iteration, no intermediate array)**:
 
 ```typescript
 const userNames = users.flatMap(user =>
@@ -27,7 +29,7 @@ const userNames = users.flatMap(user =>
 )
 ```
 
-**More examples:**
+**More examples**:
 
 ```typescript
 // Extract valid emails from responses
@@ -54,7 +56,8 @@ const numbers = strings.flatMap(s => {
 })
 ```
 
-**When to use:**
+**When to use**:
+
 - Transforming items while filtering some out
 - Conditional mapping where some inputs produce no output
 - Parsing/validating where invalid inputs should be skipped

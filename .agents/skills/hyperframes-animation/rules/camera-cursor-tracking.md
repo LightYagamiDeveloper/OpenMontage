@@ -20,7 +20,7 @@ The offset math is **mathematically continuous** at the phase boundary — at th
 
 The piecewise form used in code is:
 
-```
+``` text
 finalWorldX = Math.min(INITIAL_OFFSET, trackingOffset)
 ```
 

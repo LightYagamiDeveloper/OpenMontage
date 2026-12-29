@@ -5,11 +5,14 @@ Original: videos/_2024/transformers/helpers.py
 Contains utility functions and classes for attention visualization.
 """
 
-from manim import *
+from manim import (
+    Animation, BLUE, BLUE_B, BLUE_E, Circle, Create, CurvedArrow, DOWN, DecimalNumber, GREY_B,
+    GREY_C, LEFT, LaggedStart, Line, MathTex, PI, RED_B, RED_E, RIGHT, ShowPassingFlash, Square,
+    TAU, Text, UP, VGroup, WHITE, YELLOW, interpolate, interpolate_color, rgb_to_color,
+)
 import numpy as np
 import warnings
 import random
-import itertools as it
 from typing import Optional, Tuple
 
 

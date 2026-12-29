@@ -1,6 +1,6 @@
-## Linear / Push
+# Linear / Push
 
-### Push Slide
+## Push Slide
 
 Both scenes move together — new pushes old out.
 

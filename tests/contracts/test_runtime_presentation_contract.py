@@ -97,7 +97,6 @@ def test_planning_skill_mentions_runtime_contract(manifest_path: Path):
     # At least ONE of the planning skills in this pipeline must cover the
     # contract (pipelines with both proposal+idea only need one to carry it).
     matched_skill: str | None = None
-    matched_why: dict[str, bool] = {}
     for stage in planning:
         skill_ref = stage.get("skill")
         if not skill_ref:
@@ -107,11 +106,6 @@ def test_planning_skill_mentions_runtime_contract(manifest_path: Path):
         covers_conversation = any(token in body for token in _CONVERSATION_TOKENS)
         if covers_required and covers_conversation:
             matched_skill = skill_ref
-            matched_why = {
-                "mentions_render_runtime": "render_runtime" in body,
-                "mentions_hyperframes": "hyperframes" in body,
-                "conversation_token_found": covers_conversation,
-            }
             break
 
     assert matched_skill, (

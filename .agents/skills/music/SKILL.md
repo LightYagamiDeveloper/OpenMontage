@@ -56,7 +56,7 @@ curl -X POST "https://api.elevenlabs.io/v1/music" \
 ## Methods
 
 | Method | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `music.compose` | Generate audio from a prompt or composition plan |
 | `music.composition_plan.create` | Generate a structured plan for fine-grained control |
 | `music.compose_detailed` | Generate audio + composition plan + metadata |

@@ -10,7 +10,12 @@ Key concepts demonstrated:
 - Glow effects using replicated objects with varying stroke widths
 - Continuous animation with add_updater
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    DOWN, FadeIn, Flash, Group, Integer, InteractiveScene, LEFT, LaggedStartMap, Line, Point, RED,
+    RIGHT, SMALL_BUFF, ShowCreation, SurroundingRectangle, TAU, TEAL, Tex, Text, UP, VGroup,
+    ValueTracker, WHITE, Write, YELLOW, rotate_vector,
+)
 
 
 class Superposition(Group):

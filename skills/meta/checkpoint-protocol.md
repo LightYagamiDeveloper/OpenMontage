@@ -18,11 +18,11 @@ Read the current stage's configuration from the pipeline manifest:
   human_approval_default: true   # Must we ask the human?
 ```
 
-| `checkpoint_required` | `human_approval_default` | Action |
-|----------------------|------------------------|--------|
-| true | true | Checkpoint + present to human for approval |
-| true | false | Checkpoint + proceed automatically |
-| false | * | Skip checkpoint entirely (rare) |
+| `checkpoint_required` | `human_approval_default` | Action                                     |
+| --------------------- | ------------------------ | ------------------------------------------ |
+| true                  | true                     | Checkpoint + present to human for approval |
+| true                  | false                    | Checkpoint + proceed automatically         |
+| false                 | *                        | Skip checkpoint entirely (rare)            |
 
 ### Step 2: Prepare Checkpoint Data
 
@@ -48,6 +48,7 @@ write_checkpoint(
 ```
 
 The checkpoint utility will:
+
 - Validate the artifact against its schema
 - Enforce the approval gate (a gated stage cannot be written `completed` without `human_approved=True`)
 - Archive any superseded checkpoint to `projects/<id>/history/` (stage versions and gate transitions are never destroyed)
@@ -82,6 +83,7 @@ Long-running stages (like `assets` or `compose` loops) can fail midway due to AP
 1. **Write partial progress**: Every time you successfully generate a significant item (e.g., one scene's assets, one clip), write an `in_progress` checkpoint.
 
    `in_progress` checkpoints may omit the stage's canonical artifact, but any artifact stored under a known artifact name is still schema-validated. If the partial data is not yet a valid canonical artifact, store it under `metadata.partial_progress` instead of `artifacts`.
+
    ```python
    write_checkpoint(
        pipeline_dir, project_name,
@@ -96,6 +98,7 @@ Long-running stages (like `assets` or `compose` loops) can fail midway due to AP
        },
    )
    ```
+
    If the partial artifact already satisfies its schema (for example, an `asset_manifest` with `version: "1.0"` and valid `assets[]` entries), it may be stored in `artifacts` directly.
 2. **Resume from partial progress**: When starting a stage, ALWAYS check if an `in_progress` checkpoint exists for it. See Step 7 (Resume Protocol) for how to handle it.
 
@@ -112,7 +115,8 @@ When `human_approval_default: true`:
 1. **Write the checkpoint with `status="awaiting_human"`** (not `completed`).
 
 2. **Present a summary** to the human:
-   ```
+
+   ``` text
    ## Stage Complete: [stage_name] — awaiting your approval
 
    ### Artifact Summary
@@ -185,16 +189,20 @@ next_stage = get_next_stage(pipeline_dir, project_name)
 ```
 
 If `next_stage` is not the first stage:
+
 1. Inform the human: "Found existing progress. Resuming from stage: [next_stage]"
 2. **Check for partial progress**: Read the checkpoint for `next_stage`:
+
    ```python
    current_cp = read_checkpoint(pipeline_dir, project_name, next_stage)
    ```
+
    If `current_cp` exists and its status is `"in_progress"`, inform the human you are resuming from the middle of the stage.
 3. **Load artifacts**: Load prior artifacts from checkpoints for context. If resuming from `"in_progress"`, first load any schema-valid partial artifact from `current_cp["artifacts"]`. If the partial data is stored in `current_cp["metadata"]["partial_progress"]`, use that draft data and its completion markers (such as `completed_scene_ids`) to skip sub-tasks that are already done.
 4. **Continue**: Continue generation from the next successful step, appending to the partial artifact.
 
 If a checkpoint exists with status `"awaiting_human"`:
+
 1. Inform the human: "Stage [name] is awaiting your approval"
 2. Present the checkpoint data for review
 3. Wait for approval before proceeding
@@ -204,11 +212,12 @@ If a checkpoint exists with status `"awaiting_human"`:
 When a production is reference-driven (VideoAnalysisBrief exists), there is an
 additional checkpoint between proposal approval and full production:
 
-| Stage | checkpoint_required | human_approval_default | Notes |
-|-------|--------------------|-----------------------|-------|
-| `sample` | true | true | Always requires human approval |
+| Stage    | checkpoint_required | human_approval_default | Notes                          |
+| -------- | ------------------- | ---------------------- | ------------------------------ |
+| `sample` | true                | true                   | Always requires human approval |
 
 The sample checkpoint:
+
 1. Presents: rendered sample clip (10-15 seconds)
 2. Cost: sample cost vs. projected full-video cost
 3. Action: approve (→ proceed to script), revise (→ re-generate sample), abort
@@ -218,7 +227,8 @@ proposal stage. It does not produce a canonical artifact. It produces a rendered
 preview clip stored at `projects/<name>/assets/sample/sample_v{N}.mp4`.
 
 **Presentation format:**
-```
+
+``` text
 ## Sample Preview Ready
 
 **Sample clip:** [path to sample_v1.mp4]

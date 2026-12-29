@@ -9,7 +9,10 @@ Usage:
     manimgl templates/basic_scene.py BasicSceneTemplate -w  # Write to file
 """
 
-from manimlib import *
+from manimlib import (
+    BLUE, Circle, DOWN, FadeIn, FadeOut, GREEN, RED, RIGHT, Scene, ShowCreation, Square, Text,
+    Transform, UP, VGroup, WHITE, Write, YELLOW,
+)
 
 
 class BasicSceneTemplate(Scene):
@@ -131,4 +134,4 @@ if __name__ == "__main__":
     # This allows you to run: python basic_scene.py
     # (though using manimgl is recommended)
     import subprocess
-    subprocess.run(["manimgl", __file__, "BasicSceneTemplate"])
+    subprocess.run(["manimgl", __file__, "BasicSceneTemplate"])  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)

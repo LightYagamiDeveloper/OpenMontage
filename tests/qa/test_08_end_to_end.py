@@ -24,7 +24,6 @@ from lib.checkpoint import (
     read_checkpoint,
     get_completed_stages,
     get_next_stage,
-    STAGES,
     CANONICAL_STAGE_ARTIFACTS,
 )
 from tools.cost_tracker import CostTracker, BudgetMode
@@ -358,7 +357,7 @@ for i, (sid, label, start, end, _) in enumerate(SECTIONS):
     img_path = str(ASSETS_DIR / f"img_{scene_id}.png")
     subprocess.run(
         ["ffmpeg", "-y", "-f", "lavfi", "-i",
-         f"color=c=darkblue:s=1280x720:d=1", "-frames:v", "1", img_path],
+         "color=c=darkblue:s=1280x720:d=1", "-frames:v", "1", img_path],
         capture_output=True, check=True,
     )
     clean_assets.append({

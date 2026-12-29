@@ -41,7 +41,7 @@ across all stages is to:
 ## Stages
 
 | Stage | Director skill | Produces |
-|-------|----------------|----------|
+| ------- | ---------------- | ---------- |
 | `idea` | `idea-director.md` | brief (topic, tone, duration, shape) |
 | `scene` | `scene-director.md` | shot_list (slot descriptions + queries) |
 | `assets` | `asset-director.md` | asset_manifest (corpus built + per-slot picks) |
@@ -54,7 +54,7 @@ before starting the stage.
 ## Core Tools
 
 | Tool | Role |
-|------|------|
+| ------ | ------ |
 | `corpus_builder` | Fans out across Pexels/Archive.org/NASA/Wikimedia/Unsplash, downloads + embeds + indexes |
 | `clip_search` | Ranks clips for a slot, finds similar sets, diversifies selections |
 | `video_compose` / Remotion | Renders the final timeline |

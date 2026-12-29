@@ -9,7 +9,10 @@ Preview: manimgl three_d_surfaces.py ParametricSurface3D -p
 
 Source: Inspired by 3b1b's 3D visualizations
 """
-from manimlib import *
+from manimlib import (
+    BLUE, BLUE_D, BLUE_E, InteractiveScene, OUT, PI, ParametricCurve, ParametricSurface, RED,
+    Rotate, ShowCreation, Sphere, TAU, ThreeDAxes, UP, VGroup, WHITE, linear,
+)
 import numpy as np
 
 

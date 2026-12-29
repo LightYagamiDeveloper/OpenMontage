@@ -7,7 +7,10 @@ This demonstrates a chaotic system visualization with 3D curves and tracing dots
 Run with: manim -pql lorenz_attractor.py LorenzAttractor
 """
 
-from manim import *
+from manim import (
+    BLUE, BLUE_A, BLUE_E, Create, DEGREES, Dot3D, MathTex, MoveAlongPath, RED, Text, ThreeDAxes,
+    ThreeDScene, TracedPath, UL, VGroup, VMobject, Write, YELLOW, color_gradient, linear,
+)
 from scipy.integrate import solve_ivp
 import numpy as np
 

@@ -192,7 +192,7 @@ def _levels(path, ss=None, t=None):
     cmd += ["-i", str(path), "-af", "volumedetect", "-f", "null", "-"]
     # ffmpeg logs UTF-8; decode explicitly so non-ASCII temp paths don't break
     # on Windows locales (e.g. cp1251).
-    out = subprocess.run(
+    out = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
         cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60
     )
     found = {}

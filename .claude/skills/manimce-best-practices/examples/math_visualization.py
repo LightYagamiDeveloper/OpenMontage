@@ -7,7 +7,11 @@ Adapted from 3b1b patterns for ManimCE compatibility.
 Run with: manim -pql math_visualization.py SceneName
 """
 
-from manim import *
+from manim import (
+    Arrow, Axes, BLUE, Create, DOWN, FadeIn, GREEN, GrowArrow, LEFT, LaggedStart, MathTex, RED,
+    RIGHT, Scene, SurroundingRectangle, TEAL, Text, TransformFromCopy, TransformMatchingTex, UP,
+    VGroup, Write, YELLOW,
+)
 
 
 class ColorCodedEquation(Scene):

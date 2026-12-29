@@ -22,7 +22,6 @@ from fastapi.staticfiles import StaticFiles
 from backlot.state import (
     PROJECTS_DIR,
     REPO_ROOT,
-    list_projects,
     load_board_state,
     series_from_disk,
     summarize_project,
@@ -346,7 +345,8 @@ def _thumbnail_for(source: Path, width: int) -> Optional[Path]:
         import hashlib
         stat = source.stat()
         key = hashlib.sha1(
-            f"{source}|{stat.st_mtime_ns}|{stat.st_size}|{width}".encode()
+            f"{source}|{stat.st_mtime_ns}|{stat.st_size}|{width}".encode(),
+            usedforsecurity=False,
         ).hexdigest()[:20]
         cached = THUMB_CACHE_DIR / f"{key}.jpg"
         if cached.is_file():

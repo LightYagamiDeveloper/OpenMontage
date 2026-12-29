@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DIALOGUE:       -12 dB peak  |  -16 to -14 LUFS integrated
 MUSIC BED:      -30 to -20 dB (18-20 dB below dialogue)
 SFX:            -18 to -12 dB (6 dB below dialogue minimum)
@@ -20,13 +20,14 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 ## Audio Ducking Levels
 
 | Element | Peak Level | Notes |
-|---------|-----------|-------|
+| --------- | ----------- | ------- |
 | Dialogue / Narration | -6 dB to -12 dB | Primary element |
 | Background music (during speech) | -18 dB to -20 dB | 18-20 dB below dialogue |
 | Sound effects | -12 dB to -18 dB | Between dialogue and music |
 | Final mix | -10 dB to -20 dB | Never exceed 0 dB |
 
 **Ducking rules:**
+
 - W3C accessibility: music must be **20 dB lower** than foreground speech
 - BBC guideline: lower music by an additional **4 dB** from where you think it sounds right
 - Duck music **6-12 dB** when narration is active; for complex educational topics, duck up to **22 dB**
@@ -36,7 +37,7 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 ## Music Selection by Content Type
 
 | Content Type | BPM Range | Mood |
-|-------------|-----------|------|
+| ------------- | ----------- | ------ |
 | Calm explainer / tutorial | 60-80 | Contemplative, focused, trust-building |
 | Corporate / testimonial | 60-100 | Professional, calm, credible |
 | Standard explainer / educational | 90-110 | Steady, engaging, not distracting |
@@ -45,6 +46,7 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 | Action / fast-paced | 140-200 | Adrenaline, intensity |
 
 **Genre recommendations for explainers:**
+
 - Lo-fi (steady, non-distracting, modern feel)
 - Ambient (atmospheric, stays in background)
 - Light acoustic guitar instrumentals (warm, approachable)
@@ -52,6 +54,7 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 - Inspiring soundtrack / cinematic light (builds emotion without overwhelming)
 
 **Key rules:**
+
 - Always use **instrumental** tracks when voiceover is present — lyrics compete with narration
 - Choose dynamically **even** tracks — avoid dramatic crescendos or beat drops
 - Match energy to the learning context: upbeat for "exciting new concept," gentle for serious topics
@@ -61,7 +64,7 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 ### SFX Categories for Explainer Videos
 
 | SFX Type | Use Case | Duration | Level |
-|----------|----------|----------|-------|
+| ---------- | ---------- | ---------- | ------- |
 | Whoosh / Swish | Scene transitions, slide changes | 400-500ms | -18 to -12 dB |
 | Pop / Pluck | Text appearing, bullet points | <200ms | -15 to -12 dB |
 | Click / Tap | UI interactions, button presses | <100ms | -20 to -15 dB |
@@ -70,6 +73,7 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 | Subtle whoosh | Element sliding in/out | 200-400ms | -20 to -15 dB |
 
 ### Timing rules
+
 - Start whoosh **10-20ms before** the visual transition (brain processes audio faster)
 - Peak of whoosh energy should coincide with the **moment of greatest visual change**
 - Fine-tune in **1-frame increments** for sync
@@ -78,7 +82,7 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 ## Platform Loudness Targets (2025)
 
 | Platform | Integrated LUFS | True Peak | Notes |
-|----------|----------------|-----------|-------|
+| ---------- | ---------------- | ----------- | ------- |
 | YouTube | -14 LUFS | -1.5 dBTP | Normalizes down, not up |
 | YouTube Shorts | -14 LUFS | -1.5 dBTP | Same as long-form |
 | TikTok | -14 LUFS | -1 dBTP | Prioritize 2-4 kHz for phone speakers |
@@ -89,12 +93,13 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 ### Content-type LUFS
 
 | Content Type | Integrated LUFS | Dynamic Range |
-|-------------|----------------|---------------|
+| ------------- | ---------------- | --------------- |
 | Dialogue-heavy / educational | -16 to -14 LUFS | 6-12 dB |
 | Music videos | -14 to -12 LUFS | 6-10 dB |
 | Gaming content | -14 to -12 LUFS | 8-12 dB |
 
 ### Technical specs
+
 - Sample rate: **48 kHz** preferred
 - Bit depth: **24-bit** preferred
 - Bitrate: **192 kbps** minimum
@@ -121,6 +126,7 @@ TARGET LUFS:    -14 LUFS (YouTube/TikTok/IG) | -16 LUFS (podcasts)
 5. **Limiter:** ceiling at **-1.5 dBTP**
 
 ### AI-specific tips
+
 - AI TTS has inconsistent dynamics — compression is more important than for human speech
 - ElevenLabs may have subtle artifacts in 4-6 kHz; use narrow notch cut if detected
 - Sidechain background music to voiceover track for automatic ducking

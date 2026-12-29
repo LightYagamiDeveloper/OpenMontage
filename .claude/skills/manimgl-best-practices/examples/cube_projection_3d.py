@@ -2,7 +2,12 @@
 Visualization of 3D cube projection along the diagonal.
 Shows how projecting a cube along the [1,1,1] direction creates a hexagonal pattern.
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLACK, BLUE_E, Cube, DEGREES, DR, DotCloud, FadeIn, FadeOut, GREY_A, GrowArrow,
+    InteractiveScene, LaggedStart, LaggedStartMap, Line, NumberPlane, ORIGIN, RIGHT, Restore, TEAL,
+    Tex, ThreeDAxes, TransformFromCopy, VGroup, Vector, Write, YELLOW, get_norm, normalize,
+)
 import itertools as it
 
 
@@ -177,7 +182,7 @@ class CubeProjection3D(InteractiveScene):
         cube.set_shading(0.75, 0.25, 0.5)
         cube.replace(cube_shell)
         cube.sort(lambda p: np.dot(p, np.ones(3)))
-        inner_faces = cube[:3]
+        cube[:3]
 
         for mob in [cube_shell, proj_cube_shell, plane]:
             mob.apply_depth_test()

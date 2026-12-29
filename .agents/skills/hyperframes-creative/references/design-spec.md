@@ -15,7 +15,7 @@ A spec is **YAML frontmatter + a markdown body**, and the two layers are not equ
 
 Precedence — read the **first that exists**, ignore the rest:
 
-```
+``` text
 frame.md  →  design.md  →  DESIGN.md
 ```
 

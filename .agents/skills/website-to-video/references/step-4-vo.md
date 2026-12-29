@@ -200,7 +200,7 @@ Beat boundaries land on word onsets — hard cuts to the VO.
 
 After mapping all beats, compare real total audio duration against the storyboard's planned duration:
 
-```
+``` text
 real_total = last_word.end + cta_hold (typically 2–3s)
 planned_total = sum of all beat planned durations
 delta = |real_total - planned_total|

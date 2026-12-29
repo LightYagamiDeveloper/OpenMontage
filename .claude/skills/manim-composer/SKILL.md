@@ -8,9 +8,9 @@ description: |
   Use this BEFORE writing any Manim code. This skill plans the video; use manimce-best-practices or manimgl-best-practices for implementation.
 ---
 
-## Workflow
+# Workflow
 
-### Phase 1: Understand the Concept
+## Phase 1: Understand the Concept
 
 1. **Research the topic** deeply before asking questions
    - Use web search to understand the core concepts
@@ -27,17 +27,20 @@ description: |
 
 Ask targeted questions (not all at once - adapt based on responses):
 
-**Audience & Scope**
+**Audience & Scope**:
+
 - What math/science background should I assume? (e.g., "knows calculus" or "high school algebra")
 - Target video length? (short: 5-10min, medium: 15-20min, long: 30min+)
 - Should this be self-contained or part of a series?
 
-**Focus & Depth**
+**Focus & Depth**:
+
 - Any specific aspects to emphasize or skip?
 - Proof-heavy or intuition-focused?
 - Real-world applications to include?
 
-**Style Preferences**
+**Style Preferences**:
+
 - Color scheme preferences?
 - Narration style? (casual, formal, playful)
 - Any specific visual metaphors you have in mind?
@@ -108,21 +111,25 @@ Output a comprehensive `scenes.md` file with this structure:
 Apply these principles when composing scenes:
 
 ### Visual Storytelling
+
 - **Show, don't just tell** - Every concept needs a visual representation
 - **Progressive revelation** - Build complexity gradually, don't show everything at once
 - **Visual continuity** - Transform objects rather than replacing them when possible
 
 ### Pacing & Rhythm
+
 - **Pause for insight** - Give viewers time to absorb key moments
 - **Vary the pace** - Mix quick sequences with slower explanations
 - **End scenes with resolution** - Each scene should feel complete
 
 ### Mathematical Beauty
+
 - **Emphasize elegance** - Highlight when math is surprisingly simple or beautiful
 - **Connect representations** - Show the same concept multiple ways (algebraic, geometric, intuitive)
 - **Embrace abstraction gradually** - Start concrete, then generalize
 
 ### Engagement Techniques
+
 - **Pose questions** - Make viewers curious before revealing answers
 - **Acknowledge difficulty** - "This might seem confusing at first..."
 - **Celebrate insight** - Make the "aha moment" feel earned

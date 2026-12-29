@@ -2,7 +2,11 @@
 Neuron Activation Visualization
 Shows neurons firing based on input patterns, with active/inactive states.
 """
-from manimlib import *
+from manimlib import (
+    BLUE, ChangeDecimalToValue, DOWN, DecimalNumber, Dot, FadeIn, FadeOut, GREEN, GREY, GREY_D,
+    GrowFromCenter, InteractiveScene, LEFT, LaggedStart, LaggedStartMap, Line, ORIGIN, RED, RIGHT,
+    ShowCreation, SurroundingRectangle, Text, UP, VGroup, VShowPassingFlash, WHITE, Write, YELLOW,
+)
 import numpy as np
 
 

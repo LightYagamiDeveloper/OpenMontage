@@ -7,7 +7,7 @@ commercial, subject only to attribution.
 
 `assets/patrickhand.ttf`
 
-Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at).
+Copyright (c) 2010-2012 Patrick Wagesreiter (<mail@patrickwagesreiter.at>).
 Licensed under the SIL Open Font License, Version 1.1. The OFL permits bundling,
 embedding, and redistribution (including commercially); it only forbids selling
 the font by itself and requires that this notice and the license text ship with
@@ -18,7 +18,7 @@ it. Full license: `assets/OFL.txt`.
 `mocap/clips/*.json`, bundled into `mocap/clips.js`
 
 The 2D motion clips are derived (via `mocap/bvh2clip.mjs`) from BVH files in the
-**CMU Graphics Lab Motion Capture Database** (http://mocap.cs.cmu.edu), obtained
+**CMU Graphics Lab Motion Capture Database** (<http://mocap.cs.cmu.edu>), obtained
 through the `una-dinosauria/cmu-mocap` mirror. The CMU database is **free for all
 uses** ("This data is free for use in research and commercial projects
 worldwide"). Per-clip source trial IDs are recorded in `mocap/catalog.json`

@@ -15,7 +15,7 @@ pytestmark = pytest.mark.skipif(
 
 
 def run(command):
-    return subprocess.run(command, check=True, capture_output=True, timeout=10).stdout
+    return subprocess.run(command, check=True, capture_output=True, timeout=10).stdout  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
 
 
 @pytest.mark.parametrize(

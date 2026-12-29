@@ -22,7 +22,7 @@ The EP catches all of these at the earliest possible stage.
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/screen-demo.yaml` | Stage definitions, review focus, success criteria |
 | Skills | All 7 director skills + `meta/reviewer` | Stage execution knowledge |
 | Schemas | All artifact schemas | Validation |
@@ -31,7 +31,7 @@ The EP catches all of these at the earliest possible stage.
 
 ## Cumulative State
 
-```
+``` text
 EP_STATE:
   pipeline: screen-demo
   playbook: <selected playbook name>
@@ -77,7 +77,7 @@ EP_STATE:
 
 For each stage in order: `idea → script → scene_plan → assets → edit → compose → publish`
 
-```
+``` text
 EXECUTE_STAGE(stage_name):
 
   1. PREPARE
@@ -103,7 +103,7 @@ EXECUTE_STAGE(stage_name):
 
 ### Phase 2: Final Quality Assurance
 
-```
+``` text
 FINAL_QA:
   1. PROBE the output video:
      - Duration: reasonable for the demo content?
@@ -138,8 +138,9 @@ FINAL_QA:
 
 ## EP-Specific Cross-Stage Checks
 
-### After IDEA stage:
-```
+### After IDEA stage
+
+``` text
 CHECK: Source assessment
   - Is source footage referenced and accessible?
   - Is target platform and duration realistic?
@@ -147,8 +148,9 @@ CHECK: Source assessment
   - If no source footage: STOP — this pipeline requires source footage
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Transcript quality
   - If source has voiceover: is transcript accurate and timestamped?
   - Are key UI actions annotated with timestamps?
@@ -160,8 +162,9 @@ CHECK: Duration estimate
   - If demo is > 5 minutes: suggest trimming or speed adjustments
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Zoom-crop feasibility
   - For each crop region: does it capture the intended UI element?
   - Are crop regions at least 50% of source resolution? (avoid extreme zooms that pixelate)
@@ -176,8 +179,9 @@ CHECK: Pacing plan
   - Are speed changes smooth (not jarring jumps)?
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Subtitle positioning
   - Do subtitles avoid overlapping with key screen content?
   - Is subtitle font readable against screen background?
@@ -191,8 +195,9 @@ CHECK: Budget gate
       Alert and adjust remaining stages
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Timeline completeness
   - All edit decisions reference valid source files and assets
   - Audio ducking configured if background music added
@@ -203,8 +208,9 @@ CHECK: Dead time handling
   - Total dead time < 10% of output duration
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Output validation
   - ffprobe: duration, resolution, codec, audio channels
   - Text readability at output resolution
@@ -218,8 +224,9 @@ CHECK: Screen sharpness (SCREEN-DEMO CRITICAL)
 
 ## Feedback Message Templates
 
-### To Script Director:
-```
+### To Script Director
+
+``` text
 EP FEEDBACK — Script Revision Required
 Reason: {reason}
 Specific issue: {transcript_accuracy / segmentation / timing}
@@ -227,8 +234,9 @@ Keep: {what was good}
 Change: {what specifically needs to change}
 ```
 
-### To Scene Director:
-```
+### To Scene Director
+
+``` text
 EP FEEDBACK — Scene Plan Revision Required
 Reason: {reason}
 Affected scenes: {scene_ids}
@@ -236,8 +244,9 @@ Constraint: {crop_feasibility / callout_placement / pacing}
 Source resolution: {W}x{H} — minimum crop: {W/2}x{H/2}
 ```
 
-### To Compose Director:
-```
+### To Compose Director
+
+``` text
 EP FEEDBACK — Re-render Required
 Reason: {reason}
 Specific issue: {legibility / audio / pacing}
@@ -248,7 +257,7 @@ Actual: {what was produced}
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G1 | idea | Source assessment, feasibility | Revise idea |
 | G2 | script | Transcript accuracy, duration estimate | Revise script |
 | G3 | scene_plan | Crop feasibility, callout placement, pacing plan | Revise scene_plan |
@@ -261,7 +270,7 @@ Actual: {what was produced}
 ## Execution Limits
 
 | Limit | Value | Rationale |
-|-------|-------|-----------|
+| ------- | ------- | ----------- |
 | Max revisions per stage | 3 | Prevent perfectionism loops |
 | Max send-backs per stage pair | 1 | Prevent ping-pong |
 | Max total send-backs | 3 | Cap total re-work |

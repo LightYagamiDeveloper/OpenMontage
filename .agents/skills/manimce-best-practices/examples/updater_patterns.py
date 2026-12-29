@@ -7,7 +7,11 @@ Adapted from 3b1b's animation patterns for ManimCE.
 Run with: manim -pql updater_patterns.py SceneName
 """
 
-from manim import *
+from manim import (
+    Arrow, Axes, BLUE, Circle, DOWN, DecimalNumber, Dot, GREY, LEFT, Line, MathTex, Mobject, PI,
+    RED, RIGHT, Scene, Square, Text, TracedPath, UL, UP, UR, VGroup, ValueTracker, WHITE, YELLOW,
+    always_redraw, linear,
+)
 import numpy as np
 
 

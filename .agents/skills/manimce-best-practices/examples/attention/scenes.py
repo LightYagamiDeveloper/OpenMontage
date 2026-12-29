@@ -7,7 +7,13 @@ Demonstrates the attention mechanism used in transformers.
 Run with: manim -pql scenes.py SceneName
 """
 
-from manim import *
+from manim import (
+    Arrow, BLACK, BLUE, BLUE_C, BLUE_D, Brace, Create, CurvedArrow, DEGREES, DL, DOWN,
+    DecimalNumber, Dot, DrawBorderThenFill, FadeIn, FadeOut, GREEN, GREY, GREY_B, GREY_BROWN,
+    GrowArrow, GrowFromCenter, IN, Indicate, LEFT, LaggedStart, MathTex, ORIGIN, OUT, RED, RIGHT,
+    RoundedRectangle, SMALL_BUFF, Scene, Square, SurroundingRectangle, TEAL, Text, ThreeDScene,
+    TransformMatchingShapes, UP, VGroup, WHITE, Write, YELLOW, interpolate_color,
+)
 import numpy as np
 import sys
 from pathlib import Path
@@ -16,8 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from helpers import (
     NumericEmbedding, WeightMatrix, ContextAnimation,
-    NeuralNetwork, AttentionPattern, softmax, value_to_color,
-    random_bright_color, show_attention_flow
+    softmax
 )
 
 
@@ -37,7 +42,7 @@ class AttentionPatterns(Scene):
         word_mobs = VGroup()
 
         # Create individual word mobjects
-        current_x = phrase_mob.get_left()[0]
+        phrase_mob.get_left()[0]
         for word in words:
             # Find the word in the phrase
             word_mob = Text(word, font_size=36)
@@ -426,7 +431,6 @@ class MultiHeadedAttention(ThreeDScene):
         wq_labels = VGroup()
         wk_labels = VGroup()
 
-        colors = [YELLOW, TEAL]
         n_shown = min(5, n_heads)
 
         for i, head in enumerate(list(heads)[-n_shown:]):

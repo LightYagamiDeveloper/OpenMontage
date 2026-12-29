@@ -12,12 +12,14 @@ These principles apply to all FLUX models and form the foundation of effective p
 FLUX does NOT support negative prompts. Always describe what you WANT, not what you don't want.
 
 ### Wrong Approach
-```
+
+``` text
 a portrait of a woman, no glasses, no hat, no makeup
 ```
 
 ### Correct Approach
-```
+
+``` text
 a portrait of a woman with natural skin, clear face, bare head, visible eyes
 ```
 
@@ -27,13 +29,13 @@ See [negative-prompt-alternatives.md](negative-prompt-alternatives.md) for compr
 
 Build prompts using this structure for consistent results:
 
-```
+``` text
 [Subject] + [Action/Pose] + [Style/Medium] + [Context/Setting] + [Lighting] + [Technical Details]
 ```
 
 ### Example
 
-```
+``` text
 A young woman with flowing auburn hair (subject)
 dancing gracefully in mid-leap (action)
 in the style of classical oil painting (style)
@@ -47,12 +49,14 @@ medium shot, shallow depth of field (technical)
 More specific prompts yield dramatically better results.
 
 ### Vague (Poor Results)
-```
+
+``` text
 a cat sitting
 ```
 
 ### Specific (Excellent Results)
-```
+
+``` text
 A fluffy orange tabby cat with bright green eyes sitting regally on a vintage
 velvet armchair, afternoon sunlight streaming through lace curtains, warm
 golden hour lighting, shallow depth of field, shot on medium format film
@@ -63,12 +67,14 @@ golden hour lighting, shallow depth of field, shot on medium format film
 Write prompts as descriptive prose rather than keyword lists.
 
 ### Keyword Style (Less Effective)
-```
+
+``` text
 woman, portrait, beautiful, blonde, studio, professional, 8k, detailed
 ```
 
 ### Prose Style (More Effective)
-```
+
+``` text
 A professional studio portrait of a beautiful blonde woman in her thirties,
 captured with soft studio lighting that accentuates her features, rendered
 in stunning detail with natural skin texture and subtle catchlights in her eyes
@@ -79,24 +85,28 @@ in stunning detail with natural skin texture and subtle catchlights in her eyes
 Always specify lighting - it has the single greatest impact on image quality.
 
 ### Natural Lighting
+
 - Golden hour - warm, soft, directional
 - Overcast - soft, diffused, even
 - Harsh midday - high contrast, strong shadows
 - Dappled forest light - specular, organic patterns
 
 ### Studio Lighting
+
 - Softbox - even, professional
 - Rim light - edge definition, separation
 - Butterfly lighting - beauty, glamour
 - Rembrandt lighting - dramatic, classic portraits
 
 ### Atmospheric Lighting
+
 - Volumetric fog - depth, mystery
 - God rays - dramatic, spiritual
 - Neon glow - urban, cyberpunk
 - Candlelight - warm, intimate
 
 ### Mood-Based Lighting
+
 - Dramatic shadows - tension, noir
 - High key - bright, airy, clean
 - Low key - moody, mysterious
@@ -107,12 +117,14 @@ Always specify lighting - it has the single greatest impact on image quality.
 FLUX prioritizes elements that appear earlier in the prompt. Front-load important elements.
 
 ### Less Effective
-```
+
+``` text
 A forest background with soft lighting where a knight in shining armor stands
 ```
 
 ### More Effective
-```
+
+``` text
 A knight in shining armor stands in a forest, soft dappled lighting filtering
 through the canopy
 ```

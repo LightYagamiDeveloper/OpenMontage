@@ -12,20 +12,20 @@
 
 Generate music from a text prompt. Returns an audio stream.
 
-### Parameters
+### Parameters (compose)
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `prompt` | string | Yes* | Description of desired music |
-| `composition_plan` | object | Yes* | Pre-defined composition plan (alternative to prompt) |
-| `music_length_ms` | integer | No | Duration in milliseconds (3,000–600,000) when using `prompt`; if omitted, the model chooses |
-| `model_id` | string | No | Defaults to `music_v1` |
-| `force_instrumental` | boolean | No | Guarantee an instrumental output (prompt mode only) |
-| `respect_sections_durations` | boolean | No | Enforce exact `duration_ms` in each composition plan section |
+| Parameter                    | Type    | Required | Description                                                                                 |
+| ---------------------------- | ------- | -------- | ------------------------------------------------------------------------------------------- |
+| `prompt`                     | string  | Yes*     | Description of desired music                                                                |
+| `composition_plan`           | object  | Yes*     | Pre-defined composition plan (alternative to prompt)                                        |
+| `music_length_ms`            | integer | No       | Duration in milliseconds (3,000–600,000) when using `prompt`; if omitted, the model chooses |
+| `model_id`                   | string  | No       | Defaults to `music_v1`                                                                      |
+| `force_instrumental`         | boolean | No       | Guarantee an instrumental output (prompt mode only)                                         |
+| `respect_sections_durations` | boolean | No       | Enforce exact `duration_ms` in each composition plan section                                |
 
 *Provide either `prompt` or `composition_plan`, not both.
 
-### Python
+### Python (compose)
 
 ```python
 audio = client.music.compose(
@@ -69,12 +69,12 @@ audio = client.music.compose(
 
 Generate a structured composition plan from a prompt for granular control before generating audio.
 
-### Parameters
+### Parameters (compositionplan.create)
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `prompt` | string | Yes | Music description |
-| `music_length_ms` | integer | Yes | Duration in milliseconds |
+| Parameter         | Type    | Required | Description              |
+| ----------------- | ------- | -------- | ------------------------ |
+| `prompt`          | string  | Yes      | Music description        |
+| `music_length_ms` | integer | Yes      | Duration in milliseconds |
 
 ### Response Structure
 
@@ -95,7 +95,7 @@ Generate a structured composition plan from a prompt for granular control before
 }
 ```
 
-### Python
+### Python (compositionplan.create)
 
 ```python
 plan = client.music.composition_plan.create(
@@ -113,15 +113,15 @@ for section in plan.sections:
 
 Generate music while returning both the composition plan and metadata alongside the audio.
 
-### Returns
+### Returns (composedetailed)
 
-| Field | Description |
-|-------|-------------|
-| `json` | Composition plan + song metadata (includes lyrics if applicable) |
-| `filename` | Output file identifier |
-| `audio` | Audio bytes |
+| Field      | Description                                                      |
+| ---------- | ---------------------------------------------------------------- |
+| `json`     | Composition plan + song metadata (includes lyrics if applicable) |
+| `filename` | Output file identifier                                           |
+| `audio`    | Audio bytes                                                      |
 
-### Python
+### Python (composedetailed)
 
 ```python
 result = client.music.compose_detailed(
@@ -141,21 +141,21 @@ with open(result.filename, "wb") as f:
 
 Upload a music file for later inpainting workflows. This endpoint is available to enterprise clients with access to the inpainting feature.
 
-### Parameters
+### Parameters (upload)
 
-| Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `file` | file | Yes | The audio file to upload |
-| `extract_composition_plan` | boolean | No | If `true`, the response includes an extracted composition plan and may take longer to return |
+| Parameter                  | Type    | Required | Description                                                                                  |
+| -------------------------- | ------- | -------- | -------------------------------------------------------------------------------------------- |
+| `file`                     | file    | Yes      | The audio file to upload                                                                     |
+| `extract_composition_plan` | boolean | No       | If `true`, the response includes an extracted composition plan and may take longer to return |
 
-### Returns
+### Returns (upload)
 
-| Field | Description |
-|-------|-------------|
-| `song_id` | Unique identifier for the uploaded song |
+| Field              | Description                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| `song_id`          | Unique identifier for the uploaded song                                              |
 | `composition_plan` | Extracted composition plan, or `null` when `extract_composition_plan` is not enabled |
 
-### Python
+### Python (upload)
 
 ```python
 client.music.upload(
@@ -193,8 +193,8 @@ Returned when a composition plan contains copyrighted styles. The error includes
 
 ### Common HTTP Errors
 
-| Code | Meaning |
-|------|---------|
-| 401 | Invalid API key |
-| 422 | Invalid parameters |
-| 429 | Rate limit exceeded |
+| Code | Meaning             |
+| ---- | ------------------- |
+| 401  | Invalid API key     |
+| 422  | Invalid parameters  |
+| 429  | Rate limit exceeded |

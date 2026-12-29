@@ -11,24 +11,24 @@ HeyGen supports various video dimensions and aspect ratios to fit different plat
 
 ### Landscape (16:9)
 
-| Resolution | Width | Height | Use Case |
-|------------|-------|--------|----------|
-| 720p | 1280 | 720 | Standard quality, faster processing |
-| 1080p | 1920 | 1080 | High quality, most common |
+| Resolution | Width | Height | Use Case                            |
+| ---------- | ----- | ------ | ----------------------------------- |
+| 720p       | 1280  | 720    | Standard quality, faster processing |
+| 1080p      | 1920  | 1080   | High quality, most common           |
 
 ### Portrait (9:16)
 
-| Resolution | Width | Height | Use Case |
-|------------|-------|--------|----------|
-| 720p | 720 | 1280 | Mobile-first content |
-| 1080p | 1080 | 1920 | High quality vertical |
+| Resolution | Width | Height | Use Case              |
+| ---------- | ----- | ------ | --------------------- |
+| 720p       | 720   | 1280   | Mobile-first content  |
+| 1080p      | 1080  | 1920   | High quality vertical |
 
 ### Square (1:1)
 
-| Resolution | Width | Height | Use Case |
-|------------|-------|--------|----------|
-| 720p | 720 | 720 | Social media posts |
-| 1080p | 1080 | 1080 | High quality square |
+| Resolution | Width | Height | Use Case            |
+| ---------- | ----- | ------ | ------------------- |
+| 720p       | 720   | 720    | Social media posts  |
+| 1080p      | 1080  | 1080   | High quality square |
 
 ## Setting Dimensions
 
@@ -228,10 +228,10 @@ function validateDimensions(width: number, height: number): boolean {
 
 Higher resolutions may consume more credits:
 
-| Resolution | Relative Cost |
-|------------|---------------|
-| 720p | Base rate |
-| 1080p | ~1.5x base rate |
+| Resolution | Relative Cost   |
+| ---------- | --------------- |
+| 720p       | Base rate       |
+| 1080p      | ~1.5x base rate |
 
 Consider using 720p for drafts and testing, then 1080p for final output.
 

@@ -5,6 +5,8 @@ impactDescription: keeps input responsive during heavy computation
 tags: rerender, useDeferredValue, optimization, concurrent
 ---
 
+# Rerender Use Deferred Value
+
 ## Use useDeferredValue for Expensive Derived Renders
 
 When user input triggers expensive computations or renders, use `useDeferredValue` to keep the input responsive. The deferred value lags behind, allowing React to prioritize the input update and render the expensive result when idle.

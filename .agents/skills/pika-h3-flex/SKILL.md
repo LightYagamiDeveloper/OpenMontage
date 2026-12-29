@@ -15,10 +15,10 @@ local ComfyUI use, which is a separate, unverified path.
 ## Route and billing
 
 | Item | Value |
-|------|-------|
+| ------ | ------- |
 | Tool | `pika_video`, `model: "pika-h3-flex"` |
-| Credential | `PIKA_API_KEY` from https://dev.pika.art (API Keys) |
-| Support | support@pika.art for API, billing and key problems |
+| Credential | `PIKA_API_KEY` from <https://dev.pika.art> (API Keys) |
+| Support | <support@pika.art> for API, billing and key problems |
 | Billing | Prepaid per output second, charged to the user's own Pika organization. Failed jobs are not charged. A job covered by a Pika promotional allowance settles at $0 and reports `data.free_generation`. |
 | Price | 480p $0.01/s, 768p $0.02/s, 1080p $0.035/s, 2k $0.04/s, 4k $0.08/s. Reference-to-video: 480p $0.03/s, 768p $0.06/s, 1080p $0.075/s, 2k $0.08/s, 4k $0.10/s, plus reference video input seconds at the same rates. |
 | Cost reporting | `cost_usd` is the settled charge from the job record. `data.cost_status` is `settled`, `pending` or `unavailable`; only `settled` is final. |
@@ -35,7 +35,7 @@ preflight estimate includes the input-video charge.
 ## Operations
 
 | Operation | Inputs | Notes |
-|-----------|--------|-------|
+| ----------- | -------- | ------- |
 | `text_to_video` | `prompt` | Default when nothing else is supplied. |
 | `image_to_video` | `prompt` + `image_url` or `image_path` (first frame), or `last_frame_image_url` / `last_frame_image_path` | Either frame alone is valid. `reference_image_url` / `reference_image_path` are accepted as first-frame aliases. |
 | `first_last_frame_to_video` | `prompt` + both frames | Describe the motion between the two frames. |
@@ -97,7 +97,7 @@ Keep prompts under 8,000 characters. Describe motion that fits the duration; a
 ## Failure handling
 
 - `insufficient_balance` or `cycle_limit_exceeded`: the user's Pika balance is
-  empty. Point them to https://dev.pika.art. Do not switch provider silently.
+  empty. Point them to <https://dev.pika.art>. Do not switch provider silently.
 - `rate_limited` (HTTP 429): honor `data.retry_after`, then submit again.
 - `content_moderation` or `invalid_input`: revise the prompt or inputs; the
   message names the problem.

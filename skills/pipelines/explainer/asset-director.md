@@ -13,7 +13,7 @@ Before authoring any animated Remotion component for this pipeline, read **`skil
 Quick routing for common explainer needs:
 
 | Scene type | Recommended approach |
-|---|---|
+| --- | --- |
 | Title card, fade, slide, scale | Remotion primitives — `interpolate()` + `spring()` |
 | Word-level caption highlight synced to narration | Existing `CaptionOverlay` component (already in `remotion-composer/src/components/`) |
 | Per-character kinetic typography ("words explode in one letter at a time") | GSAP SplitText — read `.agents/skills/gsap-plugins/SKILL.md` |
@@ -27,7 +27,7 @@ Quick routing for common explainer needs:
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/asset_manifest.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]`, `state.artifacts["proposal"]["proposal_packet"]` | What to produce |
 | Playbook | Active style playbook | Image prompts, diagram style, audio preferences |
@@ -40,7 +40,7 @@ Quick routing for common explainer needs:
 
 Walk every scene in the scene plan. For each `required_assets` entry, create an asset task:
 
-```
+``` text
 Asset Task:
   scene_id: scene-3
   type: diagram
@@ -51,6 +51,7 @@ Asset Task:
 ```
 
 Also create tasks for:
+
 - **Narration audio** — one per script section (use `tts_selector` or a concrete TTS provider)
 - **Background music** — one track for the whole video (use `music_gen` or select from library)
 - **Sound effects** — per playbook's `sfx_style` (optional, use `music_gen` or stock)
@@ -58,12 +59,15 @@ Also create tasks for:
 ### Step 2: Check Budget
 
 Before generating anything:
+
 1. Sum all estimated costs from the asset tasks
 2. Compare against the cost tracker's remaining budget
 3. If over budget:
-  - Switch expensive tools to cheaper alternatives (use `tts_selector` with `preferred_provider` to route to cheaper TTS; use `image_selector` to route to cheaper image providers)
+
+   - Switch expensive tools to cheaper alternatives (use `tts_selector` with `preferred_provider` to route to cheaper TTS; use `image_selector` to route to cheaper image providers)
    - Reduce image count (combine similar scenes)
    - Skip optional assets (SFX, B-roll)
+
 4. Get cost approval via cost tracker before proceeding
 
 ### Step 2b: Sample Preview (Prevents Wasted Spend)
@@ -75,6 +79,7 @@ Before batch-generating assets, produce one sample of each expensive asset type 
 3. **Music sample** (if using `music_gen`): Generate one short clip. Confirm mood and energy before committing.
 
 If the user rejects a sample:
+
 - Adjust the parameters (voice, prompt style, provider) and regenerate the sample.
 - Do not batch-generate until the sample is approved.
 - Max 3 sample iterations per asset type before escalating to the user for a decision.
@@ -84,6 +89,7 @@ This step typically costs $0.03–0.08 total and prevents $1–3 of wasted gener
 ### Step 3: Generate Narration
 
 For each script section:
+
 1. Extract the narration text
 2. Read `script.voice_performance` and section `delivery_cues`
 3. Use `delivery_cues.provider_text` when present; otherwise transform the section text with purposeful punctuation and break tags only when the selected provider supports them
@@ -109,6 +115,7 @@ or ignores intended pauses, do not batch the remaining sections. Revise the
 Process asset tasks grouped by tool for efficiency:
 
 **Images (`image_selector`)**:
+
 1. Build the prompt from the scene's actual purpose:
    - scene-specific shot/lighting/texture cues from `shot_language`, `shot_intent`, and `texture_keywords`
    - an adapted visual anchor from the playbook or custom identity
@@ -120,12 +127,14 @@ Process asset tasks grouped by tool for efficiency:
 5. If the result doesn't match expectations, refine the prompt and regenerate (max 2 retries)
 
 **Diagrams (`diagram_gen`)**:
+
 1. Convert the scene description into valid Mermaid syntax
 2. Apply playbook's `asset_generation.diagram_style`
 3. Generate SVG/PNG
 4. Verify all nodes and edges are present
 
 **Code snippets (`code_snippet`)**:
+
 1. Extract language and code from the scene description
 2. Apply syntax highlighting theme from playbook's overlay styles
 3. Generate highlighted image or Remotion-compatible data
@@ -197,6 +206,7 @@ Assemble all generated assets into the manifest:
 > **Step 1 — Pre-caption pass.** Write the prompt the way you'd write it today. Do not over-edit; aim for a complete first draft.
 >
 > **Step 2 — Critique pass.** Score the draft against the 5-aspect checklist (Subject / Subject Motion / Scene / Spatial Framing / Camera). For each aspect:
+>
 > - Is it specified? If not, is the omission deliberate (e.g., "Camera N/A — Remotion native scene", "no subject motion — static diagram") or accidental?
 > - Are confusable terms disambiguated? (dolly vs zoom, pan vs truck, bird's-eye vs aerial, fisheye vs barrel, full shot vs close-up; for diagrams: flowchart vs sequence vs state diagram, top-down vs left-right)
 > - Are emotional adjectives ("clean", "professional", "modern") replaced with their visual causes (sans-serif typography, generous whitespace, monochromatic palette with one accent)?
@@ -209,12 +219,14 @@ Assemble all generated assets into the manifest:
 ### Step 7: Verify All Assets
 
 **Existence check:**
+
 - [ ] Every asset `path` exists on disk
 - [ ] Every narration section has a corresponding audio file
 - [ ] Every scene with `required_assets` has all assets generated
 - [ ] Background music file exists
 
 **Quality check:**
+
 - [ ] Narration durations within ±15% of expected timing
 - [ ] Narration assets record `voice_performance.delivery_cues_applied`
 - [ ] Approved TTS sample uses the same provider, voice, and expressive settings as the batch
@@ -227,7 +239,7 @@ Assemble all generated assets into the manifest:
 Score (1-5):
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Completeness** | Does every scene have all required assets? |
 | **Audio quality** | Does narration sound natural with correct pacing? |
 | **Visual consistency** | Do all images look like they belong to the same video? |
@@ -243,6 +255,7 @@ Validate the asset_manifest against the schema and persist via checkpoint.
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during asset generation:
+
 - Use `web_search` to verify visual accuracy of subjects (e.g. what does this building actually look like?)
 - Use `web_search` to find reference images before generating illustrations
 - Log verification in the decision log: `category="visual_accuracy_check"`
@@ -261,7 +274,6 @@ the AI model's training data — it may be wrong or outdated.
 - **One retry then give up**: If an image doesn't match, refine the prompt specifically — don't just retry the same prompt.
 - **AI-generating images with exact text (CTA, business names, contact info)**: AI image models frequently hallucinate wrong text — wrong business name, wrong phone number, misspelled words. **Never use AI image generation for scenes where text must be verbatim.** Use Remotion `text_card` type instead. This applies to: CTA screens, title cards with business names, contact info overlays, legal disclaimers. If a scene's `type` is `text_card` in the scene plan, do NOT generate an image for it — skip it and let the compose stage render it natively in Remotion.
 
-
 ## When You Do Not Know How
 
 If you encounter a generation technique, provider behavior, or prompting pattern you are unsure about:
@@ -273,6 +285,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

@@ -10,7 +10,10 @@ Key concepts:
 - Binet's formula derivation
 """
 
-from manimlib import *
+from manimlib import (
+    BLUE, DOWN, FadeIn, FadeOut, LEFT, LaggedStartMap, ORIGIN, RIGHT, Scene, ShowCreation, Square,
+    SurroundingRectangle, TEAL, Tex, Text, UP, VGroup, Write, YELLOW,
+)
 
 
 class FibonacciEigenvalues(Scene):

@@ -5,6 +5,8 @@ metadata:
   tags: parameters, zod, schema
 ---
 
+# Parameters
+
 To make a video parametrizable, a Zod schema can be added to a composition.
 
 First, `zod` must be installed .

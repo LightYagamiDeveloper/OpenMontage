@@ -9,7 +9,11 @@ Preview: manimgl equation_transforms.py QuadraticFormula -p
 
 Source: Inspired by 3b1b's equation transformation style
 """
-from manimlib import *
+from manimlib import (
+    BLUE, Brace, DOWN, DR, FadeIn, FadeOut, GOLD, GREEN, GREY, GrowFromCenter, InteractiveScene,
+    LEFT, RED, RIGHT, Rectangle, ShowCreation, Square, SurroundingRectangle, Tex, Text,
+    TransformMatchingTex, UL, UP, VGroup, WHITE, Write, YELLOW,
+)
 
 
 class QuadraticFormula(InteractiveScene):
@@ -20,12 +24,6 @@ class QuadraticFormula(InteractiveScene):
 
     def construct(self):
         # Color scheme for terms
-        colors = {
-            "a": RED,
-            "b": GREEN,
-            "c": BLUE,
-            "x": YELLOW,
-        }
 
         # Step 1: Start with general quadratic
         eq1 = Tex(
@@ -195,7 +193,7 @@ class HighlightAndTransform(InteractiveScene):
         ab_rect2.set_stroke(WHITE, 1)
         ab_rect2.next_to(a_sq, DOWN, buff=0)
 
-        squares = VGroup(a_sq, b_sq, ab_rect1, ab_rect2)
+        VGroup(a_sq, b_sq, ab_rect1, ab_rect2)
 
         # Labels
         a_label = Tex("a^2", color=RED, font_size=24)

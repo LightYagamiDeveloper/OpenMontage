@@ -1,7 +1,6 @@
 """Realtime speech sessions, isolated from the narration selector."""
 
 import base64
-import io
 import json
 import os
 import wave

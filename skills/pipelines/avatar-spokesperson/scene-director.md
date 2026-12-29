@@ -58,17 +58,20 @@ Default to one hero cut first. Only plan vertical or square variants if the pres
 
 When the EP triggers a no-avatar pivot (no `talking_head` or `lip_sync` available), redesign the visual system to carry the story with graphics and voice-over instead of a presenter:
 
-### Layout changes:
+### Layout changes
+
 - **Primary frame**: full-screen visual (background, image, diagram, or motion graphic) with voice-over narration underneath.
 - **Support layers**: key-point text cards, lower-third stats, illustrated diagrams, product screenshots.
 - **CTA scene**: dedicated end card with clear CTA text, no presenter needed.
 
-### What stays the same:
+### What stays the same
+
 - The script and scene breaks are unchanged — the narration drives pacing.
 - Subtitle planning is unchanged.
 - Background discipline still applies (consistent family, not random).
 
-### What changes:
+### What changes
+
 - No presenter framing decisions (center, left-third, etc.) — replaced with full-frame visual compositions.
 - Each scene needs a **primary visual** that reinforces the spoken content, since there's no face to anchor attention.
 - Plan more visual variety per scene — without a presenter, static backgrounds feel empty.

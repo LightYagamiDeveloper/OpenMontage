@@ -4,7 +4,12 @@ Demonstrates the famous king - man + woman = queen analogy in embedding space.
 
 Based on: videos/_2024/transformers/embedding.py - KingQueenExample
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arrow, BLACK, BLUE_B, BLUE_D, DEGREES, DOWN, FadeIn, FullScreenFadeRectangle, GREY, GrowArrow,
+    InteractiveScene, LEFT, LaggedStartMap, Line, NumberPlane, ORIGIN, RED_B, RED_D, RIGHT, Tex,
+    Text, ThreeDAxes, TransformFromCopy, UP, UR, VShowPassingFlash, Write, YELLOW, normalize,
+)
 
 
 class WordVectorAnalogy(InteractiveScene):

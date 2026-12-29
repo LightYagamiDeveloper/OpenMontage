@@ -2,7 +2,11 @@
 Weight Matrix Visualization for MLPs
 Shows a color-coded weight matrix with values mapped to colors.
 """
-from manimlib import *
+from manimlib import (
+    BLUE_B, BLUE_E, DOWN, DecimalNumber, FadeIn, FadeOut, GREEN, InteractiveScene, LEFT, PINK,
+    RED_B, RED_E, RIGHT, ShowCreation, SurroundingRectangle, Tex, Text, UP, VGroup, Write, YELLOW,
+    clip, interpolate_color_by_hsl, inverse_interpolate,
+)
 import numpy as np
 
 

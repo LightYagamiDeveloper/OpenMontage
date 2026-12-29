@@ -40,7 +40,7 @@ The API fetches URLs automatically. Both URL and base64 work, but URLs are recom
 
 Describe relationships between images naturally:
 
-```
+``` text
 The person from image 1 is sitting at the cafe table from image 2,
 wearing the outfit from image 3, with the warm lighting style of image 4
 ```
@@ -49,12 +49,12 @@ wearing the outfit from image 3, with the warm lighting style of image 4
 
 Reference images by number for precision:
 
-```
+``` text
 Replace the background of image 1 with the landscape from image 2,
 maintaining the subject's exact position and lighting
 ```
 
-```
+``` text
 Combine the face from image 1 with the hairstyle from image 2
 on the body pose from image 3
 ```
@@ -65,7 +65,7 @@ on the body pose from image 3
 
 Maintain the same character across multiple scenes:
 
-```
+``` text
 Input: Reference image of character
 Prompt: The character from image 1 walking through a busy Tokyo street
 at night, neon lights reflecting on wet pavement
@@ -73,7 +73,7 @@ at night, neon lights reflecting on wet pavement
 
 For sequential consistency:
 
-```
+``` text
 The same person from image 1, now seated at a desk in a modern office,
 same clothing and hairstyle, different environment
 ```
@@ -82,12 +82,12 @@ same clothing and hairstyle, different environment
 
 Apply the style of one image to another:
 
-```
+``` text
 Transform image 1 into the artistic style of image 2,
 maintaining the original composition and subject
 ```
 
-```
+``` text
 Apply the color grading and mood from image 2 to the scene in image 1
 ```
 
@@ -95,7 +95,7 @@ Apply the color grading and mood from image 2 to the scene in image 1
 
 Use a reference for body positioning:
 
-```
+``` text
 The person from image 1 in the exact pose shown in image 2,
 placed in the environment from image 3
 ```
@@ -104,14 +104,14 @@ placed in the environment from image 3
 
 Combine elements from multiple images:
 
-```
+``` text
 Place the product from image 1 on the table setting from image 2,
 using the lighting style from image 3
 ```
 
 ### Background Replacement
 
-```
+``` text
 Keep the subject from image 1 exactly as shown, replace the background
 with the beach scene from image 2, match the lighting naturally
 ```
@@ -120,7 +120,7 @@ with the beach scene from image 2, match the lighting naturally
 
 ### Two Characters
 
-```
+``` text
 Image 1 (person A) and image 2 (person B) having a conversation
 at a coffee shop table, person A on the left gesturing, person B
 on the right listening intently
@@ -128,7 +128,7 @@ on the right listening intently
 
 ### Group Composition
 
-```
+``` text
 The three people from images 1, 2, and 3 standing together for a
 group photo, arranged left to right in that order, friendly poses,
 outdoor park setting
@@ -138,14 +138,14 @@ outdoor park setting
 
 ### Selective Attribute Transfer
 
-```
+``` text
 The face and expression from image 1, the hairstyle from image 2,
 wearing the outfit from image 3, in the pose from image 4
 ```
 
 ### Partial Transfer
 
-```
+``` text
 Apply only the color palette from image 2 to image 1,
 keeping all other aspects (style, composition, lighting) unchanged
 ```
@@ -154,7 +154,7 @@ keeping all other aspects (style, composition, lighting) unchanged
 
 Use a collage input for layout guidance:
 
-```
+``` text
 Arrange the scene using the layout shown in the collage input:
 - Person from image 1 in the left position
 - Object from image 2 in the center position
@@ -167,7 +167,7 @@ Arrange the scene using the layout shown in the collage input:
 
 Specify what each reference provides:
 
-```
+``` text
 Image 1: face/identity reference
 Image 2: pose/body reference
 Image 3: style/aesthetic reference
@@ -184,7 +184,7 @@ Image 4: environment/background reference
 
 When combining elements:
 
-```
+``` text
 ...ensure the lighting direction matches across all elements,
 with main light source from the upper left
 ```
@@ -200,7 +200,7 @@ For [pro] API with 9MP total limit:
 
 Don't assume - specify exactly how elements relate:
 
-```
+``` text
 Vague: The person and the background together
 Better: The person from image 1 standing in the foreground,
 the beach from image 2 visible behind them at a distance
@@ -208,7 +208,7 @@ the beach from image 2 visible behind them at a distance
 
 ## Complex Composition Example
 
-```
+``` text
 Create a scene combining:
 - The woman from image 1 (keep exact face, expression, hair)
 - Wearing the vintage dress from image 2 (exact pattern and cut)

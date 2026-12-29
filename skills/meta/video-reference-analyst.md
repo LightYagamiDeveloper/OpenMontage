@@ -13,12 +13,14 @@ REFERENCE-based production.
 ## Detection Signals
 
 Trigger this skill when:
+
 - User pastes a YouTube/Shorts/Instagram/TikTok URL
 - User says "something like this," "inspired by," "in this style," "similar to"
 - User uploads a video and says "I want one like this"
 - User says "I saw this video and want to make something like it"
 
 Do NOT trigger when:
+
 - User provides footage and says "edit this" or "cut this" → use source_media_review
 - User provides audio and says "make a video for this" → standard pipeline
 - User just wants a transcript → use TranscriptFetcher directly
@@ -41,7 +43,7 @@ Read the resulting VideoAnalysisBrief. Before proceeding, present a summary to t
 user. This is NOT a raw dump. It's a conversational interpretation, and it MUST be
 structured by the 5 aspects so downstream stages can lift fields directly:
 
-```
+``` text
 "I've watched the video. Here's what I see:
 
 **Content:** [2-sentence summary of what the video is about]
@@ -81,6 +83,7 @@ Getting this wrong leads to proposing the wrong pipeline and wrong tool path.
 **Vision analysis:** After presenting the structural data, examine the extracted
 keyframes yourself. You ARE a multimodal model — look at the keyframe images and
 enrich the VideoAnalysisBrief with:
+
 - Per-frame descriptions (subjects, text, composition, color)
 - Cross-frame visual continuity and style consistency
 - Genre classification and production quality assessment
@@ -120,7 +123,7 @@ python -c "from tools.tool_registry import registry; import json; registry.disco
 
 Map the reference video's requirements against available capabilities:
 
-```
+``` text
 REFERENCE NEEDS          YOUR CAPABILITIES          GAP
 ─────────────────────    ─────────────────────      ──────────
 Video clips (sci-fi)     Video gen: 0/12 configured BLOCKED without key
@@ -141,7 +144,7 @@ standalone operations (trim, transcode, subtitle burn) outside the composition p
 
 Be honest about gaps. If video generation is needed but unavailable, say so clearly:
 
-```
+``` text
 "This reference uses generated sci-fi footage. Right now you don't have any video
 generation providers configured. Here are your options:
 
@@ -202,6 +205,7 @@ Research scope (keep it focused — this is not the full research-director stage
    what makes similar content engaging (tropes, hooks, payoff patterns).
 
 **How to present:** Don't dump raw research. Weave findings into your proposals:
+
 - "I looked at similar channels — most food personification videos use X, so our
   twist of Y would stand out"
 - "Kling handles anthropomorphic characters well when you use [specific technique]"
@@ -219,7 +223,7 @@ not a template. Each proposal must have clear creative differentiation.
 
 Use this structure for each variant:
 
-```
+``` text
 ## Option [A/B/C]: "[Title]"
 
 **Inspired by:** [what it keeps from the reference — pacing, structure, tone]
@@ -251,13 +255,15 @@ Use this structure for each variant:
 **Estimated cost per provider option:**
 Present a provider comparison table so the user can choose:
 ```
+
 Provider        Quality    Speed      Cost (N clips)    Total
 ─────────      ────────   ─────      ──────────────    ─────
 VEO 3.1        Highest    Slow       $X.XX             $X.XX
 Kling Pro      High       Medium     $X.XX             $X.XX
 Sora V2        High       Medium     $X.XX             $X.XX
 LTX Distilled  Lower      Fastest    $X.XX             $X.XX
-```
+
+``` text
 + Image generation: $X.XX (N images × $X.XX each via [provider])
 + TTS narration: $X.XX (N words via [provider])
 + Music: $X.XX ([source])
@@ -278,7 +284,7 @@ costs, recommend one with a brief reason, and let them decide.
 **Differentiation patterns:**
 
 | Pattern | Example |
-|---------|---------|
+| --------- | --------- |
 | **Same structure, different subject** | Reference: "How black holes work" → Ours: "How neutron stars work" with same pacing |
 | **Same subject, different angle** | Reference: "Kubernetes explained" → Ours: "Kubernetes from a security engineer's POV" |
 | **Same tone, different visual treatment** | Reference: stock footage + voiceover → Ours: animated motion graphics + voiceover |
@@ -286,6 +292,7 @@ costs, recommend one with a brief reason, and let them decide.
 | **Counter-take** | Reference: "Why AI will replace jobs" → Ours: "Why AI won't replace YOUR job" |
 
 **Cost transparency is mandatory.** Each concept must include:
+
 - Itemized cost estimate at the user's requested duration
 - Cost broken down by: image gen, video gen, TTS, music, total
 - Provider names for each cost line
@@ -312,7 +319,8 @@ Every generation tool has an agent_skills field. Read them before writing
 prompts."*
 
 Example checklist before generating:
-```
+
+``` text
 Tool              agent_skills              Read?
 ────────────      ────────────────────      ─────
 video_selector    ai-video-gen              [ ]
@@ -329,7 +337,7 @@ the difference between "usable" and "cinematic."
 
 After the user picks a variant, ALWAYS say:
 
-```
+``` text
 "Great choice. Before I commit to the full [X]-second video, I'll produce a
 10-15 second sample first — the opening hook + one middle scene. This lets you
 hear the voice, see the visual style, and feel the pacing before we go all-in.
@@ -341,7 +349,7 @@ Shall I proceed with the sample?"
 The sample is NOT optional. Even if the user says "just do the whole thing," push
 back gently:
 
-```
+``` text
 "I'd really recommend the sample first — it's a tiny fraction of the cost and
 lets us catch any style mismatches early. If you love it, I'll proceed to the
 full video immediately."
@@ -350,6 +358,7 @@ full video immediately."
 Only skip the sample if the user insists after being advised.
 
 **Sample contents:**
+
 - 1-2 representative scenes (the hook + one middle scene)
 - Actual TTS narration with chosen voice
 - Actual generated/stock visuals
@@ -368,6 +377,7 @@ Iterate on sample feedback until approved. Store samples at:
 After sample approval, the agent MUST enter the pipeline. This is not optional.
 
 **Mandatory steps:**
+
 1. Read the pipeline manifest: `pipeline_defs/animation.yaml` (or whichever
    pipeline matches the production type)
 2. Execute **stage by stage** in order — research → proposal → script →
@@ -384,6 +394,7 @@ artifact dependencies, and review checkpoints. Skipping them is a governance
 violation.
 
 **Context to carry into the pipeline:**
+
 - VideoAnalysisBrief as grounding context in the research/proposal stage
 - User's chosen variant as the approved direction
 - Sample feedback incorporated into the brief
@@ -407,7 +418,7 @@ When the user provides multiple reference URLs:
 ## Error Handling
 
 | Failure | Action |
-|---------|--------|
+| --------- | -------- |
 | URL download fails | Report error, suggest: try another URL, provide local file, or proceed without reference |
 | No captions available | Download video, transcribe with Whisper locally |
 | Scene detection fails | Fall back to uniform frame sampling |

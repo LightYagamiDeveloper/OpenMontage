@@ -9,7 +9,7 @@ In real-time transcription, the model continuously refines its understanding as 
 ## Transcript Types
 
 | Type | Description |
-|------|-------------|
+| ------ | ------------- |
 | **Partial** | Interim "best guess" results that update frequently as audio is processed. Use for live feedback (showing text as the user speaks), but don't save these - they may change. |
 | **Committed** | Final, stable results after a commit occurs. Use these as the source of truth for your application - they won't change. |
 | **Committed with Timestamps** | Same as committed, but includes word-level timing data for subtitles, karaoke, or lip-sync. |
@@ -70,6 +70,7 @@ await connection.send({
 ```
 
 This helps with:
+
 - Continuing conversations after reconnection
 - Providing context for better accuracy
 - Handling sentence fragments
@@ -115,7 +116,7 @@ const connection = await client.speechToText.realtime.connect({
 ### Parameters
 
 | Parameter | Description | Default |
-|-----------|-------------|---------|
+| ----------- | ------------- | --------- |
 | `silenceThresholdSecs` | Seconds of silence before auto-commit | 1.5 |
 | `threshold` | Speech detection sensitivity (lower = more sensitive) | 0.4 |
 | `minSpeechDurationMs` | Ignore speech shorter than this | 100 |
@@ -138,7 +139,7 @@ const connection = await client.speechToText.realtime.connect({
 ## Supported Audio Formats
 
 | Format | Sample Rate | Notes |
-|--------|-------------|-------|
+| -------- | ------------- | ------- |
 | PCM 16-bit | 16kHz | Recommended, best balance |
 | PCM 16-bit | 8kHz - 48kHz | Supported range |
 | μ-law 8-bit | 8kHz | Telephony compatibility |

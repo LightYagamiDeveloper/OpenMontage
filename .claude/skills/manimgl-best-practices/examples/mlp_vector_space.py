@@ -2,7 +2,12 @@
 Vector Space and Dot Products for MLPs
 Shows how dot products can be used to detect features in embeddings.
 """
-from manimlib import *
+from manimlib import (
+    BLUE_D, DEGREES, DOWN, DR, DashedLine, DecimalNumber, Dot, FadeIn, GREEN, GREY, GrowArrow,
+    GrowFromCenter, InteractiveScene, LaggedStartMap, Line, NumberPlane, PINK, RED, RIGHT,
+    Rectangle, Rotate, ShowCreation, Tex, Text, Transform, UP, UR, UpdateFromFunc, VGroup, Vector,
+    WHITE, Write, YELLOW, normalize,
+)
 import numpy as np
 
 

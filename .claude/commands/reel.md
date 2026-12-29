@@ -1,7 +1,10 @@
 ---
+
 description: Produce or work on a video using the OpenMontage skills and pipeline system, for whatever task is described.
-argument-hint: <what you want made or worked on>
+argument-hint: what you want made or worked on
 ---
+
+# Reel
 
 Treat the following as a full OpenMontage production/work request and handle it using this repo's skills — do not improvise outside of them:
 

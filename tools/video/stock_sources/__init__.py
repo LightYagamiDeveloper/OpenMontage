@@ -56,7 +56,10 @@ def _source_classes() -> list[type]:
     for module_info in pkgutil.iter_modules(__path__, f"{__name__}."):
         if module_info.ispkg or module_info.name.endswith(".base"):
             continue
-        module = importlib.import_module(module_info.name)
+        mod_name = module_info.name
+        if not mod_name.startswith(f"{__name__}."):
+            continue
+        module = importlib.import_module(mod_name)  # nosemgrep: python.lang.security.audit.non-literal-import.non-literal-import (module discovered under this package)
         for _, cls in inspect.getmembers(module, inspect.isclass):
             if not _is_source_adapter_class(cls):
                 continue

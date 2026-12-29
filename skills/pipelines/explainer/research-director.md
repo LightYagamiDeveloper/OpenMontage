@@ -11,7 +11,7 @@ This stage is what separates an OpenMontage video from generic AI slop. Without 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/research_brief.schema.json` | Artifact validation |
 | User input | Topic, audience hint, platform hint | Research scope |
 | Tools | Web search, web fetch | Research execution |
@@ -67,7 +67,7 @@ If the user's request is a single phrase like "make a video about kubernetes," t
 
 Execute these searches in parallel:
 
-```
+``` text
 SEARCH BATCH 1 — Landscape (run all in parallel)
 
 Q1: "[topic] explained" site:youtube.com
@@ -84,6 +84,7 @@ Q4: "best [topic category] [current year]"
 ```
 
 **Parse results for:**
+
 - Which angles have been done to death (saturated)
 - Which questions remain unanswered (gaps)
 - What the top-performing content looks like (benchmarks)
@@ -95,7 +96,7 @@ Record at least 3 entries in `landscape.existing_content` with specific titles, 
 
 **Goal:** Find what's happening RIGHT NOW — news, debates, controversies, launches.
 
-```
+``` text
 SEARCH BATCH 2 — Trending (run all in parallel)
 
 Q5: "[topic]" (announcement OR launch OR update OR controversy) after:[current year]-01-01
@@ -112,6 +113,7 @@ Q8: "why is [topic]" (trending OR popular OR important OR everywhere) [current y
 ```
 
 **Parse results for:**
+
 - Recent developments that could be the hook ("X just happened, here's what it means")
 - Active debates where people disagree (debate = engagement)
 - Sentiment — is the community excited, frustrated, confused, divided?
@@ -123,7 +125,7 @@ If no trending signal exists, that's fine — note `timeliness_window: "evergree
 
 **Goal:** Find specific, citable facts that will anchor the script.
 
-```
+``` text
 SEARCH BATCH 3 — Data (run all in parallel)
 
 Q9: "[topic]" statistics [current year]
@@ -143,6 +145,7 @@ Q13: "[topic]" (comparison OR benchmark OR "vs") data
 ```
 
 **For each data point found, record:**
+
 - The specific claim (not vague — "73% of developers use X" not "most developers use X")
 - Source URL and source name
 - Credibility rating: `primary_source` (original research), `secondary_source` (reporting on research), `anecdotal` (blog post, opinion)
@@ -155,7 +158,7 @@ Q13: "[topic]" (comparison OR benchmark OR "vs") data
 
 **Goal:** Understand what real people ask, believe, and get wrong about this topic.
 
-```
+``` text
 SEARCH BATCH 4 — Audience (run all in parallel)
 
 Q14: "[topic]" site:reddit.com "help" OR "confused" OR "why does" OR "ELI5"
@@ -175,6 +178,7 @@ Q18: "[topic]" "wish I knew" OR "before you start" OR "nobody tells you"
 ```
 
 **Parse results for:**
+
 - Top 5+ real questions (not generated — sourced from actual forum posts)
 - Common misconceptions with the real answer (myth vs reality)
 - Knowledge level of the target audience (what they already know, what's new)
@@ -184,7 +188,7 @@ Q18: "[topic]" "wish I knew" OR "before you start" OR "nobody tells you"
 
 **Goal:** Find named experts and their positions — adds authority.
 
-```
+``` text
 SEARCH BATCH 5 — Experts (run if topic has known figures)
 
 Q19: "[topic]" (creator OR inventor OR pioneer OR expert) (interview OR talk OR keynote)
@@ -195,6 +199,7 @@ Q20: "[topic]" "unpopular opinion" OR "hot take" OR "controversial"
 ```
 
 **For each expert, record:**
+
 - Name and affiliation
 - Their position or notable quote
 - Whether they're mainstream or contrarian (contrarian views make great "but..." moments in scripts)
@@ -203,7 +208,7 @@ Q20: "[topic]" "unpopular opinion" OR "hot take" OR "controversial"
 
 **Goal:** See how others visualize this concept — inform the Proposal Director's visual approach.
 
-```
+``` text
 Q21: "[topic]" (explainer OR animation OR infographic OR diagram)
      → Find: Visual treatments that work for this topic.
 ```
@@ -217,7 +222,7 @@ Record 2-3 visual references with what works about each approach.
 For each angle, specify:
 
 | Field | What | Quality Bar |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `name` | Short title (5-8 words) | Specific. "Why Vector Search Beats SQL LIKE" not "About Vector Databases" |
 | `hook` | One-sentence grabber | Must create an information gap or surprise |
 | `type` | `trending`, `evergreen`, `contrarian`, `narrative`, `data_driven` | Categorize honestly |
@@ -225,6 +230,7 @@ For each angle, specify:
 | `grounded_in` | Which data points or audience insights support it | Cross-reference your findings |
 
 **Angle diversity checklist:**
+
 - [ ] At least one angle leverages trending/recent findings (if available)
 - [ ] At least one angle is evergreen (works in 6 months too)
 - [ ] At least one angle is surprising or contrarian
@@ -236,6 +242,7 @@ For each angle, specify:
 Compile all URLs used, organized by which section of the brief they support. Minimum 5 sources.
 
 **Source quality rules:**
+
 - Primary sources (original studies, official docs) > secondary (news articles, blog posts) > anecdotal (forum comments, tweets)
 - At least 2 sources should be primary
 - Every data_point must have a source_url
@@ -257,6 +264,7 @@ These rules ensure your searches actually find useful results:
 ### Use the Current Date
 
 Always include time context in queries where freshness matters:
+
 - `[topic] [current year]` for general freshness
 - `[topic] [current month] [current year]` for trending signals
 - `after:[YYYY-MM-DD]` filters when supported
@@ -264,6 +272,7 @@ Always include time context in queries where freshness matters:
 ### Topic Decomposition
 
 For compound topics, search both the whole and the parts:
+
 - Topic: "how kubernetes autoscaling works"
 - Search 1: `kubernetes autoscaling explained`
 - Search 2: `kubernetes HPA` (the specific mechanism)
@@ -272,6 +281,7 @@ For compound topics, search both the whole and the parts:
 ### Audience-Aware Query Variants
 
 The same topic needs different queries for different audiences:
+
 - For developers: `[topic] implementation` / `[topic] architecture` / `[topic] code example`
 - For executives: `[topic] ROI` / `[topic] business impact` / `[topic] case study`
 - For general public: `[topic] explained simply` / `what is [topic]` / `[topic] for beginners`
@@ -279,6 +289,7 @@ The same topic needs different queries for different audiences:
 ### Quote Mining
 
 To find specific quotable content:
+
 - `"[topic]" "the problem is"` — finds people articulating problems
 - `"[topic]" "the key insight"` — finds distilled wisdom
 - `"[topic]" "what surprised me"` — finds surprise reactions
@@ -286,6 +297,7 @@ To find specific quotable content:
 ### The Negative Space
 
 Search for what's NOT being said:
+
 - `[topic] "nobody talks about"` — finds underserved angles
 - `[topic] "overlooked"` — finds hidden aspects
 - `[topic] -[obvious_subtopic]` — filters out saturated content
@@ -295,7 +307,7 @@ Search for what's NOT being said:
 Before submitting your research_brief, verify:
 
 | Criterion | Minimum | Target |
-|-----------|---------|--------|
+| ----------- | --------- | -------- |
 | Existing content surveyed | 3 pieces | 5-8 pieces |
 | Data points with sources | 3 | 5-8 |
 | Audience questions sourced | 3 | 5-10 |
@@ -311,7 +323,7 @@ Before submitting your research_brief, verify:
 ## Execution Constraints
 
 | Constraint | Value | Why |
-|------------|-------|-----|
+| ------------ | ------- | ----- |
 | Max time on research | 3-5 minutes | Research is valuable but has diminishing returns |
 | Max searches | 25 | Prevent infinite rabbit holes |
 | Min searches | 10 | Ensure adequate coverage |
@@ -331,11 +343,13 @@ Before submitting your research_brief, verify:
 ### Topic: "How DNS Works"
 
 **Bad research output:**
+
 - "DNS is important for the internet"
 - "There are many DNS providers"
 - Angles: "DNS Explained", "How DNS Works", "Understanding DNS"
 
 **Good research output:**
+
 - Landscape: "Fireship's 'DNS in 100 seconds' has 2.1M views and covers basics but skips DNSSEC entirely. Cloudflare's blog series is comprehensive but text-only. Gap: no visual explainer covers DNS-over-HTTPS controversy."
 - Data point: "1.1.1.1 handles 13.5% of all DNS queries globally (Cloudflare Radar 2025, primary source). Surprise factor: counterintuitive — most people think Google's 8.8.8.8 is #1."
 - Audience: "Top Reddit question: 'Why does DNS take so long sometimes?' (r/networking, 847 upvotes). Misconception: people think DNS is a single lookup, not a recursive chain."

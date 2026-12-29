@@ -10,7 +10,13 @@ Key concepts demonstrated:
 - Gate labels and transitions
 - Multiple gate applications
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arrow, BLACK, BLUE, Circle, DEG, DOWN, DR, DashedLine, FadeIn, FadeOut, GREEN, GREY, GREY_B,
+    GlowDot, GrowArrow, InteractiveScene, LEFT, Line, NumberPlane, PI, RED, RIGHT, Rotate,
+    SMALL_BUFF, ShowCreation, Square, TEAL, Tex, Text, TransformFromCopy, UL, UP, UR, VGroup,
+    WHITE, YELLOW, linear, rotate_vector,
+)
 
 
 class QuantumGatesVisualization(InteractiveScene):

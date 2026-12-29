@@ -18,15 +18,11 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from lib.checkpoint import STAGES
 from lib.pipeline_loader import (
     load_pipeline,
     get_stage_order,
-    get_stage_skill,
-    get_stage_review_focus,
     list_pipelines,
 )
-from schemas.artifacts import load_schema, validate_artifact, list_schemas
 
 
 class TestTalkingHeadManifest:
@@ -49,14 +45,14 @@ class TestTalkingHeadManifest:
 class TestGoldenScenarioArtifacts:
     """Validate golden scenario artifact samples against schemas."""
 
-    GOLDEN_PATH = PROJECT_ROOT / "eval" / "golden_scenarios" / "talking_head_basic.json"
+    GOLDEN_PATH = PROJECT_ROOT / "tests" / "eval" / "golden_scenarios" / "talking_head_basic.json"
 
     @pytest.fixture
     def golden(self):
-        if not self.GOLDEN_PATH.exists():
-            pytest.skip("Golden scenario file not found")
         return json.loads(self.GOLDEN_PATH.read_text())
 
     def test_golden_file_structure(self, golden):
         assert "inputs" in golden
         assert "expected_artifacts" in golden
+        # Every expected artifact must have a schema to be validated against.
+        assert set(golden["expected_artifacts"]) <= set(list_schemas())

@@ -7,7 +7,7 @@ You are deciding how each cinematic beat will look and transition. This is where
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/scene_plan.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["script"]["script"]`, `state.artifacts["proposal"]["proposal_packet"]` | Beat map and source truth |
 | Tools | `frame_sampler`, `scene_detect` | Source inspection and reframing checks |
@@ -60,7 +60,7 @@ Recommended metadata keys:
 > 5. **Camera** — playback speed → lens distortion → height → angle → focus/DoF → steadiness → movement.
 >
 > See `skills/creative/video-gen-prompting.md` for the primitive vocabulary.
-
+>
 > **Overlays callout.** Overlays (titles, subtitles, HUD, watermarks, framing graphics, lower-thirds, name plates, end-tag cards) are NOT part of the scene's foreground/midground/background depth axis. List them separately in scene metadata (`overlays: [...]`) with content and placement. Never describe an overlay as "in the foreground" — that confuses both downstream tools and any video-understanding model that re-analyzes the output.
 
 ### 6. Quality Gate

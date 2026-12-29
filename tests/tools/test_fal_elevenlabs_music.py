@@ -91,7 +91,7 @@ def test_execute_rejects_missing_duration_without_request(monkeypatch):
 
 
 def test_error_redacts_fal_key(monkeypatch):
-    secret = "test-production-shaped-fal-key"
+    secret = "test-production-shaped-fal-key"  # nosec B105 - synthetic test fixture, not a real credential
     monkeypatch.setenv("FAL_KEY", secret)
     with patch("requests.post", side_effect=RuntimeError(f"request used {secret}")):
         result = FalElevenLabsMusic().execute(

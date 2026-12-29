@@ -9,7 +9,7 @@ This is where a great video reaches its audience. Without proper metadata and pa
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/publish_log.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["compose"]["render_report"]`, `state.artifacts["proposal"]["proposal_packet"]`, `state.artifacts["research"]["research_brief"]` | Video file and original proposal |
 | Playbook | Active style playbook | Visual style for thumbnail |
@@ -19,6 +19,7 @@ This is where a great video reaches its audience. Without proper metadata and pa
 ### Step 1: Gather Context
 
 Collect everything needed for metadata:
+
 - **Proposal packet**: title, hook, key points, target platform, tone
 - **Render report**: output path, duration, resolution
 - **Script**: section summaries for description/chapters
@@ -26,12 +27,14 @@ Collect everything needed for metadata:
 ### Step 2: Generate SEO Metadata
 
 **Title** (max 60 characters for YouTube):
+
 - Include the primary keyword from the proposal packet
 - Lead with a hook or number
 - Avoid clickbait but be compelling
 - Examples: "Vector Databases Explained in 60 Seconds" > "About Vector Databases"
 
 **Description** (first 150 chars are critical — shown in search):
+
 - Opening line: restate the hook with the main value proposition
 - Body: key topics covered, with relevant keywords naturally included
 - Chapters: timestamp markers for each major section (from script sections)
@@ -39,17 +42,20 @@ Collect everything needed for metadata:
 - Links: relevant resources mentioned in the video
 
 **Tags/Keywords** (platform-dependent):
+
 - 5-10 specific tags derived from proposal packet's key_points
 - Mix broad and specific: "machine learning" + "vector database tutorial"
 - Include the topic, format ("explainer"), and related terms
 
 **Hashtags** (for social platforms):
+
 - 3-5 relevant hashtags
 - Mix trending and niche
 
 ### Step 3: Generate Thumbnail Concept
 
 Describe a thumbnail that:
+
 1. Uses the playbook's visual style
 2. Features the video's core concept visually
 3. Includes 3-5 words of text (the hook or key stat)
@@ -72,7 +78,7 @@ Describe a thumbnail that:
 
 From the script sections, generate YouTube-style chapters:
 
-```
+``` text
 0:00 - Introduction
 0:15 - What are Vector Databases?
 0:45 - How Embeddings Work
@@ -95,7 +101,7 @@ you persist as the stage artifact.
 
 It produces this structure:
 
-```
+``` text
 exports/
   <project_name>/
     video/
@@ -142,7 +148,7 @@ provider.
 Score (1-5):
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **SEO quality** | Would this title and description rank well for the topic? |
 | **Description completeness** | Does the description include chapters, CTA, and keywords? |
 | **Thumbnail concept** | Would this thumbnail stand out in a feed? |

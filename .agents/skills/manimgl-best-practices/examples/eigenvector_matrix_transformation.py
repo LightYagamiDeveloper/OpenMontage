@@ -11,7 +11,11 @@ Key concepts demonstrated:
 - Updated vectors that follow coordinate system changes
 """
 
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arrow, BLUE, DOWN, FadeOut, GREEN, GREY, GrowArrow, LEFT, LaggedStartMap, Line, NumberPlane,
+    ORIGIN, PURPLE, RED, RIGHT, Scene, TEAL, Tex, Text, Transform, UL, UR, VGroup, Vector, YELLOW,
+)
 
 
 class EigenvectorMatrixTransformation(Scene):

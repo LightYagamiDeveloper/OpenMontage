@@ -16,7 +16,7 @@ PR #214. If a translation passes T3, the skill correctly handles:
 
 ## Composition shape
 
-```
+``` text
 Stargazed (10 s @ 30 fps, 1280×720)
 ├── Sequence 0–3 s   TitleScene
 │                    ├── title  ← spring scale

@@ -172,7 +172,7 @@ The underlying API accepts up to 10 base64-encoded images with MIME types. Promp
 ## Failure Triage
 
 | Symptom | Class | Action |
-|---|---|---|
+| --- | --- | --- |
 | `401` or invalid key | Auth | Verify the selected credential without printing it |
 | `403`, `API_KEY_SERVICE_BLOCKED` | Auth/project policy | Stop retries; fix the Google key, project, API enablement, or service restriction |
 | `429` | Rate limit | Retry only within the approved retry/budget policy |
@@ -184,9 +184,9 @@ The underlying API accepts up to 10 base64-encoded images with MIME types. Promp
 
 ## Official Sources
 
-- Gemini API music generation: https://ai.google.dev/gemini-api/docs/music-generation
-- Gemini Interactions API: https://ai.google.dev/gemini-api/docs/interactions-overview
-- Gemini Developer API pricing: https://ai.google.dev/gemini-api/docs/pricing
-- Google DeepMind Lyria prompt guide: https://deepmind.google/models/lyria/prompt-guide/
-- Lyria RealTime: https://ai.google.dev/gemini-api/docs/realtime-music-generation
-- Google announcement for Lyria 3 Pro: https://blog.google/innovation-and-ai/technology/ai/lyria-3-pro/
+- Gemini API music generation: <https://ai.google.dev/gemini-api/docs/music-generation>
+- Gemini Interactions API: <https://ai.google.dev/gemini-api/docs/interactions-overview>
+- Gemini Developer API pricing: <https://ai.google.dev/gemini-api/docs/pricing>
+- Google DeepMind Lyria prompt guide: <https://deepmind.google/models/lyria/prompt-guide/>
+- Lyria RealTime: <https://ai.google.dev/gemini-api/docs/realtime-music-generation>
+- Google announcement for Lyria 3 Pro: <https://blog.google/innovation-and-ai/technology/ai/lyria-3-pro/>

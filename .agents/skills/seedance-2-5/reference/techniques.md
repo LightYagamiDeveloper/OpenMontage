@@ -22,6 +22,7 @@ play out. Golden hour keeps the light identical across every segment without des
 sun's position in each one.
 
 **Introduces:**
+
 - **Event track.** The sea declared "an event track, not a texture", with every wave and
   gust given its timestamp and its spray height as a percentage of frame. Irregular
   intervals, no two identical.
@@ -42,6 +43,7 @@ Anamorphic, hybrid handheld and gyro rig · Hard cold key with a single warm acc
 nine-shot fight reads as one continuous sequence rather than stitched takes.
 
 **Introduces:**
+
 - **Physics per material, named and marked critical.** An entire block devoted to the
   banknotes being individual paper — visible fibre, worn creased edges, each bill tumbling
   on its own air current — so hundreds of notes do not read as one rigid mass.
@@ -85,6 +87,7 @@ track what can actually drift, not ambition.
 the lens locked per segment.
 
 **Introduces:**
+
 - **LOCATION MAP.** The space written out: the camera works from the south sidewalk facing
   north for the entire sequence, with background, midground, and foreground specified.
 - **SCREEN DIRECTION LOCK.** The sedan always arrives from screen-right, the woman always
@@ -102,6 +105,7 @@ the lens locked per segment.
 to re-establish who is who between them.
 
 **Introduces:**
+
 - **COUNT LOCK.** Exactly four, never five, no background double, no cloned member, and no
   mirror, glass, or reflection showing an extra copy.
 - **DUAL-QUALITY SYSTEM.** Every beat tagged `[FILM]` or `[REPORTER CAM]`, the degradation
@@ -117,6 +121,7 @@ to re-establish who is who between them.
 calm, focused, not afraid.
 
 **Introduces:**
+
 - **One grammar per action.** She only cuts, never stabs, with the four phases of the cut
   written out, plus a **closed list** of the five sword actions in the piece and their
   timestamps.
@@ -135,6 +140,7 @@ fixed for the whole video · Soft even cabin light · Emotional control: underst
 performing.
 
 **Introduces:**
+
 - **Performance by imperfection.** Natural blink rate, reactions arriving half a beat late,
   smiles that start small and grow, the glance away from the lens and back mid-sentence, the
   lowered voice of someone self-conscious about filming on a plane.
@@ -164,6 +170,7 @@ to lock on her." Focus directed as a narrative device.
 sequence · Five distinct natural light states across one continuous span of time.
 
 **Introduces:**
+
 - **SINGLE-LENS LOCK.** One focal length for thirty seconds; every framing change is
   achieved by the operator physically walking, with camera-to-subject distance declared per
   segment: 5 m, 2 m, 3 m, 2.5 m, 7 m.

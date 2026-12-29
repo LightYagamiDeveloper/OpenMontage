@@ -1212,9 +1212,11 @@ class VideoCompose(BaseTool):
             try:
                 staging_dir.unlink()
             except (OSError, PermissionError):
-                # Some Windows junctions need rmdir
-                import subprocess as _sp
-                _sp.run(["cmd", "/c", "rmdir", str(staging_dir)], check=True)
+                # A Windows junction is a directory reparse point: unlink
+                # refuses it, rmdir removes the junction itself (never the
+                # target's contents). Never shell out to `cmd /c rmdir` here:
+                # the staging path is derived from user project names.
+                staging_dir.rmdir()
 
         staging_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1276,7 +1278,7 @@ class VideoCompose(BaseTool):
                     continue
                 try:
                     txt = f.read_text(encoding="utf-8", errors="replace")
-                except Exception:
+                except Exception:  # nosec B112 - best-effort scan; unreadable files are skipped
                     continue
                 for m in pat.finditer(txt):
                     offending.append({"file": str(f.relative_to(project_dir)), "import": m.group(1)})
@@ -1391,8 +1393,8 @@ class VideoCompose(BaseTool):
             theme["captionHighlightColor"] = primary
             # Caption background: semi-transparent version of the bg color
             theme["captionBackgroundColor"] = (
-                f"rgba(255, 255, 255, 0.85)" if bg.upper() in ("#FFFFFF", "#FAFAFA", "#F9FAFB")
-                else f"rgba(15, 23, 42, 0.75)"
+                "rgba(255, 255, 255, 0.85)" if bg.upper() in ("#FFFFFF", "#FAFAFA", "#F9FAFB")
+                else "rgba(15, 23, 42, 0.75)"
             )
 
             # Motion style from playbook. `pace` is an identity field in the
@@ -2403,7 +2405,7 @@ class VideoCompose(BaseTool):
                 "ffprobe", "-v", "quiet", "-print_format", "json",
                 "-show_format", "-show_streams", str(output_path),
             ]
-            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+            proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
             if proc.returncode == 0:
                 probe_data = json.loads(proc.stdout)
                 fmt = probe_data.get("format", {})
@@ -2498,7 +2500,7 @@ class VideoCompose(BaseTool):
                         "-frames:v", "1", "-q:v", "2",
                         str(frame_path),
                     ]
-                    subprocess.run(cmd, capture_output=True, timeout=15)
+                    subprocess.run(cmd, capture_output=True, timeout=15)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                     if frame_path.exists():
                         frame_paths.append(str(frame_path))
 
@@ -2539,7 +2541,7 @@ class VideoCompose(BaseTool):
                     "ffmpeg", "-i", str(output_path),
                     "-af", "volumedetect", "-f", "null", "-",
                 ]
-                proc = subprocess.run(
+                proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                     cmd, capture_output=True, text=True, timeout=60
                 )
                 stderr = proc.stderr or ""
@@ -2867,6 +2869,10 @@ class VideoCompose(BaseTool):
                 h = int(ov["height"])
                 filter_parts.append(f"[{overlay_input}]scale={w}:{h}[ov_scaled_{i}]")
                 overlay_input = f"ov_scaled_{i}"
+
+            if opacity < 1.0:
+                filter_parts.append(f"[{overlay_input}]format=rgba,colorchannelmixer=aa={opacity}[ov_alpha_{i}]")
+                overlay_input = f"ov_alpha_{i}"
 
             # Build enable expression for timed overlays
             enable = f"between(t,{start},{end})" if end else f"gte(t,{start})"

@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DEFAULT MODEL:    CodeFormer with fidelity 0.5
 ALTERNATIVE:      GFPGAN (faster, less controllable)
 FIDELITY RANGE:   0 = max quality enhancement, 1 = max faithfulness to input
@@ -16,7 +16,7 @@ PROCESSING ORDER: face_restore BEFORE face_enhance — restore first, polish sec
 ## CRITICAL DISTINCTION — face_restore vs face_enhance
 
 | Tool | What It Does | When to Use |
-|------|-------------|-------------|
+| ------ | ------------- | ------------- |
 | `face_enhance` | FFmpeg filter chains — skin smoothing, color balance, sharpening | Good-quality footage that needs polish |
 | `face_restore` | AI model reconstruction — rebuilds degraded face detail | Bad-quality footage with blur, compression, low-res faces |
 
@@ -25,14 +25,14 @@ PROCESSING ORDER: face_restore BEFORE face_enhance — restore first, polish sec
 ## Model Selection
 
 | Model | Strengths | Fidelity Control | Speed |
-|-------|----------|------------------|-------|
+| ------- | ---------- | ------------------ | ------- |
 | CodeFormer | Better quality, identity preservation, controllable | Yes (0-1 slider) | Slower |
 | GFPGAN | Good baseline, simpler | No | Faster |
 
 ### Fidelity Tuning (CodeFormer Only)
 
 | Fidelity | Effect | Use Case |
-|----------|--------|----------|
+| ---------- | -------- | ---------- |
 | 0.0 | Maximum enhancement — best visual quality but may alter identity | Unrecognizable faces, artistic use |
 | 0.3 | Strong restoration — good for very degraded faces | Old footage, heavy compression artifacts |
 | 0.5 | Balanced (default) — restoration + identity preservation | General-purpose restoration |
@@ -43,7 +43,7 @@ PROCESSING ORDER: face_restore BEFORE face_enhance — restore first, polish sec
 
 ### 1. Old Footage Restoration
 
-```
+``` text
 face_restore (fidelity 0.3) → color_grade → compose
 ```
 
@@ -51,7 +51,7 @@ Heavy restoration for archival/vintage footage where faces are significantly deg
 
 ### 2. Webcam Cleanup
 
-```
+``` text
 face_restore (fidelity 0.7) → face_enhance (talking_head_standard) → compose
 ```
 
@@ -59,7 +59,7 @@ Light restoration followed by polish — best for modern but low-quality webcam 
 
 ### 3. Low-Res Face + Background Upscale
 
-```
+``` text
 face_restore (bg_upsampler=true) → compose
 ```
 
@@ -67,7 +67,7 @@ Single-step restoration when both face and background need improvement.
 
 ### 4. Archival Photo for Talking Head
 
-```
+``` text
 face_restore → talking_head tool (SadTalker)
 ```
 

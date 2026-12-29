@@ -7,7 +7,7 @@ This stage turns the approved proposal into animation-ready beats. The script mu
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/script.schema.json` | Artifact validation |
 | Prior artifact | `proposal_packet` from Proposal Director | Selected concept, animation mode, target duration, reuse strategy |
 | Optional artifact | `research_brief` from Research Director | Data points, audience insights, accuracy constraints |
@@ -28,6 +28,7 @@ Read the `proposal_packet.selected_concept` thoroughly. Extract:
 - **Reuse strategy** — recurring motifs mean recurring script structures
 
 If `research_brief` is available, also extract:
+
 - **Data points** — weave specific, sourced facts into the narration (not vague claims)
 - **Audience misconceptions** — address them directly in the script
 - **Mathematical accuracy notes** — constraints on what can and cannot be simplified
@@ -50,7 +51,7 @@ animation, and mark emphasis where a reveal, transform, or comparison lands.
 **Animation mode affects writing style:**
 
 | Mode | Writing Style |
-|------|---------------|
+| ------ | --------------- |
 | Manim | Precise, mathematical. Each beat maps to a specific geometric transformation. Write narration that describes what's being shown. |
 | Remotion | Data-driven, punchy. Each beat maps to a chart/component animation. Narration complements the visual data. |
 | AI Video | Descriptive, evocative. Each beat describes a scene the AI should generate. Narration adds context the visual can't convey. |
@@ -118,6 +119,7 @@ Before submitting the script, verify:
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during script writing:
+
 - Use `web_search` to verify factual claims before committing them to the script
 - Use `web_search` to find reference images for visual accuracy
 - Log verification in the decision log: `category="visual_accuracy_check"`

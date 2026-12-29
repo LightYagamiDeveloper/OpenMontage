@@ -111,4 +111,4 @@ npx hyperframes validate
 ## Credits And References
 
 - HyperFrames adapter source: `packages/core/src/runtime/adapters/animejs.ts`.
-- Anime.js documentation for `autoplay`, `pause()`, and `seek()`: https://animejs.com/documentation/
+- Anime.js documentation for `autoplay`, `pause()`, and `seek()`: <https://animejs.com/documentation/>

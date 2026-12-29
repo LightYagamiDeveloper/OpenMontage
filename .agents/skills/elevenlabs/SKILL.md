@@ -55,7 +55,7 @@ save(audio, "voiceover.mp3")
 ### Models
 
 | Model | Quality | SSML Support | Notes |
-|-------|---------|--------------|-------|
+| ------- | --------- | -------------- | ------- |
 | `eleven_multilingual_v2` | Highest consistency | None | Stable, production-ready, 29 languages |
 | `eleven_flash_v2_5` | Good | `<break>`, `<phoneme>` | Fast, supports pause/pronunciation tags |
 | `eleven_turbo_v2_5` | Good | `<break>`, `<phoneme>` | Fastest latency |
@@ -66,7 +66,7 @@ save(audio, "voiceover.mp3")
 ### Voice Settings by Style
 
 | Style | stability | similarity | style | speed |
-|-------|-----------|------------|-------|-------|
+| ------- | ----------- | ------------ | ------- | ------- |
 | Natural/professional | 0.75-0.85 | 0.9 | 0.0-0.1 | 1.0 |
 | Conversational | 0.5-0.6 | 0.85 | 0.3-0.4 | 0.9-1.0 |
 | Energetic/YouTuber | 0.3-0.5 | 0.75 | 0.5-0.7 | 1.0-1.1 |
@@ -74,12 +74,15 @@ save(audio, "voiceover.mp3")
 ### Pauses Between Sections
 
 **With flash/turbo models:** Use SSML break tags inline:
-```
+
+``` text
 ...end of section. <break time="1.5s" /> Start of next...
 ```
+
 Max 3 seconds per break. Excessive breaks can cause speed artifacts.
 
 **With multilingual_v2 / v3:** No SSML support. Options:
+
 - Paragraph breaks (blank lines) — creates ~0.3-0.5s natural pause
 - Post-process with ffmpeg: split audio and insert silence
 
@@ -88,12 +91,14 @@ Max 3 seconds per break. Excessive breaks can cause speed artifacts.
 ### Pronunciation Control
 
 **Phonetic spelling (any model):** Write words as you want them pronounced:
+
 - `Janus` → `Jan-us`
 - `nginx` → `engine-x`
 - Use dashes, capitals, apostrophes to guide pronunciation
 
 **SSML phoneme tags (flash/turbo only):**
-```
+
+``` text
 <phoneme alphabet="ipa" ph="ˈdʒeɪnəs">Janus</phoneme>
 ```
 
@@ -163,7 +168,7 @@ with open("music.mp3", "wb") as f:
 
 ### Complete Workflow: Script to Synchronized Scene
 
-```
+``` text
 VOICEOVER-SCRIPT.md → voiceover.py → public/audio/ → Remotion composition
         ↓                  ↓               ↓                 ↓
   Scene narration    Generate MP3    Audio files     <Audio> component
@@ -187,6 +192,7 @@ python tools/voiceover.py --scene-dir public/audio/scenes --json
 ```
 
 The `manifest.json` contains timing info:
+
 ```json
 {
   "scenes": [
@@ -404,7 +410,7 @@ export const SafeAudio: React.FC<{ src: string }> = ({ src }) => {
 
 The `/generate-voiceover` command handles the full workflow:
 
-```
+``` text
 /generate-voiceover
 
 1. Reads VOICEOVER-SCRIPT.md

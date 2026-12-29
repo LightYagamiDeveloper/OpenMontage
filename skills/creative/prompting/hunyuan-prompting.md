@@ -8,12 +8,14 @@
 ## HunyuanVideo Prompt Formula
 
 ### Text-to-Video
-```
+
+``` text
 Subject + Motion + Scene + [Shot Type] + [Camera Movement] + [Lighting] + [Style] + [Atmosphere]
 ```
 
 ### Image-to-Video
-```
+
+``` text
 Subject Motion Dynamics + Scene Motion Dynamics + [Camera Movement]
 ```
 
@@ -22,9 +24,11 @@ For I2V, focus on describing MOTION, not appearance (the image provides appearan
 ## HunyuanVideo-Specific Strengths
 
 ### Lighting as Atmosphere
+
 Tencent emphasizes: **"Light is the soul of atmosphere."**
 
 Describe lighting with multiple dimensions:
+
 - **Style**: soft, hard, neon, ambient
 - **Direction**: side-lit, backlit, overhead, underlighting
 - **Quality**: harsh spotlight, diffuse glow
@@ -35,7 +39,7 @@ Describe lighting with multiple dimensions:
 ### Camera Movement Library
 
 | Movement | Type | HunyuanVideo Prompt |
-|----------|------|-------------------|
+| ---------- | ------ | ------------------- |
 | Crane / Pedestal | Translation (vertical) | "camera rises vertically" |
 | Truck / Tracking | Translation (horizontal) | "camera tracks left alongside subject" |
 | Dolly In | Translation (push) | "camera pushes forward toward subject" |
@@ -61,10 +65,12 @@ Without both endpoints, Hunyuan often defaults to deep focus or holds on the wro
 ### Style Keywords
 
 **Photorealistic / Cinematic**:
+
 - Film noir, hard sci-fi, cinematic photography
 - Period drama, war documentary, nature documentary
 
 **Animation / Illustration**:
+
 - 2D animation, Japanese anime
 - Watercolor painting, Chinese ink wash
 - Low-poly 3D, pixel art
@@ -72,6 +78,7 @@ Without both endpoints, Hunyuan often defaults to deep focus or holds on the wro
 ## I2V Best Practice
 
 When using image-to-video, the input image defines appearance. Your prompt should ONLY describe:
+
 1. How the subject moves
 2. How the environment changes
 3. Camera motion
@@ -86,7 +93,7 @@ Describe motion in temporal order; if multiple movements occur, separate them ("
 
 ## Example (T2V)
 
-```
+``` text
 A young woman in a flowing white dress walks barefoot along
 a deserted beach at golden hour. She trails her hand through
 the shallow surf, leaving ripples. Her hair catches the warm
@@ -99,7 +106,7 @@ contemplative atmosphere.
 
 ## Example (I2V)
 
-```
+``` text
 The cat stretches lazily, then leaps from the windowsill
 to the floor. Dust motes scatter in the shaft of light.
 Camera remains static, slight rack focus from window to

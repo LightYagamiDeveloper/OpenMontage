@@ -7,7 +7,7 @@ You are deciding how each podcast deliverable should look based on the actual so
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/scene_plan.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["script"]["script"]`, `state.artifacts["idea"]["brief"]` | Highlight set and source truth |
 | Tools | `frame_sampler` | Optional visual inspection for video-podcast sources |

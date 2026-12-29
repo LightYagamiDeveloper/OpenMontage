@@ -1,6 +1,6 @@
-## Cover
+# Cover
 
-### Staggered Color Blocks
+## Staggered Color Blocks
 
 Full-screen (1920x1080) colored divs slide across staggered. Scene swaps while covered.
 

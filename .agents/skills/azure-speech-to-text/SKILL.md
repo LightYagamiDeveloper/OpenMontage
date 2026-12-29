@@ -24,7 +24,7 @@ Azure exposes three STT surfaces. OpenMontage uses **Fast Transcription** becaus
 the pipeline transcribes **local audio files**:
 
 | Surface | Input | Latency | Needs |
-|---------|-------|---------|-------|
+| --------- | ------- | --------- | ------- |
 | **Fast Transcription** (used here) | local file, multipart POST | synchronous, sub-real-time | key + region |
 | Batch Transcription | audio at a URL (Blob + SAS) | async job + polling | Blob storage plumbing |
 | Speech SDK (`spx`) | mic / stream / file | streaming | native `azure-cognitiveservices-speech` package |

@@ -35,9 +35,11 @@ After every transcription, **read the transcript and check for quality issues be
 **If more than 20% of entries are `♪`/`�` tokens, or the transcript contains obvious nonsense words, the transcription failed.** Do not proceed with the bad transcript. Instead:
 
 1. **Retry with `medium.en`** if the original used `small.en` or smaller:
+
    ```bash
    npx hyperframes transcribe audio.mp3 --model medium.en
    ```
+
 2. **If `medium.en` also fails** (still >20% music tokens or garbled), tell the user the audio is too noisy for local transcription and suggest:
    - Providing lyrics manually as an SRT/VTT file
    - Using an external API (OpenAI or Groq Whisper — see below)

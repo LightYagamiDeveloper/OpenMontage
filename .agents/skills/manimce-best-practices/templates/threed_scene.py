@@ -6,7 +6,10 @@ Use this for 3D visualizations with camera rotation and surfaces.
 Render: manim -pql your_file.py Your3DScene
 """
 
-from manim import *
+from manim import (
+    BLUE, Create, Cube, DEGREES, FadeOut, GREEN, LEFT, MathTex, RED, Sphere, Surface, TEAL, Text,
+    ThreeDAxes, ThreeDScene, UL, UR, Write,
+)
 import numpy as np
 
 

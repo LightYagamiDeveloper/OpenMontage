@@ -13,7 +13,7 @@ Multiple spring tweens are ADDED TOGETHER to produce total Y translation. Each s
 
 Container has fixed height `ITEM_HEIGHT`, `overflow: hidden`. Inside is a vertical stack of items, each also `ITEM_HEIGHT` tall. The translate of the inner stack is computed as:
 
-```
+``` text
 translateY = -ITEM_HEIGHT * sum(spring_i.progress for each spring)
 ```
 

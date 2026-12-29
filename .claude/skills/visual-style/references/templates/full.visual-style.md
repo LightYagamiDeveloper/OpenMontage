@@ -101,7 +101,7 @@ x_figma:
   library_id: ""
 ---
 
-## Design Principles
+# Design Principles
 
 Freeform section for design philosophy and guiding principles.
 What beliefs drive this visual system?
@@ -110,16 +110,20 @@ What trade-offs does it make intentionally?
 ## Connectors
 
 ### HeyGen Video Agent
+
 Notes on how to apply this style to HeyGen Video Agent.
 What to emphasize in the prompt, what motion patterns to use.
 
 ### HTML Slides
+
 Notes on CSS mapping, layout approach, font loading.
 
 ### paper.design
+
 Notes on document setup, grid configuration, AI guidance.
 
 ### Figma
+
 Notes on style generation, component patterns, design tokens.
 
 ## Extraction Notes

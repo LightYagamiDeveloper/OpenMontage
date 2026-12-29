@@ -12,7 +12,7 @@ Complete guide to FLUX.2 variants and their optimal prompting strategies.
 ## Model Overview
 
 | Model | Parameters | Best For | Speed | Reference Images |
-|-------|------------|----------|-------|------------------|
+| ------- | ------------ | ---------- | ------- | ------------------ |
 | [klein] | 4B/9B | Fast iterations, previews, quick edits | Fastest | Up to 4 |
 | [max] | - | Highest quality generation & editing | Slowest | Up to 8-10 |
 | [pro] | - | Production balanced | Medium | Up to 8 |
@@ -23,7 +23,8 @@ Complete guide to FLUX.2 variants and their optimal prompting strategies.
 
 Best for rapid prototyping, previews, and high-volume generation.
 
-### Characteristics
+### Characteristics (FLUX.2 [klein])
+
 - 4B or 9B parameter versions available
 - Sub-second generation times
 - Optimized for speed over maximum detail
@@ -34,8 +35,9 @@ Best for rapid prototyping, previews, and high-volume generation.
 
 Klein responds best to descriptive, narrative-style prompts with emphasis on lighting and atmosphere.
 
-### Example Prompt
-```
+### Example Prompt (FLUX.2 [klein])
+
+``` text
 A cozy coffee shop interior bathed in warm afternoon light, steam rising lazily
 from ceramic cups, worn leather armchairs arranged around small wooden tables,
 bookshelves lining exposed brick walls, the soft atmosphere of a quiet afternoon
@@ -43,6 +45,7 @@ with dust motes floating in sunbeams through tall windows
 ```
 
 ### Tips for [klein]
+
 - Write like a novelist describing a scene
 - Front-load your subject (word order critical)
 - Emphasize lighting descriptions heavily
@@ -52,7 +55,8 @@ with dust motes floating in sunbeams through tall windows
 
 Premium model for final production assets and maximum detail.
 
-### Characteristics
+### Characteristics (FLUX.2 [max])
+
 - Highest detail and coherence
 - Best editing consistency
 - Vast world knowledge
@@ -64,8 +68,9 @@ Premium model for final production assets and maximum detail.
 
 [max] excels with detailed technical specifications combined with descriptive prose.
 
-### Example Prompt
-```
+### Example Prompt (FLUX.2 [max])
+
+``` text
 Portrait of a weathered fisherman, age 70, deep wrinkles telling stories of
 decades at sea, salt-and-pepper beard with streaks of white, wearing a navy
 cable-knit sweater with visible wool texture. Shot on Hasselblad X2D with
@@ -75,6 +80,7 @@ lights behind, Kodak Portra 400 color science with natural grain
 ```
 
 ### Tips for [max]
+
 - Include camera and lens specifications for photorealism
 - Specify film stock or digital sensor characteristics
 - Use technical photography terms (aperture, focal length)
@@ -84,7 +90,8 @@ lights behind, Kodak Portra 400 color science with natural grain
 
 Optimal balance of quality and speed for production workflows.
 
-### Characteristics
+### Characteristics (FLUX.2 [pro])
+
 - Good quality-to-speed ratio
 - Reliable, consistent output
 - Suitable for batch processing
@@ -95,8 +102,9 @@ Optimal balance of quality and speed for production workflows.
 
 Standard detailed prompts work well without excessive technical specification.
 
-### Example Prompt
-```
+### Example Prompt (FLUX.2 [pro])
+
+``` text
 A modern minimalist living room with floor-to-ceiling windows overlooking
 a city skyline at dusk, clean white furniture with subtle textures, a single
 statement plant in the corner, warm ambient lighting from hidden sources,
@@ -104,6 +112,7 @@ architectural photography style with clean lines and balanced composition
 ```
 
 ### Tips for [pro]
+
 - Balance specificity with generation speed
 - Good for template-based prompt systems
 - Enable prompt upsampling for enhanced results
@@ -113,7 +122,8 @@ architectural photography style with clean lines and balanced composition
 
 Optimized for text rendering and typographic content.
 
-### Characteristics
+### Characteristics (FLUX.2 [flex])
+
 - Superior text rendering quality
 - Handles multiple text elements
 - Adjustable steps (1-50) and guidance (1.5-10)
@@ -124,8 +134,9 @@ Optimized for text rendering and typographic content.
 
 Always quote text and specify font characteristics explicitly.
 
-### Example Prompt
-```
+### Example Prompt (FLUX.2 [flex])
+
+``` text
 A modern minimalist poster design with the headline "DESIGN SUMMIT 2025"
 in bold condensed sans-serif typography centered in the upper third,
 subtitle "Innovation Meets Creativity" in lighter weight below,
@@ -135,6 +146,7 @@ coral #FF6B6B, clean geometric accent lines, professional print quality
 ```
 
 ### Tips for [flex]
+
 - Always quote exact text: `"Your Text Here"`
 - Specify font style: serif, sans-serif, script, display, monospace
 - Describe text hierarchy: headline, subhead, body
@@ -145,7 +157,8 @@ coral #FF6B6B, clean geometric accent lines, professional print quality
 
 For local development, testing, and non-commercial use.
 
-### Characteristics
+### Characteristics (FLUX.2 [dev])
+
 - Open weights on Hugging Face
 - Runs locally (~13GB VRAM recommended)
 - Full customization available
@@ -157,6 +170,7 @@ For local development, testing, and non-commercial use.
 Same prompting patterns as [pro] work well.
 
 ### Tips for [dev]
+
 - Use for development and testing before production
 - Experiment with prompt variations
 - Good for fine-tuning experiments
@@ -173,20 +187,23 @@ All FLUX.2 models support image editing via reference images. This replaces the 
 3. The model preserves context while applying edits
 
 ### Example: Style Transfer
-```
+
+``` text
 Reference: [your source image]
 Prompt: Transform this image into a watercolor painting style,
 maintaining the exact composition and subject positioning
 ```
 
 ### Example: Object Modification
-```
+
+``` text
 Reference: [your source image]
 Prompt: Change the car color to red while keeping everything else identical
 ```
 
 ### Example: Character Consistency
-```
+
+``` text
 Reference: [character reference image]
 Prompt: The same person from the reference image walking through
 a busy Tokyo street at night, neon lights reflecting on wet pavement
@@ -195,7 +212,7 @@ a busy Tokyo street at night, neon lights reflecting on wet pavement
 ### Model Selection for Editing
 
 | Use Case | Recommended Model |
-|----------|-------------------|
+| ---------- | ------------------- |
 | Quick iterations/previews | FLUX.2 [klein] |
 | Production quality edits | FLUX.2 [pro] |
 | Maximum quality/complex edits | FLUX.2 [max] |

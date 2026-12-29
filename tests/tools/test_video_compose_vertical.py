@@ -34,7 +34,7 @@ def _make_clip(path: Path, w: int = 1280, h: int = 720, d: int = 2) -> None:
 
 
 def _dims(path: Path) -> tuple[int, int]:
-    out = subprocess.check_output(
+    out = subprocess.check_output(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
         ["ffprobe", "-v", "error", "-select_streams", "v:0",
          "-show_entries", "stream=width,height", "-of", "csv=p=0", str(path)]
     ).decode().strip()

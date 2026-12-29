@@ -9,7 +9,7 @@ When you encounter a production need that no existing tool covers. The agent can
 Before writing anything, classify the gap:
 
 | Gap Type | Example | Action |
-|----------|---------|--------|
+| ---------- | --------- | -------- |
 | **One-off transform** | Custom image crop, color adjustment, format conversion | Write a project-scoped Python script |
 | **Recurring visual need** | New illustration style, custom chart type | Generate a custom playbook or Remotion component |
 | **Missing provider** | User wants a specific API not in the registry | Create a minimal tool wrapper |
@@ -18,6 +18,7 @@ Before writing anything, classify the gap:
 ## Rules for Ad-Hoc Scripts
 
 Scripts are allowed ONLY when:
+
 1. No existing tool covers the need (verified against registry via preflight)
 2. The script is idempotent (safe to re-run)
 3. The script produces a file artifact in the project workspace
@@ -56,6 +57,7 @@ if __name__ == "__main__":
 ## Rules for Custom Playbooks
 
 When the existing playbooks don't match the brief:
+
 1. Use `lib/playbook_generator.py` to create a new playbook
 2. Base it on the closest existing playbook if possible
 3. Validate against `schemas/styles/playbook.schema.json`
@@ -65,6 +67,7 @@ When the existing playbooks don't match the brief:
 ## Rules for New Skills (Technique Learning)
 
 When the agent discovers technique knowledge during web research:
+
 1. Document it as a project-scoped skill: `projects/<project-name>/skills/<name>.md`
 2. Follow the Layer 3 skill format:
    - Provider name and version
@@ -78,6 +81,7 @@ When the agent discovers technique knowledge during web research:
 ## Rules for Tool Wrappers
 
 When a user needs a specific provider that isn't in the registry:
+
 1. The agent can create a minimal `BaseTool` subclass
 2. Save to `projects/<project-name>/tools/<name>.py`
 3. It MUST inherit from `BaseTool` and implement the full contract (input_schema, execute, capabilities, etc.)

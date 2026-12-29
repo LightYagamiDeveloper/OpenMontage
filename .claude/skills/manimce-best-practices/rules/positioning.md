@@ -12,12 +12,14 @@ Methods for placing and moving mobjects in the scene.
 ## Coordinate System
 
 Manim uses a coordinate system where:
+
 - Origin (0, 0, 0) is at the center of the screen
 - X-axis: LEFT (-) to RIGHT (+)
 - Y-axis: DOWN (-) to UP (+)
 - Z-axis: IN (-) to OUT (+) (for 3D)
 
 ### Direction Constants
+
 ```python
 UP = np.array([0, 1, 0])
 DOWN = np.array([0, -1, 0])
@@ -99,6 +101,7 @@ class NextToExample(Scene):
 ```
 
 ### buff Parameter
+
 ```python
 # Default buffer
 circle.next_to(square, RIGHT)  # Uses DEFAULT_MOBJECT_TO_MOBJECT_BUFFER

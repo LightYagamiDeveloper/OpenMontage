@@ -8,6 +8,7 @@ showcase segments.
 
 from __future__ import annotations
 
+import functools
 import os
 import re
 import tempfile
@@ -37,6 +38,58 @@ _COLOR_RE = re.compile(
 # separators, no filter-breaking characters.
 _FONT_FILE_RE = re.compile(r"^[A-Za-z0-9_.-]+\.(?:ttf|otf|ttc)$")
 
+# System font directories searched for the bare filenames accepted by
+# _validate_font_file. Some FFmpeg builds (notably the Windows full build)
+# crash inside fontconfig when drawtext resolves a bare name, so the tool
+# resolves the font itself and always hands drawtext an existing file.
+_FONT_DIRS = tuple(
+    Path(p)
+    for p in (
+        str(Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts") if os.name == "nt" else "",
+        "/usr/share/fonts",
+        "/usr/local/share/fonts",
+        str(Path.home() / ".local" / "share" / "fonts"),
+        "/System/Library/Fonts",
+        "/Library/Fonts",
+        str(Path.home() / "Library" / "Fonts"),
+    )
+    if p
+)
+
+# Substitutes when the requested face is missing (e.g. Segoe UI on Linux).
+_FONT_FALLBACKS = (
+    "DejaVuSans.ttf",
+    "LiberationSans-Regular.ttf",
+    "Arial.ttf",
+    "Helvetica.ttc",
+)
+
+
+@functools.cache
+def _find_font(name: str) -> Path | None:
+    for base in _FONT_DIRS:
+        if not base.is_dir():
+            continue
+        direct = base / name
+        if direct.is_file():
+            return direct
+        for match in base.rglob(name):
+            if match.is_file():
+                return match
+    return None
+
+
+def _resolve_font(name: str) -> Path:
+    """Resolve a validated font filename to an existing font file on this machine."""
+    found = _find_font(name)
+    if found is not None:
+        return found
+    for fallback in _FONT_FALLBACKS:
+        found = _find_font(fallback)
+        if found is not None:
+            return found
+    raise ValueError(f"no usable font found for {name!r} on this machine")
+
 
 def _validate_color(field: str, value: str) -> str:
     value = str(value)
@@ -55,35 +108,6 @@ def _validate_font_file(field: str, value: str) -> str:
             f"ending in .ttf/.otf/.ttc), got {value!r}"
         )
     return value
-
-
-# Directories scanned for a bare font filename, per platform. FFmpeg's
-# drawtext resolves bare names through fontconfig, which on many Windows
-# installs has no config file at all and crashes instead of falling back;
-# handing it an absolute path avoids fontconfig entirely.
-_FONT_DIRS = (
-    Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts",
-    Path("/System/Library/Fonts"),
-    Path("/Library/Fonts"),
-    Path("/usr/share/fonts"),
-)
-
-
-def _resolve_font_file(name: str) -> str:
-    """Bare font filename -> absolute path when the system has that file."""
-    for directory in _FONT_DIRS:
-        candidate = directory / name
-        if candidate.is_file():
-            return str(candidate)
-    return name
-
-
-def _drawtext_font(name: str) -> str:
-    """Font value ready for drawtext's quoted ``fontfile=`` option."""
-    resolved = _resolve_font_file(name)
-    if resolved == name:
-        return name
-    return _safe_filter_path(Path(resolved))
 
 
 def _validate_int_range(field: str, value: Any, lo: int, hi: int) -> int:
@@ -237,6 +261,10 @@ class ShowcaseCard(BaseTool):
             bg_color = _validate_color("background_color", bg_color)
             title_color = _validate_color("title_color", title_color)
             title_font = _validate_font_file("title_font", title_font)
+            title_font_path = _safe_filter_path(_resolve_font(title_font))
+            body_font_path = (
+                _safe_filter_path(_resolve_font("segoeui.ttf")) if subtitle or watermark else ""
+            )
         except ValueError as e:
             return ToolResult(success=False, error=str(e))
 
@@ -268,10 +296,6 @@ class ShowcaseCard(BaseTool):
         with tempfile.TemporaryDirectory(prefix="showcase_card_text_") as text_tmp_dir_str:
             text_tmp_dir = Path(text_tmp_dir_str)
 
-            # Absolute font paths when available: drawtext's fontconfig
-            # lookup crashes on Windows installs without a fontconfig config.
-            title_font_ff = _drawtext_font(title_font)
-            body_font_ff = _drawtext_font("segoeui.ttf")
 
             # Build filter chain
             filters = [
@@ -285,7 +309,7 @@ class ShowcaseCard(BaseTool):
             title_path = _write_drawtext_textfile(text_tmp_dir, title)
             filters.append(
                 f"drawtext=textfile='{_safe_filter_path(title_path)}':expansion=none"
-                f":fontfile='{title_font_ff}'"
+                f":fontfile='{title_font_path}'"
                 f":fontsize={title_font_size}"
                 f":fontcolor={title_color}"
                 f":borderw=3:bordercolor=black"
@@ -297,7 +321,7 @@ class ShowcaseCard(BaseTool):
                 subtitle_path = _write_drawtext_textfile(text_tmp_dir, subtitle)
                 filters.append(
                     f"drawtext=textfile='{_safe_filter_path(subtitle_path)}':expansion=none"
-                    f":fontfile='{body_font_ff}'"
+                    f":fontfile='{body_font_path}'"
                     f":fontsize={subtitle_font_size}"
                     f":fontcolor=white@0.85"
                     f":x=(w-text_w)/2:y=h-100"
@@ -308,7 +332,7 @@ class ShowcaseCard(BaseTool):
                 watermark_path = _write_drawtext_textfile(text_tmp_dir, watermark)
                 filters.append(
                     f"drawtext=textfile='{_safe_filter_path(watermark_path)}':expansion=none"
-                    f":fontfile='{body_font_ff}'"
+                    f":fontfile='{body_font_path}'"
                     f":fontsize=36"
                     f":fontcolor=white@0.3"
                     f":x=(w-text_w)/2:y=(h-text_h)/2"

@@ -24,7 +24,7 @@ FFmpeg is the **fallback** — used only when Remotion is unavailable, or for
 simple standalone operations that don't benefit from React rendering.
 
 | Use Case | Backend | Why |
-|----------|---------|-----|
+| ---------- | --------- | ----- |
 | Final video render (any content type) | **Remotion** | Default for all compositions |
 | Video clips + animated stills + text cards | **Remotion** | Mixed content in one pass |
 | Video-only cuts with transitions | **Remotion** | Native `<OffthreadVideo>` + transitions |
@@ -48,7 +48,7 @@ existing composition covers the layout (e.g., custom PiP, split-screen).
 The Explainer composition supports the following cut types:
 
 | Type | Props Required | Best For |
-|------|---------------|----------|
+| ------ | --------------- | ---------- |
 | `text_card` | `text` | Statements, titles, closing messages |
 | `stat_card` | `stat`, optional `subtitle`, `accentColor` | Big numbers, impactful metrics |
 | `hero_title` | `text`, optional `heroSubtitle` | Opening titles, dramatic reveals |
@@ -94,15 +94,18 @@ The goal is visual cohesion, not a mandatory dark theme.
 (e.g., `cut.text`, `cut.chartData`), NOT nested under a `props` key.
 
 **3. KPI Grid data rules:**
+
 - `value` must be a small, human-readable number. The component auto-formats ≥1M→"XM", ≥1K→"XK".
   For "8.1 Billion" use `value: 8.1, suffix: " Billion"`. Never use raw huge numbers with a suffix.
 - `change` must be a NUMBER (e.g., `3.2`), not a string (e.g., NOT `"+3.2%"`).
 
 **4. Comparison and Callout theming:**
+
 - `comparison` accepts `backgroundColor` and `color` (text color) for dark themes.
 - `callout` accepts `backgroundColor` which sets both the container and card background.
 
 **5. Overlays add polish.**
+
 - `section_title` overlays group scenes narratively ("THE CRISIS", "THE DATA").
 - `stat_reveal` overlays float dramatic numbers over chart scenes (e.g., "10x" in corner).
 
@@ -119,6 +122,7 @@ as a working data-driven example, and other demo files for additional patterns.
 ### Pre-Render Validation (mandatory)
 
 **Always run `composition_validator` before rendering.** It catches:
+
 - Missing asset files (images, audio) that would cause render failures
 - Narration audio longer than video duration (audio gets cut off)
 - Music shorter than video (silence at end)
@@ -134,6 +138,7 @@ result = CompositionValidator().execute({
 ```
 
 **Audio duration alignment:**
+
 - After generating TTS narration, the tool returns `audio_duration_seconds`.
 - If narration exceeds video duration: shorten script and regenerate, OR extend the last scene.
 - Use `tools.analysis.audio_probe.probe_duration(path)` to check any audio file's duration.
@@ -141,7 +146,7 @@ result = CompositionValidator().execute({
 
 ## Architecture
 
-```
+``` text
 remotion-composer/
 ├── src/
 │   ├── Root.tsx              # Composition registry
@@ -166,7 +171,7 @@ remotion-composer/
 ### How Artifacts Map to Remotion Props
 
 | OpenMontage Artifact | Remotion Prop | Maps To |
-|---------------------|---------------|---------|
+| --------------------- | --------------- | --------- |
 | `scene_plan.json` → `scenes[]` | `scenes` prop | `<TransitionSeries>` children |
 | `scene.type` | Component selector | `talking_head` → `<Video>`, `diagram` → `<DiagramOverlay>`, etc. |
 | `scene.start_seconds` / `end_seconds` | `from` / `durationInFrames` | `fps * seconds` conversion |
@@ -201,7 +206,7 @@ In Python, invoke via `subprocess` from `video_compose.py` when `backend="remoti
 ### Media Profile Mapping
 
 | OpenMontage Profile | Remotion Config |
-|--------------------|-----------------|
+| -------------------- | ----------------- |
 | `youtube_landscape` | `width: 1920, height: 1080, fps: 30` |
 | `youtube_shorts` | `width: 1080, height: 1920, fps: 30` |
 | `tiktok_vertical` | `width: 1080, height: 1920, fps: 30` |
@@ -282,6 +287,7 @@ const cleanProfessional = {
 Narration + background music + SFX as parallel `<Audio>` components.
 
 **Music offset and looping:** The `audio.music` config supports:
+
 - `offsetSeconds` — skip quiet intros, start from the energetic part of the track. Use `tools/analysis/audio_energy.py` to find the optimal offset automatically.
 - `loop` — loop the music if it's shorter than the video. Remotion handles this natively.
 - `fadeInSeconds` / `fadeOutSeconds` — smooth volume ramps at start/end.
@@ -315,6 +321,7 @@ Narration + background music + SFX as parallel `<Audio>` components.
 ### Cost Tracking
 
 Remotion renders are CPU-intensive but $0 API cost. Track via cost_tracker:
+
 - `estimate`: based on composition duration × resolution tier
 - `reserve`: 0 (no API spend)
 - `reconcile`: wall-clock render time for benchmarking
@@ -335,10 +342,13 @@ to ALL pipelines, not just explainer. Pipeline-specific compose-directors may ex
 must not skip any step.
 
 **Step 1: Probe the output file (GATE — blocks all other steps):**
+
 ```bash
 ffprobe -v quiet -print_format json -show_format -show_streams rendered_video.mp4
 ```
+
 Verify ALL of:
+
 - [ ] Video stream exists with correct resolution and FPS
 - [ ] **Audio stream exists** — if missing, STOP immediately, fix audio config, re-render
 - [ ] Duration within ±5% of target
@@ -351,6 +361,7 @@ The most common cause: audio sources were mixed externally but never passed in t
 **Step 2: Extract review frames** at scene midpoints and visually inspect each one.
 
 **Step 3: Transcribe the rendered video's audio** using WhisperX/transcriber tool.
+
 - If 0 words returned → audio is silent despite stream existing → investigate
 - If word count < 80% of script → audio is cut off → investigate
 - Compare last transcribed word to last scripted word

@@ -5,6 +5,8 @@ impactDescription: avoids recomputing independent steps
 tags: rerender, useMemo, useEffect, dependencies, optimization
 ---
 
+# Rerender Split Combined Hooks
+
 ## Split Combined Hook Computations
 
 When a hook contains multiple independent tasks with different dependencies, split them into separate hooks. A combined hook reruns all tasks when any dependency changes, even if some tasks don't use the changed value.

@@ -12,7 +12,7 @@ Guide to FLUX.1 models and their specialized capabilities.
 ## Model Overview
 
 | Model | Purpose | Notes |
-|-------|---------|-------|
+| ------- | --------- | ------- |
 | FLUX1.1 [pro] | Text-to-image | FLUX.2 [pro] offers improved results |
 | FLUX.1 Kontext | Image-to-image | FLUX.2 with references recommended |
 | FLUX.1 Kontext Max | Image-to-image | FLUX.2 [max] with references recommended |
@@ -22,7 +22,8 @@ Guide to FLUX.1 models and their specialized capabilities.
 
 Fast and reliable text-to-image generation.
 
-### Characteristics
+### Characteristics (FLUX1.1 [pro])
+
 - Strong prompt adherence
 - Production-grade architecture
 - Consistent, reliable results
@@ -34,7 +35,8 @@ Fast and reliable text-to-image generation.
 Standard descriptive prompts with clear subject and style specification.
 
 ### Example Prompt
-```
+
+``` text
 A golden retriever puppy playing in autumn leaves, warm afternoon sunlight,
 shallow depth of field with bokeh background, joyful expression, professional
 pet photography style
@@ -46,7 +48,8 @@ pet photography style
 
 Context-aware image-to-image editing model for transformations and modifications.
 
-### Characteristics
+### Characteristics (FLUX.1 Kontext)
+
 - Understands image context
 - Preserves unedited regions
 - Style transfer capabilities
@@ -56,51 +59,57 @@ Context-aware image-to-image editing model for transformations and modifications
 ### Prompting Strategies
 
 #### Basic Edits
+
 Simple, direct instructions work best:
 
-```
+``` text
 Change the color of the car to red
 ```
 
-```
+``` text
 Make the sky sunset orange and pink
 ```
 
 #### Controlled Edits
+
 Be explicit about what to preserve:
 
-```
+``` text
 Change the setting to nighttime while maintaining the exact same
 composition and the painting's artistic style
 ```
 
 #### Complex Transformations
+
 For dramatic changes, be specific about preservation:
 
-```
+``` text
 Transform the modern office into a Victorian library with the same
 furniture arrangement. Keep the window positions and overall room
 proportions identical.
 ```
 
 #### Style Transfer
+
 Reference specific artistic movements:
 
-```
+``` text
 Transform this photograph into a Bauhaus art style with geometric
 shapes and primary colors, maintaining the original composition
 and subject positioning
 ```
 
 #### Text Editing
+
 Describe text placement and integration:
 
-```
+``` text
 Add the text "OPEN" as a neon sign in the window, red glowing letters
 with slight reflection on the glass, matching the nighttime atmosphere
 ```
 
 ### Tips for Kontext
+
 - Be explicit about what should NOT change
 - Start with simpler edits, build complexity
 - Specify style preservation when needed
@@ -110,7 +119,8 @@ with slight reflection on the glass, matching the nighttime atmosphere
 
 Advanced multi-reference editing for complex compositions.
 
-### Characteristics
+### Characteristics (FLUX.1 Kontext Max)
+
 - Handles up to 10 reference images
 - Best editing consistency across references
 - Complex scene composition
@@ -120,22 +130,25 @@ Advanced multi-reference editing for complex compositions.
 ### Multi-Reference Prompting
 
 #### Natural Language References
+
 Describe relationships between images naturally:
 
-```
+``` text
 The person from image 1 is sitting in the cafe from image 2,
 wearing the outfit from image 3, with the lighting style of image 4
 ```
 
 #### Explicit Indexing
+
 Reference images by number for precision:
 
-```
+``` text
 Replace the top half of the person in image 1 with the clothing
 from image 2, maintaining the pose and background
 ```
 
 ### Tips for Kontext Max
+
 - Plan your reference images carefully
 - Use natural language for relationships
 - Specify which elements come from which image
@@ -145,13 +158,15 @@ from image 2, maintaining the pose and background
 
 Specialized tool for object removal and area completion.
 
-### Characteristics
+### Characteristics (FLUX.1 Fill)
+
 - Clean object removal
 - Intelligent background completion
 - Texture-aware filling
 - Seamless blending
 
 ### Use Cases
+
 - Remove unwanted objects from photos
 - Complete partial images
 - Replace specific regions
@@ -161,15 +176,16 @@ Specialized tool for object removal and area completion.
 
 Describe what should fill the masked area:
 
-```
+``` text
 Fill with continuation of the brick wall texture and ivy
 ```
 
-```
+``` text
 Complete with matching ocean waves and sandy beach
 ```
 
 ### Tips for Fill
+
 - Provide context about surrounding areas
 - Specify texture and pattern continuation
 - Describe lighting consistency

@@ -11,7 +11,13 @@ Key concepts demonstrated:
 - frame.add_ambient_rotation for continuous camera movement
 - Vector with set_perpendicular_to_camera for billboard effect
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arrow, BLACK, BLUE, Circle, DEG, DR, FadeIn, FadeOut, Flash, GREY, GrowArrow, InteractiveScene,
+    LaggedStartMap, MED_SMALL_BUFF, NumberPlane, ORIGIN, OUT, PI, RED, RIGHT, Rotate, SMALL_BUFF,
+    ShowCreation, Sphere, SurfaceMesh, TAU, TEAL, Tex, Text, ThreeDAxes, TracingTail, Transform,
+    UL, UP, UR, VGroup, ValueTracker, Vector, WHITE, Write, YELLOW, linear, normalize,
+)
 
 
 class BlochSphere3D(InteractiveScene):
@@ -169,7 +175,6 @@ class QuantumStateCollapse(InteractiveScene):
     """Demonstrates the concept of quantum state collapse upon measurement."""
 
     def construct(self):
-        frame = self.frame
 
         # Simple 2D representation for clarity
         plane = NumberPlane((-2, 2), (-2, 2), faded_line_ratio=5)

@@ -8,6 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
+import { safeDownload } from "./safe-download.mjs";
 
 export const HEYGEN_BASE = "https://api.heygen.com/v3";
 
@@ -83,13 +84,35 @@ export function heygenAuthHeaders() {
 }
 
 // Authed JSON request against the v3 API; throws on a non-OK status.
+function assertSafeUrl(url, label = "URL") {
+  const u = new URL(String(url));
+  if (u.protocol !== "https:") {
+    throw new Error(`${label} must use https`);
+  }
+  const host = u.hostname.toLowerCase();
+  const blocked =
+    host === "localhost" ||
+    host === "127.0.0.1" ||
+    host === "::1" ||
+    host === "[::1]" ||
+    host === "0.0.0.0" ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal") ||
+    /^(10\.|127\.|169\.254\.|192\.168\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(host);
+  if (blocked) {
+    throw new Error(`${label} host is not allowed: ${host}`);
+  }
+  return u.toString();
+}
+
 export async function heygenJSON(path, { method = "GET", headers = {}, body } = {}) {
   const opts = { method, headers: { ...headers } };
   if (body !== undefined) {
     opts.headers["Content-Type"] = "application/json";
     opts.body = JSON.stringify(body);
   }
-  const res = await fetch(`${HEYGEN_BASE}${path}`, opts);
+  const reqUrl = assertSafeUrl(`${HEYGEN_BASE}${path}`, "HeyGen API URL");
+  const res = await fetch(reqUrl, { ...opts, redirect: "error" }); // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, validated host)
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
     throw new Error(
@@ -101,8 +124,11 @@ export async function heygenJSON(path, { method = "GET", headers = {}, body } = 
 
 // Download a (presigned) URL to destPath; returns byte length.
 export async function downloadTo(url, destPath) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`download HTTP ${res.status}: ${String(url).slice(0, 80)}`);
+  const res = await safeDownload(url);
+  if (!res.ok) {
+    res.body.destroy();
+    throw new Error(`download HTTP ${res.status}: ${String(url).slice(0, 80)}`);
+  }
   const bytes = Buffer.from(await res.arrayBuffer());
   mkdirSync(dirname(destPath), { recursive: true });
   writeFileSync(destPath, bytes);

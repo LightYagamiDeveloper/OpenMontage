@@ -2,7 +2,10 @@
 MLP Network Icon - A simple visualization of a multilayer perceptron structure
 Shows dots arranged in layers with connecting lines between neurons.
 """
-from manimlib import *
+from manimlib import (
+    BLUE_B, BLUE_E, Dot, InteractiveScene, LaggedStartMap, Line, RED_B, RED_E, RIGHT, VGroup,
+    VShowPassingFlash, WHITE, Write, clip, interpolate_color_by_hsl, inverse_interpolate,
+)
 import random
 
 

@@ -12,6 +12,7 @@ Configure Manim's behavior through files and code.
 ## Configuration Hierarchy
 
 Manim reads configuration from (in order of precedence):
+
 1. Command-line arguments (highest priority)
 2. User's `manim.cfg` in current directory
 3. User's global config
@@ -154,7 +155,8 @@ class DarkBackground(Scene):
 ## Output Directory Structure
 
 Default media directory structure:
-```
+
+``` text
 media/
 ├── videos/
 │   └── scene_file/
@@ -176,6 +178,7 @@ media_dir = ./output
 ```
 
 Or via CLI:
+
 ```bash
 manim --media_dir ./output file.py Scene
 ```

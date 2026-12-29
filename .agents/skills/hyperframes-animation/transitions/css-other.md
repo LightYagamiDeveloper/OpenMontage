@@ -1,6 +1,6 @@
-## Other
+# Other
 
-### Gravity Drop
+## Gravity Drop
 
 Old scene falls down with slight rotation. New scene was behind it. Needs z-index.
 

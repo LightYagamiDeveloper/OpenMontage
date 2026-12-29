@@ -7,7 +7,6 @@ using the Manim Community Edition engine. Free, local, no API key required.
 from __future__ import annotations
 
 import ast
-import os
 import shutil
 import subprocess
 import tempfile
@@ -347,7 +346,7 @@ class MathAnimate(BaseTool):
 
         # Execute Manim
         try:
-            proc = subprocess.run(
+            proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
                 cmd,
                 capture_output=True,
                 text=True,
@@ -358,7 +357,7 @@ class MathAnimate(BaseTool):
             self._cleanup(work_dir)
             return ToolResult(
                 success=False,
-                error=f"Manim render timed out after 300s. Try 'low' or 'preview' quality.",
+                error="Manim render timed out after 300s. Try 'low' or 'preview' quality.",
             )
 
         if proc.returncode != 0:

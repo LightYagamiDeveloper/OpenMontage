@@ -46,7 +46,7 @@ When the skill detects a blocker, output something like:
 > **runtime interop pattern**: bundle your Remotion code with `@remotion/player`
 > and let HF drive it frame-by-frame.
 >
-> See https://github.com/heygen-com/hyperframes/pull/214 for the full
+> See <https://github.com/heygen-com/hyperframes/pull/214> for the full
 > implementation. Quick summary:
 >
 > 1. Bundle `entry.tsx` with esbuild: `npx esbuild entry.tsx --bundle --outfile=dist/bundle.js --format=iife --jsx=automatic`

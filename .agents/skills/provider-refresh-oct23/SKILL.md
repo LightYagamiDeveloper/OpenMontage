@@ -68,7 +68,7 @@ fresh account quote; do not use expired promotions as permanent prices.
 ## Images and video
 
 | Model | Explicit tools / hosts |
-|---|---|
+| --- | --- |
 | Nano Banana2.1 | google_imagen, gemini_fal_image, gemini_replicate_image |
 | FLUX3 Image | bfl_image, flux3_fal_image, flux3_replicate_image |
 | FLUX3 Max video | flux3_video (fal) |
@@ -117,20 +117,20 @@ Secrets remain in memory. No realtime translation or Kling4 support was added.
 
 ## Primary references
 
-- https://ai.google.dev/gemini-api/docs/deprecations
-- https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert
-- https://elevenlabs.io/docs/eleven-api/guides/how-to/websockets/realtime-tdd
-- https://elevenlabs.io/docs/api-reference/music/video-to-music
-- https://developers.heygen.com/docs/voices/heygen-voice-speech
-- https://developers.heygen.com/docs/voices/speech-to-speech
-- https://developers.heygen.com/reference/generate-speech
-- https://docs.x.ai/developers/model-capabilities/audio/text-to-speech
-- https://docs.x.ai/developers/model-capabilities/video/overview
-- https://docs.mistral.ai/studio/audio/overview
-- https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3
-- https://docs.bria.ai/whats-new/fibo-2
-- https://learn.microsoft.com/azure/ai-services/speech-service/mai-voices
-- https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image
-- https://learn.microsoft.com/azure/ai-services/speech-service/mai-transcribe-2-streaming-realtime
-- https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility
-- https://docs.x.ai/developers/rest-api-reference/inference/voice
+- <https://ai.google.dev/gemini-api/docs/deprecations>
+- <https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert>
+- <https://elevenlabs.io/docs/eleven-api/guides/how-to/websockets/realtime-tdd>
+- <https://elevenlabs.io/docs/api-reference/music/video-to-music>
+- <https://developers.heygen.com/docs/voices/heygen-voice-speech>
+- <https://developers.heygen.com/docs/voices/speech-to-speech>
+- <https://developers.heygen.com/reference/generate-speech>
+- <https://docs.x.ai/developers/model-capabilities/audio/text-to-speech>
+- <https://docs.x.ai/developers/model-capabilities/video/overview>
+- <https://docs.mistral.ai/studio/audio/overview>
+- <https://docs.bfl.ml/api-reference/utility/generate-an-image-with-flux-3>
+- <https://docs.bria.ai/whats-new/fibo-2>
+- <https://learn.microsoft.com/azure/ai-services/speech-service/mai-voices>
+- <https://learn.microsoft.com/azure/foundry/foundry-models/how-to/use-foundry-models-mai-image>
+- <https://learn.microsoft.com/azure/ai-services/speech-service/mai-transcribe-2-streaming-realtime>
+- <https://elevenlabs.io/docs/eleven-agents/guides/openai-realtime-compatibility>
+- <https://docs.x.ai/developers/rest-api-reference/inference/voice>

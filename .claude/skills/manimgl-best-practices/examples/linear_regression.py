@@ -2,7 +2,11 @@
 Linear Regression visualization showing data points and a fitted line.
 Demonstrates: Axes, DotCloud, Line, ValueTracker, updaters
 """
-from manimlib import *
+from manimlib import (
+    Axes, BLUE, DEGREES, DOWN, DecimalNumber, DotCloud, FadeIn, FadeOut, LEFT, LaggedStart, Line,
+    RIGHT, Scene, ShowCreation, TEAL, Text, UP, VGroup, VShowPassingFlash, ValueTracker, YELLOW,
+    interpolate,
+)
 import numpy as np
 import random
 

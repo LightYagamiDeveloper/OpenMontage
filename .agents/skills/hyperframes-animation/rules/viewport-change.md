@@ -21,7 +21,7 @@ The wrapper holds the camera transform; the elements inside are positioned in "w
 
 **Single-element composite transform (this rule's form).** Both scale and translate live on ONE wrapper as `translate(x, y) scale(S)`. CSS applies scale FIRST, then translate (right-to-left matrix composition), so a point at world offset `(ox, oy)` lands on screen at `(S × ox + x, S × oy + y)`. To map the target to viewport center:
 
-```
+``` text
 T = -offset × S
 ```
 

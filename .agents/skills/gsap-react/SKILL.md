@@ -52,7 +52,7 @@ By default, useGSAP() passes an empty dependency array to the internal useEffect
 
 ```javascript
 useGSAP(() => {
-		// gsap code here, just like in a useEffect()
+  // gsap code here, just like in a useEffect()
 },{ 
   dependencies: [endX], // dependency array (optional)
   scope: container,     // scope selector text (optional, recommended)
@@ -87,26 +87,26 @@ const badRef = useRef();
 const goodRef = useRef();
 
 useGSAP((context, contextSafe) => {
-	// ✅ safe, created during execution
-	gsap.to(goodRef.current, { x: 100 });
+ // ✅ safe, created during execution
+ gsap.to(goodRef.current, { x: 100 });
 
-	// ❌ DANGER! This animation is created in an event handler that executes AFTER useGSAP() executes. It's not added to the context so it won't get cleaned up (reverted). The event listener isn't removed in cleanup function below either, so it persists between component renders (bad).
-	badRef.current.addEventListener('click', () => {
-		gsap.to(badRef.current, { y: 100 });
-	});
+ // ❌ DANGER! This animation is created in an event handler that executes AFTER useGSAP() executes. It's not added to the context so it won't get cleaned up (reverted). The event listener isn't removed in cleanup function below either, so it persists between component renders (bad).
+ badRef.current.addEventListener('click', () => {
+  gsap.to(badRef.current, { y: 100 });
+ });
 
-	// ✅ safe, wrapped in contextSafe() function
-	const onClickGood = contextSafe(() => {
-		gsap.to(goodRef.current, { rotation: 180 });
-	});
+ // ✅ safe, wrapped in contextSafe() function
+ const onClickGood = contextSafe(() => {
+  gsap.to(goodRef.current, { rotation: 180 });
+ });
 
-	goodRef.current.addEventListener('click', onClickGood);
+ goodRef.current.addEventListener('click', onClickGood);
 
-	// 👍 we remove the event listener in the cleanup function below.
-	return () => {
-		// <-- cleanup
-		goodRef.current.removeEventListener('click', onClickGood);
-	};
+ // 👍 we remove the event listener in the cleanup function below.
+ return () => {
+  // <-- cleanup
+  goodRef.current.removeEventListener('click', onClickGood);
+ };
 },{ scope: container });
 ```
 
@@ -115,7 +115,7 @@ useGSAP((context, contextSafe) => {
 GSAP runs in the browser. Do not call gsap or ScrollTrigger during SSR.
 
 - Use **useGSAP** (or useEffect) so all GSAP code runs only on the client.
-- If GSAP is imported at top level, ensure the app does not execute gsap.* or ScrollTrigger.* during server render. Dynamic import inside useEffect is an option if tree-shaking or bundle size is a concern.
+- If GSAP is imported at top level, ensure the app does not execute gsap.*or ScrollTrigger.* during server render. Dynamic import inside useEffect is an option if tree-shaking or bundle size is a concern.
 
 ## Best practices
 
@@ -130,7 +130,6 @@ GSAP runs in the browser. Do not call gsap or ScrollTrigger during SSR.
 - ❌ Skip cleanup; always revert context or kill tweens/ScrollTriggers in the effect return to avoid leaks and updates on unmounted nodes.
 - ❌ Run GSAP or ScrollTrigger during SSR; keep all usage inside client-only lifecycle (e.g. useGSAP).
 
-
 ### Learn More
 
-https://gsap.com/resources/React
+<https://gsap.com/resources/React>

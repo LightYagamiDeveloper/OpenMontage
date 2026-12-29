@@ -1,4 +1,5 @@
 ---
+
 name: "Style Name"
 version: "1.0"
 
@@ -20,3 +21,5 @@ colors:
       hex: "#FFFFFF"
       role: "how this color is used"
 ---
+
+# Minimal.visual Style

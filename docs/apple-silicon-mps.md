@@ -9,7 +9,7 @@ available.
 
 - macOS 12.3 (Monterey) or later
 - Apple Silicon Mac (M-series chip)
-- Python 3.10+
+- Python 3.11+
 
 ## Quick Setup
 
@@ -58,6 +58,7 @@ print(get_torch_device())  # Should print "mps" on Apple Silicon
 ```
 
 If this prints `"cpu"` on an Apple Silicon Mac, verify:
+
 - macOS version is 12.3+
 - PyTorch is installed (`uv pip install torch`)
 - You're running native ARM Python (not Rosetta x86)

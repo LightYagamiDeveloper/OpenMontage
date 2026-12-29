@@ -165,7 +165,7 @@ Build production-ready design systems with Tailwind CSS v4, including CSS-first 
 
 ### 1. Design Token Hierarchy
 
-```
+``` text
 Brand Tokens (abstract)
     └── Semantic Tokens (purpose)
         └── Component Tokens (specific)
@@ -176,7 +176,7 @@ Example:
 
 ### 2. Component Architecture
 
-```
+``` text
 Base styles → Variants → Sizes → States → Overrides
 ```
 

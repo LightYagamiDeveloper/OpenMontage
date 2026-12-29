@@ -4,7 +4,7 @@ Guide the user from idea to merged PR for a new registry block or component.
 
 ## Workflow
 
-```
+``` text
 1. Clarify → 2. Scaffold → 3. Build → 4. Validate → 5. Preview → 6. Ship
 ```
 
@@ -27,7 +27,7 @@ Create the registry structure:
 
 **For blocks:**
 
-```
+``` text
 registry/blocks/{block-name}/
   {block-name}.html
   registry-item.json
@@ -35,7 +35,7 @@ registry/blocks/{block-name}/
 
 **For components:**
 
-```
+``` text
 registry/components/{component-name}/
   {component-name}.html
   registry-item.json
@@ -152,7 +152,7 @@ git push origin feat/registry-{name}
 gh pr create --title "feat(registry): {name}" --body "preview: {hyperframes.dev-url}"
 ```
 
-**If you don't have a GitHub account:** you need one to open a PR. Sign up at https://github.com/signup, then run `gh auth login`.
+**If you don't have a GitHub account:** you need one to open a PR. Sign up at <https://github.com/signup>, then run `gh auth login`.
 
 ## Quality Gate
 

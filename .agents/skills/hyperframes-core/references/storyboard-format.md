@@ -34,7 +34,7 @@ One `## Frame N — Title` heading per frame (`Frame` / `Beat` / `Scene` accepte
 
 The parser is **lenient**: it never throws and records anything surprising as a `warning`.
 
-```
+``` text
 StoryboardManifest {
   globals: { format?, message?, arc?, audience?, extra: {…} }
   frames: Array<{

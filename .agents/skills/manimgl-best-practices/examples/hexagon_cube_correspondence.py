@@ -2,8 +2,11 @@
 Visualization showing the correspondence between hexagonal tilings
 and 3D cube stacking patterns.
 """
-from manimlib import *
-import math
+import numpy as np
+from manimlib import (
+    BLUE_B, BLUE_D, BLUE_E, DEGREES, DOWN, FadeIn, FadeOut, IN, InteractiveScene, LEFT,
+    LaggedStart, ORIGIN, OUT, Square, ThreeDAxes, VGroup, WHITE,
+)
 
 
 class HexagonCubeCorrespondence(InteractiveScene):
@@ -22,7 +25,7 @@ class HexagonCubeCorrespondence(InteractiveScene):
         # Set up axes and camera angle
         self.frame.set_field_of_view(1 * DEGREES)
         self.frame.reorient(135, 55, 0)
-        axes = ThreeDAxes((-5, 5), (-5, 5), (-5, 5))
+        ThreeDAxes((-5, 5), (-5, 5), (-5, 5))
 
         # Add base half-cube
         base_cube = self.get_half_cube(

@@ -30,6 +30,7 @@ class AnimationGroupExample(Scene):
 ### lag_ratio Parameter
 
 Controls the delay between animation starts:
+
 - `lag_ratio=0`: All start simultaneously
 - `lag_ratio=0.5`: Each starts when previous is 50% complete
 - `lag_ratio=1`: Each starts when previous finishes (sequential)

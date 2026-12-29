@@ -5,6 +5,8 @@ impactDescription: enables state sharing outside component boundaries
 tags: composition, state, context, providers
 ---
 
+# State Lift State
+
 ## Lift State into Provider Components
 
 Move state management into dedicated provider components. This allows sibling

@@ -42,6 +42,6 @@ function draw() {
 
 ## Sources
 
-- p5.js `setup()` reference: https://p5js.org/reference/p5/setup/
-- p5.js `draw()` reference: https://p5js.org/reference/p5/draw/
-- p5.js animation examples: https://p5js.org/examples/
+- p5.js `setup()` reference: <https://p5js.org/reference/p5/setup/>
+- p5.js `draw()` reference: <https://p5js.org/reference/p5/draw/>
+- p5.js animation examples: <https://p5js.org/examples/>

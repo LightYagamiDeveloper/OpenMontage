@@ -9,7 +9,7 @@ The script is the backbone of the video. Every visual, every scene, every audio 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/script.schema.json` | Artifact validation |
 | Prior artifact | `proposal_packet` | Selected concept with title, hook, key_points, core_message, tone, narrative_structure, duration |
 | Prior artifact | `research_brief` (optional but high-value) | Data points, audience insights, expert quotes — ground the script in real facts |
@@ -22,6 +22,7 @@ The script is the backbone of the video. Every visual, every scene, every audio 
 ### Step 1: Absorb the Proposal and Research
 
 Read the `proposal_packet.selected_concept` carefully. Extract:
+
 - **Target duration** — this is your word budget (see timing table below)
 - **Hook** — your opening must deliver on this promise
 - **Key points** — these must all be covered in the script
@@ -31,6 +32,7 @@ Read the `proposal_packet.selected_concept` carefully. Extract:
 - **Narrative structure** — the structural approach (myth_busting, journey, data_narrative, etc.)
 
 Then read the `research_brief` for grounding material:
+
 - **`data_points`** — specific statistics and facts to weave into the script. Use claims with `surprise_factor: "surprising"` or `"counterintuitive"` as retention anchors.
 - **`audience_insights.misconceptions`** — if the narrative structure is `myth_busting`, these are your myth/reality pairs.
 - **`audience_insights.common_questions`** — address these directly in the script where they naturally fit.
@@ -54,7 +56,7 @@ The Research Director has already done the heavy lifting — you have a `researc
 
 Before writing prose, plan the structure. Every explainer script follows a dramatic arc:
 
-```
+``` text
 HOOK (0-5s)     → Grab attention. Question, bold claim, or surprising fact.
                    NEVER: "In this video, we'll learn about..."
                    NEVER: "Hey guys, welcome back..."
@@ -115,13 +117,14 @@ Write each section with these fields:
 #### Timing Estimation
 
 | Pace | Words/minute | Use when |
-|------|-------------|----------|
+| ------ | ------------- | ---------- |
 | Conversational | ~150 wpm | Default for most explainers |
 | Contemplative | ~120 wpm | Complex topics, need processing time |
 | Energetic | ~180 wpm | Short-form, high-energy, TikTok/Reels |
 | Technical | ~130 wpm | Code walkthroughs, architecture deep-dives |
 
 **Word budget by duration:**
+
 - 30s video → ~65-75 words
 - 60s video → ~130-150 words
 - 90s video → ~195-225 words
@@ -135,7 +138,7 @@ Write directions that TTS can actually implement. Prefer structured
 `delivery_cues` over prose-only `speaker_directions`:
 
 | Direction | TTS Implementation |
-|-----------|-------------------|
+| ----------- | ------------------- |
 | "Speak slowly, with emphasis" | Lower speed setting, stability boost |
 | "Excited, picking up pace" | Higher speed, higher style setting |
 | "Pause for 1 second" | SSML `<break time="1s"/>` |
@@ -155,7 +158,7 @@ needed to make the read sound human.
 Every section should have at least one enhancement cue. These tell the Scene Planner and Asset Generator what visuals to create.
 
 | Cue Type | When to Use | Example |
-|----------|-------------|---------|
+| ---------- | ------------- | --------- |
 | `overlay` | Key term, definition, label | "Show 'embedding' definition overlay" |
 | `diagram` | Process, architecture, flow | "Mermaid flowchart: query → encode → search → rank" |
 | `stat_card` | Surprising number or comparison | "Display: 1ms vs 500ms search time" |
@@ -180,7 +183,7 @@ For technical terms, acronyms, and non-English words:
 Read the active style playbook and verify:
 
 | Playbook Field | Script Impact |
-|----------------|---------------|
+| ---------------- | --------------- |
 | `identity.pace` | Match word density. `contemplative` = fewer words, longer pauses |
 | `audio.voice_style` | Shape tone of speaker directions |
 | `voice_performance` | Confirm pacing, pauses, and energy curve are explicit enough for TTS |
@@ -192,7 +195,7 @@ Read the active style playbook and verify:
 Score your script (1-5):
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Hook power** | Would someone stop scrolling in the first 3 seconds? |
 | **Word count accuracy** | Within ±10% of target for the duration? |
 | **Narrative flow** | Does each section build on the last? "Therefore/but" not "and then"? |
@@ -213,6 +216,7 @@ explainer submit function.
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during script writing:
+
 - Use `web_search` to verify factual claims before committing them to the script
 - Use `web_search` to find reference images for visual accuracy
 - Log verification in the decision log: `category="visual_accuracy_check"`

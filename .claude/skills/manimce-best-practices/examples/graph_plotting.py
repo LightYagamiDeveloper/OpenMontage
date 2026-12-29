@@ -7,7 +7,11 @@ Adapted from 3b1b patterns for ManimCE.
 Run with: manim -pql graph_plotting.py SceneName
 """
 
-from manim import *
+from manim import (
+    Arrow, Axes, BLUE, BLUE_D, Create, DOWN, DashedLine, Dot, FadeIn, GREY, GrowArrow, LEFT,
+    MathTex, NumberPlane, PI, PolarPlane, RED, Scene, Transform, UR, ValueTracker, Write, YELLOW,
+    always_redraw,
+)
 import numpy as np
 
 

@@ -42,6 +42,7 @@ If atelier is in play (either runtime), the stock Remotion `cut.type` catalog, `
 Author in this order. Each step routes you to existing knowledge — do not skip the first one.
 
 ### 1. Commit to an art direction *for this subject* — the divergence engine
+
 Before writing any component, decide a visual language that fits **this** topic and no other.
 Read **`skills/meta/taste-direction.md`** first and write the `taste_profile`: the design read,
 `visual_variance`, `motion_intensity`, `information_density`, reference strategy, and
@@ -54,6 +55,7 @@ Ask yourself: *what visual metaphor belongs to this subject that I have not used
 answer resembles a past piece, you haven't found the direction yet.
 
 ### 1.5 Plan each scene as its own composition — no hero-component spine
+
 The most insidious form of templating sneaks back in at the *scene* level: pick one striking
 visual (a candle, a browser frame, a score ring), then re-use it every scene with different
 text underneath. The piece feels custom because the hero is custom — but every scene is
@@ -85,7 +87,9 @@ The corollary: the per-scene plan is a *first-class artifact*, not implied. Writ
 (in `art-direction.md` or a sibling `scenes.md`) before authoring `Composition.tsx`.
 
 ### 2. Decide the motion language — principles, not presets
+
 Reach for **principle** skills, never finished animations:
+
 - **`framer-motion`** and **`lottie-bodymovin`** — Disney's 12 principles (anticipation, staging,
   follow-through, slow-in/out, arc, timing, exaggeration, appeal). Runtime-agnostic; apply the
   *principles* in your own Remotion `spring()`/`interpolate()` code.
@@ -119,6 +123,7 @@ For HF assets (TTS/BGM/SFX/transcription/background-removal) read `/hyperframes-
 `/hyperframes-cli`. The `/hyperframes` router skill maps it all.
 
 ### 4. Get the engine mechanics right — the gotcha codex
+
 This is the only place you "reuse": the engine's solved problems. These are facts about how
 the framework works, not looks.
 
@@ -136,6 +141,7 @@ tweens, and contrast failures before render. Use `npx hyperframes snapshot . --a
 to spot-check beats visually before committing to a full render.
 
 Recurring mechanics that bite if you don't know them:
+
 - **Determinism**: no `Math.random()` / `Date.now()` per frame — use Remotion `random(seed)` or a
   seeded helper, or particles/easing flicker across the render.
 - **Per-scene duration**: `useVideoConfig().durationInFrames` returns the *composition* length, not
@@ -162,9 +168,11 @@ Recurring mechanics that bite if you don't know them:
   scope captions only to scenes where the on-screen text differs from what's being said.
 
 ### 5. Render through the runtime-appropriate bespoke path
+
 Bespoke compositions are **throwaway and project-local** — they never enter any shared registry.
 
 #### Remotion atelier path
+
 - Author under `projects/<slug>/` (gitignored). The render tool auto-stages your `.tsx`/`.ts`
   source into `remotion-composer/projects/<slug>/` via mtime-skip copy so webpack can resolve
   `node_modules` — your source-of-truth stays under `projects/`.
@@ -197,6 +205,7 @@ The tool's `_run_atelier_checks` fails the render if any source file imports fro
 registry (`src/components`, `src/Explainer`, etc.), and warns if `art_direction` is missing.
 
 #### HyperFrames path
+
 - Scaffold with `npx hyperframes init <slug>` (run from `projects/`). HF init generates
   `index.html`, `meta.json`, `package.json`, and a per-project `CLAUDE.md` that auto-routes
   the agent into `/hyperframes` — so the next session knows exactly which sub-skills to load.

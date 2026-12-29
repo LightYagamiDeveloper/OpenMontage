@@ -101,5 +101,5 @@ HyperFrames is stricter than vanilla GSAP. Animate only:
 ## Credits And References
 
 - HyperFrames adapter source: `packages/core/src/runtime/adapters/gsap.ts`.
-- GSAP documentation: https://gsap.com/docs/v3/
-- GSAP timeline pause and seek behavior: https://gsap.com/docs/v3/GSAP/Timeline/pause%28%29/
+- GSAP documentation: <https://gsap.com/docs/v3/>
+- GSAP timeline pause and seek behavior: <https://gsap.com/docs/v3/GSAP/Timeline/pause%28%29/>

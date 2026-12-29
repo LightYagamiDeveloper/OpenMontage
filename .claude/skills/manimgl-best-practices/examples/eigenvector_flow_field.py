@@ -11,7 +11,12 @@ This demonstrates:
 - Linear algebra visualization
 """
 
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arrow, BLUE, DOWN, FRAME_HEIGHT, FRAME_WIDTH, FadeIn, GREEN, GrowArrow, LEFT, LaggedStartMap,
+    Line, NumberPlane, RED, RIGHT, Scene, ShowCreation, TEAL, Tex, Text, UP, VGroup, YELLOW,
+    interpolate_color,
+)
 
 
 class EigenvectorFlowField(Scene):

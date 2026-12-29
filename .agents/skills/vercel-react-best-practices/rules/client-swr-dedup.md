@@ -5,6 +5,8 @@ impactDescription: automatic deduplication
 tags: client, swr, deduplication, data-fetching
 ---
 
+# Client Swr Dedup
+
 ## Use SWR for Automatic Deduplication
 
 SWR enables request deduplication, caching, and revalidation across component instances.

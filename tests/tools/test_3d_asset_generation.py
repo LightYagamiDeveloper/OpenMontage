@@ -68,7 +68,7 @@ def test_blender_doctor_reports_detected_runtime(monkeypatch, tmp_path):
     executable = tmp_path / "blender"
     executable.write_bytes(b"")
     monkeypatch.setattr(blender_world, "find_blender", lambda: executable)
-    monkeypatch.setattr(blender_world.subprocess, "run", lambda *args, **kwargs: subprocess.CompletedProcess(
+    monkeypatch.setattr(blender_world.subprocess, "run", lambda *args, **kwargs: subprocess.CompletedProcess(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         args=args[0], returncode=0, stdout="OPENMONTAGE_BLENDER=4.5.10 LTS\n", stderr="",
     ))
     result = BlenderWorld().execute({"operation": "doctor"})

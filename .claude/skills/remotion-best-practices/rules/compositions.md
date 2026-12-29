@@ -5,6 +5,8 @@ metadata:
   tags: composition, still, folder, props, metadata
 ---
 
+# Compositions
+
 A `<Composition>` defines the component, width, height, fps and duration of a renderable video.
 
 It normally is placed in the `src/Root.tsx` file.

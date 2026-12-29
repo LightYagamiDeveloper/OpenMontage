@@ -4,7 +4,12 @@ Shows how the Value matrix transforms embeddings and how the weighted sum
 of value vectors produces the output.
 """
 
-from manimlib import *
+from manimlib import (
+    Arrow, BLUE, BLUE_B, BLUE_E, DEGREES, DOWN, DecimalMatrix, DecimalNumber, FadeIn, GrowArrow,
+    InteractiveScene, LEFT, LaggedStart, LaggedStartMap, ORANGE, ORIGIN, RED, RED_B, RED_E, RIGHT,
+    TEAL, Tex, Text, TransformFromCopy, UP, VGroup, Write, YELLOW, clip, interpolate_color,
+    inverse_interpolate,
+)
 import numpy as np
 
 

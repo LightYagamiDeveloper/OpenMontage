@@ -246,7 +246,7 @@ When shot 2 isn't centered (e.g. the morph card "lands" on a specific icon in a 
 
 Math template (example: morph card lands on icon at bottom dock):
 
-```
+``` text
 target_element_top = viewport_height − dock_bottom_offset − dock_padding_y − icon_height
                    = 1080 − 60 − 22 − 110 = 888 px
 ```

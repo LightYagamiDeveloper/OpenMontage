@@ -4,7 +4,11 @@ ManimGL Interactive Scene Template
 Run with: manimgl scene.py MyScene
 Interactive: manimgl scene.py MyScene -se 15
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLUE, Circle, DEGREES, FadeOut, InteractiveScene, LEFT, RED, RIGHT, ShowCreation, Square,
+    Surface, Text, ThreeDAxes, Transform, UP,
+)
 
 
 class MyInteractiveScene(InteractiveScene):

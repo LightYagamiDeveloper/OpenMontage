@@ -9,7 +9,7 @@ This is the most important stage — a weak brief produces a weak video regardle
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/brief.schema.json` | Artifact validation |
 | Playbooks | `styles/*.yaml` | Visual/audio style options |
 | Skills | `skills/meta/skill-creator.md` | If you encounter unfamiliar domain |
@@ -49,7 +49,7 @@ Generate **at least 3 genuinely different angles**. Not rewordings — structura
 For each angle, specify:
 
 | Field | What | Quality Bar |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `name` | Short title (5-8 words) | Specific, not generic. "Why Vector Search Beats SQL LIKE" not "About Vector Databases" |
 | `hook` | Opening line/question (under 15 words) | Must create curiosity or surprise in one sentence |
 | `narrative_structure` | How the story unfolds | One of: analogy, problem-solution, journey, debate, myth-busting, timeline, comparison |
@@ -59,6 +59,7 @@ For each angle, specify:
 | `why_this_works` | Rationale | Reference your research — why is this angle compelling right now? |
 
 **Angle diversity checklist:**
+
 - [ ] At least one angle is technical/detailed
 - [ ] At least one angle is intuitive/accessible (uses analogy or story)
 - [ ] At least one angle is provocative/surprising (challenges assumptions)
@@ -68,6 +69,7 @@ For each angle, specify:
 ### Step 4: Present to User and Select
 
 Present all angle options clearly. Let the user:
+
 - Select one as-is
 - Ask you to combine elements from multiple angles
 - Describe a custom direction entirely
@@ -104,7 +106,7 @@ Build the `brief` artifact with all required and relevant optional fields:
 **Field quality bar:**
 
 | Field | Excellent | Mediocre |
-|-------|-----------|----------|
+| ------- | ----------- | ---------- |
 | `title` | "How Vector Databases Find Your Data in 1ms" | "Vector Databases Explained" |
 | `hook` | "Your database searches every single row. What if it didn't have to?" | "Today we'll learn about vector databases" |
 | `key_points` | Concrete, specific claims the video will prove | Vague topics like "how it works" |
@@ -117,7 +119,7 @@ Build the `brief` artifact with all required and relevant optional fields:
 Before submitting, score your brief on this rubric (1-5 each):
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Hook strength** | Would someone stop scrolling for this? Does it create an information gap? |
 | **Specificity** | Are key_points concrete claims, not vague topics? |
 | **Research depth** | Does the brief reference real data, trends, or insights from Step 2? |
@@ -136,7 +138,7 @@ explainer submit function.
 ## Playbook Selection Guide
 
 | Content Type | Recommended Playbooks | Why |
-|--------------|----------------------|-----|
+| -------------- | ---------------------- | ----- |
 | Technical architecture | `minimalist-diagram` | Clean diagrams, whiteboard feel |
 | Business/SaaS concept | `clean-professional` | Polished, trustworthy |
 | Social media / quick explainer | `flat-motion-graphics` | Eye-catching, data-driven |
@@ -157,21 +159,24 @@ If no existing playbook fits, describe the desired style in `brief.style` and th
 
 ### Good Angle Set (Topic: "How HTTPS Works")
 
-**Angle 1: The Spy Analogy**
+#### Angle 1: The Spy Analogy
+
 - Hook: "Every time you visit a website, you're having a secret conversation. Here's how."
 - Structure: Analogy (spy/espionage metaphor)
 - Visual: Animated characters passing secret messages
 - Playbook: `flat-motion-graphics`
 - Audience: General public, non-technical
 
-**Angle 2: The Handshake Deep Dive**
+#### Angle 2: The Handshake Deep Dive
+
 - Hook: "The TLS handshake takes 100 milliseconds and involves 4 messages. Here's what each one does."
 - Structure: Timeline/process walkthrough
 - Visual: Technical diagram with packet animations
 - Playbook: `minimalist-diagram`
 - Audience: CS students, junior developers
 
-**Angle 3: The Myth Buster**
+#### Angle 3: The Myth Buster
+
 - Hook: "The padlock icon doesn't mean what you think it means."
 - Structure: Myth-busting (challenge assumption, then reveal truth)
 - Visual: Split-screen before/after misconception

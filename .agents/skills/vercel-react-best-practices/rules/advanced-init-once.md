@@ -5,6 +5,8 @@ impactDescription: avoids duplicate init in development
 tags: initialization, useEffect, app-startup, side-effects
 ---
 
+# Advanced Init Once
+
 ## Initialize App Once, Not Per Mount
 
 Do not put app-wide initialization that must run once per app load inside `useEffect([])` of a component. Components can remount and effects will re-run. Use a module-level guard or top-level init in the entry module instead.

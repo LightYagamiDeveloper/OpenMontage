@@ -7,7 +7,12 @@ Based on 3b1b's transformer visualization style.
 Run with: manimgl multi_head_attention.py MultiHeadedAttention
 Interactive: manimgl multi_head_attention.py MultiHeadedAttention -se 30
 """
-from manimlib import *
+from manimlib import (
+    BLACK, Brace, DEGREES, DOWN, Dot, FRAME_HEIGHT, FadeIn, FadeOut, FadeTransform, FlashAround,
+    FullScreenRectangle, GREY_B, GREY_E, Group, GrowFromCenter, InteractiveScene, LEFT,
+    LaggedStart, LaggedStartMap, Line, MED_LARGE_BUFF, MED_SMALL_BUFF, ORIGIN, OUT, PI, PINK, RED,
+    RIGHT, Square, SurroundingRectangle, TEAL, Tex, Text, UP, VGroup, WHITE, YELLOW,
+)
 import numpy as np
 
 

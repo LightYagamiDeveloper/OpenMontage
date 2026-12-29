@@ -11,9 +11,9 @@ Use this when the chosen provider is `grok_image` or `grok_video`.
 
 ## Grok Image
 
-### Best Prompt Shape
+### Best Prompt Shape (Grok Image)
 
-```
+``` text
 [subject] + [action or change] + [setting] + [one style anchor] + [lighting]
 ```
 
@@ -37,16 +37,16 @@ Tell Grok how to combine the inputs:
 
 Example:
 
-```
+``` text
 Place the person from image 1 and the person from image 2 on the same subway platform at dusk,
 standing shoulder to shoulder, cinematic sodium-vapor lighting, realistic photography.
 ```
 
 ## Grok Video
 
-### Best Prompt Shape
+### Best Prompt Shape (Grok Video)
 
-```
+``` text
 [shot] + [camera movement] + [subject] + [main motion beat] + [environment] + [lighting] + [tone]
 ```
 
@@ -57,7 +57,7 @@ Use that when you need identity, wardrobe, or product consistency.
 
 Example:
 
-```
+``` text
 Medium full shot, slow push-in. The model from <IMAGE_1> walks onto a clean white runway wearing
 the jacket from <IMAGE_2>. Soft studio lighting, premium fashion campaign, confident expression.
 ```

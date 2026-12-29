@@ -2,12 +2,12 @@
 
 > Sources: No Film School editorial guides, StudioBinder filmmaking resources, Film Riot
 > production tutorials, CinematographyDB shot databases, Walter Murch "In the Blink of an Eye"
-
+>
 > For the universal cinematography vocabulary (camera, lens, motion, focus primitives, plus the 5-aspect Subject / Subject Motion / Scene / Spatial Framing / Camera spec), see `skills/creative/video-gen-prompting.md`. This file layers cinematic-specific conventions on top of those primitives — it does not redefine them.
 
 ## Quick Reference Card
 
-```
+``` text
 ASPECT RATIO:     2.39:1 (widescreen cinematic) or 16:9 with letterbox
 LETTERBOX:        Black bars at top/bottom — 1920x800 active area in 1920x1080 frame
 FRAME RATE:       24fps (cinematic standard)
@@ -25,7 +25,7 @@ TARGET LUFS:      -14 LUFS integrated, -24 LUFS for quiet moments
 > The CMU/Harvard CHAI study showed subjective phrasing varies wildly across annotators and model interpretations, which means a beat tagged "moody" routes to a different visual every render. Replace the adjective with the lighting + grade + shot-duration combination that produces moodiness. See `skills/creative/storytelling.md` "Anti-Subjective Rule" for the script-side equivalent.
 >
 > | Mood adjective | Cinematic translation |
-> |---|---|
+> | --- | --- |
 > | "epic" | 2.39:1 letterbox, 24fps, 8s+ shot duration, orchestral score with crescendo |
 > | "moody" | `moody_dark` grade at 0.6, key light at 1/8 fill, 6s+ contemplative shots, ambient bed at -28dB |
 > | "intimate" | 1.85:1, 40-50mm equivalent, shallow DoF, 2 audio layers (dialogue + room tone), no music under dialogue |
@@ -34,7 +34,7 @@ TARGET LUFS:      -14 LUFS integrated, -24 LUFS for quiet moments
 ## Aspect Ratios
 
 | Ratio | Resolution (in 1080p frame) | Feel | When to Use |
-|-------|---------------------------|------|-------------|
+| ------- | --------------------------- | ------ | ------------- |
 | **2.39:1** (anamorphic) | 1920x803 (138px bars each) | Epic, cinematic, grand | Cinematic explainers, brand films |
 | **2.35:1** (scope) | 1920x817 (131px bars each) | Classic film | Similar to 2.39:1, slightly taller |
 | **1.85:1** (flat) | 1920x1038 (21px bars each) | Moderate cinematic | Subtle letterbox, less dramatic |
@@ -57,7 +57,7 @@ ffmpeg -i input.mp4 -vf "scale=1920:803,pad=1920:1080:0:138:black" output.mp4
 ### Average Shot Length by Style
 
 | Style | Average Shot | Cuts/Minute |
-|-------|-------------|-------------|
+| ------- | ------------- | ------------- |
 | Action/intense | 2-4s | 15-30 |
 | Standard cinematic | 4-8s | 8-15 |
 | Documentary | 6-12s | 5-10 |
@@ -68,7 +68,7 @@ ffmpeg -i input.mp4 -vf "scale=1920:803,pad=1920:1080:0:138:black" output.mp4
 
 Cinematic pacing follows a **breathing rhythm** — vary shot length deliberately:
 
-```
+``` text
 Long (8s) → Medium (5s) → Short (3s) → Short (2s) → LONG (10s) → Medium (6s)
 ```
 
@@ -77,6 +77,7 @@ Long (8s) → Medium (5s) → Short (3s) → Short (2s) → LONG (10s) → Mediu
 ### The Murch Rule
 
 Walter Murch's editing priorities (in order of importance):
+
 1. **Emotion** — does the cut serve the emotional arc?
 2. **Story** — does the cut advance the narrative?
 3. **Rhythm** — does the cut feel right in the pacing?
@@ -91,7 +92,7 @@ For OpenMontage explainers using cinematic style: prioritize rhythm and story ov
 Cinematic audio has **4 layers** (not just voiceover + music):
 
 | Layer | Level | Content |
-|-------|-------|---------|
+| ------- | ------- | --------- |
 | **Dialogue/narration** | -12 dB peak | Primary voice |
 | **Music/score** | -24 to -18 dB | Orchestral, ambient, dynamic |
 | **Ambient/room tone** | -30 to -24 dB | Environmental sound bed |
@@ -100,7 +101,7 @@ Cinematic audio has **4 layers** (not just voiceover + music):
 ### Music for Cinematic
 
 | Characteristic | Value |
-|---------------|-------|
+| --------------- | ------- |
 | BPM | 60-90 (slower than standard explainer) |
 | Genre | Orchestral, ambient, piano, cinematic electronic |
 | Dynamics | Dynamic (crescendos, swells, quiet moments) — NOT loop-based |
@@ -110,6 +111,7 @@ Cinematic audio has **4 layers** (not just voiceover + music):
 ### Ambient Sound
 
 Add a subtle ambient layer to fill silence and create depth:
+
 - Room tone / air conditioning hum (very low, -35 dB)
 - Environmental sounds matching the topic (city, nature, lab)
 - Generates "presence" even during narration pauses
@@ -117,13 +119,14 @@ Add a subtle ambient layer to fill silence and create depth:
 ## Color Grading for Cinematic
 
 | Look | Profile | Intensity | Characteristics |
-|------|---------|-----------|----------------|
+| ------ | --------- | ----------- | ---------------- |
 | **Warm cinematic** | `cinematic_warm` | 0.85 | Orange highlights, lifted shadows |
 | **Teal & orange** | `cinematic_cool` | 0.7 | Classic Hollywood blockbuster look |
 | **Moody dark** | `moody_dark` | 0.6 | Crushed blacks, low saturation |
 | **Vintage film** | `vintage_film` | 0.7 | Faded, warm tint, reduced contrast |
 
 **Cinematic grading rules:**
+
 - Shadows should be slightly lifted (never pure black)
 - Highlights should be slightly rolled off (never pure white)
 - Skin tones must stay on the vectorscope skin tone line

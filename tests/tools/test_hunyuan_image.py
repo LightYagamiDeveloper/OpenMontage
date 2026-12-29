@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 from unittest.mock import patch
@@ -424,7 +423,7 @@ def test_dry_run_no_side_effects(monkeypatch):
 
 def test_execute_full_flow_with_mocked_api(monkeypatch, tmp_path):
     """Simulate the full submit → poll → download flow."""
-    from tools.graphics.hunyuan_image import HunyuanImage, _MODEL, _HOST
+    from tools.graphics.hunyuan_image import HunyuanImage, _MODEL
 
     monkeypatch.setenv("TENCENT_TOKENHUB_API_KEY", "test-key")
 
@@ -442,8 +441,6 @@ def test_execute_full_flow_with_mocked_api(monkeypatch, tmp_path):
         def raise_for_status(self):
             pass
 
-    submit_url = f"https://{_HOST}/v1/api/image/submit"
-    query_url = f"https://{_HOST}/v1/api/image/query"
 
     # Safety sentinel: if a real network call slips through the mock,
     # this flag is flipped and we fail-fast instead of leaking files.

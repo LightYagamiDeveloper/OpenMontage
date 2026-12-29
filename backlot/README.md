@@ -21,7 +21,7 @@ No agent involvement. A `watchfiles` watcher on `projects/` publishes change
 notifications over SSE; the browser refetches board state. State sources:
 
 | Board element | Disk source |
-|---|---|
+| --- | --- |
 | identity / rail order | `project.json` + `pipeline_defs/<type>.yaml` |
 | stage states, gates, versions | `checkpoint_<stage>.json` + `history/` |
 | script card / modal | `artifacts/script.json` |

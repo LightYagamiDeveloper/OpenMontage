@@ -8,7 +8,11 @@ Based on 3Blue1Brown's wave visualization techniques.
 
 Run: manimgl wave_amplitude_visualization.py WaveAmplitudeDemo -w
 """
-from manimlib import *
+from manimlib import (
+    Arc, Arrow, BLACK, BLUE, Brace, Circle, DL, DOWN, DR, DashedLine, Dot, FadeIn, FunctionGraph,
+    GREEN, GREY, LEFT, Line, PI, PINK, RED, Scene, TAU, TEAL, Tex, Text, UL, UP, VGroup,
+    ValueTracker, WHITE, Write, YELLOW, always_redraw, interpolate_color, linear,
+)
 import numpy as np
 
 
@@ -18,7 +22,6 @@ class WaveAmplitudeDemo(Scene):
     """
 
     def construct(self):
-        frame = self.camera.frame
 
         # Title
         title = Text("Wave Amplitude Visualization", font_size=42)

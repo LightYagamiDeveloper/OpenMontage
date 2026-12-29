@@ -27,7 +27,7 @@ Use this skill when generating prompts for any BFL FLUX model to ensure optimal 
 
 ### Prompt Structure Formula
 
-```
+``` text
 [Subject] + [Action/Pose] + [Style/Medium] + [Context/Setting] + [Lighting] + [Camera/Technical]
 ```
 
@@ -75,7 +75,7 @@ Read individual rule files for detailed guidance:
 
 ## Example Prompt
 
-```
+``` text
 A weathered fisherman in his 70s with deep wrinkles and a salt-and-pepper beard,
 wearing a navy cable-knit sweater, standing at the helm of his wooden boat.
 Golden hour sunlight from the left creates dramatic rim lighting on his profile.

@@ -10,7 +10,14 @@ Key concepts demonstrated:
 - always_redraw for reactive updates
 - LaggedStartMap for sequential animations
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arrow, BLUE_D, DOWN, DecimalMatrix, FadeIn, GREEN, GREY_B, GREY_C, GREY_E, GrowArrow,
+    GrowFromEdge, Integer, InteractiveScene, LEFT, LaggedStart, LaggedStartMap, RED, RIGHT,
+    Rectangle, SMALL_BUFF, ShowCreation, Square, SurroundingRectangle, TAU, TEAL, Tex, Text,
+    Transform, UP, VGroup, ValueTracker, WHITE, Write, YELLOW, always_redraw, interpolate_color,
+    linear, normalize,
+)
 
 
 class ProbabilityDistribution(InteractiveScene):

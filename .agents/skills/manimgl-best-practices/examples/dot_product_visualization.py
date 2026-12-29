@@ -4,7 +4,13 @@ Interactive demonstration of how dot products work with two vectors.
 
 Based on: videos/_2024/transformers/embedding.py - DotProducts
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLUE, Brace, DEGREES, DOWN, DecimalNumber, Elbow, FlashAround, InteractiveScene, LEFT,
+    LaggedStart, LaggedStartMap, MAROON_B, MoveToTarget, NumberPlane, PI, RIGHT, Rotate,
+    ShowCreation, Tex, TexMatrix, TransformFromCopy, UP, VGroup, Vector, Write, YELLOW, midpoint,
+    normalize,
+)
 
 
 class DotProductVisualization(InteractiveScene):

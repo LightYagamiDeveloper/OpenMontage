@@ -10,7 +10,9 @@ Key concepts:
 - Change of basis transformation
 """
 
-from manimlib import *
+from manimlib import (
+    DOWN, FadeIn, GREEN, GREY_B, LEFT, RED, Scene, TEAL, Tex, Text, UP, VGroup, Write, YELLOW,
+)
 
 
 class EigenvalueEquations(Scene):

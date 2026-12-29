@@ -6,7 +6,11 @@ as animated bar charts - a key component of autoregressive generation.
 
 Run with: manimgl token_probability_distribution.py TokenProbabilityDistribution
 """
-from manimlib import *
+from manimlib import (
+    BLUE_B, DOWN, FadeIn, GREEN, GREEN_B, Integer, InteractiveScene, LEFT, LaggedStart, RED, RIGHT,
+    Rectangle, ReplacementTransform, SMALL_BUFF, ShowCreation, SurroundingRectangle, TEAL, Tex,
+    Text, UP, Underline, VGroup, WHITE, Write, YELLOW, interpolate_color,
+)
 import numpy as np
 
 

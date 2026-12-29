@@ -18,7 +18,7 @@ metadata:
 Generate AI videos from text prompts. Supports multiple providers via two API gateways:
 
 | Gateway | Env Variable | Providers | Tool |
-|---------|-------------|-----------|------|
+| --------- | ------------- | ----------- | ------ |
 | **fal.ai** | `FAL_KEY` | **Seedance 2.0** (standard + fast), Kling v3/v2.1, MiniMax, VEO | `seedance_video`, `kling_video`, `minimax_video`, `veo_video` |
 | **HeyGen** | `HEYGEN_API_KEY` | VEO 3.1, Kling Pro, Sora v2, Runway Gen-4, Seedance Pro / Lite (1.x) | `heygen_video` |
 | **Gemini API** | `GEMINI_API_KEY` / `GOOGLE_API_KEY` | Gemini Omni Flash (generation + conversational editing) | `gemini_omni_video` |
@@ -54,14 +54,14 @@ curl -X POST "https://api.heygen.com/v1/workflows/executions" \
 
 ## Execute Video Generation
 
-### Endpoint
+### Endpoint (Execute Video Generation)
 
 `POST https://api.heygen.com/v1/workflows/executions`
 
 ### Request Fields
 
 | Field | Type | Req | Description |
-|-------|------|:---:|-------------|
+| ------- | ------ | :---: | ------------- |
 | `workflow_type` | string | Y | Must be `"GenerateVideoNode"` |
 | `input.prompt` | string | Y | Text description of the video to generate |
 | `input.provider` | string | | Video generation provider (default: `"veo_3_1"`). See Providers below. |
@@ -73,7 +73,7 @@ curl -X POST "https://api.heygen.com/v1/workflows/executions" \
 ### Providers
 
 | Provider | Value | Description |
-|----------|-------|-------------|
+| ---------- | ------- | ------------- |
 | VEO 3.1 | `"veo_3_1"` | Google VEO 3.1 (default, highest quality) |
 | VEO 3.1 Fast | `"veo_3_1_fast"` | Faster VEO 3.1 variant |
 | VEO 3 | `"veo3"` | Google VEO 3 |
@@ -88,7 +88,7 @@ curl -X POST "https://api.heygen.com/v1/workflows/executions" \
 | Seedance Pro | `"seedance_pro"` | Seedance Pro |
 | LTX Distilled | `"ltx_distilled"` | LTX Distilled (fastest) |
 
-### curl
+### curl (Execute Video Generation)
 
 ```bash
 curl -X POST "https://api.heygen.com/v1/workflows/executions" \
@@ -194,11 +194,11 @@ def generate_video(
 
 ## Check Status
 
-### Endpoint
+### Endpoint (Check Status)
 
 `GET https://api.heygen.com/v1/workflows/executions/{execution_id}`
 
-### curl
+### curl (Check Status)
 
 ```bash
 curl -X GET "https://api.heygen.com/v1/workflows/executions/node-gw-v1d2e3o4" \

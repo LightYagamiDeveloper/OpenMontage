@@ -21,7 +21,7 @@ Decision guide for selecting the optimal FLUX model based on your requirements.
 
 ## Decision Tree
 
-```
+``` text
 What's your primary need?
 
 ├─ Generate images (text-to-image OR image editing)
@@ -180,14 +180,14 @@ What's your primary need?
 
 ### Editorial with Typography
 
-```
+``` text
 1. FLUX.2 [max] - Generate base image (highest quality)
 2. FLUX.2 [flex] - Add text overlay pass
 ```
 
 ### Character-Consistent Series
 
-```
+``` text
 1. FLUX.2 [max] - Create character reference
 2. FLUX.2 [max]/[pro] - Generate consistent variations using reference images
 3. FLUX.2 [klein] - Quick iteration on variations if needed
@@ -195,7 +195,7 @@ What's your primary need?
 
 ### E-commerce Product Pipeline
 
-```
+``` text
 1. FLUX.2 [pro] - Bulk product generations
 2. FLUX.2 [pro]/[klein] - Product variations (colors, angles) using references
 3. FLUX.2 [flex] - Add promotional text/pricing
@@ -234,7 +234,7 @@ What's your primary need?
 
 ## Summary Cheat Sheet
 
-```
+``` text
 Speed?      → FLUX.2 [klein]
 Quality?    → FLUX.2 [max]
 Balance?    → FLUX.2 [pro]

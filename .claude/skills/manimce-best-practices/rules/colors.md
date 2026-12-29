@@ -12,6 +12,7 @@ Manim provides predefined color constants and supports custom colors.
 ## Color Constants
 
 ### Primary Colors
+
 ```python
 RED, GREEN, BLUE
 YELLOW, ORANGE, PINK, PURPLE
@@ -19,7 +20,9 @@ WHITE, BLACK, GREY (or GRAY)
 ```
 
 ### Color Variants (Shades)
+
 Most colors have variants from `_A` (lightest) to `_E` (darkest):
+
 ```python
 BLUE_A, BLUE_B, BLUE_C, BLUE_D, BLUE_E
 RED_A, RED_B, RED_C, RED_D, RED_E
@@ -28,6 +31,7 @@ GREY_A, GREY_B, GREY_C, GREY_D, GREY_E
 ```
 
 ### Common Named Colors
+
 ```python
 TEAL, TEAL_A, TEAL_B, TEAL_C, TEAL_D, TEAL_E
 GOLD, GOLD_A, GOLD_B, GOLD_C, GOLD_D, GOLD_E
@@ -36,6 +40,7 @@ PURPLE, PURPLE_A, PURPLE_B, PURPLE_C, PURPLE_D, PURPLE_E
 ```
 
 ### Special Colors
+
 ```python
 PURE_RED, PURE_GREEN, PURE_BLUE  # RGB primaries
 LIGHT_GREY, DARK_GREY
@@ -46,6 +51,7 @@ LIGHT_BROWN, DARK_BROWN
 ## Using Colors
 
 ### Setting Color on Creation
+
 ```python
 circle = Circle(color=RED)
 square = Square(color=BLUE, fill_color=GREEN, fill_opacity=0.5)
@@ -53,6 +59,7 @@ text = Text("Hello", color=YELLOW)
 ```
 
 ### Setting Color After Creation
+
 ```python
 circle = Circle()
 circle.set_color(RED)
@@ -79,6 +86,7 @@ square.set_stroke(BLUE, width=4)       # Border color
 ```
 
 ### Combined Styling
+
 ```python
 square = Square(
     color=BLUE,            # Sets both fill and stroke
@@ -90,12 +98,14 @@ square = Square(
 ## Gradients
 
 ### Color Gradient on Mobject
+
 ```python
 text = Text("GRADIENT")
 text.set_color_by_gradient(RED, YELLOW, GREEN)
 ```
 
 ### Gradient Along Path
+
 ```python
 line = Line(LEFT * 3, RIGHT * 3)
 line.set_color_by_gradient(BLUE, GREEN, YELLOW)

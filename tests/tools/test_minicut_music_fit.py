@@ -46,14 +46,14 @@ class FakeMiniCut:
         if words[1] == "check":
             if self.check_problems:
                 out = "\n".join(self.check_problems) + f"\nFAIL: {len(self.check_problems)} problem(s)."
-                return subprocess.CompletedProcess(argv, 5, out + "\n", "")
-            return subprocess.CompletedProcess(argv, 0, f"PASS: {song['length_s']} s\n", "")
+                return subprocess.CompletedProcess(argv, 5, out + "\n", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
+            return subprocess.CompletedProcess(argv, 0, f"PASS: {song['length_s']} s\n", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
         stem = song_path.name.replace(".song.json", "")
         _wav(song_path.with_name(stem + ".wav"), song["length_s"] + self.render_extra_s)
         report = {"length_s": song["length_s"], "notes": sum(len(t["notes"]) for t in song["tracks"]),
                   "integrated_lufs": -16.1, "true_peak_dbtp": -1.2}
         song_path.with_name(stem + ".report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
-        return subprocess.CompletedProcess(argv, 0, "render: done\n", "")
+        return subprocess.CompletedProcess(argv, 0, "render: done\n", "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
 
 @pytest.fixture

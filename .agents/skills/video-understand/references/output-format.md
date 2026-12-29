@@ -46,7 +46,7 @@ The main script (`understand_video.py`) outputs a JSON object to stdout (or to a
 ## Top-Level Fields
 
 | Field | Type | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `video` | string | Original video filename (basename) |
 | `duration` | float | Video duration in seconds |
 | `resolution` | object | Video resolution with `width` and `height` |
@@ -60,7 +60,7 @@ The main script (`understand_video.py`) outputs a JSON object to stdout (or to a
 ## Frame Object
 
 | Field | Type | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `path` | string | Absolute path to the extracted JPEG frame |
 | `timestamp` | float | Frame timestamp in seconds from the start of the video |
 | `timestamp_formatted` | string | Human-readable timestamp in `MM:SS` or `HH:MM:SS` format |
@@ -68,7 +68,7 @@ The main script (`understand_video.py`) outputs a JSON object to stdout (or to a
 ## Transcript Segment
 
 | Field | Type | Description |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `start` | float | Segment start time in seconds |
 | `end` | float | Segment end time in seconds |
 | `text` | string | Transcribed text for this segment |
@@ -77,7 +77,7 @@ The main script (`understand_video.py`) outputs a JSON object to stdout (or to a
 
 Frames are extracted to a directory next to the video file:
 
-```
+``` text
 video.mp4
 video_frames/
   frame_0001.jpg

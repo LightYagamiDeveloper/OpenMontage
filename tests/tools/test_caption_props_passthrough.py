@@ -5,7 +5,6 @@ only forward the object; without it, the props are unchanged.
 """
 
 import json
-import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 

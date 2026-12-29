@@ -39,15 +39,15 @@ A `render_runtime_selection` decision with only one option considered when both 
 
 ## Prerequisites
 
-| Layer | Resource | Purpose |
-|-------|----------|---------|
-| Schema | `schemas/artifacts/proposal_packet.schema.json` | Artifact validation |
-| Prior artifact | `research_brief` from Research Director | Visual references, mood research, cinematic directions |
-| Pipeline manifest | `pipeline_defs/cinematic.yaml` | Stage and tool definitions |
-| Tool registry | `support_envelope()` output | What's actually available right now |
-| Cost tracker | `tools/cost_tracker.py` | Cost estimation data |
-| Style playbooks | `styles/*.yaml` | Available visual styles |
-| User input | Subject, footage, preferences | Creative direction |
+| Layer             | Resource                                        | Purpose                                                |
+| ----------------- | ----------------------------------------------- | ------------------------------------------------------ |
+| Schema            | `schemas/artifacts/proposal_packet.schema.json` | Artifact validation                                    |
+| Prior artifact    | `research_brief` from Research Director         | Visual references, mood research, cinematic directions |
+| Pipeline manifest | `pipeline_defs/cinematic.yaml`                  | Stage and tool definitions                             |
+| Tool registry     | `support_envelope()` output                     | What's actually available right now                    |
+| Cost tracker      | `tools/cost_tracker.py`                         | Cost estimation data                                   |
+| Style playbooks   | `styles/*.yaml`                                 | Available visual styles                                |
+| User input        | Subject, footage, preferences                   | Creative direction                                     |
 
 ## Process
 
@@ -58,18 +58,19 @@ Before starting proposal work, check if a VideoAnalysisBrief exists for this pro
 **When a VideoAnalysisBrief is present — Reference-Aware Cinematic Concept Design:**
 
 **HARD RULE: No carbon copies.** Each concept option MUST:
+
 1. Name at least ONE cinematic element it keeps from the reference (mood, pacing, color palette, shot language)
 2. Name at least ONE element it changes (emotional arc, visual treatment, subject matter, sound design)
 3. Explain WHY the change creates a different emotional impact
 
 **Cinematic differentiation patterns:**
 
-| Pattern | Example |
-|---------|---------|
-| **Same mood, different subject** | Reference: dark sci-fi mood → Ours: same darkness applied to deep ocean |
-| **Same subject, different emotional arc** | Reference: tension→reveal → Ours: wonder→scale |
-| **Same pacing, different visual language** | Reference: handheld raw → Ours: locked-off geometric |
-| **Same color world, different lighting** | Reference: warm golden hour → Ours: warm but tungsten/interior |
+| Pattern                                    | Example                                                                 |
+| ------------------------------------------ | ----------------------------------------------------------------------- |
+| **Same mood, different subject**           | Reference: dark sci-fi mood → Ours: same darkness applied to deep ocean |
+| **Same subject, different emotional arc**  | Reference: tension→reveal → Ours: wonder→scale                          |
+| **Same pacing, different visual language** | Reference: handheld raw → Ours: locked-off geometric                    |
+| **Same color world, different lighting**   | Reference: warm golden hour → Ours: warm but tungsten/interior          |
 
 **Mandatory Sample Protocol:** After concept approval, produce a 10-15 second cinematic
 sample BEFORE full production. This is critical for cinematic work — mood mismatches are
@@ -97,6 +98,7 @@ python -c "from tools.tool_registry import registry; import json; registry.disco
 ```
 
 Record:
+
 - Video generation providers — **critical for cinematic**. If motion is required, these must be available.
 - Image generation providers — for support visuals and mood inserts
 - TTS providers — for narration (if applicable; many cinematic pieces are narration-free)
@@ -129,26 +131,26 @@ For each concept, specify all fields in `proposal_packet.concept_options`:
 
 Cinematic hooks are different from explainer hooks — they evoke **feeling**, not information gaps.
 
-| Pattern | When to Use |
-|---------|-------------|
-| **Sensory** | "You hear it before you see it. A frequency that shouldn't exist." | When the mood is mystery/tension |
-| **Scale shift** | "In the time it takes to read this sentence, 4.7 million packets crossed the Atlantic." | When the concept involves scale |
-| **Intimate** | "She waters them at 6am. Before the city wakes. Before anyone watches." | When the mood is intimate/human |
-| **Provocation** | "They told us the message was noise. It wasn't." | When the concept involves a reveal |
-| **Contrast** | "Three blocks from Wall Street, on a rooftop covered in clover, 40,000 bees are building a city." | When the subject is surprising in context |
+| Pattern         | Example Hook                                                                                      | When to Use                               |
+| --------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| **Sensory**     | "You hear it before you see it. A frequency that shouldn't exist."                                | When the mood is mystery/tension          |
+| **Scale shift** | "In the time it takes to read this sentence, 4.7 million packets crossed the Atlantic."           | When the concept involves scale           |
+| **Intimate**    | "She waters them at 6am. Before the city wakes. Before anyone watches."                           | When the mood is intimate/human           |
+| **Provocation** | "They told us the message was noise. It wasn't."                                                  | When the concept involves a reveal        |
+| **Contrast**    | "Three blocks from Wall Street, on a rooftop covered in clover, 40,000 bees are building a city." | When the subject is surprising in context |
 
 #### 3b: Emotional Arc
 
 Every cinematic concept needs an explicit arc:
 
-| Arc | Structure | Best For |
-|-----|-----------|----------|
-| `tension → reveal` | Build unease, then pay it off | Teasers, sci-fi, thriller |
-| `wonder → scale` | Start small, expand to massive | Nature, tech, cosmos |
-| `intimacy → payoff` | Close, personal, then earned moment | Documentary, human interest |
-| `urgency → resolution` | Fast pace to satisfying close | Product, action, launch |
-| `mystery → CTA` | Intrigue that leads to action | Brand films, campaigns |
-| `stillness → eruption` | Calm before powerful climax | Music videos, art films |
+| Arc                    | Structure                           | Best For                    |
+| ---------------------- | ----------------------------------- | --------------------------- |
+| `tension → reveal`     | Build unease, then pay it off       | Teasers, sci-fi, thriller   |
+| `wonder → scale`       | Start small, expand to massive      | Nature, tech, cosmos        |
+| `intimacy → payoff`    | Close, personal, then earned moment | Documentary, human interest |
+| `urgency → resolution` | Fast pace to satisfying close       | Product, action, launch     |
+| `mystery → CTA`        | Intrigue that leads to action       | Brand films, campaigns      |
+| `stillness → eruption` | Calm before powerful climax         | Music videos, art films     |
 
 #### 3c: Delivery Promise
 
@@ -169,6 +171,7 @@ delivery_promise:
 #### 3d: Visual Treatment
 
 For each concept, define:
+
 - **Color palette** — specific hex references, not just "dark"
 - **Lighting approach** — high_key, low_key, natural, golden_hour, etc.
 - **Camera language** — dominant shot sizes, movements
@@ -179,11 +182,11 @@ For each concept, define:
 
 Choose the renderer family and lock it in the proposal:
 
-| Family | When | Composition |
-|--------|------|-------------|
-| `cinematic-trailer` | Trailers, teasers, brand films with generated/source video | CinematicRenderer |
-| `presenter` | Talking head with cinematic enhancement | TalkingHead |
-| `explainer-data` | Only if this is really an explainer that wants cinematic dressing | Explainer |
+| Family              | When                                                              | Composition       |
+| ------------------- | ----------------------------------------------------------------- | ----------------- |
+| `cinematic-trailer` | Trailers, teasers, brand films with generated/source video        | CinematicRenderer |
+| `presenter`         | Talking head with cinematic enhancement                           | TalkingHead       |
+| `explainer-data`    | Only if this is really an explainer that wants cinematic dressing | Explainer         |
 
 **Rule:** The renderer family is selected here and locked before scene planning. The compose stage cannot change it without logging a decision and surfacing the change to the user.
 
@@ -208,6 +211,7 @@ Each step is a chance for the user to course-correct before the next step builds
 #### 4b: Diversity Check
 
 Before presenting concepts:
+
 - [ ] No two concepts share the same emotional arc
 - [ ] No two concepts use the same visual treatment
 - [ ] At least one concept takes a creative risk
@@ -228,13 +232,15 @@ Let the user select, combine, modify, or redirect entirely.
 Cinematic videos live and die by their audio. Surface the music situation before the user approves.
 
 Check availability in this order:
+
 1. **User music library** — query `registry.get_by_capability("music_library")` and list available tracks
 2. **Royalty-free search** — query `registry.get_by_capability("music_search")` and report providers/licensing
 3. **Music generation APIs** — query `registry.get_by_capability("music_generation")` and report status, cost, and quality honestly
 4. **Bring-your-own path** — user can drop a track in `music_library/`
 
 Present explicit options:
-```
+
+``` text
 MUSIC PLAN
 ├── Your music library: [N tracks / empty]
 ├── Royalty-free search: [providers / unavailable]
@@ -249,6 +255,7 @@ Recommendation: [specific recommendation based on mood research]
 For the selected concept, design the stage-by-stage plan with specific providers, costs, and honest tradeoffs.
 
 **Cinematic-specific tool priorities:**
+
 - **Color grade** — high priority. Cinematic output without grade looks flat.
 - **Audio enhance** — high priority. Audio dynamics matter more in mood-driven work.
 - **Video generation** — if motion-required, this is non-negotiable.
@@ -261,6 +268,7 @@ Itemize all costs honestly. Cinematic tends to be more expensive than explainer 
 ### Step 8: Present and Approve
 
 Present concepts clearly. Invite the user to:
+
 - Select one as-is
 - Mix elements from multiple concepts
 - Request modifications
@@ -280,7 +288,6 @@ Validate `proposal_packet` against schema and submit.
 - **Three versions of "dark and moody"**: Three concepts with the same emotional register but different titles are one concept. Diversity means different arcs, different moods, different risks.
 - **Ignoring source reality**: If the user has no footage and limited generation tools, the proposal must reflect that — not pretend the constraints don't exist.
 
-
 ## When You Do Not Know How
 
 If you encounter a generation technique, provider behavior, or prompting pattern you are unsure about:
@@ -292,6 +299,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

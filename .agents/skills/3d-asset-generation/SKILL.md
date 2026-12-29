@@ -12,7 +12,7 @@ this skill owns how unique and repeated meshes enter the world with provenance.
 ## Route by asset role
 
 | Need | Tool | Model/path | Why |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Repeated vegetation, rocks, generic props | `threejs_asset_catalog` | CC0 Kenney catalog | Free, coherent, instancing-friendly |
 | Unique object described in words | `atlas_3d` | `tripo-h3.1/text-to-3d` | Direct textured/PBR GLB with seeds and face limit |
 | Object matching a concept image | `fal_3d` | Hunyuan 3D v3.1 Rapid image-to-3D | Better silhouette/style conditioning from one image |

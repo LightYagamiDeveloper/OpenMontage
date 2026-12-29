@@ -482,7 +482,9 @@ async function checkBeatDurationConsistency() {
   const drifts = [];
   const unparseable = [];
   for (const beatId of buildBeatIds) {
-    const num = beatId.match(/beat-(\d+)/i)?.[1];
+    const rawNum = beatId.match(/beat-(\d+)/i)?.[1];
+    if (!rawNum) continue;
+    const num = String(rawNum).replace(/[^0-9]/g, "");
     if (!num) continue;
     let storyT = null;
 
@@ -520,7 +522,7 @@ async function checkBeatDurationConsistency() {
       // OR derive from end - start (columns 2 and 3). Match a row that starts
       // with `| <num> |` and has at least 2 time cells.
       // Allow optional leading `>` (blockquote) before the pipe.
-      const tableRe = new RegExp(
+      const tableRe = new RegExp( // nosemgrep: javascript_dos_rule-non-literal-regexp (num is digits-only)
         `^\\s*>?\\s*\\|\\s*${num}\\s*\\|\\s*(\\d+(?:\\.\\d+)?)s?\\s*\\|\\s*(\\d+(?:\\.\\d+)?)s`,
         "im",
       );

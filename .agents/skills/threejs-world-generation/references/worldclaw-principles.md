@@ -20,7 +20,7 @@ WorldClaw's public repository currently contains the paper and assets, not the e
 ## Local mapping
 
 | WorldClaw concept | OpenMontage implementation |
-|---|---|
+| --- | --- |
 | Structured scene specification | `world_spec` JSON and tool schema |
 | Semantic layout map | Continuous normalized region-weight field |
 | Region-aware height field | Weighted procedural landform operators |

@@ -5,7 +5,7 @@ metadata:
   tags: light-leaks, overlays, effects, transitions
 ---
 
-## Light Leaks
+# Light Leaks
 
 This only works from Remotion 4.0.415 and up. Use `npx remotion versions` to check your Remotion version and `npx remotion upgrade` to upgrade your Remotion version.
 

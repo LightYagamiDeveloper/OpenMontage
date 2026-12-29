@@ -71,9 +71,9 @@ def test_run_emits_mp4_timeline_audiomap_and_openmontage_report(tmp_path: Path) 
             (workspace / "result.mp4").write_bytes(b"rendered mp4")
             (workspace / "timeline.json").write_text('{"shots":[]}', encoding="utf-8")
             (workspace / "audiomap.json").write_text('{"beats":[]}', encoding="utf-8")
-            return subprocess.CompletedProcess(command, 0, '{"duration":2.0,"ratio":"16:9","shots":3}', "")
+            return subprocess.CompletedProcess(command, 0, '{"duration":2.0,"ratio":"16:9","shots":3}', "")  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
 
-        return subprocess.CompletedProcess(
+        return subprocess.CompletedProcess(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit (test mock object, no process spawned)
             command,
             0,
             json.dumps(

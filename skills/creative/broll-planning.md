@@ -12,7 +12,7 @@ stock footage vs. AI generation, and how to get good results from each.
 ## The Decision Matrix: Stock vs. Generated
 
 | Scene Need | Prefer Stock | Prefer Generated |
-|------------|-------------|-----------------|
+| ------------ | ------------- | ----------------- |
 | Real-world establishing shot (city, office, nature) | **Yes** — stock excels here | Only if no good stock match |
 | People in realistic settings | **Yes** — generated humans often look uncanny | Only with high-quality models |
 | Abstract concept visualization | No | **Yes** — AI can create what doesn't exist |
@@ -39,7 +39,7 @@ Walk the script section by section. For each section, ask:
 
 For each identified need, create an entry:
 
-```
+``` text
 Scene: s3 (15s-22s)
 Need: Establishing shot of a modern data center
 Source: stock
@@ -73,7 +73,7 @@ Fallback: AI-generated image of server racks
 Add a **POV keyword** to every query. Stock libraries (Pexels, Pixabay, Storyblocks, Artgrid) explicitly index POV terms — drone, aerial, OTS (over-the-shoulder), macro, top-down, dashcam, FPV, handheld, locked-off — and adding the POV often unlocks better matches than refining the subject. The CMU/Harvard CHAI taxonomy treats POV as a first-class Scene aspect for the same reason: it changes which library shelf you're searching.
 
 | Scene Type | Query Template | Example with POV |
-|-----------|---------------|---------|
+| ----------- | --------------- | --------- |
 | Establishing | `[place] [time of day] [POV]` | "tokyo skyline night drone" |
 | Activity | `[person] [action] [POV]` | "scientist microscope OTS" |
 | Object | `[object] [style] [POV]` | "circuit board macro top-down" |
@@ -88,6 +88,7 @@ If the scene description doesn't already imply a POV, ask the script/scene direc
 When the stock tool returns results, evaluate before using:
 
 ### Image Criteria
+
 - **Resolution:** Meets target (1080p minimum for video frames)
 - **Relevance:** Actually depicts what the scene needs (not just keyword match)
 - **Style compatibility:** Doesn't clash with the playbook's visual style
@@ -96,6 +97,7 @@ When the stock tool returns results, evaluate before using:
 - **POV match:** Does the footage's actual POV (drone, OTS, macro, handheld, locked-off, etc.) match what the scene needs? A wrong POV — e.g., handheld when the scene wants drone — is **more costly to fix than a wrong color grade**. Reject and re-query rather than try to crop your way out of it.
 
 ### Video Criteria (all image criteria plus)
+
 - **Duration:** At least as long as the scene needs (can trim, can't extend)
 - **Motion:** Smooth, no jarring camera movement (unless that's the intent)
 - **Frame rate:** Matches target output (24/30fps standard)
@@ -104,6 +106,7 @@ When the stock tool returns results, evaluate before using:
 ### Scoring Heuristic
 
 Rate each result 1-5:
+
 - **5:** Perfect match, use immediately
 - **4:** Good match, minor crop or trim needed
 - **3:** Acceptable, would benefit from color grading to match playbook

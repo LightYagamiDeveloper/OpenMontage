@@ -7,7 +7,11 @@ visualizations.
 
 Run: manimgl radial_wave_visualization.py RadialWaveDemo -w
 """
-from manimlib import *
+from manimlib import (
+    BLACK, BLUE, Circle, DEGREES, DOWN, Dot, Group, LEFT, ORIGIN, RED, RIGHT, Scene, Sphere, TAU,
+    Text, ThreeDAxes, UP, VGroup, ValueTracker, WHITE, Write, always_redraw, interpolate_color,
+    linear,
+)
 import numpy as np
 
 
@@ -93,7 +97,6 @@ class WaveInterferencePattern(Scene):
     """
 
     def construct(self):
-        frame = self.camera.frame
 
         # Two source points
         separation = 3.0
@@ -106,7 +109,6 @@ class WaveInterferencePattern(Scene):
         # Wave parameters
         wave_number = 1.5
         frequency = 0.5
-        max_radius = 10.0
 
         # Create wave function that shows interference
         def get_interference_field(time):

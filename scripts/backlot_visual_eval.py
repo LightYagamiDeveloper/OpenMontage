@@ -87,19 +87,22 @@ def compare_images(
 
 
 def run_stage() -> None:
-    subprocess.run(
-        [sys.executable, "scripts/backlot_screenshot_stage.py", "--stage-only"],
+    cmd = [sys.executable, "scripts/backlot_screenshot_stage.py", "--stage-only"]
+    subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+        cmd,
         cwd=REPO_ROOT,
         check=True,
         timeout=180,
+        shell=False,
     )
 
 
 def start_server() -> subprocess.Popen:
     env = dict(os.environ)
     env["OPENMONTAGE_PROJECTS_DIR"] = str(STAGE_DIR)
-    server = subprocess.Popen(
-        [sys.executable, "-m", "backlot", "serve", "--port", str(PORT)],
+    cmd = [sys.executable, "-m", "backlot", "serve", "--port", str(PORT)]
+    server = subprocess.Popen(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+        cmd,
         cwd=REPO_ROOT,
         env=env,
         stdout=subprocess.DEVNULL,
@@ -116,24 +119,34 @@ def start_server() -> subprocess.Popen:
     raise RuntimeError("Backlot server did not become healthy")
 
 
+def _npx_cmd(*args: str) -> list[str]:
+    npx = shutil.which("npx") or shutil.which("npx.cmd")
+    if not npx:
+        raise FileNotFoundError("npx not found on PATH")
+    # Avoid cmd /c argument parsing issues on Windows by invoking node + npx-cli.js directly.
+    if os.name == "nt" and npx.lower().endswith((".cmd", ".bat")):
+        node = shutil.which("node")
+        cli_js = Path(npx).resolve().parent / "node_modules" / "npm" / "bin" / "npx-cli.js"
+        if node and cli_js.is_file():
+            return [node, str(cli_js), *args]
+        raise FileNotFoundError("node and npm's npx-cli.js are required on Windows")
+    return [npx, *args]
+
+
 def capture_screenshot(url: str, output: Path, width: int, height: int, wait_ms: int) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            "npx",
-            "playwright",
-            "screenshot",
-            "--viewport-size",
-            f"{width},{height}",
-            "--wait-for-timeout",
-            str(wait_ms),
-            url,
-            str(output),
-        ],
+    cmd = _npx_cmd(
+        "playwright", "screenshot",
+        "--viewport-size", f"{width},{height}",
+        "--wait-for-timeout", str(wait_ms),
+        url, str(output),
+    )
+    subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit
+        cmd,
         cwd=REPO_ROOT,
         check=True,
         timeout=120,
-        shell=(os.name == "nt"),
+        shell=False,
     )
 
 

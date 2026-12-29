@@ -250,14 +250,14 @@ class AnimateColorChange(Scene):
 
 ## Troubleshooting
 
-### If t2c doesn't work:
+### If t2c doesn't work
 
 1. Check if the substring exists exactly in the LaTeX string
 2. Use `isolate=` to separate the part you want to color
 3. Remember that spacing matters in LaTeX
 4. Use raw strings `R"..."` not regular strings
 
-### Example of common issue:
+### Example of common issue
 
 ```python
 # This might not work if spaces don't match:

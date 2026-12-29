@@ -9,7 +9,12 @@ Usage:
     manimgl templates/3d_scene.py ThreeDSceneTemplate -se 20  # Interactive at line 20
 """
 
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLACK, BLUE, Cube, DEGREES, FadeOut, GREEN, LEFT, ParametricSurface, RIGHT, Scene,
+    ShowCreation, Sphere, SurfaceMesh, Text, TexturedSurface, ThreeDAxes, Torus, UP, WHITE, YELLOW,
+    linear,
+)
 
 
 class ThreeDSceneTemplate(Scene):
@@ -255,4 +260,4 @@ class LightingTemplate(Scene):
 
 if __name__ == "__main__":
     import subprocess
-    subprocess.run(["manimgl", __file__, "ThreeDSceneTemplate"])
+    subprocess.run(["manimgl", __file__, "ThreeDSceneTemplate"])  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)

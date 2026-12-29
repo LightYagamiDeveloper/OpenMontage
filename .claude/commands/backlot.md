@@ -1,7 +1,10 @@
 ---
+
 description: Open the Backlot living storyboard — the browser board that shows pipeline stages, script, scene plan, and generated assets live as a production runs.
 argument-hint: [project-id (optional — defaults to the current/most recent project)]
 ---
+
+# Backlot
 
 Open the Backlot board for the requested project:
 

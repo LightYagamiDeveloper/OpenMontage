@@ -5,6 +5,7 @@
 ## User Query Scenarios
 
 This example addresses queries like:
+
 - "Create a vector field visualization"
 - "Show particles flowing through a field"
 - "Visualize electric field from charges"
@@ -14,11 +15,13 @@ This example addresses queries like:
 ## Scene Thinking Process (3b1b Style)
 
 ### 1. Core Concept
+
 **Vector Fields**: At each point in space, there's a vector showing direction and magnitude. Particles follow the field, revealing flow patterns.
 
 ### 2. Technical Implementation
 
 #### Manual Arrow Field (Portable Approach)
+
 ```python
 arrows = VGroup()
 for x in np.arange(-3.5, 4, 0.7):
@@ -37,6 +40,7 @@ for x in np.arange(-3.5, 4, 0.7):
 ```
 
 #### Particle Following Field
+
 ```python
 def follow_field(mob, dt):
     x, y = mob.get_center()[:2]
@@ -48,6 +52,7 @@ trail = TracedPath(dot.get_center, stroke_color=RED)
 ```
 
 #### Electric Dipole Field
+
 ```python
 def E_field(pos):
     r1, r2 = pos - q1_pos, pos - q2_pos
@@ -60,7 +65,7 @@ def E_field(pos):
 ### 3. Scene Variants
 
 | Scene | Purpose |
-|-------|---------|
+| ------- | --------- |
 | `SimpleVectorField` | Rotation field with particle |
 | `GradientFieldDemo` | Scalar field + gradient arrows |
 | `ParticleFlow` | Multiple particles in vortex |
@@ -69,6 +74,7 @@ def E_field(pos):
 ## Key Patterns
 
 ### Pattern: Color by Magnitude
+
 ```python
 mag = np.linalg.norm([vx, vy])
 color = interpolate_color(BLUE, YELLOW, min(mag * scale, 1))
@@ -76,11 +82,13 @@ arrow.set_color(color)
 ```
 
 ### Pattern: LaggedStartMap for Many Arrows
+
 ```python
 self.play(LaggedStartMap(GrowArrow, arrows, lag_ratio=0.02, run_time=2))
 ```
 
 ### Pattern: Closure for Updaters in Loops
+
 ```python
 for i in range(n):
     dot = Dot(...)

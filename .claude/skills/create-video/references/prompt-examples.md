@@ -9,7 +9,7 @@ description: Full production prompt examples and ready-to-use templates for Vide
 
 ### Input Brief
 
-```
+``` text
 Topic: Monthly company report for a SaaS startup
 Key data: $141M ARR (up from $54M), 1.85M signups (+28%), 3M paid videos/month
 Customer story: Creator built AI character, 2.5M followers, 20 min/video
@@ -20,7 +20,7 @@ Tone: Confident CEO, data-backed
 
 ### Output Prompt
 
-```
+``` text
 FORMAT: Bloomberg-style company report. 90 seconds. Fast-paced, data-dense.
 Record-breaking month. Proud but analytical.
 
@@ -131,7 +131,8 @@ Warm on customer stories. Candid on challenges. Close with forward momentum.
 ## Ready-to-Use Templates
 
 ### Tech News Briefing
-```
+
+``` text
 FORMAT: 75-second high-energy tech briefing. Think: Bloomberg meets Vice.
 
 AVATAR: [Presenter in tech-casual at a multi-monitor station.
@@ -151,7 +152,8 @@ SCENE 5 — A-ROLL (8s): Wrap-up and forward look.
 ```
 
 ### Product Comparison
-```
+
+``` text
 FORMAT: 60-second comparison. [Product A] vs [Product B]. Data-driven.
 
 AVATAR: [Presenter in review studio. Desk with both products visible.]
@@ -167,7 +169,8 @@ Use SPLIT FRAME B-roll: Product A left, Product B right.
 ```
 
 ### Strategy Presentation
-```
+
+``` text
 FORMAT: 90-second strategy briefing. Bloomberg meets board meeting.
 
 AVATAR: [Executive in blazer over tee. Conference room with whiteboard frameworks.]
@@ -182,7 +185,8 @@ Build frameworks visually: draw axes, plot positions, animate labels.
 ```
 
 ### Social Ad (30 seconds)
-```
+
+``` text
 FORMAT: 30-second social ad. Maximum energy. Portrait 9:16.
 
 AVATAR: [Creator-style presenter. Ring light, colorful background.]
@@ -195,7 +199,8 @@ Text fills 50-80% of every frame. Numbers SLAM.
 ```
 
 ### Premium Report
-```
+
+``` text
 FORMAT: 120-second investor-grade report. Understated authority.
 
 AVATAR: [Tailored merino sweater. Architectural room, diffused natural light.]

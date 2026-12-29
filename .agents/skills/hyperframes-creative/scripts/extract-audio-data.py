@@ -49,7 +49,7 @@ def decode_audio(path: str) -> np.ndarray:
         "-loglevel", "error",
         "pipe:1",
     ]
-    result = subprocess.run(cmd, capture_output=True)
+    result = subprocess.run(cmd, capture_output=True)  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
     if result.returncode != 0:
         print(f"ffmpeg error: {result.stderr.decode()}", file=sys.stderr)
         sys.exit(1)

@@ -5,6 +5,8 @@ impactDescription: avoids recreation
 tags: javascript, regexp, optimization, memoization
 ---
 
+# Js Hoist Regexp
+
 ## Hoist RegExp Creation
 
 Don't create RegExp inside render. Hoist to module scope or memoize with `useMemo()`.

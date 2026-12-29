@@ -130,7 +130,7 @@ x_heygen:
   orientation: "landscape"
 ---
 
-## Design Principles
+# Design Principles
 
 AI should feel accessible, not intimidating.
 White space communicates premium quality.
@@ -139,7 +139,7 @@ Every interaction should feel smooth and responsive.
 
 ## Extraction Notes
 
-Extracted from https://heygen.com on 2026-03-12.
+Extracted from <https://heygen.com> on 2026-03-12.
 Primary colors sampled from CSS variables and brand guidelines.
 Typography identified via computed styles (ABC Solar, TT Norms Pro).
 Gradient extracted from hero sections and brand elements.
@@ -148,21 +148,25 @@ Spacing system follows 4px base unit pattern.
 ## Connectors
 
 ### HeyGen Video Agent
+
 Use the signature gradient as background or overlay element.
 Hey Blue for text emphasis and CTAs. Clean white backgrounds.
 Modern, confident pacing. Approachable AI energy.
 
 ### HTML Slides
+
 White backgrounds with gradient accent strips or hero elements.
 Large rounded corners on cards. Generous whitespace.
 Hey Blue for interactive elements, Prism Pink for highlights.
 
 ### paper.design
+
 Clean layouts with the gradient as a bold accent element.
 Large typography with clear hierarchy. Rounded card patterns.
 Avoid heavy shadows — use subtle borders instead.
 
 ### Figma
+
 Color styles: `brand/hey-blue`, `brand/prism-pink`, `brand/gradient`.
 Text styles following the 80-60-44-32-24-18-14px scale.
 Component variants with large border-radius (12-48px).

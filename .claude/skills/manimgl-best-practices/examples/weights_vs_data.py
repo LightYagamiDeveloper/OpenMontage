@@ -2,7 +2,12 @@
 Visualization distinguishing between weights (model parameters) and data.
 Demonstrates: DecimalMatrix, VGroup organization, Transform animations
 """
-from manimlib import *
+from manimlib import (
+    BLUE, BLUE_B, BLUE_E, DOWN, DecimalMatrix, FRAME_WIDTH, FadeIn, GREY_A, GREY_B, GREY_C,
+    LaggedStart, Line, RED_B, RED_E, RIGHT, Scene, ShowCreation, SurroundingRectangle, Text,
+    Transform, UP, Underline, VGroup, WHITE, Write, clip, interpolate_color,
+    interpolate_color_by_hsl, inverse_interpolate,
+)
 import numpy as np
 import random
 

@@ -6,7 +6,7 @@ expands to that path, so every command-position use has to be quoted. Unquoted,
 sh word-splits it and ensure-venv fails while blaming the interpreter:
 
     /bin/sh: /Volumes/Some Drive/repo/.venv/bin/python: not found
-    ERROR: OpenMontage requires Python 3.10+.
+    ERROR: OpenMontage requires Python 3.11+.
     Current interpreter is unavailable: /Volumes/Some Drive/repo/.venv/bin/python
 
 The interpreter is fine. Every make target fails, and the reported cause is
@@ -45,9 +45,24 @@ def test_run_python_is_quoted_in_every_command_position():
     )
 
 
+def _posix_shell() -> str | None:
+    """sh for the Makefile recipes; on Windows GNU make defaults to cmd.exe."""
+    found = shutil.which("sh")
+    if found:
+        return found
+    for candidate in (r"C:\Program Files\Git\bin\sh.exe", r"C:\Program Files\Git\usr\bin\sh.exe"):
+        if Path(candidate).is_file():
+            return candidate
+    return None
+
+
+@pytest.mark.skipif(shutil.which("make") is None, reason="make is not installed")
 @pytest.mark.skipif(
-    shutil.which("make") is None or shutil.which("sh") is None,
-    reason="needs make and a POSIX shell (the Makefile recipes are sh syntax)",
+    _posix_shell() is None,
+    reason=(
+        "A POSIX shell is required for the Makefile recipes; "
+        "the Makefile recipes and the .venv/bin/python fixture are POSIX sh"
+    ),
 )
 def test_ensure_venv_succeeds_when_the_venv_path_contains_spaces(tmp_path):
     """End-to-end: run a real make target from a path with a space in it."""
@@ -63,13 +78,19 @@ def test_ensure_venv_succeeds_when_the_venv_path_contains_spaces(tmp_path):
     fake_python.chmod(fake_python.stat().st_mode | stat.S_IEXEC | stat.S_IXGRP | stat.S_IXOTH)
 
     env = {**os.environ, "VIRTUAL_ENV": str(workdir / ".venv"), "CONDA_PREFIX": ""}
+    cmd = ["make", "ensure-venv"]
+    shell = _posix_shell()
+    if shell:
+        # The recipes are POSIX sh; on Windows make would otherwise use cmd.exe.
+        cmd.append(f"SHELL={shell}")
     proc = subprocess.run(
-        ["make", "ensure-venv"],
+        cmd,
         cwd=workdir,
         env=env,
         capture_output=True,
         text=True,
         timeout=120,
+        check=False,
     )
 
     assert proc.returncode == 0, (

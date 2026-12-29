@@ -14,7 +14,7 @@ OpenMontage doesn't use GSAP directly today — Remotion compositions are driven
 ## When to read which
 
 | You're doing… | Read first |
-|---|---|
+| --- | --- |
 | Any GSAP animation, starting from zero | [`gsap-core`](../gsap-core/SKILL.md) |
 | Multi-step sequence or choreography | [`gsap-timeline`](../gsap-timeline/SKILL.md) |
 | Per-word or per-character text animation | [`gsap-plugins`](../gsap-plugins/SKILL.md) (SplitText section) |
@@ -48,6 +48,6 @@ This pattern is what HyperFrames uses internally. Inside Remotion, prefer native
 
 ## Attribution
 
-Source: https://github.com/greensock/gsap-skills
+Source: <https://github.com/greensock/gsap-skills>
 License: MIT
 Copied: 2026-04-16 (at commit `{{source_commit}}` — see upstream for latest)

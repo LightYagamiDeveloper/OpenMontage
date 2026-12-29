@@ -6,7 +6,11 @@ where the next token is sampled from the probability distribution.
 
 Run with: manimgl token_sampling.py TokenSamplingAnimation
 """
-from manimlib import *
+from manimlib import (
+    BLUE, BLUE_E, DOWN, FadeIn, GREEN, GREY_D, Integer, InteractiveScene, LEFT, LaggedStart, RED,
+    RIGHT, Rectangle, SMALL_BUFF, SurroundingRectangle, TEAL, Text, Transform, UP,
+    UpdateFromAlphaFunc, VGroup, WHITE, Write, YELLOW, interpolate_color, linear,
+)
 import numpy as np
 import random
 
@@ -118,7 +122,6 @@ class TemperatureSampling(InteractiveScene):
 
         # Base logits (before softmax)
         logits = np.array([2.5, 2.0, 1.5, 1.0, 0.5])
-        words = ["word1", "word2", "word3", "word4", "word5"]
 
         # Different temperatures
         temperatures = [0.5, 1.0, 2.0]

@@ -19,7 +19,7 @@ import os
 import time
 from pathlib import Path
 from typing import Any
-from xml.sax.saxutils import escape, quoteattr
+from xml.sax.saxutils import escape, quoteattr  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml (escaping only, no XML parsing)
 
 from tools.base_tool import (
     BaseTool,

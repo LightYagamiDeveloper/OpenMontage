@@ -6,7 +6,12 @@ Based on 3Blue1Brown's transformer visualizations.
 
 Run: manimgl token_to_embedding.py TokenToEmbedding -o
 """
-from manimlib import *
+from manimlib import (
+    Arrow, BLUE, BLUE_B, BLUE_E, Brace, Color, DOWN, DrawBorderThenFill, FRAME_WIDTH, FadeIn,
+    FadeOut, GREEN, GREY_B, GrowArrow, GrowFromCenter, LEFT, LaggedStart, LaggedStartMap, RED,
+    RED_B, RED_E, RIGHT, Rectangle, ReplacementTransform, Scene, ShowCreation,
+    SurroundingRectangle, Tex, Text, UP, VGroup, WHITE, Wait, Write, YELLOW, interpolate_color,
+)
 import numpy as np
 import random
 

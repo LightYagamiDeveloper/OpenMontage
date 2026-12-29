@@ -2,25 +2,22 @@
 """QA Test 09: HyperFrames end-to-end — scaffold + lint + validate + render.
 
 This test hits the real HyperFrames CLI via `npx @hyperframes/cli`. On first
-run, npm fetches the package (slow — ~30-90s) and then Chrome downloads its
-browser for validation (~30s extra, cached thereafter). Skip unless
-HYPERFRAMES_QA=1 is set so CI doesn't pay the cost on every run.
+run, npm fetches the package (slow) and Chrome downloads its browser for
+validation (cached thereafter), so it asserts a ready runtime instead of
+silently opting out.
 
-The test is still valuable even without `--render`:
+What each step proves:
   - scaffold_workspace proves the workspace generator emits a contract-valid
     composition.
   - lint exercises the static contract checker.
   - validate exercises the browser-based contract + contrast audit.
-
-Full render (operation='render') is optional and gated on HYPERFRAMES_QA_RENDER=1.
+  - render produces a real MP4 (slow: ~1-3 min).
 """
 
 from __future__ import annotations
 
-import os
 import subprocess
 import sys
-import shutil
 from pathlib import Path
 
 import pytest
@@ -36,10 +33,11 @@ OUT = Path(__file__).resolve().parent / "output"
 OUT.mkdir(parents=True, exist_ok=True)
 
 
-_SKIP_REASON = (
-    "HyperFrames QA is opt-in. Set HYPERFRAMES_QA=1 to run scaffold+lint+validate, "
-    "and HYPERFRAMES_QA_RENDER=1 to additionally run the real render."
-)
+@pytest.fixture(autouse=True)
+def _fresh_runtime_probe(monkeypatch):
+    """Probe the real runtime: earlier tests may have cached a failure."""
+    monkeypatch.setattr(HyperFramesCompose, "_npm_resolve_cache", None, raising=False)
+    monkeypatch.setattr(HyperFramesCompose, "_cli_probe_cache", None, raising=False)
 
 
 def _runtime_ready() -> bool:
@@ -103,10 +101,9 @@ def _minimal_scenario(workspace: Path, asset: Path) -> dict:
     }
 
 
-@pytest.mark.skipif(not os.environ.get("HYPERFRAMES_QA"), reason=_SKIP_REASON)
 def test_hyperframes_scaffold_lint_validate(tmp_path: Path):
-    if not _runtime_ready():
-        pytest.skip("HyperFrames runtime floor not met (node>=22 + ffmpeg + npx).")
+    """Scaffold a workspace, lint it and validate it with the real CLI."""
+    assert _runtime_ready(), "HyperFrames runtime floor not met (node>=22 + ffmpeg + npx)."
 
     asset = _make_fixture_asset(tmp_path / "assets_src")
     workspace = tmp_path / "hyperframes"
@@ -148,17 +145,9 @@ def test_hyperframes_scaffold_lint_validate(tmp_path: Path):
     assert validate.data.get("stderr_tail") is not None or validate.data.get("report")
 
 
-@pytest.mark.skipif(
-    not (
-        os.environ.get("HYPERFRAMES_QA")
-        and os.environ.get("HYPERFRAMES_QA_RENDER")
-    ),
-    reason=_SKIP_REASON,
-)
 def test_hyperframes_full_render(tmp_path: Path):
-    """Full render — slow (~1-3 min). Opt in with both env vars."""
-    if not _runtime_ready():
-        pytest.skip("HyperFrames runtime floor not met.")
+    """Full render through the real CLI (slow: ~1-3 min)."""
+    assert _runtime_ready(), "HyperFrames runtime floor not met (node>=22 + ffmpeg + npx)."
 
     asset = _make_fixture_asset(tmp_path / "assets_src")
     workspace = tmp_path / "hyperframes"

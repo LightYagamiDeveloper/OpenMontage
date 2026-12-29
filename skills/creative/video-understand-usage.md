@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DEFAULT MODE:     describe — generates captions for frames
 FOR REVIEW:       quality — assesses blur, brightness, contrast
 FOR Q&A:          qa mode with a query — "Is the speaker visible?" "Is the text readable?"
@@ -26,7 +26,7 @@ MAX FRAMES:       5 default for video — sample strategically, not exhaustively
 ## Mode Selection
 
 | Mode | What It Does | When to Use |
-|------|-------------|-------------|
+| ------ | ------------- | ------------- |
 | `describe` | Generates a text description of the frame | Understanding footage content, logging |
 | `qa` | Answers a specific question about the frame | Targeted checks ("Is text readable?", "Is face visible?") |
 | `quality` | Measures blur, brightness, contrast numerically | Automated quality gating, comparing takes |
@@ -35,7 +35,7 @@ MAX FRAMES:       5 default for video — sample strategically, not exhaustively
 ### Quality Mode Metrics
 
 | Metric | What It Measures | Bad | Good |
-|--------|-----------------|-----|------|
+| -------- | ----------------- | ----- | ------ |
 | `blur_score` | Laplacian variance | Below 100 = blurry | Above 500 = sharp |
 | `brightness` | Mean pixel value (0-255) | Below 50 = too dark, above 200 = overexposed | 50-200 |
 | `contrast` | Pixel standard deviation | Below 30 = flat/washed out | Above 80 = good contrast |
@@ -43,7 +43,7 @@ MAX FRAMES:       5 default for video — sample strategically, not exhaustively
 ## Model Selection
 
 | Model | Speed | Capabilities | Best For |
-|-------|-------|-------------|----------|
+| ------- | ------- | ------------- | ---------- |
 | `clip` | Fast | Classification, similarity matching | Quick scene categorization, batch processing |
 | `blip2` | Medium | Detailed captions, visual QA | Understanding complex scenes, answering questions |
 | `llava` | Slow | Most detailed understanding, reasoning | Deep analysis, subjective quality assessment |
@@ -64,7 +64,7 @@ MAX FRAMES:       5 default for video — sample strategically, not exhaustively
 
 ### 1. Pre-Edit Footage Review
 
-```
+``` text
 video_understand (describe, 10 frames) → inform scene_plan
 ```
 
@@ -72,7 +72,7 @@ Analyze user-provided footage before planning cuts or edits. Use `blip2` for det
 
 ### 2. Post-Render Quality Gate
 
-```
+``` text
 video_understand (quality) → pass/fail → re-render if needed
 ```
 
@@ -80,7 +80,7 @@ Run after composing the final video. Fail if any frame has blur_score < 100, bri
 
 ### 3. Highlight Selection
 
-```
+``` text
 video_understand (describe, 20 frames) → rank by visual interest → select clips
 ```
 
@@ -88,7 +88,7 @@ Sample many frames, describe each, then select the most visually compelling segm
 
 ### 4. Asset Validation
 
-```
+``` text
 video_understand (qa, "Does this match: [scene description]?") → confirm or regenerate
 ```
 
@@ -96,7 +96,7 @@ After generating an image or video clip, verify it matches the intended scene de
 
 ### 5. Talking-Head Analysis
 
-```
+``` text
 video_understand (qa, "Is the speaker's face clearly visible?") → face_enhance if needed
 ```
 

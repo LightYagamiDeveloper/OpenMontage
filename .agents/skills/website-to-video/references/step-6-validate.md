@@ -8,7 +8,7 @@ This is the quality gate. Before the user sees anything, YOU verify that the vid
 
 Score each item 1–5. If any item scores below 3, fix it before continuing. **Do not rush these.** Each checkbox is its own pass through the artifacts — slow down, look at every frame, write the actual observation, not a summary impression.
 
-```
+``` text
 [ ] Every beat HTML read top-to-bottom    → see "Per-beat file read" below; paste the per-beat verdict
 [ ] Lint: zero errors                     → paste the lint output (not "lint passed")
 [ ] Snapshot taken, N frames confirmed    → state the exact frame count
@@ -66,7 +66,7 @@ This is what verification means now: you open each `compositions/beat-N.html` an
 
 For each beat, write a per-beat verdict in this form:
 
-```
+``` text
 Beat N (Ns–Ns) — <name>
   CSS bg: <hex> (DESIGN.md says <hex>, matches: yes/no)
   CSS accent: <hex> (DESIGN.md says <hex>, matches: yes/no)
@@ -108,7 +108,7 @@ The validator samples text colors at fixed timestamps. Elements at `opacity: 0` 
 
 **For EACH warning the validator emits, paste this block in your verdict:**
 
-```
+``` text
 Warning N: <quote the validator output verbatim>
   Element: <selector>
   Sampled timestamp: t=<n>
@@ -160,7 +160,7 @@ Every other frame described as "black," "blank," "no visible content," or "loadi
 
 After reading both, write a per-beat verdict for every beat:
 
-```
+``` text
 Beat 1 (0.0s–4.5s): [what Gemini described] | [what contact sheet shows] | PASS / NEEDS FIX
 Beat 2 (4.0s–9.5s): ...
 Beat 3 ...
@@ -186,7 +186,7 @@ A beat that "has some content" does not automatically pass. Compare against what
 
 Spawn a sub-agent with this exact prompt:
 
-```
+``` text
 You are a senior motion designer and creative director reviewing a brand video before it ships. You have high standards and have seen hundreds of these.
 
 Read these files:
@@ -221,7 +221,7 @@ You MUST do ONE of these three paths before declaring done:
 
 Open the Studio URL in a browser via Playwright (or another browser tool you have). Play start-to-end at 1.0× speed (NOT scrubbed). Confirm:
 
-```
+``` text
 [ ] Played full video front-to-back at 1.0× — actually played, not scrubbed
 [ ] For each SFX in STORYBOARD.md: sound lands at the visual moment within ±0.1s
     (Beat N SFX `<file>`: storyboard says t=<x>s → heard at t=<y>s → drift <z>s)
@@ -245,7 +245,7 @@ Then sample the resulting MP4 at minimum 5fps (use `ffmpeg -i <mp4> -r 5 frames/
 
 If neither Path 1 nor Path 2 is possible in this session, your final summary MUST contain this verbatim:
 
-```
+``` text
 **Audio + motion verification: NOT POSSIBLE in this session.**
 - Snapshots cover: <N> frames out of <video_duration × fps> total (<percentage>% coverage)
 - NOT verified: motion between snapshots, SFX/visual timing alignment, shader transition smoothness, audio mix levels, narration sync to beats
@@ -278,7 +278,7 @@ Use the actual port and project name from the preview command output. Do NOT pre
 
 Your final message to the user MUST end with these two sections, even if everything passed. Both sections appear AFTER the preview URL, BEFORE you stop talking.
 
-```
+``` text
 **What I verified:**
 - <one bullet per DoD item that passed, with the actual evidence cited inline>
   (e.g. "Lint: zero errors — output pasted above")

@@ -24,7 +24,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from tools.base_tool import ToolResult
+from tools.base_tool import ToolResult, node_cli_argv
 
 # MiniCut files a result as a library item; this is the item OpenMontage results go to.
 LIBRARY_ITEM = "prop:openmontage"
@@ -59,8 +59,8 @@ def run(words: list[str], timeout: int = 900) -> tuple[int, dict[str, Any]]:
     exe = find_cli()
     if not exe:
         raise RuntimeError("minicut not found. " + INSTALL_INSTRUCTIONS)
-    proc = subprocess.run(
-        [exe, *words], capture_output=True, text=True, encoding="utf-8",
+    proc = subprocess.run(  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)
+        node_cli_argv([exe, *words]), capture_output=True, text=True, encoding="utf-8",
         errors="replace", timeout=timeout, check=False,
     )
     lines = [ln for ln in (proc.stdout or "").splitlines() if ln.strip().startswith("{")]

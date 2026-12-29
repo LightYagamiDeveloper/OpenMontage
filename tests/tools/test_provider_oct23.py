@@ -195,7 +195,7 @@ def test_media_inputs_participate_in_cache_identity(module, cls, field):
     import importlib
     from tools.base_tool import Determinism
 
-    tool = getattr(importlib.import_module(module), cls)()
+    tool = getattr(importlib.import_module(module), cls)()  # nosemgrep: python.lang.security.audit.non-literal-import.non-literal-import (test imports known module name)
     assert field in tool.idempotency_key_fields
     assert tool.determinism == Determinism.STOCHASTIC
 

@@ -7,7 +7,7 @@ Package podcast-derived clips and companion assets so that every short-form piec
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/publish_log.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["compose"]["render_report"]`, `state.artifacts["idea"]["brief"]`, `state.artifacts["script"]["script"]` | Outputs, source truth, chapters |
 | Playbook | Active style playbook | Brand voice |

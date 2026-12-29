@@ -67,7 +67,7 @@ print(f"Remaining credits: {data['remaining_quota']}")
 Different operations consume different amounts of credits:
 
 | Operation | Credit Cost | Notes |
-|-----------|-------------|-------|
+| ----------- | ------------- | ------- |
 | Standard video (1 min) | ~1 credit per minute | Varies by resolution |
 | 720p video | Base rate | Standard quality |
 | 1080p video | ~1.5x base rate | Higher quality |
@@ -167,7 +167,7 @@ const videoConfig = {
 Different subscription tiers have different quota allocations and features:
 
 | Tier | Features |
-|------|----------|
+| ------ | ---------- |
 | Free | Limited credits, basic features |
 | Creator | More credits, standard avatars |
 | Team | Higher limits, team collaboration |

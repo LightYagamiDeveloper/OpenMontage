@@ -130,10 +130,7 @@ class MusicGen(BaseTool):
         return result
 
     def _generate(self, inputs: dict[str, Any], api_key: str) -> ToolResult:
-        import logging
         import requests
-
-        logger = logging.getLogger(__name__)
 
         prompt = inputs["prompt"]
         duration = inputs.get("duration_seconds")

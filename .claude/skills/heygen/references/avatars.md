@@ -43,10 +43,10 @@ async function listAndPreviewAvatars(openInBrowser = true): Promise<void> {
 
 ### Preview Fields in API Response
 
-| Field | Description |
-|-------|-------------|
+| Field               | Description                                                |
+| ------------------- | ---------------------------------------------------------- |
 | `preview_image_url` | Static image of the avatar (JPG) - publicly accessible URL |
-| `preview_video_url` | Short video clip showing avatar animation |
+| `preview_video_url` | Short video clip showing avatar animation                  |
 
 Both URLs are publicly accessible - no authentication needed to view.
 
@@ -59,7 +59,7 @@ curl -X GET "https://api.heygen.com/v2/avatars" \
   -H "X-Api-Key: $HEYGEN_API_KEY"
 ```
 
-### TypeScript
+### TypeScript (Listing Available Avatars)
 
 ```typescript
 interface Avatar {
@@ -112,7 +112,7 @@ def list_avatars() -> list:
     return data["data"]["avatars"]
 ```
 
-## Response Format
+## Response Format (HeyGen Avatars)
 
 ```json
 {
@@ -163,22 +163,22 @@ const customAvatars = avatars.filter((a) => a.avatar_id.startsWith("custom_"));
 
 Avatars support different rendering styles:
 
-| Style | Description |
-|-------|-------------|
-| `normal` | Full body shot, standard framing |
-| `closeUp` | Close-up on face, more expressive |
-| `circle` | Avatar in circular frame (talking head) |
-| `voice_only` | Audio only, no video rendering |
+| Style        | Description                             |
+| ------------ | --------------------------------------- |
+| `normal`     | Full body shot, standard framing        |
+| `closeUp`    | Close-up on face, more expressive       |
+| `circle`     | Avatar in circular frame (talking head) |
+| `voice_only` | Audio only, no video rendering          |
 
 ### When to Use Each Style
 
-| Use Case | Recommended Style |
-|----------|-------------------|
-| Full-screen presenter video | `normal` |
-| Personal/intimate content | `closeUp` |
-| Picture-in-picture overlay | `circle` |
-| Small corner widget | `circle` |
-| Podcast/audio content | `voice_only` |
+| Use Case                            | Recommended Style                      |
+| ----------------------------------- | -------------------------------------- |
+| Full-screen presenter video         | `normal`                               |
+| Personal/intimate content           | `closeUp`                              |
+| Picture-in-picture overlay          | `circle`                               |
+| Small corner widget                 | `circle`                               |
+| Podcast/audio content               | `voice_only`                           |
 | Motion graphics with avatar overlay | `normal` or `closeUp` + transparent bg |
 
 ### Using Avatar Styles
@@ -261,11 +261,11 @@ curl -X GET "https://api.heygen.com/v2/avatar_group.list?include_public=true" \
 
 #### Query Parameters
 
-| Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `include_public` | bool | false | Include public avatars in results |
+| Parameter        | Type | Default | Description                       |
+| ---------------- | ---- | ------- | --------------------------------- |
+| `include_public` | bool | false   | Include public avatars in results |
 
-#### TypeScript
+#### TypeScript (List Avatar Groups)
 
 ```typescript
 interface AvatarGroupItem {
@@ -378,7 +378,7 @@ Many avatars have a `default_voice_id` that's pre-matched for natural results. *
 
 ### Recommended Flow
 
-```
+``` text
 1. GET /v2/avatars           → Get list of avatar_ids
 2. GET /v2/avatar/{id}/details → Get default_voice_id for chosen avatar
 3. POST /v2/video/generate   → Use avatar_id + default_voice_id
@@ -393,7 +393,7 @@ curl -X GET "https://api.heygen.com/v2/avatar/{avatar_id}/details" \
   -H "X-Api-Key: $HEYGEN_API_KEY"
 ```
 
-#### Response Format
+#### Response Format (Get Avatar Details (v2 API))
 
 ```json
 {
@@ -413,7 +413,7 @@ curl -X GET "https://api.heygen.com/v2/avatar/{avatar_id}/details" \
 }
 ```
 
-#### TypeScript
+#### TypeScript (Get Avatar Details (v2 API))
 
 ```typescript
 interface AvatarDetails {
@@ -501,22 +501,24 @@ async function generateWithAvatarDefaultVoice(
 
 HeyGen avatars fall into distinct categories. Match the category to your use case:
 
-| Category | Examples | Best For |
-|----------|----------|----------|
-| **Business/Professional** | Josh, Angela, Wayne | Corporate videos, product demos, training |
-| **Casual/Friendly** | Lily, various lifestyle avatars | Social media, informal content |
-| **Themed/Seasonal** | Holiday-themed, costume avatars | Specific campaigns, seasonal content |
-| **Expressive** | Avatars with "expressive" in name | Engaging storytelling, dynamic content |
+| Category                  | Examples                          | Best For                                  |
+| ------------------------- | --------------------------------- | ----------------------------------------- |
+| **Business/Professional** | Josh, Angela, Wayne               | Corporate videos, product demos, training |
+| **Casual/Friendly**       | Lily, various lifestyle avatars   | Social media, informal content            |
+| **Themed/Seasonal**       | Holiday-themed, costume avatars   | Specific campaigns, seasonal content      |
+| **Expressive**            | Avatars with "expressive" in name | Engaging storytelling, dynamic content    |
 
 ### Selection Guidelines
 
 **For business/professional content:**
+
 - Choose avatars with neutral attire (business casual or formal)
 - Avoid themed or seasonal avatars (holiday costumes, casual clothing)
 - Preview the avatar to verify professional appearance
 - Consider your audience demographics when selecting gender and appearance
 
 **For casual/social content:**
+
 - More flexibility in avatar choice
 - Themed avatars can work for specific campaigns
 - Match avatar energy to content tone
@@ -531,6 +533,7 @@ HeyGen avatars fall into distinct categories. Match the category to your use cas
 ### Selection Checklist
 
 Before generating a video:
+
 - [ ] Previewed avatar image/video in browser
 - [ ] Avatar appearance matches content tone (professional vs casual)
 - [ ] Avatar style (`normal`, `closeUp`, `circle`) fits the video format
@@ -576,11 +579,11 @@ async function getRandomAvatar(gender?: "male" | "female"): Promise<Avatar> {
 
 Some commonly used public avatar IDs (availability may vary):
 
-| Avatar ID | Name | Gender |
-|-----------|------|--------|
-| `josh_lite3_20230714` | Josh | Male |
+| Avatar ID                    | Name   | Gender |
+| ---------------------------- | ------ | ------ |
+| `josh_lite3_20230714`        | Josh   | Male   |
 | `angela_expressive_20231010` | Angela | Female |
-| `wayne_20240422` | Wayne | Male |
-| `lily_20230614` | Lily | Female |
+| `wayne_20240422`             | Wayne  | Male   |
+| `lily_20230614`              | Lily   | Female |
 
 Always verify avatar availability by calling the list endpoint before using.

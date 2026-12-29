@@ -2,7 +2,12 @@
 Visualization of max(rand(), rand()) process with animated tracking dots.
 Shows how the maximum of two random uniform values behaves over time.
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Animation, ArrowTip, BLACK, BLUE, DEGREES, DOWN, DashedLine, GREEN, GREY, GREY_E, GlowDot,
+    Group, InteractiveScene, LEFT, RIGHT, SurroundingRectangle, Tex, Text, UP, UnitInterval,
+    VGroup, ValueTracker, Vector, WHITE, YELLOW, always_redraw, rotate_vector,
+)
 import random
 
 

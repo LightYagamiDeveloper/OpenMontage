@@ -94,7 +94,7 @@ Check availability in this order:
 
 Present explicit options:
 
-```
+``` text
 MUSIC PLAN
 ├── Your music library: [N tracks / empty]
 ├── Royalty-free search: [providers / unavailable]

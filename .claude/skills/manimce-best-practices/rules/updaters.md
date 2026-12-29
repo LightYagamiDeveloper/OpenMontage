@@ -143,12 +143,14 @@ class AlwaysRedrawExample(Scene):
 ## Common Updater Patterns
 
 ### Following Another Mobject
+
 ```python
 follower.add_updater(lambda m: m.move_to(leader.get_center()))
 follower.add_updater(lambda m: m.next_to(leader, RIGHT))
 ```
 
 ### Pointing at Another Mobject
+
 ```python
 arrow = Arrow(ORIGIN, RIGHT)
 arrow.add_updater(lambda m: m.put_start_and_end_on(
@@ -158,11 +160,13 @@ arrow.add_updater(lambda m: m.put_start_and_end_on(
 ```
 
 ### Rotating Continuously
+
 ```python
 mobject.add_updater(lambda m, dt: m.rotate(dt * PI))
 ```
 
 ### Matching Properties
+
 ```python
 # Match color
 follower.add_updater(lambda m: m.set_color(leader.get_color()))

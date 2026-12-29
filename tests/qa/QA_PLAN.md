@@ -7,7 +7,7 @@ Run every tool with real API keys, inspect outputs (see images, listen to audio,
 ## Test Scripts (all ready to run)
 
 | Script | Tools Tested | API Keys Used | Est. Cost |
-|--------|-------------|---------------|-----------|
+| -------- | ------------- | --------------- | ----------- |
 | `test_01_tts.py` | `elevenlabs_tts` (ElevenLabs) | ELEVENLABS_API_KEY | ~$0.02 |
 | `test_02_image_gen.py` | `image_gen` (GPT Image 2 + FLUX) | OPENAI_API_KEY, FAL_AI_API_KEY | ~$0.15 |
 | `test_03_music.py` | `music_gen` (ElevenLabs) | ELEVENLABS_API_KEY | ~$0.10 |
@@ -20,6 +20,7 @@ Run every tool with real API keys, inspect outputs (see images, listen to audio,
 ## Inspection Protocol
 
 For each output:
+
 1. **Audio files**: Use `ffprobe` for format/duration/channels, then LISTEN (play in media player or use Whisper to verify content matches prompt)
 2. **Image files**: Use `ffprobe` for dimensions, then VIEW (open image, check composition, text readability, style match)
 3. **Video files**: Use `ffprobe` for resolution/fps/duration/codec, then WATCH (check A/V sync, transitions, subtitle timing)
@@ -28,7 +29,7 @@ For each output:
 ## Known Risk Areas
 
 | Area | Risk | How to Validate |
-|------|------|-----------------|
+| ------ | ------ | ----------------- |
 | TTS voice selection | Default voice may not match playbook mood | Test with multiple voice IDs, compare against playbook `voice_style` |
 | Image gen consistency | GPT Image/FLUX outputs vary wildly per prompt | Test with playbook `image_prompt_prefix` prepended |
 | Music duration alignment | Music may not match narration duration | Compare `music.duration` vs `tts.duration`, check padding/looping |

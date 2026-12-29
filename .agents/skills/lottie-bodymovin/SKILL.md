@@ -10,6 +10,7 @@ Implement all 12 Disney animation principles using Lottie (Bodymovin) for vector
 ## 1. Squash and Stretch
 
 In After Effects before export:
+
 - Animate Scale X and Y inversely
 - Use expression: `s = transform.scale[1]; [100 + (100-s), s]`
 
@@ -21,6 +22,7 @@ lottie.setSpeed(1.5); // affect squash timing
 ## 2. Anticipation
 
 Structure your AE composition:
+
 1. **Frames 0-10**: Wind-up pose
 2. **Frames 10-40**: Main action
 3. **Frames 40-50**: Settle
@@ -44,6 +46,7 @@ setTimeout(() => anim.playSegments([10, 50], true), 200);
 ## 4. Straight Ahead / Pose to Pose
 
 Pose to pose in AE:
+
 - Set keyframes at key poses
 - Let AE interpolate between
 - Use Easy Ease for smoothing
@@ -56,6 +59,7 @@ anim.goToAndStop(25, true); // frame 25
 ## 5. Follow Through and Overlapping Action
 
 In After Effects:
+
 - Offset child layer keyframes by 2-4 frames
 - Use parenting with delayed expressions
 - `thisComp.layer("Parent").transform.position.valueAtTime(time - 0.05)`
@@ -63,6 +67,7 @@ In After Effects:
 ## 6. Slow In and Slow Out
 
 AE Keyframe settings:
+
 - Select keyframes > Easy Ease (F9)
 - Use Graph Editor to adjust curves
 - Bezier handles control acceleration
@@ -76,6 +81,7 @@ anim.setSpeed(2); // faster
 ## 7. Arc
 
 In After Effects:
+
 - Use motion paths (position property)
 - Convert keyframes to Bezier
 - Pull handles to create arcs
@@ -109,6 +115,7 @@ anim.setSpeed(2);    // double speed - snappy
 ## 10. Exaggeration
 
 In After Effects:
+
 - Push scale beyond 100% (120-150%)
 - Overshoot rotation
 - Use Overshoot expression
@@ -117,6 +124,7 @@ In After Effects:
 ## 11. Solid Drawing
 
 In After Effects:
+
 - Use 3D layers
 - Apply perspective camera
 - Animate Z position and rotation
@@ -125,6 +133,7 @@ In After Effects:
 ## 12. Appeal
 
 Design principles in AE:
+
 - Smooth curves over sharp angles
 - Consistent timing patterns
 - Pleasing color palette

@@ -4,7 +4,7 @@
 
 **Captions stacking bug:** Every caption word group must start with `opacity: 0` (or `visibility: hidden`) and be positioned `position: absolute`. Never show more than one group at a time — GSAP controls visibility sequentially. If multiple groups are visible simultaneously it means either (a) the initial CSS state isn't hidden, or (b) a group's exit tween is missing before the next group's entrance fires. After building captions.html, take a snapshot at 3–4 timestamps mid-narration and verify only one word group is visible per frame.
 
-**Before building, verify you have:**
+**Before building, verify you have**:
 
 - **STORYBOARD.md** — the beat-by-beat plan. Re-read it now if you don't remember every beat's concept, assets, and techniques.
 - **DESIGN.md** — if you need to check a specific value (color, font, component style) you can't recall, look it up. Don't re-read the whole file.
@@ -29,7 +29,7 @@ find . -path "*/website-to-video/assets/sfx" -exec cp -r {} <project-dir>/sfx/ \
 
 Create `index.html` yourself. This is the orchestrator — it holds beat slots, narration audio, SFX, and shader transitions (if any).
 
-**Critical CSS — every beat must overlap in the same frame:**
+**Critical CSS — every beat must overlap in the same frame**:
 
 ```css
 .scene {
@@ -42,7 +42,7 @@ Create `index.html` yourself. This is the orchestrator — it holds beat slots, 
 }
 ```
 
-**Beat structure:**
+**Beat structure**:
 
 ```html
 <div
@@ -90,7 +90,7 @@ Create `index.html` yourself. This is the orchestrator — it holds beat slots, 
 
 SFX were assigned in the storyboard (Step 3) — implement exactly what STORYBOARD.md specifies. Each SFX entry has a file, trigger time, and volume. Wire each one as an `<audio>` element with the exact `data-start`, `data-duration`, and `data-volume` from the storyboard. Do not add, remove, or substitute SFX beyond what the storyboard says.
 
-**Choose architecture based on pacing (from Step 3)**
+**Choose architecture based on pacing (from Step 3)**:
 
 | Pacing                        | Architecture                                                                                                                                                                         | Why                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
@@ -99,7 +99,7 @@ SFX were assigned in the storyboard (Step 3) — implement exactly what STORYBOA
 
 If the storyboard says "fast" pacing: use the stacked-beats pattern below. Do not use HyperShader — it adds scene registration overhead that creates gaps between hard cuts. Every frame is content, no transition frames.
 
-**Stacked-beats pattern (fast pacing):**
+**Stacked-beats pattern (fast pacing)**:
 
 Each beat composes from whatever primitives the storyboard called for — HTML/CSS, SVG, captured assets, WebGL, Canvas, Three.js, kinetic typography, Lottie — alone or in combination. Narrow no-go: never a full-bleed product-UI screenshot as load-bearing content. Each beat's structure comes from the storyboard's Composition + Accents spec.
 
@@ -184,7 +184,7 @@ If the storyboard says "slow" or "cinematic": build each beat as a sub-compositi
 - 1–2s breathing room before text enters (don't animate everything at t=0)
 - Soft easing: `expo.out` for entrances, `power1.inOut` for drifts
 
-**Multi-scene index.html with HyperShader — for moderate/slow/arc pacing**
+**Multi-scene index.html with HyperShader — for moderate/slow/arc pacing**:
 
 For videos with sub-composition beats and scene transitions, `index.html` MUST use `HyperShader.init()`. This is the entire scene orchestration layer. Do NOT try to use registry block sub-compositions (e.g. `compositions/domain-warp-dissolve.html`) for transitions — those are standalone showcase demos, not how HyperShader works in multi-scene compositions.
 
@@ -295,7 +295,7 @@ In either case, use the template. Do not skip it and build from memory.
 
 Each sub-agent reads [beat-builder-guide.md](beat-builder-guide.md) — it has everything: rules, easing, file references, validation commands. **Do not try to paste all rules into the prompt yourself.** Instead, tell the sub-agent to read the guide file. You paste only the beat-specific context: the storyboard sections, brand values, and asset paths.
 
-```
+``` text
 Build the composition for Beat N. Save to compositions/beat-N-name.html.
 
 FIRST: Locate and read the beat-builder guide. Your CWD is the project directory, so
@@ -395,7 +395,7 @@ When you dispatch sub-agents in parallel (one per beat), each sub-agent snapshot
 
 Example: Beat 6's sub-agent took a snapshot at t=25.7s and saw Beat 1's content because Beat 5 didn't exist yet when Beat 6's sub-agent ran. The sub-agent reported this as "shader transition behavior showing previous scene" — a plausible-sounding but wrong diagnosis.
 
-**Required after all sub-agents complete:**
+**Required after all sub-agents complete**:
 
 ```bash
 node /<repo-root>/packages/cli/dist/cli.js snapshot <project-dir> --frames <N>
@@ -416,7 +416,7 @@ For each `compositions/beat-N.html`:
 1. **Open the file and read it top-to-bottom.** Not a glance. Not a grep. Read the `<style>` block, then the markup, then the `<script>` block.
 2. **Fill in this evidence block — every line, with quoted values from the file:**
 
-```
+``` text
 Beat N: compositions/beat-N-NAME.html
   BG color in CSS:        <hex from line Y>      ← quote the exact line
   Accent color in CSS:    <hex from line Z>      ← quote the exact line
@@ -440,7 +440,7 @@ Beat N: compositions/beat-N-NAME.html
 
 If you cannot fill any line (e.g., "I see no SFX trigger" or "headline font-family not specified"), that IS a finding — fix or escalate, don't paper over.
 
-3. **Open each frame in `snapshots/beat-N/`** and confirm visually that entrance/hold/exit match the storyboard.
+1. **Open each frame in `snapshots/beat-N/`** and confirm visually that entrance/hold/exit match the storyboard.
 
 **Anything off — fix it inline (small CSS/GSAP correction) or re-dispatch the sub-agent with the specific problem quoted.** Do not move to Step 6 until every beat has its evidence block filled and PASS.
 
@@ -461,7 +461,7 @@ For each SFX entry:
 
 When 2+ sub-agents independently report the same workaround (e.g., "I had to base64-encode the data URI because the linter false-positives on inline SVG"), that's a tooling bug worth surfacing. List these in your Step 5 final report under "Tooling issues encountered" even if each instance was resolved. Format:
 
-```
+``` text
 TOOLING ISSUES (worth filing):
 - 3 sub-agents (beats 1, 4, 6) hit `root_missing_composition_id` false positive on
   inline SVG data URI in CSS. Workarounds: base64 (beat 1), removed overlay (beats 4, 6).

@@ -48,6 +48,6 @@ for local 2D character animation.
 
 - SVG transform-origin behavior is browser-defined and can be sensitive to
   coordinate space; prefer explicit SVG-coordinate pivots when using GSAP
-  `svgOrigin`: https://gsap.com/docs/v3/GSAP/CorePlugins/CSS/
+  `svgOrigin`: <https://gsap.com/docs/v3/GSAP/CorePlugins/CSS/>
 - Remotion animations must be frame-driven and deterministic via current frame:
-  https://www.remotion.dev/docs/use-current-frame
+  <https://www.remotion.dev/docs/use-current-frame>

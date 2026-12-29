@@ -10,7 +10,13 @@ Key concepts demonstrated:
 - Prism and ParametricSurface for 3D objects
 - ValueTracker for controlling wave polarization angle
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Arc, Arrow, BLUE, Circle, Cube, DEG, DOWN, DR, DashedLine, FadeIn, GREEN, GREY, GrowArrow,
+    InteractiveScene, LEFT, Line, NumberPlane, ORIGIN, OUT, RIGHT, SMALL_BUFF, ShowCreation,
+    Square, TAU, TEAL, Tex, Text, ThreeDAxes, UL, UP, VGroup, ValueTracker, WHITE, Write, YELLOW,
+    always_redraw, linear,
+)
 
 
 class PolarizedLightWave(InteractiveScene):

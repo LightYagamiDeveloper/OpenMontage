@@ -11,7 +11,7 @@ Animation videos differ from general explainers: the research must cover both **
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/research_brief.schema.json` | Artifact validation |
 | User input | Topic, audience hint, animation hint | Research scope |
 | Tools | Web search, web fetch | Research execution |
@@ -68,7 +68,7 @@ If the user's request is a single phrase like "make a math animation about eigen
 
 **Goal:** Understand what already exists so we can find gaps.
 
-```
+``` text
 SEARCH BATCH 1 — Landscape (run all in parallel)
 
 Q1: "[topic] animation" site:youtube.com
@@ -85,6 +85,7 @@ Q4: "[topic]" (manim OR "3blue1brown" OR "motion design" OR "animated diagram")
 ```
 
 **Parse results for:**
+
 - Which animation styles have been used for this topic (and which haven't)
 - Quality benchmarks — what do the best animations of this topic look like?
 - Gaps — which visual approaches haven't been tried?
@@ -96,7 +97,7 @@ Record at least 3 entries in `landscape.existing_content` with specific titles, 
 
 **Goal:** Find what's happening RIGHT NOW — news, debates, discoveries.
 
-```
+``` text
 SEARCH BATCH 2 — Trending (run all in parallel)
 
 Q5: "[topic]" (announcement OR discovery OR update OR breakthrough) after:[current year]-01-01
@@ -118,7 +119,7 @@ If no trending signal exists, note `timeliness_window: "evergreen"` and move on.
 
 **Goal:** Find specific, citable facts that will anchor the script AND drive visual moments.
 
-```
+``` text
 SEARCH BATCH 3 — Data (run all in parallel)
 
 Q9: "[topic]" statistics [current year]
@@ -135,6 +136,7 @@ Q12: "[topic]" (comparison OR benchmark OR "vs") data
 ```
 
 **For each data point, record:**
+
 - The specific claim (precise, not vague)
 - Source URL and source name
 - Credibility rating: `primary_source`, `secondary_source`, `anecdotal`
@@ -147,7 +149,7 @@ Q12: "[topic]" (comparison OR benchmark OR "vs") data
 
 **Goal:** Understand what real people ask, believe, and get wrong.
 
-```
+``` text
 SEARCH BATCH 4 — Audience (run all in parallel)
 
 Q13: "[topic]" site:reddit.com "help" OR "confused" OR "why does" OR "ELI5"
@@ -164,6 +166,7 @@ Q16: "[topic]" "wish I knew" OR "before you start" OR "nobody tells you"
 ```
 
 **Parse results for:**
+
 - Top 5+ real questions
 - Common misconceptions (great for "wrong way → right way" animation transitions)
 - Knowledge level of the target audience
@@ -174,7 +177,7 @@ Q16: "[topic]" "wish I knew" OR "before you start" OR "nobody tells you"
 
 This step is what makes the animation research-director different from the explainer version.
 
-```
+``` text
 SEARCH BATCH 5 — Animation Techniques (run all in parallel)
 
 Q17: "[topic]" (visualization OR "visual explanation" OR infographic OR diagram)
@@ -191,6 +194,7 @@ Q20: "animate [topic-related-process]" OR "[topic] animation tutorial"
 ```
 
 **For each technique found, record:**
+
 - What the technique is (e.g., "progressive diagram build", "morph between states", "particle simulation")
 - Where it was used (source URL)
 - Which animation mode it maps to: `manim`, `remotion`, `motion_graphics`, `ai_video`, `illustrative`
@@ -203,7 +207,7 @@ Q20: "animate [topic-related-process]" OR "[topic] animation tutorial"
 
 **For math-animation, science, or technical topics:**
 
-```
+``` text
 Q21: "[topic]" (formal definition OR mathematical OR "technically")
      → Find: The precise technical definition — animation must not oversimplify to the point of being wrong.
 
@@ -212,6 +216,7 @@ Q22: "[topic]" "common error" OR "often confused with" OR "technically incorrect
 ```
 
 **Record:**
+
 - The precise definition or formula
 - Common simplification errors
 - What level of simplification is acceptable for the target audience
@@ -226,7 +231,7 @@ Using everything from Steps 2-7, identify at least 3 genuinely different angle c
 For each angle, specify:
 
 | Field | What | Quality Bar |
-|-------|------|-------------|
+| ------- | ------ | ------------- |
 | `name` | Short title (5-8 words) | Specific, not generic |
 | `hook` | One-sentence grabber | Must create an information gap or surprise |
 | `type` | `trending`, `evergreen`, `contrarian`, `narrative`, `data_driven` | Categorize honestly |
@@ -235,6 +240,7 @@ For each angle, specify:
 | `animation_fit` | Which animation mode(s) best serve this angle | Must reference technique research from Step 6 |
 
 **Angle diversity checklist:**
+
 - [ ] At least one angle leverages a surprising data point or visual
 - [ ] At least one angle is evergreen
 - [ ] At least one angle maps to a different animation mode than the others
@@ -246,6 +252,7 @@ For each angle, specify:
 Compile all URLs used, organized by section. Minimum 5 sources.
 
 **Source quality rules:**
+
 - Primary sources > secondary > anecdotal
 - At least 2 primary sources
 - Every data_point must have a source_url
@@ -263,7 +270,7 @@ Validate against `schemas/artifacts/research_brief.schema.json` before submittin
 ## Quality Bar
 
 | Criterion | Minimum | Target |
-|-----------|---------|--------|
+| ----------- | --------- | -------- |
 | Existing content surveyed | 3 pieces | 5-8 pieces |
 | Data points with sources | 3 | 5-8 |
 | Audience questions sourced | 3 | 5-10 |
@@ -275,7 +282,7 @@ Validate against `schemas/artifacts/research_brief.schema.json` before submittin
 ## Execution Constraints
 
 | Constraint | Value | Why |
-|------------|-------|-----|
+| ------------ | ------- | ----- |
 | Max time on research | 3-5 minutes | Diminishing returns |
 | Max searches | 25 | Prevent rabbit holes |
 | Min searches | 12 | Ensure coverage |

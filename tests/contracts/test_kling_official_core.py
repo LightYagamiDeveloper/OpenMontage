@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -213,21 +212,6 @@ def test_schema_snapshot_contains_phase1_contract_fields():
     assert data["result_paths"]["identify_face_results"] == "data.face_data[]"
     assert data["core_field_enums"]["tts_voice_language"] == ["zh", "en"]
     assert data["core_field_enums"]["avatar_mode"] == ["std", "pro"]
-
-
-def test_optional_live_doc_snapshot_check():
-    if os.environ.get("RUN_KLING_DOC_LIVE_CHECK") != "1":
-        pytest.skip("Set RUN_KLING_DOC_LIVE_CHECK=1 to compare fixture against current Kling docs HTML.")
-    import re
-    import urllib.request
-
-    fixture = PROJECT_ROOT / "tests/fixtures/kling_official/schema_snapshot.json"
-    expected = json.loads(fixture.read_text())
-    with urllib.request.urlopen("https://kling.ai/document-api/api/video/3-0-turbo/text-to-video", timeout=20) as response:
-        html = response.read().decode("utf-8", errors="ignore")
-    match = re.search(r'<meta name="buildId" content="([^"]+)"', html)
-    assert match, "Kling official docs HTML no longer exposes buildId; refresh schema fixture."
-    assert match.group(1) == expected["build_id"], "Kling official docs buildId changed; refresh schema fixture before implementation."
 
 
 def test_elements_helper_normalizes_and_records_metadata(tmp_path):

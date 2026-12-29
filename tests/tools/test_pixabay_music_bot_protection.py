@@ -12,7 +12,6 @@ import io
 import json
 import urllib.error
 
-import pytest
 
 from tools.audio.pixabay_music import PixabayMusic
 

@@ -72,6 +72,7 @@ bun run scripts/render.ts --input diagram.mmd --output diagram --theme tokyo-nig
 ```
 
 Alternative runtimes:
+
 ```bash
 npx tsx scripts/render.ts --code "..." --output diagram
 deno run --allow-read --allow-write --allow-net scripts/render.ts --code "..." --output diagram
@@ -117,6 +118,7 @@ For even higher resolution on complex diagrams, increase the viewport further or
 After rendering, remove all intermediary files. Only the final `.svg` and `.png` should remain.
 
 Files to clean up:
+
 - The HTML wrapper file (e.g., `diagram.html`)
 - Any temporary `.mmd` files created to hold diagram code
 - Any other files created during the rendering process
@@ -130,6 +132,7 @@ If a temporary `.mmd` file was created, remove it as well.
 ## Output
 
 Both outputs are always produced:
+
 - **SVG**: Vector format, infinitely scalable, small file size
 - **PNG**: High-resolution raster, captured at 4K (3840×2160) viewport with minimum 1200px diagram width
 
@@ -138,7 +141,7 @@ Files are saved to the current working directory unless the user explicitly spec
 ## Theme Selection Guide
 
 | Theme | Background | Best For |
-|-------|------------|----------|
+| ------- | ------------ | ---------- |
 | default | Light grey | General use |
 | dracula | Dark purple | Dark mode preference |
 | tokyo-night | Dark blue | Modern dark aesthetic |
@@ -166,6 +169,6 @@ Check the render script output for the `bg` and `fg` values, or inspect the SVG'
 
 ### Render produces empty or malformed SVG
 
-- Validate Mermaid syntax at https://mermaid.live before rendering
+- Validate Mermaid syntax at <https://mermaid.live> before rendering
 - Check for special characters that need escaping (wrap in quotes)
 - Ensure flowchart direction is specified (`graph TD`, `graph LR`, etc.)

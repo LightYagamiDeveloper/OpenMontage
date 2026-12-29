@@ -13,7 +13,7 @@ Use this Layer 2 skill when an animation or cinematic project needs a real, cont
 ## Artifact mapping
 
 | Stage | Contract |
-|---|---|
+| --- | --- |
 | proposal | Record world promise, explicit-vs-inferred policy, fidelity tier, and either the browser-native Three.js/HyperFrames route or production Blender/FFmpeg route. |
 | script | Use beats or sparse titles; narration is optional. |
 | scene_plan | Define global, regional, and walk-level camera beats in one continuous coordinate system. |

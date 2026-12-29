@@ -1,7 +1,10 @@
 ---
+
 description: Hand-drawn ink doodle animation — a character that draws itself then walks/dances/waves, or a contraption explainer (vector → HyperFrames MP4).
 argument-hint: [what to animate]
 ---
+
+# Ink Art
 
 Read `skills/creative/ink-theater.md` and `ink-theater/README.md`, then build the hand-drawn ink animation described below.
 

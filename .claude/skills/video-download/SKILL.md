@@ -75,7 +75,7 @@ yt-dlp "URL" -o "./downloads/%(title)s.%(ext)s" --merge-output-format mp4
 ## Quality Presets
 
 | Quality | Format flag |
-|---------|-------------|
+| --------- | ------------- |
 | Best | `-f "bestvideo+bestaudio/best"` (default) |
 | 1080p | `-f "bestvideo[height<=1080]+bestaudio/best[height<=1080]"` |
 | 720p | `-f "bestvideo[height<=720]+bestaudio/best[height<=720]"` |
@@ -87,7 +87,7 @@ yt-dlp "URL" -o "./downloads/%(title)s.%(ext)s" --merge-output-format mp4
 Common variables for `-o` templates:
 
 | Variable | Description |
-|----------|-------------|
+| ---------- | ------------- |
 | `%(title)s` | Video title |
 | `%(ext)s` | File extension |
 | `%(id)s` | Video ID |

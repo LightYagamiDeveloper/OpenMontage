@@ -8,7 +8,11 @@ Usage:
     manimgl templates/math_scene.py MathSceneTemplate -l
 """
 
-from manimlib import *
+from manimlib import (
+    Axes, BLUE, Circle, ComplexPlane, DOWN, Dot, FadeIn, FadeOut, GREEN, LEFT, Matrix, ORANGE, PI,
+    RED, RIGHT, Rotate, Scene, ShowCreation, Tex, Text, TransformMatchingTex, UP, VGroup, WHITE,
+    Write, YELLOW,
+)
 
 
 class MathSceneTemplate(Scene):
@@ -330,4 +334,4 @@ class MatrixTemplate(Scene):
 
 if __name__ == "__main__":
     import subprocess
-    subprocess.run(["manimgl", __file__, "MathSceneTemplate"])
+    subprocess.run(["manimgl", __file__, "MathSceneTemplate"])  # nosemgrep: python.lang.security.audit.dangerous-subprocess-use-audit.dangerous-subprocess-use-audit,python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args,python_exec_rule-subprocess-call-array (argv list, no shell; inputs validated/controlled)

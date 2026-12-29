@@ -72,12 +72,14 @@ modal deploy docker/modal-ltx2/app.py      # Requires: modal secret create huggi
 ```
 
 **LTX-2 prerequisite:** Before deploying LTX-2, create a HuggingFace secret and accept the [Gemma 3 license](https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized):
+
 ```bash
 modal secret create huggingface-token HF_TOKEN=hf_your_read_access_token
 ```
 
 Add each URL to `.env`:
-```
+
+``` text
 MODAL_QWEN3_TTS_ENDPOINT_URL=https://...modal.run
 MODAL_FLUX2_ENDPOINT_URL=https://...modal.run
 MODAL_MUSIC_GEN_ENDPOINT_URL=https://...modal.run
@@ -89,7 +91,8 @@ MODAL_LTX2_ENDPOINT_URL=https://...modal.run
 ```
 
 Optional but recommended — Cloudflare R2 for reliable file transfer:
-```
+
+``` text
 R2_ACCOUNT_ID=...
 R2_ACCESS_KEY_ID=...
 R2_SECRET_ACCESS_KEY=...
@@ -111,6 +114,7 @@ python3 tools/qwen3_tts.py --text "Hello, this is a test." --speaker Ryan --tone
 ```
 
 If you get a valid .mp3 file, setup is complete. If it fails, check:
+
 - `.env` has the correct `MODAL_QWEN3_TTS_ENDPOINT_URL`
 - Run `python3 tools/verify_setup.py --json` and check `modal_tools` for which endpoints are missing
 
@@ -223,6 +227,7 @@ python3 tools/qwen3_tts.py \
 **Tones:** `neutral`, `warm`, `professional`, `excited`, `calm`, `serious`, `storyteller`, `tutorial`
 
 For voice cloning (needs a reference recording):
+
 ```bash
 cd ~/.openclaw/workspace/claude-code-video-toolkit
 python3 tools/qwen3_tts.py \
@@ -283,11 +288,13 @@ python3 tools/ltx2.py \
 ```
 
 Use in Remotion compositions with `<OffthreadVideo>`:
+
 ```tsx
 <OffthreadVideo src={staticFile('videos/broll-europe.mp4')} />
 ```
 
 **LTX-2 rules:**
+
 - Max ~8 seconds per clip (193 frames at 24fps). Default is ~5s (121 frames).
 - Width/height must be divisible by 64. Default: 768x512.
 - ~$0.20-0.25 per clip, ~2.5 min generation time.
@@ -321,6 +328,7 @@ python3 tools/sadtalker.py \
 ```
 
 **SadTalker rules — follow these exactly:**
+
 - **ALWAYS** use `--preprocess full` (default `crop` outputs a square, wrong aspect ratio)
 - **ALWAYS** use `--still` (reduces head movement, looks professional)
 - **ALWAYS** generate per-scene clips (6-15s each), NEVER one long video
@@ -428,7 +436,7 @@ import { lightLeak } from '../../../lib/transitions/presentations/light-leak';
 ## Error Recovery
 
 | Problem | Solution |
-|---------|----------|
+| --------- | ---------- |
 | Tool command fails with "No module named..." | Run `pip3 install --break-system-packages -r tools/requirements.txt` from toolkit root |
 | "MODAL_*_ENDPOINT_URL not configured" | Check `.env` has the endpoint URL. Run `python3 tools/verify_setup.py` |
 | SadTalker output is square/cropped | You forgot `--preprocess full`. Re-run with that flag |
@@ -442,7 +450,7 @@ import { lightLeak } from '../../../lib/transitions/presentations/light-leak';
 ## Cost Estimates (Modal)
 
 | Tool | Typical Cost | Notes |
-|------|-------------|-------|
+| ------ | ------------- | ------- |
 | Qwen3-TTS | ~$0.01/scene | ~20s per scene on warm GPU |
 | FLUX.2 | ~$0.01/image | ~3s warm, ~30s cold |
 | ACE-Step | ~$0.02-0.05 | Depends on duration |

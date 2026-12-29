@@ -6,10 +6,13 @@ Based on 3Blue1Brown's transformer visualizations.
 
 Run: manimgl mlp_neurons_flow.py MLPNeuronsFlow -o
 """
-from manimlib import *
+from manimlib import (
+    BLUE, BLUE_B, BLUE_E, DEGREES, DOWN, Dot, Dot3D, FadeIn, FadeOut, GREEN, LEFT, LaggedStart,
+    LaggedStartMap, Line, RED_B, RED_E, RIGHT, Scene, Text, TransformFromCopy, UP, VGroup,
+    VShowPassingFlash, WHITE, Write, YELLOW, interpolate_color,
+)
 import numpy as np
 import random
-import itertools as it
 
 
 def value_to_color(
@@ -37,7 +40,6 @@ class MLPNeuronsFlow(Scene):
     """
 
     def construct(self):
-        frame = self.camera.frame
 
         # Title
         title = Text("Feedforward Layer: Neurons in Action", font_size=48)

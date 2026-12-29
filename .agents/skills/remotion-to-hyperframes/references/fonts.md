@@ -96,7 +96,7 @@ loadFont("normal", { weights: ["400", "500", "700", "800"] });
 
 Inline all weights in the Google Fonts URL:
 
-```
+``` text
 ?family=Inter:wght@400;500;700;800&display=swap
 ```
 

@@ -35,19 +35,19 @@ curl -X POST "https://api.heygen.com/v1/workflows/executions" \
 
 ## Execute Face Swap
 
-### Endpoint
+### Endpoint (Execute Face Swap)
 
 `POST https://api.heygen.com/v1/workflows/executions`
 
 ### Request Fields
 
 | Field | Type | Req | Description |
-|-------|------|:---:|-------------|
+| ------- | ------ | :---: | ------------- |
 | `workflow_type` | string | Y | Must be `"FaceswapNode"` |
 | `input.source_image_url` | string | Y | URL of the face image to swap in |
 | `input.target_video_url` | string | Y | URL of the video to apply the face swap to |
 
-### curl
+### curl (Execute Face Swap)
 
 ```bash
 curl -X POST "https://api.heygen.com/v1/workflows/executions" \
@@ -136,11 +136,11 @@ def faceswap(source_image_url: str, target_video_url: str) -> str:
 
 ## Check Status
 
-### Endpoint
+### Endpoint (Check Status)
 
 `GET https://api.heygen.com/v1/workflows/executions/{execution_id}`
 
-### curl
+### curl (Check Status)
 
 ```bash
 curl -X GET "https://api.heygen.com/v1/workflows/executions/node-gw-f1s2w3p4" \

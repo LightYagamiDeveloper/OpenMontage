@@ -5,6 +5,8 @@ impactDescription: directly affects TTI and LCP
 tags: bundle, dynamic-import, code-splitting, next-dynamic
 ---
 
+# Bundle Dynamic Imports
+
 ## Dynamic Imports for Heavy Components
 
 Use `next/dynamic` to lazy-load large components not needed on initial render.

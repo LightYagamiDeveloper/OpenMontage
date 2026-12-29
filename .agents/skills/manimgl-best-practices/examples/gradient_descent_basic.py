@@ -2,7 +2,11 @@
 Basic gradient descent visualization on a 2D loss landscape.
 Demonstrates: Surface plots, 3D camera, path animation, optimization concepts
 """
-from manimlib import *
+from manimlib import (
+    Arrow, Axes, BLUE, DEGREES, DOWN, Dot, Ellipse, FadeIn, FadeOut, GREEN, GrowArrow, LEFT,
+    LaggedStartMap, RED, Scene, ShowCreation, Sphere, Tex, Text, ThreeDAxes, ThreeDScene,
+    Transform, UL, UP, UR, VGroup, VMobject, YELLOW, interpolate_color,
+)
 import numpy as np
 
 

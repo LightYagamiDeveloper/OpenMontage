@@ -4,7 +4,11 @@ Shows the attention pattern as a grid of varying-sized dots,
 where dot size represents attention weight.
 """
 
-from manimlib import *
+import itertools as it
+from manimlib import (
+    DL, DOWN, DR, Dot, FadeIn, GREY_A, GREY_C, GrowFromCenter, InteractiveScene, LEFT, LaggedStart,
+    LaggedStartMap, RED, RIGHT, SMALL_BUFF, Square, TEAL, Tex, Text, UP, VGroup, Write, YELLOW,
+)
 import numpy as np
 
 

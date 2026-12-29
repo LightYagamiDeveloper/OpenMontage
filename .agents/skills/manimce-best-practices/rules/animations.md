@@ -30,6 +30,7 @@ self.play(square.animate.shift(RIGHT).rotate(PI/4).set_color(BLUE))
 ## Animation Parameters
 
 ### run_time
+
 Controls animation duration in seconds (default: 1).
 
 ```python
@@ -38,6 +39,7 @@ self.play(Create(circle), run_time=0.5)  # Half second
 ```
 
 ### rate_func
+
 Controls the animation's timing curve (easing).
 
 ```python
@@ -80,6 +82,7 @@ self.play(Succession(
 ## Common Animation Classes
 
 ### Creation Animations
+
 ```python
 Create(mobject)           # Draw the mobject progressively
 Write(text)               # Write text/equations
@@ -89,6 +92,7 @@ GrowFromCenter(mobject)   # Grow from center point
 ```
 
 ### Removal Animations
+
 ```python
 FadeOut(mobject)          # Fade to transparent
 Uncreate(mobject)         # Reverse of Create
@@ -96,6 +100,7 @@ ShrinkToCenter(mobject)   # Shrink to center and disappear
 ```
 
 ### Transform Animations
+
 ```python
 Transform(mob1, mob2)              # Morph mob1 into mob2
 ReplacementTransform(mob1, mob2)   # Replace mob1 with mob2
@@ -103,6 +108,7 @@ TransformFromCopy(mob1, mob2)      # Keep mob1, create mob2
 ```
 
 ### Movement Animations
+
 ```python
 MoveToTarget(mobject)     # Move to preset target
 Rotate(mobject, angle)    # Rotate by angle

@@ -9,7 +9,12 @@ Preview: manimgl rotating_exponentials.py RotatingExponential -p
 
 Source: Adapted from 3b1b's Laplace transform video (2025)
 """
-from manimlib import *
+from manimlib import (
+    Arc, BLUE, BLUE_C, Circle, ComplexPlane, DL, DOWN, DR, Dot, FadeIn, FadeOut, GREEN, GrowArrow,
+    InteractiveScene, LEFT, ORIGIN, PI, RED, RIGHT, ShowCreation, TAU, Tex, TracedPath,
+    TransformMatchingTex, UL, UP, UR, VGroup, ValueTracker, Vector, Write, YELLOW, always_redraw,
+    linear, smooth,
+)
 import numpy as np
 
 
@@ -35,7 +40,6 @@ class RotatingExponential(InteractiveScene):
         self.play(FadeIn(plane), Write(title))
 
         # Create rotating vector
-        omega = 1  # Angular frequency
         time_tracker = ValueTracker(0)
 
         # The vector

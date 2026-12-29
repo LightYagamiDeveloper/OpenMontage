@@ -4,8 +4,12 @@ Shows how embeddings in high-dimensional space get projected to a lower-dimensio
 query/key space where dot products measure relevance.
 """
 
-from manimlib import *
-import numpy as np
+from manimlib import (
+    Arc, Arrow, BLACK, BLUE, DEGREES, DOWN, DR, FadeInFromPoint, FadeTransform, GREEN, GREY,
+    GREY_B, GrowArrow, InteractiveScene, LEFT, MED_LARGE_BUFF, NumberPlane, RIGHT, SMALL_BUFF,
+    ShowCreation, TEAL, Tex, Text, ThreeDAxes, TransformFromCopy, UL, UP, UR, VGroup, WHITE, Write,
+    YELLOW,
+)
 
 
 class QueryKeySpaceMapping(InteractiveScene):

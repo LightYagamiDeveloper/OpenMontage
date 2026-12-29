@@ -9,7 +9,11 @@ Preview: manimgl integration_visualization.py AreaUnderCurve -p
 
 Source: Adapted from 3b1b's Laplace transform video (2025)
 """
-from manimlib import *
+from manimlib import (
+    Axes, BLUE, BLUE_E, DOWN, FadeIn, InteractiveScene, LaggedStartMap, Line, Polygon, RIGHT,
+    Rectangle, ReplacementTransform, ShowCreation, Tex, UL, UP, UR, VGroup, ValueTracker, WHITE,
+    Write, YELLOW, always_redraw, linear,
+)
 import numpy as np
 
 

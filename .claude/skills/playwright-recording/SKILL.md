@@ -53,6 +53,7 @@ recordDemo();
 ```
 
 Run with:
+
 ```bash
 npx ts-node scripts/record-demo.ts
 # or

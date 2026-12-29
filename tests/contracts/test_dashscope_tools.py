@@ -696,7 +696,7 @@ class TestDashscopeRegistryDiscovery:
     def test_image_selector_finds_dashscope(self):
         """image_selector should auto-discover dashscope_image by capability."""
         from tools.graphics.image_selector import ImageSelector
-        selector = ImageSelector()
+        ImageSelector()
         # Selector discovers providers by capability="image_generation"
         # dashscope_image has that capability, so it should be routable
         assert DashscopeImage().capability == "image_generation"
@@ -704,5 +704,5 @@ class TestDashscopeRegistryDiscovery:
     def test_tts_selector_finds_dashscope(self):
         """tts_selector should auto-discover dashscope_tts by capability."""
         from tools.audio.tts_selector import TTSSelector
-        selector = TTSSelector()
+        TTSSelector()
         assert DashscopeTTS().capability == "tts"

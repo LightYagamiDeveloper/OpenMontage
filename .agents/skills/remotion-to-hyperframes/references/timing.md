@@ -8,7 +8,7 @@ Empirically validated against tiers T1–T3.
 
 HF's timeline is in seconds. Remotion is frame-based. Always:
 
-```
+``` text
 time_seconds = frame / fps
 ```
 

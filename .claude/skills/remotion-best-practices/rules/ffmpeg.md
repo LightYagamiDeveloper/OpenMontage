@@ -5,7 +5,7 @@ metadata:
   tags: ffmpeg, ffprobe, video, trimming
 ---
 
-## FFmpeg in Remotion
+# FFmpeg in Remotion
 
 `ffmpeg` and `ffprobe` do not need to be installed. They are available via the `bunx remotion ffmpeg` and `bunx remotion ffprobe`:
 
@@ -14,7 +14,7 @@ bunx remotion ffmpeg -i input.mp4 output.mp3
 bunx remotion ffprobe input.mp4
 ```
 
-### Trimming videos
+## Trimming videos
 
 You have 2 options for trimming videos:
 
@@ -25,7 +25,7 @@ You have 2 options for trimming videos:
 bunx remotion ffmpeg -ss 00:00:05 -i public/input.mp4 -to 00:00:10 -c:v libx264 -c:a aac public/output.mp4
 ```
 
-2. Use the `trimBefore` and `trimAfter` props of the `<Video>` component. The benefit is that this is non-destructive and you can change the trim at any time.
+1. Use the `trimBefore` and `trimAfter` props of the `<Video>` component. The benefit is that this is non-destructive and you can change the trim at any time.
 
 ```tsx
 import { Video } from "@remotion/media";

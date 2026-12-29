@@ -160,6 +160,7 @@ For complex scenes with multiple elements, spatial relationships, or production 
 Flatten your JSON into flowing prose for the actual prompt:
 
 ### From JSON
+
 ```json
 {
   "subjects": [
@@ -176,7 +177,8 @@ Flatten your JSON into flowing prose for the actual prompt:
 ```
 
 ### To Prompt
-```
+
+``` text
 An elderly craftsman with weathered hands seated at his workbench in a
 traditional workshop, carefully carving wood with focused precision.
 Morning natural light streams through the window from the right,

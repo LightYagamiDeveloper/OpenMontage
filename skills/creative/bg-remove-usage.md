@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DEFAULT MODEL:    u2net (general purpose, fast)
 FOR PEOPLE:       u2net_human_seg (optimized for human silhouettes)
 FINE EDGES:       Enable alpha_matting (hair, fur, leaves)
@@ -27,7 +27,7 @@ Background removal is an **asset-prep** step. Use it before the compose stage.
 ## Model Selection Guide
 
 | Model | Best For | Speed | Notes |
-|-------|----------|-------|-------|
+| ------- | ---------- | ------- | ------- |
 | `u2net` | General objects, products, scenes | Fast | Default; good all-rounder |
 | `u2net_human_seg` | People, portraits, speakers | Fast | More accurate masks for human silhouettes |
 | `isnet-general-use` | Complex edges, hair, fur | Slower | Higher detail on fine boundaries |
@@ -39,7 +39,7 @@ Background removal is an **asset-prep** step. Use it before the compose stage.
 Alpha matting refines the edge mask by computing soft transparency at boundaries. It produces more natural edges but costs approximately 2x processing time.
 
 | Subject Type | Alpha Matting | Reason |
-|-------------|---------------|--------|
+| ------------- | --------------- | -------- |
 | Hair, fur, feathers | Enable | Fine semi-transparent strands need soft edges |
 | Leaves, trees, grass | Enable | Irregular organic boundaries benefit from matting |
 | Products, devices | Disable | Clean geometric edges; matting adds no value |
@@ -51,7 +51,7 @@ Alpha matting refines the edge mask by computing soft transparency at boundaries
 
 Extract a speaker from their background and layer over a diagram or slide.
 
-```
+``` text
 bg_remove(input_path="speaker.png", model="u2net_human_seg")
   --> speaker_nobg.png (transparent)
   --> compose over diagram/slide in compose stage
@@ -61,7 +61,7 @@ bg_remove(input_path="speaker.png", model="u2net_human_seg")
 
 Isolate a product and optionally place on a brand-colored background.
 
-```
+``` text
 bg_remove(input_path="product.jpg", model="u2net")
   --> product_nobg.png (transparent)
 
@@ -74,7 +74,7 @@ bg_remove(input_path="product.jpg", model="u2net", bg_color="#FFFFFF")
 
 Remove background, upscale, then compose with text overlays.
 
-```
+``` text
 bg_remove(input_path="subject.png", model="u2net_human_seg", alpha_matting=True)
   --> subject_nobg.png
   --> upscale --> compose with text overlays in compose stage
@@ -84,7 +84,7 @@ bg_remove(input_path="subject.png", model="u2net_human_seg", alpha_matting=True)
 
 When preparing multiple frames for a compositing sequence, process all source frames before entering the compose stage.
 
-```
+``` text
 for each source frame:
     bg_remove(input_path=frame, model="u2net_human_seg")
     --> frame_nobg.png

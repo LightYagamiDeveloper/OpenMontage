@@ -78,7 +78,7 @@ self.play(FadeIn(square))
 ## Scene Methods
 
 | Method | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `self.play(*anims)` | Play animations |
 | `self.wait(t)` | Wait t seconds |
 | `self.add(*mobs)` | Add mobjects instantly |
@@ -95,6 +95,7 @@ manimgl scene.py MyScene -se 15
 ```
 
 In the shell:
+
 ```python
 checkpoint_paste()           # Run clipboard code with animations
 checkpoint_paste(skip=True)  # Run instantly

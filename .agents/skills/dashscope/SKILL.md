@@ -5,7 +5,7 @@ description: DashScope (Alibaba Cloud Bailian / 阿里云百炼) integration —
 
 # DashScope
 
-Requires `DASHSCOPE_API_KEY` in `.env`. Get one at https://dashscope.aliyun.com/.
+Requires `DASHSCOPE_API_KEY` in `.env`. Get one at <https://dashscope.aliyun.com/>.
 
 ## Current API
 
@@ -98,6 +98,7 @@ result = DashscopeAsr().execute({
 ## Parameters
 
 ### Image (`dashscope_image`)
+
 - `prompt` (required): text prompt
 - `model`: default `qwen-image-2.0-pro`
 - `size`: default `"1024*1024"` — **asterisk separator, not "x"**
@@ -108,6 +109,7 @@ result = DashscopeAsr().execute({
 - `seed`: for reproducibility
 
 ### TTS (`dashscope_tts`)
+
 - `text` (required): text to synthesize (max 600 chars for qwen3-tts-flash)
 - `model`: default `qwen3-tts-flash`
 - `voice`: default `"Cherry"` — other voices: `"Ethan"`, `"Chelsie"`, etc.
@@ -115,6 +117,7 @@ result = DashscopeAsr().execute({
 - `instructions`: natural language delivery instructions (only for `qwen3-tts-instruct-flash`)
 
 ### ASR (`dashscope_asr`)
+
 - `audio_url` (required): **must be publicly accessible URL**
 - `model`: `qwen3-asr-flash-filetrans` (only model that supports word timestamps)
 - `language_hints`: default `["zh", "en"]`

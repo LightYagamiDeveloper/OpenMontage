@@ -2,7 +2,11 @@
 Visualization of lozenge (rhombus) tiling patterns.
 Shows how lozenges can tile the plane in a honeycomb-like pattern.
 """
-from manimlib import *
+from manimlib import (
+    Arc, DEGREES, DOWN, FadeOut, GREY, InteractiveScene, LEFT, LaggedStart, MED_SMALL_BUFF,
+    Polygon, RIGHT, Restore, ShowCreation, TEAL, Tex, TransformFromCopy, UP, VGroup,
+    VShowPassingFlash, WHITE, Write, get_norm,
+)
 import math
 
 

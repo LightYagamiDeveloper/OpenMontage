@@ -23,7 +23,7 @@ import pytest
 
 from tools.video.showcase_card import (
     ShowcaseCard,
-    _drawtext_font,
+    _resolve_font,
     _validate_color,
     _validate_font_file,
     _validate_int_range,
@@ -179,10 +179,8 @@ def test_textfile_path_punctuation_preserves_rendered_frame(tmp_path, directory)
     special = _write_drawtext_textfile(tmp_path / directory, text)
 
     def frame(path):
-        # Explicit font: ffmpeg's default-font lookup crashes on Windows
-        # installs without a fontconfig config, and it is irrelevant to what
-        # this test compares (the same font is used for both paths).
-        font = _drawtext_font("segoeui.ttf")
+        # A real font file: bare names make some FFmpeg builds crash in fontconfig.
+        font = _safe_filter_path(_resolve_font("segoeui.ttf"))
         vf = (
             f"drawtext=textfile='{_safe_filter_path(path)}':expansion=none"
             f":fontfile='{font}':fontcolor=white:fontsize=24"

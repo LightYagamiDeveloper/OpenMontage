@@ -7,7 +7,7 @@ You are translating the hybrid structure into a visual system that keeps the sou
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/scene_plan.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["script"]["script"]`, `state.artifacts["idea"]["brief"]` | Hybrid structure and source truth |
 | Tools | `frame_sampler`, `scene_detect` | Optional source inspection |

@@ -6,12 +6,12 @@ You are planning how the viewer's attention moves through an existing screen cap
 
 ## Prerequisites
 
-| Layer | Resource | Purpose |
-|-------|----------|---------|
-| Schema | `schemas/artifacts/scene_plan.schema.json` | Artifact validation |
-| Prior artifacts | `state.artifacts["script"]["script"]`, `state.artifacts["idea"]["brief"]` | Script timing and source notes |
-| Tools | `frame_sampler`, `scene_detect` | Extract reference frames and transitions |
-| Playbook | Active style playbook | Overlay style and pacing rules |
+| Layer           | Resource                                                                  | Purpose                                  |
+| --------------- | ------------------------------------------------------------------------- | ---------------------------------------- |
+| Schema          | `schemas/artifacts/scene_plan.schema.json`                                | Artifact validation                      |
+| Prior artifacts | `state.artifacts["script"]["script"]`, `state.artifacts["idea"]["brief"]` | Script timing and source notes           |
+| Tools           | `frame_sampler`, `scene_detect`                                           | Extract reference frames and transitions |
+| Playbook        | Active style playbook                                                     | Overlay style and pacing rules           |
 
 ## Process
 
@@ -52,12 +52,12 @@ Recommended `crop_regions` fields:
 
 Useful heuristics:
 
-| UI Element | Zoom Level | Region Sizing | Notes |
-|------------|-----------|---------------|-------|
-| Terminal / code | 1.5-2.2x | keep enough surrounding context to orient the viewer |
-| Small button / icon | 2.0-3.0x | show padding so the viewer knows where it lives |
-| Modal / dialog | 1.4-2.0x | capture the full modal, not a partial crop |
-| Full-page result | 1.0-1.3x | show more context before zooming again |
+| UI Element          | Zoom Level | Notes                                                |     |
+| ------------------- | ---------- | ---------------------------------------------------- | --- |
+| Terminal / code     | 1.5-2.2x   | keep enough surrounding context to orient the viewer |     |
+| Small button / icon | 2.0-3.0x   | show padding so the viewer knows where it lives      |     |
+| Modal / dialog      | 1.4-2.0x   | capture the full modal, not a partial crop           |     |
+| Full-page result    | 1.0-1.3x   | show more context before zooming again               |     |
 
 ### 4. Plan Callouts With Restraint
 
@@ -107,18 +107,21 @@ If a step cannot survive vertical, say so. The correct answer is sometimes to sh
 ### 7. Quality Gate
 
 **Zoom coherence:**
+
 - [ ] motion is intentional, not constant
 - [ ] every zoom exists for legibility or orientation
 - [ ] every major section gets a wider re-establishing view
 - [ ] crops do not cut off the relevant text or control
 
 **Callout coherence:**
+
 - [ ] every critical action has either a crop or a callout
 - [ ] callouts do not obscure the UI
 - [ ] subtitle and callout zones do not collide
 - [ ] sensitive data has a planned mask
 
 **Pacing coherence:**
+
 - [ ] result moments stay at normal speed
 - [ ] waiting and repetitive typing are compressed or removed
 - [ ] the output duration still matches the brief

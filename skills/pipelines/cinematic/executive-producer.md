@@ -9,7 +9,7 @@ The cinematic pipeline now starts with **research** and **proposal** stages — 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Pipeline | `pipeline_defs/cinematic.yaml` | Stage definitions |
 | Skills | All 9 director skills + `meta/reviewer` | Stage execution |
 | Schemas | All artifact schemas | Validation |
@@ -17,7 +17,7 @@ The cinematic pipeline now starts with **research** and **proposal** stages — 
 
 ## Cumulative State
 
-```
+``` text
 EP_STATE:
   pipeline: cinematic
   playbook: <selected>
@@ -77,8 +77,9 @@ The EP may not switch providers, models, or mediums without user approval once t
 
 ## EP-Specific Cross-Stage Checks
 
-### After RESEARCH stage:
-```
+### After RESEARCH stage
+
+``` text
 CHECK: Research grounding
   - Are visual references specific and relevant (not generic "cinematic" searches)?
   - Is sound/music direction substantive?
@@ -86,8 +87,9 @@ CHECK: Research grounding
   - Is the motion commitment honest about available capabilities?
 ```
 
-### After PROPOSAL stage:
-```
+### After PROPOSAL stage
+
+``` text
 CHECK: Delivery promise
   - Is the emotional arc explicit (build → reveal → landing)?
   - Is source mode clear (supplied footage vs generated inserts)?
@@ -99,8 +101,9 @@ CHECK: Delivery promise
   - Has the user approved the proposal?
 ```
 
-### After SCRIPT stage:
-```
+### After SCRIPT stage
+
+``` text
 CHECK: Beat escalation
   - Does the beat map escalate cleanly toward the reveal?
   - Are dialogue/title cards sparse and purposeful?
@@ -110,8 +113,9 @@ CHECK: Duration fit
   - Word count aligns with cinematic pacing (slower than explainer — ~120 WPM)
 ```
 
-### After SCENE_PLAN stage:
-```
+### After SCENE_PLAN stage
+
+``` text
 CHECK: Hero moment definition
   - Are hero frames (climax, reveal) explicitly identified?
   - Is source footage prioritized over generated inserts?
@@ -122,8 +126,9 @@ CHECK: Visual consistency
   - Are aspect ratio choices consistent (letterbox if used)?
 ```
 
-### After ASSETS stage:
-```
+### After ASSETS stage
+
+``` text
 CHECK: Music/ambience alignment
   - Does the music beat map align with the script beat map?
   - Are generated inserts limited and justified?
@@ -135,8 +140,9 @@ CHECK: Source selects quality
   - Do support assets (generated or stock) match source quality level?
 ```
 
-### After EDIT stage:
-```
+### After EDIT stage
+
+``` text
 CHECK: Emotional pacing
   - Strong moments are not overcut
   - Audio cues reinforce story beats
@@ -147,8 +153,9 @@ CHECK: Timeline completeness
   - All asset references valid
 ```
 
-### After COMPOSE stage:
-```
+### After COMPOSE stage
+
+``` text
 CHECK: Output validation
   - ffprobe: duration, resolution, codec
   - Color grade applied and consistent
@@ -160,7 +167,7 @@ CHECK: Output validation
 ## Quality Gates Summary
 
 | Gate | After Stage | What's Checked | Fail Action |
-|------|-------------|---------------|-------------|
+| ------ | ------------- | --------------- | ------------- |
 | G0 | research | Visual references, mood grounding | Revise |
 | G1 | proposal | Delivery promise, renderer family, music plan, user approval | Revise |
 | G2 | script | Beat escalation, duration | Revise |
@@ -174,7 +181,7 @@ CHECK: Output validation
 ## Execution Limits
 
 | Limit | Value |
-|-------|-------|
+| ------- | ------- |
 | Max revisions per stage | 3 |
 | Max send-backs per stage pair | 1 |
 | Max total send-backs | 3 |

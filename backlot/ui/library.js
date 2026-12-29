@@ -147,7 +147,11 @@ function renderNav(current, bySeries, view) {
     if (bySeries.size > 1) {
       const pick = el("select", {
         class: "nav-select", "aria-label": "Jump to series",
-        onchange: (e) => { location.href = libURL({ series: e.target.value }); },
+        onchange: (e) => {
+          const target = libURL({ series: String(e.target.value || "") });
+          const u = new URL(target, window.location.origin);
+          if (u.origin === window.location.origin) window.location.assign(u.pathname + u.search + u.hash);
+        },
       });
       for (const name of bySeries.keys()) {
         const opt = el("option", { value: name }, name);

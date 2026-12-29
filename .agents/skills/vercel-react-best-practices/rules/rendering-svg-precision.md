@@ -5,6 +5,8 @@ impactDescription: reduces file size
 tags: rendering, svg, optimization, svgo
 ---
 
+# Rendering Svg Precision
+
 ## Optimize SVG Precision
 
 Reduce SVG coordinate precision to decrease file size. The optimal precision depends on the viewBox size, but in general reducing precision should be considered.

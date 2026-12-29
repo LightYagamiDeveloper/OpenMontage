@@ -5,13 +5,15 @@ impactDescription: avoids repeated file/network I/O per request
 tags: server, io, performance, next.js, route-handlers, og-image
 ---
 
+# Server Hoist Static Io
+
 ## Hoist Static I/O to Module Level
 
-**Impact: HIGH (avoids repeated file/network I/O per request)**
+**Impact:** HIGH (avoids repeated file/network I/O per request)
 
 When loading static assets (fonts, logos, images, config files) in route handlers or server functions, hoist the I/O operation to module level. Module-level code runs once when the module is first imported, not on every request. This eliminates redundant file system reads or network fetches that would otherwise run on every invocation.
 
-**Incorrect: reads font file on every request**
+**Incorrect:** reads font file on every request
 
 ```typescript
 // app/api/og/route.tsx
@@ -37,7 +39,7 @@ export async function GET(request: Request) {
 }
 ```
 
-**Correct: loads once at module initialization**
+**Correct:** loads once at module initialization
 
 ```typescript
 // app/api/og/route.tsx
@@ -66,7 +68,7 @@ export async function GET(request: Request) {
 }
 ```
 
-**Alternative: synchronous file reads with Node.js fs**
+**Alternative:** synchronous file reads with Node.js fs
 
 ```typescript
 // app/api/og/route.tsx
@@ -94,7 +96,7 @@ export async function GET(request: Request) {
 }
 ```
 
-**General Node.js example: loading config or templates**
+**General Node.js example:** loading config or templates
 
 ```typescript
 // Incorrect: reads config on every call
@@ -122,7 +124,7 @@ export async function processRequest(data: Data) {
 }
 ```
 
-**When to use this pattern:**
+**When to use this pattern**:
 
 - Loading fonts for OG image generation
 - Loading static logos, icons, or watermarks
@@ -130,7 +132,7 @@ export async function processRequest(data: Data) {
 - Loading email templates or other static templates
 - Any static asset that's the same across all requests
 
-**When NOT to use this pattern:**
+**When NOT to use this pattern**:
 
 - Assets that vary per request or user
 - Files that may change during runtime (use caching with TTL instead)

@@ -59,6 +59,7 @@ When the user asks to make, create, produce, or generate any video content — a
 5. **Read Layer 3 skills before calling tools.** Before using any tool with an `agent_skills` field, read the referenced skill in `.agents/skills/`. These contain provider-specific prompting guidance, parameter optimization, and quality techniques that dramatically improve output.
 
 **Do NOT:**
+
 - Write ad-hoc Python scripts to call tools directly
 - Skip the pipeline and go straight to API calls
 - Generate assets without reading the stage director skill first
@@ -71,7 +72,7 @@ The intelligence is in the skills, not in improvised code. An agent that reads t
 
 OpenMontage is an instruction-driven video production system. The AI agent IS the intelligence — it reads instructions (pipeline manifests + stage director skills + meta skills) and drives the pipeline using tools.
 
-```
+``` text
 Agent reads pipeline manifest (YAML) -> reads stage director skill (MD)
 -> uses tools (Python BaseTool subclasses) -> self-reviews (meta skill)
 -> checkpoints (Python utility) -> presents to human for approval
@@ -204,7 +205,7 @@ Infrastructure files:
 
 Every production run creates a project workspace under `projects/`. This directory is gitignored — all generated assets are regenerable.
 
-```
+``` text
 projects/<project-name>/
 ├── artifacts/          # JSON artifacts from each stage (research_brief, script, scene_plan, etc.)
 ├── assets/
@@ -232,7 +233,7 @@ All tools and agents must write outputs to these paths — **always pass an expl
 
 Users can place royalty-free music tracks in `music_library/` (gitignored). The asset director will check this folder before falling back to API-based music generation.
 
-```
+``` text
 music_library/
 ├── ambient_track.mp3
 ├── cinematic_epic.mp3
@@ -244,7 +245,7 @@ If the folder has tracks, the proposal and asset stages should present them as o
 ## Available Pipelines
 
 | Pipeline | Best For | Stability |
-|----------|----------|-----------|
+| ---------- | ---------- | ----------- |
 | `animated-explainer` | Topic to fully generated explainer | production |
 | `talking-head` | Footage-led speaker videos | beta |
 | `screen-demo` | Screen recordings and walkthroughs | production |
@@ -312,7 +313,7 @@ Already fetched via `provider_menu_summary()` above. Read that output and **pres
 
 **How to present:**
 
-```
+``` text
 YOUR CAPABILITIES
 
   Video Generation:  0/13 configured
@@ -327,7 +328,7 @@ YOUR CAPABILITIES
 
 For EACH capability with unavailable providers, read the `install_instructions` field from the menu output and present setup options grouped by effort:
 
-```
+``` text
 QUICK SETUP OPTIONS (1-minute each — set an env var in .env)
 
   Video Generation (0/13 -> unlock the biggest upgrade):
@@ -349,6 +350,7 @@ Already Available:
 ```
 
 **Rules:**
+
 - Do NOT hardcode provider names, API key names, or setup URLs in your prompts.
   Read them from the registry's `install_instructions` field on each tool.
 - Always show the ratio: "X of Y configured" — this makes breadth visible.
@@ -362,12 +364,13 @@ Already Available:
 When tools are `UNAVAILABLE` but can be fixed with simple configuration, **offer the user setup help instead of silently working around the limitation.** Many tools are one env var away from working.
 
 | Fix Complexity | Action |
-|----------------|--------|
+| ---------------- | -------- |
 | **1-minute fix** (env var) | Offer to help configure now — read `install_instructions` from the tool |
 | **5-minute fix** (install) | Explain what to install and why — read `install_instructions` from the tool |
 | **Complex fix** (GPU, model download) | Note the limitation, explain what it would unlock, move on |
 
 **Rules:**
+
 - Always tell the user what they're missing AND what they'd gain
 - Show the cost difference (free local vs. paid API)
 - If the user declines setup, proceed with the best available path — no nagging
@@ -389,7 +392,7 @@ print('HyperFrames note:', info.get('hyperframes_note'))
 ```
 
 | Engine | Used For | Requires |
-|--------|----------|----------|
+| -------- | ---------- | ---------- |
 | **FFmpeg** | Video-only cuts, concat, trim, subtitle burn | `ffmpeg` binary (always available) |
 | **Remotion** | React-based composition: still images → animated video, text cards, stat cards, charts, callouts, comparisons, transitions with spring physics, word-level caption burn, TalkingHead avatar | Node.js (`npx`) + `remotion-composer/` + `node_modules` |
 | **HyperFrames** | HTML/CSS/GSAP composition: kinetic typography, product promos, launch reels, website-to-video, registry-block-driven scenes, SVG character rigs | Node.js ≥ 22 + FFmpeg + `npx` (consumed via `npx hyperframes`) |
@@ -416,6 +419,7 @@ For these requests:
 - Do not spend more tokens or time on downgraded output unless the user explicitly approves the downgrade as an animatic or proof-of-concept.
 
 **When Remotion is available**, the agent should design production plans around it:
+
 - Explainer videos with `flat-motion-graphics` playbook -> Remotion animated scenes, not Ken Burns
 - Data-driven videos -> Remotion stat cards and charts, not static image screenshots
 - Any pipeline using still images -> Remotion spring animations, not FFmpeg pan-and-zoom
@@ -495,7 +499,7 @@ Each tool in the registry declares `best_for`, `install_instructions`, `runtime`
 All tool classes use **PascalCase without a "Tool" suffix**. When importing tools in Python:
 
 | Module | Class Name | NOT |
-|--------|-----------|-----|
+| -------- | ----------- | ----- |
 | `tools.audio.music_gen` | `MusicGen` | ~~MusicGenTool~~ |
 | `tools.video.video_compose` | `VideoCompose` | ~~VideoComposeTool~~ |
 | `tools.audio.audio_mixer` | `AudioMixer` | ~~AudioMixerTool~~ |
@@ -512,7 +516,7 @@ All tools call via `.execute(params_dict)` (returns `ToolResult` with `.success`
 Three selector tools abstract multi-provider capabilities. **Selectors auto-discover providers from the registry.** Adding a new provider tool automatically makes it available through the selector — no selector code changes needed.
 
 | Selector | Routes to | How it discovers |
-|----------|-----------|-----------------|
+| ---------- | ----------- | ----------------- |
 | `tts_selector` | All tools with `capability="tts"` (ElevenLabs, Google TTS, OpenAI, Piper, Azure, fish.audio) | `registry.get_by_capability("tts")` |
 | `image_selector` | All tools with `capability="image_generation"` (FLUX, Google Imagen, GPT Image, Recraft, etc.) | `registry.get_by_capability("image_generation")` |
 | `video_selector` | All tools with `capability="video_generation"` | `registry.get_by_capability("video_generation")` |
@@ -546,6 +550,7 @@ Check music availability in this order and present the options:
 4. **Bring your own:** Note that the user can provide a track (for example from YouTube Audio Library or Jamendo) through the `music_library/` drop path.
 
 **Always present the user with explicit choices:**
+
 - Use a track from their library (which one?)
 - Provide a different track (drop it in `music_library/`)
 - Generate one via API (if available — name the provider and cost)
@@ -564,7 +569,7 @@ Each pipeline manifest's `tools_available` field declares what tools a stage can
 Each stage produces one canonical artifact that becomes the contract for the next stage. The stage director skill teaches the agent HOW to produce it.
 
 | Stage | Director Skill | Canonical output | Core quality bar |
-|------|---------------|------------------|------------------|
+| ------ | --------------- | ------------------ | ------------------ |
 | `idea` | `*-director.md` | `brief` | Clear hook, target platform, duration, tone, and user intent |
 | `script` | `*-director.md` | `script` | Structured sections, valid timing, coherent narration |
 | `scene_plan` | `*-director.md` | `scene_plan` | Ordered scenes, timings, asset requirements |
@@ -642,7 +647,7 @@ Tool rules:
 ## Style Playbooks
 
 | Playbook | Best For |
-|----------|----------|
+| ---------- | ---------- |
 | `clean-professional` | Corporate, educational, SaaS |
 | `premium-minimalist` | Investor updates, expert explainers, product narratives |
 | `flat-motion-graphics` | Social media, TikTok, startups |
@@ -690,7 +695,7 @@ Example: Before calling `kling_video`, read its `agent_skills` → `ai-video-gen
 The `.agents/skills/` directory is large. When you're not coming in through a tool's `agent_skills` pointer, use this table to find the right file by *what you're trying to do*:
 
 | Category | Skills |
-|---|---|
+| --- | --- |
 | **Composition runtime** | `remotion`, `remotion-best-practices`, `synthetic-screen-recording` (fake terminal/UI demos via Remotion TerminalScene), `threejs-world-generation` (semantic terrain and free-viewpoint HyperFrames worlds) |
 | **Animation knowledge (generic)** | `gsap-core`, `gsap-timeline`, `gsap-plugins` (SplitText / MorphSVG / DrawSVG / MotionPath / Flip / CustomEase), `gsap-utils`, `gsap-react`, `gsap-performance`, `gsap-scrolltrigger`, `gsap-frameworks`, `framer-motion` (Disney 12 principles), `lottie-bodymovin` (Lottie export) |
 | **Character animation** | `character-rigging`, `svg-character-animation`, `pose-library-design`, `canvas-procedural-animation`, `character-animation-qa` |
@@ -704,13 +709,14 @@ The `.agents/skills/` directory is large. When you're not coming in through a to
 | **Media editing** | `video-edit`, `video-download`, `video-understand`, `video-toolkit`, `visual-style` |
 
 **When in doubt, read the category's meta routing file first:**
+
 - Picking an animation runtime? → `skills/meta/animation-runtime-selector.md` routes between Remotion primitives, GSAP plugins, framer-motion, Lottie, Manim, D3.
 - Picking a screen-recording mode (real capture vs synthetic terminal)? → `pipeline_defs/screen-demo.yaml` + `skills/pipelines/screen-demo/idea-director.md`.
 
 ## Quick Lookup
 
 | Question | Where to look |
-|----------|---------------|
+| ---------- | --------------- |
 | What tools exist? | `tools/tool_registry.py` and `registry.support_envelope()` |
 | What providers are available for a capability? | `registry.capability_catalog()` |
 | What tools exist for a vendor? | `registry.provider_catalog()` |

@@ -28,10 +28,10 @@ curl -X GET "https://api.heygen.com/v1/audio/voices" \
 
 If HeyGen MCP tools are available (`mcp__heygen__*`), **prefer them** over direct HTTP API calls.
 
-| Task | MCP Tool | Fallback (Direct API) |
-|------|----------|----------------------|
-| List TTS voices | `mcp__heygen__list_audio_voices` | `GET /v1/audio/voices` |
-| Generate speech audio | `mcp__heygen__text_to_speech` | `POST /v1/audio/text_to_speech` |
+| Task                  | MCP Tool                         | Fallback (Direct API)           |
+| --------------------- | -------------------------------- | ------------------------------- |
+| List TTS voices       | `mcp__heygen__list_audio_voices` | `GET /v1/audio/voices`          |
+| Generate speech audio | `mcp__heygen__text_to_speech`    | `POST /v1/audio/text_to_speech` |
 
 ## Default Workflow
 
@@ -46,14 +46,14 @@ Retrieve voices compatible with the Starfish TTS model.
 
 > **Note:** This uses `GET /v1/audio/voices` — a different endpoint from the video voices API (`GET /v2/voices`). Not all video voices support Starfish TTS.
 
-### curl
+### curl (List TTS Voices)
 
 ```bash
 curl -X GET "https://api.heygen.com/v1/audio/voices" \
   -H "X-Api-Key: $HEYGEN_API_KEY"
 ```
 
-### TypeScript
+### TypeScript (List TTS Voices)
 
 ```typescript
 interface TTSVoice {
@@ -89,7 +89,7 @@ async function listTTSVoices(): Promise<TTSVoice[]> {
 }
 ```
 
-### Python
+### Python (List TTS Voices)
 
 ```python
 import requests
@@ -108,7 +108,7 @@ def list_tts_voices() -> list:
     return data["data"]["voices"]
 ```
 
-### Response Format
+### Response Format (List TTS Voices)
 
 ```json
 {
@@ -140,25 +140,25 @@ Convert text to speech audio using a specified voice.
 
 ### Request Fields
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `text` | string | Y | Text content to convert to speech |
-| `voice_id` | string | Y | Voice ID from `GET /v1/audio/voices` |
-| `speed` | number | | Speech speed, 0.5-1.5 (default: 1) |
-| `pitch` | integer | | Voice pitch, -50 to 50 (default: 0) |
-| `locale` | string | | Accent/locale for multilingual voices (e.g., `en-US`, `pt-BR`) |
-| `elevenlabs_settings` | object | | Advanced settings for ElevenLabs voices |
+| Field                 | Type    | Req | Description                                                    |
+| --------------------- | ------- | :-: | -------------------------------------------------------------- |
+| `text`                | string  | Y   | Text content to convert to speech                              |
+| `voice_id`            | string  | Y   | Voice ID from `GET /v1/audio/voices`                           |
+| `speed`               | number  |     | Speech speed, 0.5-1.5 (default: 1)                             |
+| `pitch`               | integer |     | Voice pitch, -50 to 50 (default: 0)                            |
+| `locale`              | string  |     | Accent/locale for multilingual voices (e.g., `en-US`, `pt-BR`) |
+| `elevenlabs_settings` | object  |     | Advanced settings for ElevenLabs voices                        |
 
 ### ElevenLabs Settings (optional)
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `model` | string | Model selection (`eleven_v3`, `eleven_turbo_v2_5`, etc.) |
-| `similarity_boost` | number | Voice similarity, 0.0-1.0 |
-| `stability` | number | Output consistency, 0.0-1.0 |
-| `style` | number | Style intensity, 0.0-1.0 |
+| Field              | Type   | Description                                              |
+| ------------------ | ------ | -------------------------------------------------------- |
+| `model`            | string | Model selection (`eleven_v3`, `eleven_turbo_v2_5`, etc.) |
+| `similarity_boost` | number | Voice similarity, 0.0-1.0                                |
+| `stability`        | number | Output consistency, 0.0-1.0                              |
+| `style`            | number | Style intensity, 0.0-1.0                                 |
 
-### curl
+### curl (Generate Speech Audio)
 
 ```bash
 curl -X POST "https://api.heygen.com/v1/audio/text_to_speech" \
@@ -171,7 +171,7 @@ curl -X POST "https://api.heygen.com/v1/audio/text_to_speech" \
   }'
 ```
 
-### TypeScript
+### TypeScript (Generate Speech Audio)
 
 ```typescript
 interface TTSRequest {
@@ -227,7 +227,7 @@ async function textToSpeech(request: TTSRequest): Promise<TTSResponse["data"]> {
 }
 ```
 
-### Python
+### Python (Generate Speech Audio)
 
 ```python
 import requests
@@ -266,7 +266,7 @@ def text_to_speech(
     return data["data"]
 ```
 
-### Response Format
+### Response Format (Generate Speech Audio)
 
 ```json
 {
@@ -347,11 +347,12 @@ const audioUrl = await generateSpeech("Hello and welcome!", "english");
 
 Use SSML-style break tags in your text for pauses:
 
-```
+``` text
 word <break time="1s"/> word
 ```
 
 Rules:
+
 - Use seconds with `s` suffix: `<break time="1.5s"/>`
 - Must have spaces before and after the tag
 - Self-closing tag format

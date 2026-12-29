@@ -5,11 +5,13 @@
 When you encounter a situation where no existing skill covers what you need to do, and the gap is reusable — not a one-off task. This skill teaches you to create new skills dynamically during a pipeline run.
 
 Examples of when to create a new skill:
+
 - A scene requires a visualization technique not covered by existing skills (e.g., "interactive map animation")
 - A new tool is available but has no usage skill (e.g., a new TTS provider)
 - A recurring pattern emerges across multiple stages that could be codified
 
 Do NOT create a skill for:
+
 - One-off tasks that won't recur
 - Things already covered by an existing skill
 - Pure tool configuration (that belongs in tool code)
@@ -19,6 +21,7 @@ Do NOT create a skill for:
 ### Step 1: Identify the Gap
 
 Clearly articulate:
+
 1. **What you need to do** that no existing skill covers
 2. **Why it's reusable** — will future pipelines benefit?
 3. **Where it fits** — which layer and directory?
@@ -26,6 +29,7 @@ Clearly articulate:
 ### Step 2: Research Best Practices
 
 Before writing the skill, research:
+
 1. **Web search** for established approaches to this task
 2. **Existing skills** in the repo for structural patterns
 3. **Tool documentation** for any tools the skill will reference
@@ -33,7 +37,7 @@ Before writing the skill, research:
 ### Step 3: Choose the Skill Type
 
 | Type | Directory | Purpose |
-|------|-----------|---------|
+| ------ | ----------- | --------- |
 | Stage director | `skills/pipelines/<pipeline>/` | How to execute a specific pipeline stage |
 | Meta skill | `skills/meta/` | Cross-cutting protocol (review, checkpoint, etc.) |
 | Tool skill | `.agents/skills/` | How to use a specific API or tool effectively |
@@ -89,6 +93,7 @@ Follow this structure (adapt to skill type):
 ### Step 5: Register the Skill
 
 After writing the skill file:
+
 1. Add an entry to `skills/INDEX.md`
 2. If it's a pipeline stage skill, ensure the pipeline manifest references it in the stage's `skill` field
 3. If it's a tool skill, place it in `.agents/skills/<tool-name>/`
@@ -96,6 +101,7 @@ After writing the skill file:
 ### Step 6: Validate
 
 Quick checks:
+
 - [ ] File is well-formed markdown with clear headers
 - [ ] All referenced schemas, tools, and resources exist
 - [ ] Process steps are numbered and actionable

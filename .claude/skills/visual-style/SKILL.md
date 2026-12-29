@@ -11,7 +11,7 @@ Create, extract, and apply portable visual design systems. A `visual-style.md` f
 ## Quick Reference
 
 | Mode | Trigger | What it does |
-|------|---------|--------------|
+| ------ | --------- | -------------- |
 | **Create** | "Create a visual-style.md for..." | Build a style from scratch via guided prompts |
 | **Extract** | "Extract a visual-style.md from [URL/image/video]" | Analyze a source and generate a style file |
 | **Apply** | "Apply this visual-style.md to [tool]" | Use a style with a specific connector |
@@ -30,6 +30,7 @@ Create, extract, and apply portable visual design systems. A `visual-style.md` f
 7. **Optionally apply** — Ask if user wants to use it with a connector
 
 Questions to batch:
+
 1. What's the vibe? (mood keywords, era, references)
 2. Any specific colors? (or derive from the vibe?)
 3. Typography preference? (clean, editorial, technical, playful?)
@@ -83,7 +84,7 @@ Full spec: [references/spec.md](references/spec.md)
 ### Connectors (Apply mode)
 
 | Connector | Use case | File |
-|-----------|----------|------|
+| ----------- | ---------- | ------ |
 | HeyGen Video Agent | AI video generation | [references/connectors/heygen-video-agent.md](references/connectors/heygen-video-agent.md) |
 | HTML Slides | Web presentations | [references/connectors/html-slides.md](references/connectors/html-slides.md) |
 | paper.design | Design documents | [references/connectors/paper-design.md](references/connectors/paper-design.md) |
@@ -92,7 +93,7 @@ Full spec: [references/spec.md](references/spec.md)
 ### Extractors (Extract mode)
 
 | Source | File |
-|--------|------|
+| -------- | ------ |
 | Website URL | [references/extractors/from-website.md](references/extractors/from-website.md) |
 | Video keyframes | [references/extractors/from-video.md](references/extractors/from-video.md) |
 | PDF / Brand guide | [references/extractors/from-pdf.md](references/extractors/from-pdf.md) |
@@ -100,7 +101,7 @@ Full spec: [references/spec.md](references/spec.md)
 ### Gallery (pre-built styles)
 
 | Style | Era | File |
-|-------|-----|------|
+| ------- | ----- | ------ |
 | Müller-Brockmann Swiss | 1950s–70s | [references/gallery/mueller-brockmann-swiss.visual-style.md](references/gallery/mueller-brockmann-swiss.visual-style.md) |
 | Neville Brody Industrial | Late 1980s–90s | [references/gallery/neville-brody-industrial.visual-style.md](references/gallery/neville-brody-industrial.visual-style.md) |
 | Saul Bass Cinematic | 1950s–60s | [references/gallery/saul-bass-cinematic.visual-style.md](references/gallery/saul-bass-cinematic.visual-style.md) |

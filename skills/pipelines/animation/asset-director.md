@@ -11,7 +11,7 @@ Before authoring motion-graphics components, read **`skills/meta/animation-runti
 Quick routing for common animation-pipeline needs:
 
 | Motion type | Recommended approach |
-|---|---|
+| --- | --- |
 | SVG logo morph between two shapes | GSAP MorphSVG — read `.agents/skills/gsap-plugins/SKILL.md` |
 | Line drawing / stroke reveal on SVG | GSAP DrawSVG — read `.agents/skills/gsap-plugins/SKILL.md` |
 | Object following a curved path | GSAP MotionPath — read `.agents/skills/gsap-plugins/SKILL.md` |
@@ -28,7 +28,7 @@ Quick routing for common animation-pipeline needs:
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/asset_manifest.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]`, `state.artifacts["proposal"]["proposal_packet"]` | Tool path and beat map |
 | Tools | `tts_selector`, `image_selector`, `video_selector`, `math_animate`, `diagram_gen`, `code_snippet`, `threejs_world`, `music_gen`, `fal_elevenlabs_music` — selectors auto-discover all available providers from the registry | Asset production options |
@@ -68,10 +68,12 @@ When `animation_mode == "image_animation"`, each scene needs **2-3 images** for 
 **Image generation workflow:**
 
 1. **Define a VISUAL SYSTEM** — a reusable set of anchors used across all images in the project. This ensures visual coherence without flattening every shot into the same prompt. Store it as reusable metadata.
-   ```
+
+   ``` text
    Example: "Hand-painted nature fantasy, warm moss-and-amber palette,
    soft diffused light, painterly foliage textures, gentle wonder."
    ```
+
    Then adapt it per scene:
    - Scene 1: wide establishing forest valley, mist, sunrise
    - Scene 2: close character beat, lantern glow, drifting spores
@@ -87,11 +89,13 @@ When `animation_mode == "image_animation"`, each scene needs **2-3 images** for 
 
 **Cost estimation:** 2-3 images per scene × $0.03-0.13/image depending on provider.
 
-6. **Copy to Remotion public directory** — After generating all images, copy them to `remotion-composer/public/<project-name>/` so Remotion can access them via `staticFile()`. Image paths in the composition JSON are relative to this directory:
-   ```
+1. **Copy to Remotion public directory** — After generating all images, copy them to `remotion-composer/public/<project-name>/` so Remotion can access them via `staticFile()`. Image paths in the composition JSON are relative to this directory:
+
+   ``` text
    remotion-composer/public/<project-name>/scene1-a.png   ← Remotion reads from here
    remotion-composer/public/<project-name>/ambient-music.mp3  ← Music too
    ```
+
    **If you skip this step, the render will fail with missing file errors.** This is the #1 cause of render failures for new projects.
 
 ### 2. Build Reusable Systems
@@ -134,6 +138,7 @@ Recommended metadata keys:
 ### Mid-Production Fact Verification
 
 If you encounter uncertainty during asset generation:
+
 - Use `web_search` to verify visual accuracy of subjects (e.g. what does this building actually look like?)
 - Use `web_search` to find reference images before generating illustrations
 - Log verification in the decision log: `category="visual_accuracy_check"`
@@ -151,7 +156,6 @@ the AI model's training data — it may be wrong or outdated.
   emphasis, and pace cues carried from the script into the generated audio.
 - Treating "consistency" as "same prompt every time." Good animation keeps a recognizable world while still letting each beat feel fresh.
 
-
 ## When You Do Not Know How
 
 If you encounter a generation technique, provider behavior, or prompting pattern you are unsure about:
@@ -163,6 +167,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

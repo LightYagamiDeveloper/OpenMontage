@@ -23,6 +23,7 @@ curl -X POST "https://upload.heygen.com/v1/asset" \
 ```
 
 Response:
+
 ```json
 {
   "code": 100,
@@ -56,13 +57,14 @@ curl -X POST "https://api.heygen.com/v2/photo_avatar/avatar_group/create" \
   }'
 ```
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `image_key` | string | ✓ | S3 image key from upload response |
-| `name` | string | ✓ | Display name for the avatar |
-| `generation_id` | string | | If using AI-generated photo (see below) |
+| Field           | Type   | Req | Description                             |
+| --------------- | ------ | :-: | --------------------------------------- |
+| `image_key`     | string | ✓   | S3 image key from upload response       |
+| `name`          | string | ✓   | Display name for the avatar             |
+| `generation_id` | string |     | If using AI-generated photo (see below) |
 
 Response:
+
 ```json
 {
   "error": null,
@@ -323,6 +325,7 @@ curl "https://api.heygen.com/v1/talking_photo.list" \
 ```
 
 Response:
+
 ```json
 {
   "code": 100,
@@ -409,18 +412,18 @@ curl -X POST "https://api.heygen.com/v2/video/av4/generate" \
   }'
 ```
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `image_key` | string | ✓ | S3 image key from asset upload |
-| `script` | string | ✓ | Text for the avatar to speak |
-| `voice_id` | string | ✓ | Voice to use |
-| `video_orientation` | string | | `"portrait"`, `"landscape"`, or `"square"` |
-| `video_title` | string | | Title for the video |
-| `fit` | string | | `"cover"` or `"contain"` |
-| `custom_motion_prompt` | string | | Motion/expression description |
-| `enhance_custom_motion_prompt` | boolean | | Enhance the motion prompt with AI |
+| Field                          | Type    | Req | Description                                |
+| ------------------------------ | ------- | :-: | ------------------------------------------ |
+| `image_key`                    | string  | ✓   | S3 image key from asset upload             |
+| `script`                       | string  | ✓   | Text for the avatar to speak               |
+| `voice_id`                     | string  | ✓   | Voice to use                               |
+| `video_orientation`            | string  |     | `"portrait"`, `"landscape"`, or `"square"` |
+| `video_title`                  | string  |     | Title for the video                        |
+| `fit`                          | string  |     | `"cover"` or `"contain"`                   |
+| `custom_motion_prompt`         | string  |     | Motion/expression description              |
+| `enhance_custom_motion_prompt` | boolean |     | Enhance the motion prompt with AI          |
 
-### TypeScript
+### TypeScript (Avatar IV Video Generation)
 
 ```typescript
 interface AvatarIVRequest {
@@ -468,15 +471,15 @@ async function generateAvatarIVVideo(
 
 ### Avatar IV Options
 
-| Orientation | Dimensions | Use Case |
-|-------------|------------|----------|
-| `portrait` | 720x1280 | TikTok, Stories |
-| `landscape` | 1280x720 | YouTube, Web |
-| `square` | 720x720 | Instagram Feed |
+| Orientation | Dimensions | Use Case        |
+| ----------- | ---------- | --------------- |
+| `portrait`  | 720x1280   | TikTok, Stories |
+| `landscape` | 1280x720   | YouTube, Web    |
+| `square`    | 720x720    | Instagram Feed  |
 
-| Fit | Description |
-|-----|-------------|
-| `cover` | Fill the frame, may crop edges |
+| Fit       | Description                           |
+| --------- | ------------------------------------- |
+| `cover`   | Fill the frame, may crop edges        |
 | `contain` | Fit entire image, may show background |
 
 ### Custom Motion Prompts
@@ -502,16 +505,16 @@ Generate synthetic photo avatars from text descriptions instead of uploading a p
 
 ### Required Fields (ALL must be provided)
 
-| Field | Type | Allowed Values |
-|-------|------|----------------|
-| `name` | string | Name for the generated avatar |
-| `age` | enum | `"Young Adult"`, `"Early Middle Age"`, `"Late Middle Age"`, `"Senior"`, `"Unspecified"` |
-| `gender` | enum | `"Woman"`, `"Man"`, `"Unspecified"` |
-| `ethnicity` | enum | `"White"`, `"Black"`, `"Asian American"`, `"East Asian"`, `"South East Asian"`, `"South Asian"`, `"Middle Eastern"`, `"Pacific"`, `"Hispanic"`, `"Unspecified"` |
-| `orientation` | enum | `"square"`, `"horizontal"`, `"vertical"` |
-| `pose` | enum | `"half_body"`, `"close_up"`, `"full_body"` |
-| `style` | enum | `"Realistic"`, `"Pixar"`, `"Cinematic"`, `"Vintage"`, `"Noir"`, `"Cyberpunk"`, `"Unspecified"` |
-| `appearance` | string | Text prompt describing appearance (clothing, mood, lighting, etc). Max 1000 chars |
+| Field         | Type   | Allowed Values                                                                                                                                                  |
+| ------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`        | string | Name for the generated avatar                                                                                                                                   |
+| `age`         | enum   | `"Young Adult"`, `"Early Middle Age"`, `"Late Middle Age"`, `"Senior"`, `"Unspecified"`                                                                         |
+| `gender`      | enum   | `"Woman"`, `"Man"`, `"Unspecified"`                                                                                                                             |
+| `ethnicity`   | enum   | `"White"`, `"Black"`, `"Asian American"`, `"East Asian"`, `"South East Asian"`, `"South Asian"`, `"Middle Eastern"`, `"Pacific"`, `"Hispanic"`, `"Unspecified"` |
+| `orientation` | enum   | `"square"`, `"horizontal"`, `"vertical"`                                                                                                                        |
+| `pose`        | enum   | `"half_body"`, `"close_up"`, `"full_body"`                                                                                                                      |
+| `style`       | enum   | `"Realistic"`, `"Pixar"`, `"Cinematic"`, `"Vintage"`, `"Noir"`, `"Cyberpunk"`, `"Unspecified"`                                                                  |
+| `appearance`  | string | Text prompt describing appearance (clothing, mood, lighting, etc). Max 1000 chars                                                                               |
 
 ### curl Example
 
@@ -532,6 +535,7 @@ curl -X POST "https://api.heygen.com/v2/photo_avatar/photo/generate" \
 ```
 
 Response:
+
 ```json
 {
   "error": null,
@@ -569,7 +573,7 @@ The response includes multiple generated images to choose from:
 }
 ```
 
-### TypeScript
+### TypeScript (Generating AI Photo Avatars)
 
 ```typescript
 interface GeneratePhotoAvatarRequest {
@@ -715,16 +719,16 @@ const videoId = await generateVideo({
 
 Before calling the AI generation API, ensure you have values for ALL fields:
 
-| # | Field | Question to Ask / Default |
-|---|-------|---------------------------|
-| 1 | `name` | What should we call this avatar? |
-| 2 | `age` | Young Adult / Early Middle Age / Late Middle Age / Senior? |
-| 3 | `gender` | Woman / Man? |
-| 4 | `ethnicity` | Which ethnicity? (see enum values above) |
-| 5 | `orientation` | horizontal (landscape) / vertical (portrait) / square? |
-| 6 | `pose` | half_body (recommended) / close_up / full_body? |
-| 7 | `style` | Realistic (recommended) / Cinematic / other? |
-| 8 | `appearance` | Describe clothing, expression, lighting, background |
+| #   | Field         | Question to Ask / Default                                  |
+| --- | ------------- | ---------------------------------------------------------- |
+| 1   | `name`        | What should we call this avatar?                           |
+| 2   | `age`         | Young Adult / Early Middle Age / Late Middle Age / Senior? |
+| 3   | `gender`      | Woman / Man?                                               |
+| 4   | `ethnicity`   | Which ethnicity? (see enum values above)                   |
+| 5   | `orientation` | horizontal (landscape) / vertical (portrait) / square?     |
+| 6   | `pose`        | half_body (recommended) / close_up / full_body?            |
+| 7   | `style`       | Realistic (recommended) / Cinematic / other?               |
+| 8   | `appearance`  | Describe clothing, expression, lighting, background        |
 
 **If the user only provides a vague request** like "create a professional looking man", ask them to specify the missing fields OR make reasonable defaults (e.g., "Early Middle Age", "Realistic" style, "half_body" pose, "horizontal" orientation).
 
@@ -733,10 +737,12 @@ Before calling the AI generation API, ensure you have values for ALL fields:
 The `appearance` field is a text prompt - be descriptive:
 
 **Good prompts:**
+
 - "Professional woman with shoulder-length brown hair, wearing a light blue button-down shirt, warm friendly smile, soft studio lighting, clean white background"
 - "Young man with short black hair, casual tech startup style, wearing a dark hoodie, confident expression, modern office background with plants"
 
 **Avoid:**
+
 - Vague descriptions: "a nice person"
 - Conflicting attributes
 - Requesting specific real people
@@ -799,31 +805,31 @@ async function deletePhotoAvatarGroup(groupId: string): Promise<void> {
 
 ## API Reference
 
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `upload.heygen.com/v1/asset` | POST | Upload image (returns `image_key`) |
-| `/v2/photo_avatar/avatar_group/create` | POST | Create photo avatar from `image_key` |
-| `/v2/photo_avatar/avatar_group/add` | POST | Add photos to existing group |
-| `/v2/photo_avatar/train` | POST | Train avatar group |
-| `/v2/photo_avatar/train/status/{group_id}` | GET | Check training status |
-| `/v2/photo_avatar/{id}` | GET | Get photo avatar details/status |
-| `/v2/photo_avatar/{id}` | DELETE | Delete photo avatar |
-| `/v2/photo_avatar_group/{id}` | DELETE | Delete avatar group |
-| `/v2/photo_avatar/photo/generate` | POST | Generate AI photo from text |
-| `/v2/photo_avatar/generation/{id}` | GET | Check AI generation status |
-| `/v2/video/av4/generate` | POST | Avatar IV video from `image_key` |
-| `/v1/talking_photo.list` | GET | List all existing talking photos |
-| `/v2/video/generate` | POST | Generate video with `talking_photo_id` |
+| Endpoint                                   | Method | Description                            |
+| ------------------------------------------ | ------ | -------------------------------------- |
+| `upload.heygen.com/v1/asset`               | POST   | Upload image (returns `image_key`)     |
+| `/v2/photo_avatar/avatar_group/create`     | POST   | Create photo avatar from `image_key`   |
+| `/v2/photo_avatar/avatar_group/add`        | POST   | Add photos to existing group           |
+| `/v2/photo_avatar/train`                   | POST   | Train avatar group                     |
+| `/v2/photo_avatar/train/status/{group_id}` | GET    | Check training status                  |
+| `/v2/photo_avatar/{id}`                    | GET    | Get photo avatar details/status        |
+| `/v2/photo_avatar/{id}`                    | DELETE | Delete photo avatar                    |
+| `/v2/photo_avatar_group/{id}`              | DELETE | Delete avatar group                    |
+| `/v2/photo_avatar/photo/generate`          | POST   | Generate AI photo from text            |
+| `/v2/photo_avatar/generation/{id}`         | GET    | Check AI generation status             |
+| `/v2/video/av4/generate`                   | POST   | Avatar IV video from `image_key`       |
+| `/v1/talking_photo.list`                   | GET    | List all existing talking photos       |
+| `/v2/video/generate`                       | POST   | Generate video with `talking_photo_id` |
 
 ## Photo Requirements
 
 ### Technical Requirements
 
-| Aspect | Requirement |
-|--------|-------------|
-| Format | JPEG, PNG |
-| Resolution | Minimum 512x512px |
-| File size | Under 10MB |
+| Aspect          | Requirement         |
+| --------------- | ------------------- |
+| Format          | JPEG, PNG           |
+| Resolution      | Minimum 512x512px   |
+| File size       | Under 10MB          |
 | Face visibility | Clear, front-facing |
 
 ### Quality Guidelines

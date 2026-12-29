@@ -88,7 +88,7 @@ function TranscriptionComponent() {
 ### `scribe.status` Values
 
 | Status | Meaning |
-|--------|---------|
+| -------- | --------- |
 | `"disconnected"` | No active connection |
 | `"connecting"` | Connection is being established |
 | `"connected"` | Connected and ready to receive audio |
@@ -180,7 +180,7 @@ scribe.commit();
 ## Microphone Options
 
 | Option | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `echoCancellation` | Remove echo from speakers |
 | `noiseSuppression` | Filter background noise |
 | `autoGainControl` | Normalize volume levels |

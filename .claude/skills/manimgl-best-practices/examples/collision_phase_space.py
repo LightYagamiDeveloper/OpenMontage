@@ -3,7 +3,12 @@ Phase space visualization of elastic block collisions.
 Shows how conservation laws constrain the state to a circle.
 Based on the famous 3b1b pi-computing collision video.
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    BLUE, BLUE_E, ChangeDecimalToValue, Circle, DOWN, DR, FadeIn, GREEN, GlowDot, Group, LEFT,
+    Line, NumberPlane, ORIGIN, Polygon, RED, RIGHT, SMALL_BUFF, Scene, ShowCreation, Square, Tex,
+    TracedPath, TrueDot, UL, UP, UR, VGroup, ValueTracker, WHITE, YELLOW, linear,
+)
 import math
 
 

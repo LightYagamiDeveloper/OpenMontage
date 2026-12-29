@@ -8,6 +8,7 @@ Root `#stage` (`data-composition-id`) needs `position: relative; width: <W>px; h
 
 1. Identify the **hero frame** (the moment most elements are visible) → build THAT in static CSS first, no GSAP.
 2. `.scene-content` fills the scene with padding, not offsets:
+
    ```css
    display: flex;
    flex-direction: column;
@@ -18,6 +19,7 @@ Root `#stage` (`data-composition-id`) needs `position: relative; width: <W>px; h
    gap: 24px;
    box-sizing: border-box;
    ```
+
    Never `position:absolute; top:Npx` on a content container (it overflows). Reserve absolute for decoratives. Keep ≥80px padding (title-safe margin).
 3. **Entrances**: `gsap.from()` FROM offscreen/invisible TO the CSS position (in sub-comps use `fromTo()`). The CSS position is ground truth; the tween is the journey to it.
 4. **Exits**: only the final scene animates elements out; between scenes the transition IS the exit.

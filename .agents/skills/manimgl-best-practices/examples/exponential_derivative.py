@@ -9,7 +9,14 @@ Preview: manimgl exponential_derivative.py ExpDerivative -p
 
 Source: Adapted from 3b1b's Laplace transform video (2025)
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Axes, BLUE, BLUE_A, ComplexPlane, ComplexValueTracker, DEG, DOWN, FRAME_HEIGHT, FRAME_WIDTH,
+    FadeIn, FadeTransform, GREEN, GREY_B, GlowDot, Integer, InteractiveScene, LEFT, Line,
+    MED_SMALL_BUFF, RED, RIGHT, ReplacementTransform, SMALL_BUFF, ShowCreation, TEAL, Tex,
+    TracedPath, TransformFromCopy, UL, UP, UR, VFadeIn, ValueTracker, Vector, WHITE, YELLOW,
+    always_redraw,
+)
 
 
 class ExpDerivative(InteractiveScene):

@@ -128,7 +128,7 @@ When you find any of these, surface them as **FLAGS** in your report, not as con
 
 **Required phrasing — concrete, actionable, with line numbers:**
 
-```
+``` text
 FLAG: at beat-local t=1.2s the doc card is visible but its inner content is still
        opacity 0 — a 0.4s empty-panel window.
        RECOMMENDED FIX: pull title typewriter from 1.6s → 1.4s
@@ -148,7 +148,7 @@ If STORYBOARD.md gives you a transition or transformation but doesn't establish 
 
 **Required action:** FLAG the ambiguity in your report verbatim:
 
-```
+``` text
 FLAG: STORYBOARD.md beat 3 says "Row 1 transitions blue → orange at 3.5s" but
        Row 1's initial color is not specified anywhere. I interpreted Row 1 starts
        blue and tweened to orange. CONFIRM or correct.

@@ -9,7 +9,7 @@ This is where raw assets become a coherent video. Good editing makes average ass
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/edit_decisions.schema.json` | Artifact validation |
 | Prior artifacts | `state.artifacts["assets"]["asset_manifest"]`, `state.artifacts["scene_plan"]["scene_plan"]`, `state.artifacts["script"]["script"]` | Assets, visual plan, timing |
 | Playbook | Active style playbook | Transitions, pacing rules, overlay styles |
@@ -19,12 +19,14 @@ This is where raw assets become a coherent video. Good editing makes average ass
 ### Step 1: Map Assets to Timeline
 
 For each scene in the scene plan:
+
 1. Find the matching assets from the asset manifest (by `scene_id`)
 2. Find the matching narration audio (by script section)
 3. Note the scene's timing (`start_seconds`, `end_seconds`)
 
 Build a timeline map:
-```
+
+``` text
 0s-10s: scene-1 (talking_head) | narration-s1 | img-intro.png
 10s-18s: scene-2 (diagram) | narration-s2 | diagram-flow.svg
 18s-22s: scene-3 (text_card) | narration-s3 | [text overlay]
@@ -54,6 +56,7 @@ Each cut defines what visual is shown and when:
 ```
 
 **Layering rules:**
+
 - `primary` — main visual (one at a time)
 - `overlay` — text cards, stat cards, key terms (on top of primary)
 - `background` — solid color or texture behind everything
@@ -115,6 +118,7 @@ Use the playbook's typography for font choices.
 ### Step 5: Apply Pacing Rules
 
 Check the playbook's `motion.pacing_rules`:
+
 - No cut shorter than `min_scene_hold_seconds`
 - No cut longer than `max_scene_hold_seconds`
 - Text cards hold for `text_card_hold_seconds`
@@ -125,21 +129,25 @@ Adjust cut timing if any violates these rules.
 ### Step 6: Verify Edit Completeness
 
 **Timeline coverage:**
+
 - [ ] Cuts span full video duration (no black frames)
 - [ ] No overlapping primary cuts
 - [ ] Every scene in scene_plan has at least one corresponding cut
 
 **Asset references:**
+
 - [ ] Every cut's `source` references a valid asset_id from the manifest
 - [ ] Every narration segment references a valid audio asset
 - [ ] Music asset exists
 
 **Audio sync:**
+
 - [ ] Narration segments are ordered and non-overlapping
 - [ ] Narration timing aligns with corresponding visual cuts
 - [ ] Music ducking is configured
 
 **Subtitles:**
+
 - [ ] Subtitles enabled
 - [ ] Subtitle style uses playbook-compatible fonts and colors
 
@@ -148,7 +156,7 @@ Adjust cut timing if any violates these rules.
 Score (1-5):
 
 | Criterion | Question |
-|-----------|----------|
+| ----------- | ---------- |
 | **Continuity** | Does every second of the video have a visual? |
 | **Pacing** | Do cuts follow the playbook's timing rules? |
 | **Audio-visual sync** | Does what you see match what you hear at every moment? |

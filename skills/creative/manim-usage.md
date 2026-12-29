@@ -5,7 +5,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 RENDER QUALITY:   -qh (1080p60) for YouTube  |  -qm (720p30) for drafts
 BACKGROUND:       Dark (#1a1a2e or BLACK)
 MAX ELEMENTS:     3-4 new visual elements revealed simultaneously
@@ -19,7 +19,7 @@ WAIT AFTER:       1.0-2.0s (longer for complex equations)
 ## Render Settings for OpenMontage
 
 | Flag | Resolution | FPS | Use Case |
-|------|-----------|-----|----------|
+| ------ | ----------- | ----- | ---------- |
 | `-ql` | 480x360 | 15 | Development/testing |
 | `-qm` | 1280x720 | 30 | Draft review |
 | `-qh` | 1920x1080 | 60 | Standard YouTube upload |
@@ -38,7 +38,7 @@ frame_rate = 30
 ## Animation Timing
 
 | Animation Type | `run_time` | Rate Function | Notes |
-|---------------|-----------|---------------|-------|
+| --------------- | ----------- | --------------- | ------- |
 | Equation write (`Write`) | 1.5-2.0s | `smooth` (default) | Give viewers time to parse LaTeX |
 | Equation transform | 1.5s | `smooth` | Use `TransformMatchingTex` for derivations |
 | Shape creation (`Create`) | 0.8-1.2s | `smooth` | `Create()` or `DrawBorderThenFill()` |
@@ -60,11 +60,13 @@ frame_rate = 30
 ### 2D vs 3D Decision
 
 **Use 2D** (`Scene` or `MovingCameraScene`) for:
+
 - Equation derivations, graph plots, number lines, matrices
 - 2D vector spaces (even for "high dimensions" — project down)
 - State diagrams, flowcharts, timelines
 
 **Use 3D** (`ThreeDScene`) only when:
+
 - Visualizing surfaces (`z = f(x,y)`), volumes, or 3D vector fields
 - The spatial relationship IS the concept (cross products, surface normals)
 - You need camera orbit to reveal hidden structure
@@ -74,7 +76,7 @@ frame_rate = 30
 ## Color Usage
 
 | Semantic Role | Color | Manim Constant |
-|--------------|-------|----------------|
+| -------------- | ------- | ---------------- |
 | Variable being solved | Yellow | `YELLOW` |
 | Matrix / operator | Red | `RED` |
 | Eigenvector / result | Teal | `TEAL` |

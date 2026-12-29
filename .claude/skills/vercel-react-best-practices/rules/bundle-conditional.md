@@ -5,6 +5,8 @@ impactDescription: loads large data only when needed
 tags: bundle, conditional-loading, lazy-loading
 ---
 
+# Bundle Conditional
+
 ## Conditional Module Loading
 
 Load large data or modules only when a feature is activated.

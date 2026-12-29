@@ -3,7 +3,7 @@
 The single contract every consumer (asset-fusion ring, webpage highlight, future
 explainer/recut overlays) uses:
 
-```
+``` text
 locate(image, target-description) → { box: [x0,y0,x1,y1], center: [cx,cy] }   # normalized 0..1
 ```
 
@@ -23,7 +23,7 @@ never eyeball coordinates; localize by discrete choice. (RSVP, ACL 2025.)
 
 ## The grid loop (you read images between steps)
 
-```
+``` text
 node grounding/locate.mjs overlay <img> --out /tmp/g
   → READ /tmp/g/gv.png (vertical strips 1-9) and gh.png (horizontal 1-9);
     decide which strip numbers the target spans (list EVERY strip it touches).

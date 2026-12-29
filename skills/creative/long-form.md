@@ -6,7 +6,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 DURATION:         8-15 min (sweet spot for most topics)
 HOOK:             Complete by 0:30 — survive the 30-second cliff
 PATTERN INTERRUPT: Every 45-90 seconds
@@ -21,7 +21,7 @@ END SCREEN:       Last 20 seconds (YouTube end screen cards)
 ## Retention Benchmarks (2025-2026 Data)
 
 | Video Duration | Good Retention | Excellent Retention |
-|---------------|---------------|-------------------|
+| --------------- | --------------- | ------------------- |
 | 1-3 min | 60%+ | 75%+ |
 | 3-5 min | 50%+ | 65%+ |
 | 5-10 min | 45%+ | 60%+ |
@@ -44,7 +44,7 @@ END SCREEN:       Last 20 seconds (YouTube end screen cards)
 ### The Critical Points
 
 | Timestamp | What Happens | How to Survive |
-|-----------|-------------|----------------|
+| ----------- | ------------- | ---------------- |
 | 0:00-0:03 | Thumbnail-to-video match | First frame must match thumbnail promise |
 | 0:00-0:30 | **55%+ leave in first 60s** | Hook + tension must be complete by 0:30. Must retain 70%+ here. |
 | 2:00-3:00 | **Retention valley** — initial curiosity spent | Deliver first major payoff BEFORE 2:00, pattern interrupt at 1:45 |
@@ -64,7 +64,7 @@ END SCREEN:       Last 20 seconds (YouTube end screen cards)
 Deploy **major interrupts** every **60-90 seconds** and **minor interrupts** every **20-30 seconds**:
 
 | Technique | Type | When to Use |
-|-----------|------|-------------|
+| ----------- | ------ | ------------- |
 | B-roll cut | Minor | Every 30-60s of talking head |
 | Visual style change | Major | New section, new concept |
 | On-screen text/graphic | Minor | Key stat, definition, emphasis |
@@ -79,7 +79,7 @@ Deploy **major interrupts** every **60-90 seconds** and **minor interrupts** eve
 
 Place a **re-hook** at the 2-minute mark and every 3-4 minutes after:
 
-```
+``` text
 "But that's not even the interesting part..."
 "Now here's where it gets weird..."
 "Most people stop here, but if you keep watching..."
@@ -92,7 +92,7 @@ These verbal signposts give viewers a reason to stay through the next segment.
 
 ### Chapter Template
 
-```
+``` text
 [INTRO]        0:00 - 0:30    Hook + stakes + preview
 [CHAPTER 1]    0:30 - 3:00    Foundation concept
 [RE-HOOK]      3:00 - 3:15    Curiosity gap for next section
@@ -107,7 +107,7 @@ These verbal signposts give viewers a reason to stay through the next segment.
 ### Chapter Length Rules
 
 | Chapter Content | Ideal Length | Notes |
-|----------------|-------------|-------|
+| ---------------- | ------------- | ------- |
 | Simple concept | 2-3 minutes | One idea, one visual set |
 | Complex concept | 3-4 minutes | Multi-step, needs examples |
 | Demonstration | 2-3 minutes | Show, don't just tell |
@@ -118,7 +118,8 @@ These verbal signposts give viewers a reason to stay through the next segment.
 ### YouTube Chapters (Timestamps)
 
 Add chapter markers in the description:
-```
+
+``` text
 0:00 Introduction
 0:30 Why This Matters
 3:15 The Key Mechanism
@@ -134,7 +135,7 @@ Chapters improve navigation and can boost retention by letting viewers skip to r
 ### Music Bed Management
 
 | Rule | Value |
-|------|-------|
+| ------ | ------- |
 | Music presence | Continuous throughout (no silent gaps) |
 | Ducking during speech | -18 to -20 dB below narration |
 | Music transitions | 2-3 second crossfade between sections |
@@ -151,7 +152,7 @@ Chapters improve navigation and can boost retention by letting viewers skip to r
 ### Narration Pacing
 
 | Section | WPM | Energy |
-|---------|-----|--------|
+| --------- | ----- | -------- |
 | Hook | 160-170 | High energy, urgent |
 | Explanation | 150-160 | Steady, clear |
 | Key insight | 140-150 | Slower, deliberate |
@@ -163,7 +164,7 @@ Chapters improve navigation and can boost retention by letting viewers skip to r
 ### Cut Frequency by Video Phase
 
 | Phase | Timing | Cut Interval | Notes |
-|-------|--------|-------------|-------|
+| ------- | -------- | ------------- | ------- |
 | Hook | 0:00-0:30 | Every 3-5s | Rapid changes signal momentum |
 | Early body | 0:30-3:00 | Every 10-15s | High energy, frequent B-roll |
 | Mid body | 3:00-7:00 | Every 15-25s | Stabilize; fewer cuts, more contextual B-roll |
@@ -179,7 +180,7 @@ Chapters improve navigation and can boost retention by letting viewers skip to r
 ### The "Something Must Happen" Rule
 
 | Rule | Value |
-|------|-------|
+| ------ | ------- |
 | Visual/audio change | Every 3-5 seconds |
 | Substantive frame change | Every 20-30 seconds |
 | Max without any change | 15 seconds (expect drop-off beyond this) |
@@ -216,7 +217,7 @@ When building long-form content:
 
 ## Timing Cheat Sheet (12-Minute Video)
 
-```
+``` text
 0:00-0:03   Visual hook (most compelling shot)
 0:03-0:08   Verbal hook (promise/question)
 0:08-0:15   Stakes ("here's why this matters")

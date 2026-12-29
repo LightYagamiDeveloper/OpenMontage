@@ -185,7 +185,7 @@ Inspect at `t=0`, each frame start, the strongest DROP / SURGE, every `hard_stop
 
 ## Directory layout
 
-```
+``` text
 music-to-video/
   SKILL.md
   references/   frame-skeleton.md · planning.md · storyboard-format.md

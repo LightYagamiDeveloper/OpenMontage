@@ -38,7 +38,7 @@ curl -X POST "https://api.heygen.com/v2/video_translate" \
 ### Request Fields
 
 | Field | Type | Req | Description |
-|-------|------|:---:|-------------|
+| ------- | ------ | :---: | ------------- |
 | `video_url` | string | Y* | URL of video to translate (*or `video_id`) |
 | `video_id` | string | Y* | HeyGen video ID (*or `video_url`) |
 | `output_language` | string | Y | Target language code (e.g., `"es-ES"`) |
@@ -50,7 +50,7 @@ curl -X POST "https://api.heygen.com/v2/video_translate" \
 
 **Either** `video_url` **or** `video_id` must be provided.
 
-### curl
+### curl (Creating a Translation Job)
 
 ```bash
 curl -X POST "https://api.heygen.com/v2/video_translate" \
@@ -63,7 +63,7 @@ curl -X POST "https://api.heygen.com/v2/video_translate" \
   }'
 ```
 
-### TypeScript
+### TypeScript (Creating a Translation Job)
 
 ```typescript
 interface VideoTranslateRequest {
@@ -130,7 +130,7 @@ def translate_video(config: dict) -> str:
 ## Supported Languages
 
 | Language | Code | Notes |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | English (US) | en-US | Default source |
 | Spanish (Spain) | es-ES | European Spanish |
 | Spanish (Mexico) | es-MX | Latin American |
@@ -234,14 +234,14 @@ const config = {
 
 ## Checking Translation Status
 
-### curl
+### curl (Checking Translation Status)
 
 ```bash
 curl -X GET "https://api.heygen.com/v2/video_translate/{translate_id}" \
   -H "X-Api-Key: $HEYGEN_API_KEY"
 ```
 
-### TypeScript
+### TypeScript (Checking Translation Status)
 
 ```typescript
 interface TranslateStatusResponse {

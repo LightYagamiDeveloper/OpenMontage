@@ -27,7 +27,7 @@ Write a `taste_profile` when the proposal or playbook needs a stronger creative 
 `visual_variance`, `motion_intensity`, and `information_density` are 1-10 integer dials:
 
 | Dial | Low | Mid | High |
-|------|-----|-----|------|
+| ------ | ----- | ----- | ------ |
 | `visual_variance` | Tight system, repeated grammar | Pattern with purposeful scene families | Each beat may use a distinct visual mode |
 | `motion_intensity` | Calm holds, small transitions | Clear motion accents and reveals | Fast kinetic language, frequent directional changes |
 | `information_density` | One idea per frame | Main idea plus support detail | Dense dashboards, diagrams, or layered callouts |
@@ -63,7 +63,7 @@ Pick `visual_variance`, `motion_intensity`, and `information_density` before wri
 Use the dials to pick one of three paths:
 
 | Path | Use When | Artifact |
-|------|----------|----------|
+| ------ | ---------- | ---------- |
 | Existing playbook | A preset honestly matches the read | `production_plan.playbook` |
 | Custom playbook | The subject has its own visual world | generated `styles/<name>.yaml` with `taste_profile` |
 | Atelier art direction | Hero work needs a one-off language | `production_plan.art_direction` plus `taste_profile` |

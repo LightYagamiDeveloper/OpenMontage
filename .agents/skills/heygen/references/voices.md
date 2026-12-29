@@ -105,7 +105,7 @@ def list_voices() -> list:
 HeyGen supports many languages including:
 
 | Language | Code | Notes |
-|----------|------|-------|
+| ---------- | ------ | ------- |
 | English (US) | en-US | Multiple voice options |
 | English (UK) | en-GB | British accent |
 | Spanish | es-ES | Spain Spanish |
@@ -194,7 +194,7 @@ HeyGen supports SSML-style `<break>` tags to add pauses in scripts.
 
 ### Break Tag Format
 
-```
+``` text
 <break time="Xs"/>
 ```
 
@@ -203,7 +203,7 @@ Where `X` is the duration in seconds (e.g., `1s`, `1.5s`, `0.5s`).
 ### Requirements
 
 | Rule | Example |
-|------|---------|
+| ------ | --------- |
 | Use seconds with "s" suffix | `<break time="1.5s"/>` ✓ |
 | Must have space before tag | `word <break time="1s"/>` ✓ |
 | Must have space after tag | `<break time="1s"/> word` ✓ |
@@ -267,7 +267,7 @@ Multiple consecutive break tags are automatically combined:
 // Are treated as a single 1.5s pause
 ```
 
-### Best Practices
+### Best Practices (Adding Pauses with Break Tags)
 
 1. **Use for emphasis** - Add pauses before important points
 2. **Keep pauses reasonable** - 0.5s to 2s is typical; longer feels unnatural
@@ -494,7 +494,7 @@ async function findMatchingAvatarAndVoice(
 }
 ```
 
-## Best Practices
+## Best Practices (HeyGen Voices)
 
 1. **Match voice gender to avatar** - Always pair male voices with male avatars, female with female
 2. **Match voice to content** - Use professional voices for business content

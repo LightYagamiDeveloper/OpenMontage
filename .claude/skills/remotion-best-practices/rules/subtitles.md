@@ -5,6 +5,8 @@ metadata:
   tags: subtitles, captions, remotion, json
 ---
 
+# Subtitles
+
 All captions must be processed in JSON. The captions must use the `Caption` type which is the following:
 
 ```ts

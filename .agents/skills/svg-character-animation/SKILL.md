@@ -49,8 +49,8 @@ HyperFrames CLI before final render.
 ## Sources
 
 - GSAP core transform properties and SVG handling:
-  https://gsap.com/docs/v3/GSAP/CorePlugins/CSS/
+  <https://gsap.com/docs/v3/GSAP/CorePlugins/CSS/>
 - GSAP timelines and sequencing:
-  https://gsap.com/docs/v3/GSAP/Timeline/
+  <https://gsap.com/docs/v3/GSAP/Timeline/>
 - Remotion `useCurrentFrame`:
-  https://www.remotion.dev/docs/use-current-frame
+  <https://www.remotion.dev/docs/use-current-frame>

@@ -18,7 +18,7 @@ Then stage as beats on one continuous white page with a camera (pan / push).
 ## Mined archetypes (pick one, invent fresh specifics)
 
 | Archetype | Mascot action | Motion recipe |
-|---|---|---|
+| --- | --- | --- |
 | **Contraption** | operates a machine (crank/lever/pump) | feed in → crank → machine works (steam/gauge) → output pops |
 | **Before/after load-shift** | crushed by chaos → relaxed, one key act | left chaos → orange sweep → right structure assembles |
 | **Journey / pitfalls** | walks a path; falls in pits or hits nodes | path draws on → walk → pit swallows / node pops → blue return loop |

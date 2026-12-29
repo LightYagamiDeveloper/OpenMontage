@@ -6,12 +6,18 @@ All HTTP calls are mocked.  This suite must never create a paid task.
 from __future__ import annotations
 
 import base64
+import shutil
 import wave
 
 import pytest
 
 from tools.base_tool import BaseTool, ToolRuntime, ToolStatus
 from tools.video.seedance_ark import SeedanceArkVideo
+
+needs_ffprobe = pytest.mark.skipif(
+    shutil.which("ffprobe") is None,
+    reason="ffprobe is required to probe reference audio duration",
+)
 
 
 class _FakeResponse:
@@ -539,6 +545,7 @@ class TestInputSafety:
         assert result.success is False
         assert "only 480p or 720p" in result.error
 
+    @needs_ffprobe
     def test_short_local_audio_never_reaches_network(self, monkeypatch, tmp_path):
         monkeypatch.setenv("ARK_API_KEY", "fake-ark-key")
         audio = tmp_path / "short.wav"
@@ -830,6 +837,7 @@ class TestOfficialCostFormula:
         assert result.success is False
         assert "finite" in result.error
 
+    @needs_ffprobe
     def test_valid_audio_data_uri_reaches_mocked_create(self, monkeypatch, tmp_path):
         monkeypatch.setenv("ARK_API_KEY", "fake-ark-key")
         audio = tmp_path / "two-seconds.wav"

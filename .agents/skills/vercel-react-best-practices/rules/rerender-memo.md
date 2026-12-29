@@ -5,6 +5,8 @@ impactDescription: enables early returns
 tags: rerender, memo, useMemo, optimization
 ---
 
+# Rerender Memo
+
 ## Extract to Memoized Components
 
 Extract expensive work into memoized components to enable early returns before computation.

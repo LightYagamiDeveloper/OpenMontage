@@ -119,7 +119,7 @@ x_heygen:
   orientation: "landscape"
 ---
 
-## Design Principles
+# Design Principles
 
 The title sequence is cinema itself, not a preamble.
 Every frame could be a poster.
@@ -129,19 +129,23 @@ Geometry creates emotion.
 ## Connectors
 
 ### HeyGen Video Agent
+
 Use `style_prompt_full` verbatim. Emphasize: silhouettes, bold shapes,
 dramatic reveals. Paper cut-out aesthetic. Jazz-influenced timing.
 No avatars — pure graphic cinema.
 
 ### HTML Slides
+
 Black backgrounds with stark white and single accent. Full-bleed silhouettes.
 Dramatic type that integrates with imagery. Strong diagonal compositions.
 
 ### paper.design
+
 Bold shapes over photorealism. Silhouettes as primary elements.
 Type and image as unified composition. Torn paper edge effects.
 
 ### Figma
+
 Color styles: `brand/deep-black`, `brand/stark-white`, `accent/bass-orange`.
 Create silhouette shapes as reusable components.
 Custom type treatments over standard text styles.

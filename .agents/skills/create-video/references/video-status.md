@@ -82,7 +82,7 @@ def get_video_status(video_id: str) -> dict:
 ## Video Status Types
 
 | Status | Description |
-|--------|-------------|
+| -------- | ------------- |
 | `pending` | Video is queued for processing |
 | `processing` | Video is being generated |
 | `completed` | Video is ready for download |
@@ -93,7 +93,7 @@ def get_video_status(video_id: str) -> dict:
 Video generation typically takes **5-15 minutes**, but can exceed 20 minutes during peak load or for longer scripts.
 
 | Factor | Impact |
-|--------|--------|
+| -------- | -------- |
 | Script length | Longer scripts = significantly longer processing |
 | Resolution | 1080p takes longer than 720p |
 | Avatar complexity | Some avatars render faster |
@@ -101,6 +101,7 @@ Video generation typically takes **5-15 minutes**, but can exceed 20 minutes dur
 | Multiple scenes | Each scene adds processing time |
 
 **Recommendations**:
+
 - Set timeout to **15-20 minutes** (900,000-1,200,000 ms) for safety
 - For scripts > 2 minutes of speech, expect 15+ minutes
 - Consider async patterns (save video_id, check later) for long videos
@@ -246,7 +247,6 @@ def wait_for_video(
         time.sleep(poll_interval)
 
     raise Exception("Video generation timed out")
-
 
 # Usage
 def progress_callback(status: str, elapsed: int):

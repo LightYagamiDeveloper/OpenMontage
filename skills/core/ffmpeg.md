@@ -12,7 +12,7 @@ and audio cleanup.
 ### Core Pipeline
 
 | Tool | Capability |
-|------|-----------|
+| ------ | ----------- |
 | `video_trimmer` | Cut, trim, speed adjust, concat video segments |
 | `video_compose` | Full composition: cuts + subtitles + overlays + encode |
 | `audio_mixer` | Mix speech/music/SFX, ducking, fades, extract audio |
@@ -21,7 +21,7 @@ and audio cleanup.
 ### Enhancement Layer
 
 | Tool | Capability | Key Presets |
-|------|-----------|-------------|
+| ------ | ----------- | ------------- |
 | `face_enhance` | Skin smoothing, sharpening, warm/cool tones | `talking_head_standard`, `soft_skin`, `sharpen` |
 | `color_grade` | Cinematic color grading with intensity control | `cinematic_warm`, `cinematic_cool`, `moody_dark` |
 | `audio_enhance` | Noise reduction, loudness normalization, EQ | `clean_speech`, `voice_clarity`, `podcast` |
@@ -56,7 +56,7 @@ Each step is optional and gracefully skipped if the tool is unavailable.
 ### Audio Enhancement Targets
 
 | Platform | Target LUFS | Loudness Range |
-|----------|-------------|----------------|
+| ---------- | ------------- | ---------------- |
 | Social media (TikTok, Reels) | -14 LUFS | 5-7 LU |
 | YouTube | -14 to -16 LUFS | 7-11 LU |
 | Podcast | -16 LUFS | 7-11 LU |

@@ -9,7 +9,7 @@ HeyGen Video Agent accepts a text prompt that can include visual style instructi
 ## Field Mapping
 
 | visual-style.md field | HeyGen usage |
-|-----------------------|--------------|
+| ----------------------- | -------------- |
 | `style_prompt_full` | Appended verbatim to the generation prompt |
 | `motion.transitions` | Scene transition instructions |
 | `motion.animation_style` | Animation behavior |
@@ -23,7 +23,7 @@ HeyGen Video Agent accepts a text prompt that can include visual style instructi
 
 ## Prompt Template
 
-```
+``` text
 Create a video about [TOPIC].
 
 Script:
@@ -47,7 +47,7 @@ Format: [layout.aspect_ratio OR x_heygen.orientation]
 
 For pure motion graphics without an avatar:
 
-```
+``` text
 Create a video about our Q4 results.
 
 Script:

@@ -5,7 +5,7 @@ metadata:
   tags: remotion, video, react, animation, composition
 ---
 
-## When to use
+# When to use
 
 Use this skills whenever you are dealing with Remotion code to obtain the domain-specific knowledge.
 

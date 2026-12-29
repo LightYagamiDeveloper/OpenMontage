@@ -129,7 +129,7 @@ x_heygen:
   orientation: "landscape"
 ---
 
-## Design Principles
+# Design Principles
 
 Constraints breed creativity.
 Every pixel counts when you only have 160x144.
@@ -139,21 +139,25 @@ Charm comes from character, not complexity.
 ## Connectors
 
 ### HeyGen Video Agent
+
 Use `style_prompt_full` verbatim. Emphasize: chunky pixels, limited colors,
 low frame rate animations. Screen wipe transitions. Chiptune audio aesthetic.
 No smooth movements — everything is discrete pixel steps.
 
 ### HTML Slides
+
 Use pixel fonts (Press Start 2P, VT323). Scale graphics at integer multiples
 only (2x, 3x, 4x) to maintain pixel crispness. GBC green palette as default,
 shell colors for accents. Dialogue box borders.
 
 ### paper.design
+
 Design at low resolution, scale up. Use GBC color palette.
 Dithering patterns for shading. Sprite-based compositions.
 8-pixel grid for all elements.
 
 ### Figma
+
 Color styles: `gbc/dark-green`, `gbc/mid-green`, `gbc/pale-green`, `gbc/light-green`,
 plus shell color variants. 8x8 pixel grid. Use pixel fonts or
 design custom pixel type. No anti-aliasing on exports.

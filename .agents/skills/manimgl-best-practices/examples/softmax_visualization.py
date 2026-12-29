@@ -2,7 +2,10 @@
 Softmax function visualization showing probability distributions.
 Demonstrates: BarChart, DecimalNumber, animations for probability concepts
 """
-from manimlib import *
+from manimlib import (
+    BarChart, DOWN, DashedLine, DecimalNumber, FadeIn, FadeOut, LaggedStartMap, RED, RIGHT,
+    Restore, Scene, ShowCreation, Tex, Text, UP, VGroup, ValueTracker, Write, YELLOW,
+)
 import numpy as np
 
 

@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import colorsys
 import json
-import math
 from pathlib import Path
 from typing import Any, Optional
 
@@ -765,8 +764,6 @@ def validate_accessibility(playbook: dict) -> dict:
 
     # --- Font size checks ---
     typography = playbook.get("typography", {})
-    body_spec = typography.get("body", {})
-    body_base_size = body_spec.get("size_multiplier", 1.0) * MIN_VIDEO_BODY_SIZE_PX
 
     # We check the scale_system if present to compute actual sizes
     scale_system = typography.get("scale_system")

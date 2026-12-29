@@ -6,7 +6,7 @@
 
 ## Quick Reference Card
 
-```
+``` text
 ASPECT RATIO:     9:16 vertical (1080x1920)
 SAFE ZONE:        900x1400px centered (universal cross-platform)
 DURATION:         15s (highest completion) | 30s (best engagement) | 60s (most flexible)
@@ -21,7 +21,7 @@ MUSIC:            120-140 BPM for energetic, 90-110 for explainers
 ## Platform Safe Zones (1080x1920)
 
 | Platform | Safe Zone | Top Dead | Bottom Dead | Right Dead |
-|----------|-----------|----------|-------------|------------|
+| ---------- | ----------- | ---------- | ------------- | ------------ |
 | TikTok | 900x1492 | 108px | 320px | 120px |
 | Instagram Reels | 996x1400 | 210px | 310px | 84px |
 | YouTube Shorts | 984x1500 | 120px | 300px | 96px |
@@ -33,7 +33,7 @@ MUSIC:            120-140 BPM for energetic, 90-110 for explainers
 
 ## Upload Specs
 
-```
+``` text
 CODEC:       H.264 High Profile, Level 4.2
 BITRATE:     8-15 Mbps VBR (below 5 Mbps triggers quality downgrade)
 FORMAT:      .mp4 preferred
@@ -43,13 +43,14 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ## Duration Strategy
 
 | Duration | Avg Completion Rate | Best For |
-|----------|-------------------|----------|
+| ---------- | ------------------- | ---------- |
 | 0-15s | 92% | Single fact, quick tip, visual gag |
 | 16-30s | 84% | One concept explained, before/after |
 | 31-60s | 68% | Mini tutorial, step-by-step, story arc |
 | 60s+ | 48% | Deep explainer, only if retention structure is strong |
 
 **Platform sweet spots:**
+
 - TikTok: 21-34 seconds for completion; 60-180s for maximum total watch time
 - Reels: 15-30 seconds for viral reach; 60-90s for highest engagement
 - Shorts: Bimodal — ~13 seconds OR full 60 seconds (Shortimize 35B views analysis)
@@ -63,7 +64,7 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ### 3-Second Retention and Algorithmic Impact
 
 | 3-Second Retention | Algorithmic Effect | View Multiplier |
-|-------------------|-------------------|-----------------|
+| ------------------- | ------------------- | ----------------- |
 | Below 60% | Minimal promotion | 1.0x (baseline) |
 | 60-70% | Average distribution | 1.6x |
 | 70-85% | Optimal reach | 2.2x |
@@ -72,7 +73,7 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ### Retention Checkpoints
 
 | Timestamp | Target Retention |
-|-----------|-----------------|
+| ----------- | ----------------- |
 | 3 seconds | 70%+ |
 | 15 seconds | 60%+ |
 | 30 seconds | 50%+ |
@@ -80,7 +81,7 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ### Hook Techniques
 
 | Technique | Example | When to Use |
-|-----------|---------|-------------|
+| ----------- | --------- | ------------- |
 | **Bold text on screen** | "STOP doing this..." (text appears frame 1) | Always — text hooks work even muted |
 | **Pattern interrupt** | Unexpected visual, jump cut, color flash | Attention-grabbing |
 | **Question** | "Why does X happen?" (text + voiceover) | Educational |
@@ -97,7 +98,7 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ## Pacing
 
 | Rule | Value | Why |
-|------|-------|-----|
+| ------ | ------- | ----- |
 | Visual change frequency | Every 1-3 seconds | Mobile attention span |
 | Cuts per minute | 20-40 | 2-3x faster than long-form |
 | Text on screen | 2-4 seconds per text block | Fast reading pace |
@@ -105,6 +106,7 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 | Speed ramp | 1.2-1.5x for setup, 1.0x for payoff | Compress boring parts |
 
 **Impact of pacing on retention:**
+
 - Pattern interrupts every 2-4s: **58% average retention**
 - Static talking head (no interrupts): **41% average retention**
 - That's a **41% relative improvement** from pacing alone
@@ -112,7 +114,7 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ### Script Word Counts
 
 | Duration | Word Count |
-|----------|-----------|
+| ---------- | ----------- |
 | 15 seconds | 35-40 words |
 | 30 seconds | 70-80 words |
 | 60 seconds | 125-150 words |
@@ -124,7 +126,7 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 **80% of short-form viewers watch without sound** (mid-2025 data). Videos with accurate captions average **12% higher retention**. Captions are not optional.
 
 | Parameter | Value |
-|-----------|-------|
+| ----------- | ------- |
 | Font size | 42px+ at 1080p |
 | Font weight | Bold |
 | Font family | Sans-serif (Inter, Montserrat, Poppins) |
@@ -144,7 +146,7 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ## Audio
 
 | Element | Level | Notes |
-|---------|-------|-------|
+| --------- | ------- | ------- |
 | Voiceover | -12 to -14 dB peak | Primary |
 | Music | -22 to -26 dB | Lower than long-form — less room |
 | SFX | -18 to -14 dB | Brief pops/whooshes only |
@@ -152,12 +154,14 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 | True peak | -1 dBTP | TikTok/Instagram spec |
 
 ### Music Selection
+
 - **Energetic content:** 120-140 BPM
 - **Explainer content:** 90-110 BPM
 - **Match trending audio patterns** — short-form audiences expect music-forward content
 - **Music should start immediately** — no silent intro
 
 ### Voiceover Pacing
+
 - **180-200 WPM** for short-form (faster than long-form's 150-160)
 - Speak with energy and urgency
 - No long pauses — dead air = scroll
@@ -165,7 +169,8 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ## Structure Templates
 
 ### 15-Second Quick Tip
-```
+
+``` text
 [0-1s]   HOOK: Bold text + voice starts immediately
 [1-3s]   CONTEXT: One sentence setup
 [3-12s]  CONTENT: The tip/fact/technique (show, don't tell)
@@ -173,7 +178,8 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ```
 
 ### 30-Second Explainer
-```
+
+``` text
 [0-1s]   HOOK: Pattern interrupt or question
 [1-5s]   PROBLEM: Why this matters
 [5-22s]  SOLUTION: Step-by-step with visual changes every 2-3s
@@ -182,7 +188,8 @@ MAX SIZE:    500 MB (desktop), 287.6 MB (iOS), 72 MB (Android)
 ```
 
 ### 60-Second Mini Tutorial
-```
+
+``` text
 [0-2s]   HOOK: Show finished result first
 [2-8s]   SETUP: "Here's how to do X in Y steps"
 [8-45s]  STEPS: 3-5 steps, ~8s each, visual change per step

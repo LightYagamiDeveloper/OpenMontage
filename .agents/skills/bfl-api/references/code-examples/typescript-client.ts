@@ -279,7 +279,8 @@ export class BFLClient {
    * Download a generated image.
    */
   async download(url: string): Promise<ArrayBuffer> {
-    const response = await fetch(url);
+    const safeUrl = this.assertSafeDownloadUrl(url);
+    const response = await fetch(safeUrl, { redirect: "error" }); // no credentials forwarded
     if (!response.ok) {
       throw new BFLError(`Failed to download: ${response.status}`);
     }
@@ -337,6 +338,41 @@ export class BFLClient {
     throw new Error(`Generation timed out after ${timeout}ms`);
   }
 
+  private static readonly TRUSTED_API_HOSTS = new Set([
+    "api.bfl.ai",
+    "api.eu.bfl.ai",
+    "api.us.bfl.ai",
+    "api.us1.bfl.ai",
+    "api.bfl.ml",
+  ]);
+
+  private assertTrustedApiUrl(url: string): string {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") {
+      throw new Error(`Refusing non-HTTPS URL: ${parsed.protocol}`);
+    }
+    const host = parsed.hostname.toLowerCase();
+    if (!BFLClient.TRUSTED_API_HOSTS.has(host)) {
+      throw new Error(`Refusing URL with untrusted host: ${host}`);
+    }
+    return parsed.toString();
+  }
+
+  private assertSafeDownloadUrl(url: string): string {
+    const parsed = new URL(url);
+    if (parsed.protocol !== "https:") {
+      throw new Error(`Refusing non-HTTPS URL: ${parsed.protocol}`);
+    }
+    const host = parsed.hostname.toLowerCase();
+    const isBflHost =
+      BFLClient.TRUSTED_API_HOSTS.has(host) || host.endsWith(".bfl.ai") ||
+      host === "bfldeliveryprod.blob.core.windows.net";
+    if (!isBflHost) {
+      throw new Error(`Refusing URL with untrusted host: ${host}`);
+    }
+    return parsed.toString();
+  }
+
   private async requestWithRetry(
     method: string,
     url: string,
@@ -347,10 +383,12 @@ export class BFLClient {
 
     for (let attempt = 0; attempt < maxRetries; attempt++) {
       try {
-        const response = await fetch(url, {
+        const safeUrl = this.assertTrustedApiUrl(url);
+        const response = await fetch(safeUrl, { // nosemgrep: rules_lgpl_javascript_ssrf_rule-node-ssrf (HTTPS-only, trusted BFL host, no redirects)
           method,
           headers: this.headers,
           body: body ? JSON.stringify(body) : undefined,
+          redirect: "error",
         });
 
         return await this.handleResponse(response);

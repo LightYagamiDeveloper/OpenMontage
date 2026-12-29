@@ -9,7 +9,14 @@ Preview: manimgl solve_damped_ode.py SolveDampedODE -p
 
 Source: Adapted from 3b1b's Laplace transform video (2025)
 """
-from manimlib import *
+import numpy as np
+from manimlib import (
+    Brace, DEG, DOWN, FadeIn, FadeOut, FadeTransform, FadeTransformPieces, GREY_B, GrowFromCenter,
+    GrowFromPoint, Integer, InteractiveScene, LARGE_BUFF, LEFT, LaggedStart, Line, MED_LARGE_BUFF,
+    RED, RIGHT, SMALL_BUFF, ShowCreation, SurroundingRectangle, TEAL, Tex, TexText, Text,
+    TransformFromCopy, TransformMatchingTex, UL, UP, UR, VGroup, Write, YELLOW,
+    interpolate_color_by_hsl,
+)
 
 
 def get_coef_colors(n_coefs=3):

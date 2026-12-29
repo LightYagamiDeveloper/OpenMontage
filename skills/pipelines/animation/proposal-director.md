@@ -25,7 +25,7 @@ Animation proposals must lock **both** a `renderer_family` (creative grammar) an
 Fit cheat-sheet for the recommendation (NOT an auto-decision):
 
 | Brief characteristic | Lean toward |
-|----------------------|-------------|
+| ---------------------- | ------------- |
 | Data-chart-heavy, text_card/stat_card/kpi_grid dominant | Remotion |
 | MathAnimate / Manim scene in the animatic | Remotion (Manim renders to a video, composed in Remotion) |
 | Kinetic typography, product promo, launch reel, HTML/GSAP-native motion | HyperFrames |
@@ -40,7 +40,7 @@ A `render_runtime_selection` decision with only one option considered when both 
 ## Prerequisites
 
 | Layer | Resource | Purpose |
-|-------|----------|---------|
+| ------- | ---------- | --------- |
 | Schema | `schemas/artifacts/proposal_packet.schema.json` | Artifact validation |
 | Prior artifact | `research_brief` from Research Director | Raw findings + technique research |
 | Pipeline manifest | `pipeline_defs/animation.yaml` | Stage and tool definitions |
@@ -59,6 +59,7 @@ Before starting proposal work, check if a VideoAnalysisBrief exists for this pro
 **When a VideoAnalysisBrief is present — Reference-Aware Animation Concept Design:**
 
 **HARD RULE: No carbon copies.** Each concept option MUST:
+
 1. Name at least ONE animation element it keeps from the reference (pacing, motion style, narrative structure)
 2. Name at least ONE element it changes (animation mode, visual identity, topic angle)
 3. Explain WHY the change makes the output more engaging or clearer
@@ -66,7 +67,7 @@ Before starting proposal work, check if a VideoAnalysisBrief exists for this pro
 **Animation differentiation patterns:**
 
 | Pattern | Example |
-|---------|---------|
+| --------- | --------- |
 | **Same topic, different animation mode** | Reference: stock footage → Ours: Manim mathematical visualization |
 | **Same style, different complexity** | Reference: simple diagrams → Ours: progressive build with layers |
 | **Same pacing, different visual identity** | Reference: corporate blue → Ours: vibrant neon-on-black |
@@ -109,7 +110,7 @@ python -c "from tools.tool_registry import registry; import json; registry.disco
 **Animation-specific preflight checks:**
 
 | Capability | What to Check | Impact if Missing |
-|------------|---------------|-------------------|
+| ------------ | --------------- | ------------------- |
 | `math_animate` | Is ManimCE installed and working? | Cannot do programmatic math animation — fall back to diagram_gen + image_selector |
 | `diagram_gen` | Is Mermaid rendering available? | Cannot do diagram-led animation — fall back to image_selector |
 | `video_selector` | Which video gen providers are available? | Limits AI video clip options |
@@ -137,7 +138,7 @@ summary = registry.provider_menu_summary()  # see AGENT_GUIDE.md > Mandatory Pre
 
 Then render the scan from `summary`, grouping by capability. Example shape you should **generate from the registry**, not copy:
 
-```
+``` text
 TOOL AVAILABILITY SCAN
 ──────────────────────
 Image generation:  {configured}/{total}
@@ -152,6 +153,7 @@ Math/Diagram: {configured}/{total}
 ```
 
 **Rules for this output:**
+
 - Every name, provider, cost, and install instruction comes from `provider_menu_summary()` or `provider_menu()`. Don't type them from memory — provider surfaces change between releases.
 - Never cite a cost that isn't live in the tool's `estimate_cost` or install metadata.
 - Composition runtimes are a separate section because the "Present Both" HARD RULE needs all three engines visible.
@@ -163,7 +165,7 @@ Math/Diagram: {configured}/{total}
 Present the approaches as clear options:
 
 | Approach | What It Looks Like | Tools Required | Cost | Proven? |
-|----------|-------------------|----------------|------|---------|
+| ---------- | ------------------- | ---------------- | ------ | --------- |
 | **A: Image-Based Animation (Remotion)** | AI-generated keyframes with crossfade, camera motion, particles. Looks like moving anime/illustration. | `image_selector` (any provider) + Remotion | Pull per-image cost from the chosen provider's `estimate_cost`; 2-3 images per scene is typical | ✅ Proven (mori-no-seishin) |
 | **B: Clip-Based Video** | AI-generated video clips assembled as a story. Most cinematic but least consistent. | `video_selector` routing to whichever provider is available | Pull per-clip cost from the chosen provider's `estimate_cost`; varies widely between providers | ❌ Not yet proven |
 | **C: Programmatic Animation (Manim)** | Code-driven math/geometry animation. Precise, clean, 3Blue1Brown style. | `math_animate` (ManimCE) | Free (local) | ❌ Not yet proven |
@@ -175,7 +177,7 @@ Present the approaches as clear options:
 
 **For each viable approach, present to the user:**
 
-```
+``` text
 APPROACH A: Image-Based Animation (Remotion)
 ─────────────────────────────────────────────
 What it looks like: Multiple AI-generated images per scene, crossfaded with
@@ -214,6 +216,7 @@ Note: This approach is not yet proven in the OpenMontage pipeline.
 **Critical principle: Surface capabilities, don't hide limitations.** The user should know exactly what's possible right now vs. what needs setup.
 
 **Rules for this section — same as Step 3a:**
+
 - Every provider name, env var, and cost comes from `provider_menu_summary()` or a tool's live `install_instructions` / `estimate_cost`.
 - The `{placeholder}` tokens above are for the agent to fill from the registry, not paste literally.
 - If you find yourself typing a specific API-key env-var name or a per-unit dollar cost into this section, stop. Those drift between releases; hardcoding them in a director skill is a governance regression (see AGENT_GUIDE.md on hardcoded provider names). Pull the same data from the registry instead.
@@ -265,7 +268,7 @@ For each concept, specify:
 **Hook construction patterns for animation:**
 
 | Pattern | Template | When to Use |
-|---------|----------|-------------|
+| --------- | ---------- | ------------- |
 | **Visual surprise** | "Watch [thing] transform into [unexpected thing]." | When the animation itself IS the hook |
 | **Misconception flip** | "You've been visualizing [topic] wrong. Here's what it actually looks like." | When common mental models are wrong |
 | **Progressive reveal** | "Start with [simple]. End with [complex]. Every step animated." | When the topic has layered complexity |
@@ -273,6 +276,7 @@ For each concept, specify:
 | **Data surprise** | "[Counterintuitive number]. Watch it happen." | When animated data is more powerful than static |
 
 **Rules:**
+
 - Hook must be under 20 words
 - Hook must promise a VISUAL experience, not just information
 - Hook must be grounded in a specific research finding
@@ -280,6 +284,7 @@ For each concept, specify:
 #### 4b: Animation Approach and Visual Identity
 
 For each concept, specify:
+
 - **Animation approach**: `image_animation` / `clip_video` / `manim` / `remotion_dataviz` / `diagram_stills` / `mixed`
 - **Why this approach**: grounded in technique research AND tool availability from Step 3
 - **Image/video generation provider**: which specific provider from the preflight scan (e.g., "FLUX via fal.ai", "gpt-image-2 via OpenAI", "Stable Diffusion local")
@@ -299,7 +304,7 @@ Choose from: `myth_busting`, `problem_solution`, `data_narrative`, `comparison`,
 #### 4d: Duration and Platform
 
 | Platform | Duration Range | Word Budget (150 WPM) |
-|----------|---------------|----------------------|
+| ---------- | --------------- | ---------------------- |
 | TikTok | 30-60s | 65-150 words |
 | YouTube Shorts | 30-60s | 65-150 words |
 | YouTube | 60-300s | 150-750 words |
@@ -343,7 +348,7 @@ For the selected concept, design the stage-by-stage production plan.
 
 **Animation-specific production plan fields:**
 
-```
+``` text
 PRODUCTION PLAN (Animation Pipeline)
 
 animation_mode: [selected mode]
@@ -390,7 +395,7 @@ stages:
 
 Itemize every paid operation:
 
-```
+``` text
 COST ESTIMATE
 ├── TTS Narration: [provider] × 1 run              $X.XX
 ├── Image Generation: [provider] × N scenes          $X.XX
@@ -409,7 +414,7 @@ COST ESTIMATE
 
 ### Step 8: Assemble the Approval Gate
 
-```
+``` text
 ────────────────────────────────────────
 PROPOSAL READY FOR APPROVAL
 
@@ -433,7 +438,7 @@ Validate the `proposal_packet` artifact against `schemas/artifacts/proposal_pack
 ## How This Connects Downstream
 
 | Downstream Stage | What It Takes From proposal_packet |
-|------------------|------------------------------------|
+| ------------------ | ------------------------------------ |
 | Script Director | `selected_concept` (title, hook, key_points, animation_mode, narrative_structure) + research data |
 | Scene Director | `selected_concept.animation_mode` + `reuse_strategy` + `production_plan.playbook` |
 | Asset Director | `production_plan.stages[assets].tools` — knows exactly which providers to use |
@@ -452,7 +457,6 @@ Validate the `proposal_packet` artifact against `schemas/artifacts/proposal_pack
 - **Not distinguishing image_animation from clip_video**: These are fundamentally different. Image-based animation (Approach A) generates still images and uses Remotion for motion/crossfade. Clip-based video (Approach B) generates actual video clips with an AI video model. The user should understand this distinction clearly.
 - **Silent downgrades**: If the user picked image_animation but image generation fails, STOP and tell them. Never silently fall back to text cards or diagram stills.
 
-
 ## When You Do Not Know How
 
 If you encounter a generation technique, provider behavior, or prompting pattern you are unsure about:
@@ -464,6 +468,7 @@ If you encounter a generation technique, provider behavior, or prompting pattern
 5. **Log it** in the decision log: `category: "capability_extension"`, `subject: "learned technique: <name>"`
 
 This is especially important for:
+
 - **Video generation prompting** — models respond to specific vocabularies that change with each version
 - **Image model parameters** — optimal settings for FLUX, GPT Image, Imagen differ and evolve
 - **Audio provider quirks** — voice cloning, music generation, and TTS each have model-specific best practices

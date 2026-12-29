@@ -13,7 +13,7 @@ For model-specific tips, see the linked guides below.
 ## Model-Specific Guides
 
 | Model | Guide | Key Insight |
-|-------|-------|-------------|
+| ------- | ------- | ------------- |
 | **Seedance 2.0 (standard / fast)** | `creative/prompting/seedance-prompting.md` + Layer 3 `.agents/skills/seedance-2-0/` | **Preferred premium default** when `FAL_KEY` or HeyGen is configured. Single-pass synced audio, multi-shot generation, director-level camera, lip-sync from quoted dialogue, reference-to-video (9 img + 3 vid + 3 audio). Elo 1269 (#1 on Artificial Analysis). |
 | **Sora 2 / Sora 2 Pro** | [OpenAI Sora 2 Cookbook](https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide) | Richest structured template. Advanced fields: lenses, filtration, grade, diegetic sound, wardrobe, finishing. |
 | **VEO 3.1 / VEO 3** | [Vertex AI Prompt Guide](https://cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide) | Best vocabulary reference tables. 14-component prompt structure. |
@@ -42,7 +42,7 @@ Prior work (CMU/Harvard, "Building a Precise Video Language with Human-AI Oversi
 
 The OpenMontage canonical 5-aspect skeleton:
 
-```
+``` text
 [Subject]        type + key visual attributes + how to disambiguate when multiple
 [Subject Motion] actions in temporal order; subject↔object and subject↔subject interactions; group action
 [Scene]          overlays (separately!) + POV + setting + time of day + scene dynamics
@@ -58,7 +58,7 @@ The OpenMontage canonical 5-aspect skeleton:
 Empirical sweet spots from the paper's Section 6 findings — different models reward different prompt densities:
 
 | Model | Sweet Spot | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Seedance 2.0 | 200–400 words for hero shots, 80–150 for inserts | Reward long, structured 5-aspect prompts |
 | Wan 2.2 | 200–400 words | Fine-tuned on long captions |
 | Sora 2 / VEO 3.1 | 100–250 words | Plateau past ~250 |
@@ -74,7 +74,7 @@ Empirical sweet spots from the paper's Section 6 findings — different models r
 ## Camera Shot Types
 
 | Shot | When to Use |
-|------|-------------|
+| ------ | ------------- |
 | **Wide / establishing shot** | Open a scene, show location context |
 | **Full / long shot** | Subject head-to-toe with environment |
 | **Medium shot** | Waist up, balances detail with context |
@@ -94,7 +94,7 @@ Empirical sweet spots from the paper's Section 6 findings — different models r
 The paper shows current models confuse translation, rotation, and lens-only changes — group your prompts so the model can't conflate them:
 
 | Group | Primitives | Rule |
-|---|---|---|
+| --- | --- | --- |
 | **Translation** (camera physically moves) | dolly in/out, truck left/right, pedestal up/down | "dolly forward toward subject" |
 | **Rotation** (camera pivots in place) | pan left/right, tilt up/down, roll CW/CCW | "pan right across the room" |
 | **Lens-only** (no camera move) | zoom in/out, rack focus, pull focus, focus tracking | "zoom in" ≠ "dolly in" |
@@ -102,13 +102,13 @@ The paper shows current models confuse translation, rotation, and lens-only chan
 | **Stillness states** | static (NO movement at all — strict), micro-shake, locked-off | "static" requires zero movement, focus change, or zoom |
 
 > **dolly ≠ zoom.** dolly is camera translation; zoom is focal-length change. Models follow whichever token dominates. **pan ≠ truck.** pan rotates, truck translates laterally.
-
+>
 > **Static shot is strict.** A static shot has zero movement, zero focus change, zero zoom. If any of those occur, do NOT write "static camera" — pick the right movement primitive.
 
 ## Camera Height (relative to ground)
 
 | Primitive | Example |
-|---|---|
+| --- | --- |
 | Aerial-level | "drone-altitude wide of the city" |
 | Overhead-level | "rooftop height looking across the street" |
 | Eye-level | "framed at eye level" |
@@ -120,7 +120,7 @@ The paper shows current models confuse translation, rotation, and lens-only chan
 ## Camera Angle (relative to subject)
 
 | Primitive | Definition |
-|---|---|
+| --- | --- |
 | **Bird's-eye** | strict top-down. Not the same as aerial. |
 | High angle | looking down on subject |
 | Level angle | camera and subject at same height |
@@ -134,7 +134,7 @@ The paper shows current models confuse translation, rotation, and lens-only chan
 ## Point of View (POV)
 
 | POV | Example |
-|---|---|
+| --- | --- |
 | First-person | "the camera follows the character's viewpoint as they walk" |
 | Drone | "aerial drone footage of city skyline" |
 | Over-the-shoulder | "OTS framing of the laptop screen" |
@@ -145,7 +145,7 @@ The paper shows current models confuse translation, rotation, and lens-only chan
 ## Lighting Vocabulary
 
 | Term | Effect |
-|------|--------|
+| ------ | -------- |
 | **Natural light** | Soft, realistic (morning sun, overcast, moonlight) |
 | **Golden hour** | Warm sunlight, long shadows, romantic |
 | **High-key** | Bright, even, cheerful — comedy, lifestyle |
@@ -165,7 +165,7 @@ The paper shows current models confuse translation, rotation, and lens-only chan
 ## Lens & Optical Effects
 
 | Effect | Result |
-|--------|--------|
+| -------- | -------- |
 | **Wide-angle lens** (24-35mm) | Broader view, exaggerated perspective |
 | **Telephoto** (85mm+) | Compressed perspective, subject isolation |
 | **Anamorphic** | Stretched aspect, signature lens flares |
@@ -176,14 +176,14 @@ The paper shows current models confuse translation, rotation, and lens-only chan
 The paper distinguishes two primitives that models honor as separate effects — they are NOT interchangeable:
 
 | Primitive | Effect |
-|---|---|
+| --- | --- |
 | **Fisheye** | extreme curvature, edges bent strongly outward |
 | **Barrel** | mild distortion, straight lines bow slightly outward |
 
 ### Focus / Depth of Field
 
 | Primitive | Definition |
-|---|---|
+| --- | --- |
 | Deep focus | everything sharp, FG to BG |
 | Shallow DoF | subject sharp, background bokeh |
 | Extremely shallow DoF | razor-thin focal plane |
@@ -198,7 +198,7 @@ When DoF changes during a shot, label start AND end focal plane (FG/MG/BG/out-of
 When subjects enter, leave, or hand off focus, name the transition explicitly:
 
 | Primitive | When |
-|---|---|
+| --- | --- |
 | **Subject revealing** | a new subject enters frame (by subject movement OR camera movement) |
 | **Subject disappearing** | a subject exits frame |
 | **Subject switching** | focus shifts from one subject to another (often via rack focus or camera move) |
@@ -215,12 +215,14 @@ Always name the cause: "by subject movement" or "by camera movement". This unloc
 ## Style & Aesthetic References
 
 ### Cinematic Styles
+
 - Film noir, period drama, thriller, modern romance
 - Documentary, arthouse, experimental film
 - Epic space opera, fantasy, horror
 - 1970s romantic drama, 90s documentary-style
 
 ### Animation Styles
+
 - Studio Ghibli / Japanese anime
 - Classic Disney, Pixar-like 3D
 - Stop-motion, claymation
@@ -228,11 +230,13 @@ Always name the cause: "by subject movement" or "by camera movement". This unloc
 - Cel-shaded, low-poly 3D
 
 ### Art Movements
+
 - Impressionistic, surrealist, Art Deco, Bauhaus
 - Watercolor, charcoal sketch, ink wash
 - Graphic novel, blueprint schematic
 
 ### Film Stock / Grade
+
 - Kodak warm grade, Fuji cool tones
 - 16mm black-and-white, 35mm photochemical contrast
 - Vintage grain overlay, halation on speculars
@@ -245,7 +249,7 @@ Always name the cause: "by subject movement" or "by camera movement". This unloc
 The paper defines six explicit playback-speed primitives. Use the right one — they're not synonymous:
 
 | Primitive | Definition |
-|---|---|
+| --- | --- |
 | Time-lapse | events significantly faster than real time (clouds racing) |
 | Fast-motion | slightly faster than real (1x–3x) |
 | Slow-motion | slower than real |
@@ -256,7 +260,7 @@ The paper defines six explicit playback-speed primitives. Use the right one — 
 ### Other Temporal Devices
 
 | Effect | Use |
-|--------|-----|
+| -------- | ----- |
 | **Freeze-frame** | Dramatic pause |
 | **Rapid cuts** | Energy, urgency |
 | **Continuous / long take** | Immersion, tension |
@@ -277,16 +281,17 @@ Put dialogue in quotation marks: `Character says: "Hello world."`
 ## What to Avoid
 
 > **Replace emotional adjectives with the visual cause of the emotion.**
+>
 > - "sad character" → "tears on cheek, shoulders slumped, staring at empty chair"
 > - "cinematic mood" → "low-key Rembrandt key + 35mm anamorphic + crushed shadows, lifted-by-2-stops shadow detail"
 > - "epic" → "low-angle, 24mm wide, sun directly behind subject, lens flare on the rim"
 >
 > "Inspiring," "powerful," "moody," "epic" do not constrain pixels.
-
+>
 > **Static shot is strict.** A static shot has zero movement, zero focus change, zero zoom. If any of those occur, do NOT write "static camera" — pick the right movement primitive.
 
 | Don't | Why | Do Instead |
-|-------|-----|-----------|
+| ------- | ----- | ----------- |
 | "Beautiful scene" | Too vague, no visual info | "Wet cobblestone street, warm streetlamp glow reflecting in puddles" |
 | "Person moves quickly" | No visible action | "Woman sprints three steps and vaults over the railing" |
 | "Cinematic look" | Every model already tries this | Specify: "anamorphic lens, shallow DOF, golden hour lighting" |
@@ -308,7 +313,7 @@ Put dialogue in quotation marks: `Character says: "Hello world."`
 
 ## Example: Generic Prompt Template
 
-```
+``` text
 [Shot]: Medium close-up, slight low angle
 [Camera]: Slow dolly-in
 [Subject]: A weathered fisherman in his 60s, salt-and-pepper beard,

@@ -11,7 +11,7 @@ The Video Agent API generates complete videos from a single text prompt. Unlike 
 
 If the HeyGen MCP server is connected, use `mcp__heygen__generate_video_agent` instead of direct API calls:
 
-```
+``` text
 Tool: mcp__heygen__generate_video_agent
 Parameters:
   prompt: "<optimized prompt from prompt-optimizer.md>"
@@ -29,20 +29,21 @@ The prompt quality is still the critical factor — always follow [prompt-optimi
 
 ## When to Use Video Agent vs Standard API
 
-| Use Case | Recommended API |
-|----------|-----------------|
-| Quick video from idea | Video Agent |
+| Use Case                                     | Recommended API            |
+| -------------------------------------------- | -------------------------- |
+| Quick video from idea                        | Video Agent                |
 | Precise control over scenes, avatars, timing | Standard v2/video/generate |
-| Automated content generation at scale | Video Agent |
-| Specific avatar with exact script | Standard v2/video/generate |
-| Prototype or draft video | Video Agent |
-| Brand-consistent production video | Standard v2/video/generate |
+| Automated content generation at scale        | Video Agent                |
+| Specific avatar with exact script            | Standard v2/video/generate |
+| Prototype or draft video                     | Video Agent                |
+| Brand-consistent production video            | Standard v2/video/generate |
 
 ## Before You Call This API
 
 **Required step:** Optimize your prompt using [prompt-optimizer.md](prompt-optimizer.md) before generating a video. The difference between mediocre and professional results depends entirely on prompt quality.
 
 Quick checklist:
+
 1. Define visual style (colors, aesthetic) — see [visual-styles.md](visual-styles.md)
 2. Structure scenes with specific scene types
 3. Write VO script at ~150 words/minute
@@ -50,32 +51,32 @@ Quick checklist:
 
 ## Direct API Endpoint
 
-```
+``` text
 POST https://api.heygen.com/v1/video_agent/generate
 ```
 
 ## Request Fields
 
-| Field | Type | Req | Description |
-|-------|------|:---:|-------------|
-| `prompt` | string | ✓ | Text prompt describing the video you want |
-| `config` | object | | Configuration options (see below) |
-| `files` | array | | Asset files to reference in generation |
-| `callback_id` | string | | Custom ID for tracking. **Requires `callback_url` to also be set** — omit both if you don't need webhooks |
-| `callback_url` | string | | Webhook URL for completion notification |
+| Field          | Type   | Req | Description                                                                                               |
+| -------------- | ------ | :-: | --------------------------------------------------------------------------------------------------------- |
+| `prompt`       | string | ✓   | Text prompt describing the video you want                                                                 |
+| `config`       | object |     | Configuration options (see below)                                                                         |
+| `files`        | array  |     | Asset files to reference in generation                                                                    |
+| `callback_id`  | string |     | Custom ID for tracking. **Requires `callback_url` to also be set** — omit both if you don't need webhooks |
+| `callback_url` | string |     | Webhook URL for completion notification                                                                   |
 
 ### Config Object
 
-| Field | Type | Description |
-|-------|------|-------------|
-| `duration_sec` | integer | Approximate duration in seconds (5-300) |
-| `avatar_id` | string | Specific avatar to use (optional - agent selects if not provided) |
-| `orientation` | string | `"portrait"` or `"landscape"` |
+| Field          | Type    | Description                                                       |
+| -------------- | ------- | ----------------------------------------------------------------- |
+| `duration_sec` | integer | Approximate duration in seconds (5-300)                           |
+| `avatar_id`    | string  | Specific avatar to use (optional - agent selects if not provided) |
+| `orientation`  | string  | `"portrait"` or `"landscape"`                                     |
 
 ### Files Array
 
-| Field | Type | Description |
-|-------|------|-------------|
+| Field      | Type   | Description                            |
+| ---------- | ------ | -------------------------------------- |
 | `asset_id` | string | Asset ID of uploaded file to reference |
 
 ## Response Format
@@ -275,6 +276,7 @@ const response = await fetch(
 See **[prompt-optimizer.md](prompt-optimizer.md)** for comprehensive prompt writing guidance.
 
 The prompt optimizer covers:
+
 - Prompt complexity levels (basic → scene-by-scene)
 - Visual style taxonomy and color specification
 - Media type selection (Motion Graphics vs Stock vs AI-generated)
@@ -295,6 +297,7 @@ See [video-status.md](video-status.md) for polling implementation.
 ## Comparison: Video Agent vs Standard API
 
 ### Video Agent Request
+
 ```typescript
 // Simple: describe what you want
 const videoId = await generateWithVideoAgent(
@@ -303,6 +306,7 @@ const videoId = await generateWithVideoAgent(
 ```
 
 ### Equivalent Standard API Request
+
 ```typescript
 // Complex: specify every detail
 const videoId = await generateVideo({
