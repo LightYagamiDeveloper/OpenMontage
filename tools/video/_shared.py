@@ -757,7 +757,8 @@ def generate_ltx_modal_video(inputs: dict[str, Any]) -> ToolResult:
 
 def probe_output(path: Path) -> dict[str, Any]:
     info: dict[str, Any] = {"file_size_bytes": path.stat().st_size}
-    if not shutil.which("ffprobe"):
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
         return info
 
     import json
@@ -765,7 +766,7 @@ def probe_output(path: Path) -> dict[str, Any]:
     try:
         proc = subprocess.run(
             [
-                "ffprobe",
+                ffprobe,
                 "-v",
                 "quiet",
                 "-print_format",
