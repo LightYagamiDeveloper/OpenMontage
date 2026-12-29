@@ -15,10 +15,12 @@ from manimlib import (
 import numpy as np
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 def random_bright_color(hue_range=(0.0, 1.0)):
     """Generate a random bright color within a hue range."""
-    hue = random.uniform(*hue_range)
+    hue = RNG.uniform(*hue_range)
     return Color(hsl=(hue, 0.7, 0.6))
 
 
@@ -48,7 +50,7 @@ class SimpleEmbedding(VGroup):
         # Create rectangles for entries
         entries = VGroup()
         for i in range(length):
-            value = random.uniform(-9.9, 9.9)
+            value = RNG.uniform(-9.9, 9.9)
             rect = Rectangle(width=0.3, height=height / length * 0.8)
             color = value_to_color(value)
             rect.set_fill(color, opacity=0.8)
@@ -146,7 +148,7 @@ class AttentionArcsAnimation(Scene):
                     )
                     arc.set_stroke(
                         color=random_bright_color(hue_range=(0.1, 0.3)),
-                        width=5 * random.random() ** 3,
+                        width=5 * RNG.random() ** 3,
                     )
                     arc_group.add(arc)
                 arc_group.shuffle()
@@ -181,7 +183,7 @@ class AttentionArcsAnimation(Scene):
                 emb.get_top(), target.get_top(),
                 path_arc=sign * PI / 3,
             )
-            weight = random.random() ** 2
+            weight = RNG.random() ** 2
             arc.set_stroke(
                 color=interpolate_color(BLUE_E, YELLOW, weight),
                 width=2 + 4 * weight,
@@ -215,7 +217,7 @@ class AttentionArcs3D(Scene):
             column = Group()
             for j in range(8):
                 box = Cube(side_length=0.3)
-                box.set_color(value_to_color(random.uniform(-10, 10)))
+                box.set_color(value_to_color(RNG.uniform(-10, 10)))
                 box.set_opacity(0.8)
                 column.add(box)
             column.arrange(OUT, buff=0.05)
@@ -240,7 +242,7 @@ class AttentionArcs3D(Scene):
                 arc.set_points_smoothly([start, mid, end])
                 arc.set_stroke(
                     random_bright_color(hue_range=(0.1, 0.4)),
-                    width=2 + 3 * random.random()
+                    width=2 + 3 * RNG.random()
                 )
                 arcs.add(arc)
 

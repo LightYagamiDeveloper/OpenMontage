@@ -7,6 +7,8 @@ from manimlib import (
     Text, UP, VGroup, WHITE, clip, interpolate_color_by_hsl, inverse_interpolate,
 )
 import random
+
+RNG = random.Random(0)  # deterministic default for non-crypto use
 import itertools as it
 
 
@@ -75,7 +77,7 @@ class NeuralNetwork(VGroup):
         for layer in self.layers:
             for dot in layer:
                 dot.set_stroke(WHITE, 1)
-                dot.set_fill(WHITE, random.random())
+                dot.set_fill(WHITE, RNG.random())
         return self
 
     def randomize_line_style(self):
@@ -83,8 +85,8 @@ class NeuralNetwork(VGroup):
         for group in self.lines:
             for line in group:
                 line.set_stroke(
-                    value_to_color(random.uniform(-10, 10)),
-                    self.max_stroke_width * random.random()**self.stroke_decay,
+                    value_to_color(RNG.uniform(-10, 10)),
+                    self.max_stroke_width * RNG.random()**self.stroke_decay,
                 )
         return self
 

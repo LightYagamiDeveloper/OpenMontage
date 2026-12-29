@@ -15,6 +15,8 @@ from manimlib import (
 import numpy as np
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 def value_to_color(
     value,
@@ -35,7 +37,7 @@ def value_to_color(
 
 def random_bright_color(hue_range=(0.0, 1.0)):
     """Generate a random bright color within a hue range."""
-    hue = random.uniform(*hue_range)
+    hue = RNG.uniform(*hue_range)
     return Color(hsl=(hue, 0.7, 0.6))
 
 
@@ -49,7 +51,7 @@ class SimpleEmbeddingColumn(VGroup):
         entry_height = height / n_entries * 0.85
 
         for _ in range(n_entries):
-            value = random.uniform(-10, 10)
+            value = RNG.uniform(-10, 10)
             rect = Rectangle(width=width, height=entry_height)
             rect.set_fill(value_to_color(value), opacity=0.9)
             rect.set_stroke(WHITE, 1)
@@ -61,7 +63,7 @@ class SimpleEmbeddingColumn(VGroup):
 
     def randomize_values(self):
         for entry in self.entries:
-            value = random.uniform(-10, 10)
+            value = RNG.uniform(-10, 10)
             entry.set_fill(value_to_color(value), opacity=0.9)
         return self
 
@@ -227,7 +229,7 @@ class SimpleBlockTransition(Scene):
             # Inner value indicators
             for j in range(5):
                 small_rect = Rectangle(width=0.6, height=0.35)
-                small_rect.set_fill(value_to_color(random.uniform(-10, 10)), opacity=0.8)
+                small_rect.set_fill(value_to_color(RNG.uniform(-10, 10)), opacity=0.8)
                 small_rect.set_stroke(WHITE, 0.5)
                 token.add(small_rect)
             token.arrange(DOWN, buff=0.05)

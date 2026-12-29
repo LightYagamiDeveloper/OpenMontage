@@ -31,6 +31,8 @@ import numpy as np
 import re
 import itertools as it
 import random
+
+RNG = random.Random(0)  # deterministic default for non-crypto use
 import warnings
 
 
@@ -162,7 +164,7 @@ class WeightMatrix(DecimalMatrix):
         self.ellipses_col = ellipses_col
 
         if values is None:
-            values = np.random.uniform(*self.value_range, size=shape)
+            values = np.RNG.uniform(*self.value_range, size=shape)
 
         super().__init__(
             values,
@@ -202,7 +204,7 @@ class NumericEmbedding(DecimalMatrix):
         ellipses_row=-2,
     ):
         if values is None:
-            values = np.random.uniform(*value_range, (length, 1))
+            values = np.RNG.uniform(*value_range, (length, 1))
         super().__init__(
             values,
             num_decimal_places=num_decimal_places,
@@ -269,10 +271,10 @@ class RandomizeMatrixEntries(Animation):
         super().__init__(matrix, **kwargs)
 
     def interpolate_mobject(self, alpha):
-        if random.random() < 0.1:
+        if RNG.random() < 0.1:
             for entry in self.matrix.get_entries():
                 if isinstance(entry, DecimalNumber):
-                    new_val = random.uniform(-9.9, 9.9)
+                    new_val = RNG.uniform(-9.9, 9.9)
                     entry.set_value(new_val)
 
 
@@ -1012,7 +1014,7 @@ class MultiHeadedAttention(Scene):
 
     def create_attention_pattern(self, n_rows=8, seed=0):
         """Create a procedural attention pattern grid."""
-        np.random.seed(seed)
+        np.RNG.seed(seed)
 
         grid = Square().get_grid(n_rows, 1, buff=0).get_grid(1, n_rows, buff=0)
         grid.set_stroke(WHITE, 1, 0.5)

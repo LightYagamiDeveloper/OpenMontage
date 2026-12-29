@@ -14,6 +14,8 @@ from manimlib import (
 import numpy as np
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 def value_to_color(
     value,
@@ -141,7 +143,7 @@ class ProbabilityOutput(Scene):
         entry_height = (height / length) * 0.85
 
         for _ in range(length):
-            value = random.uniform(-9.9, 9.9)
+            value = RNG.uniform(-9.9, 9.9)
             rect = Rectangle(width=0.4, height=entry_height)
             rect.set_fill(value_to_color(value), opacity=0.9)
             rect.set_stroke(WHITE, 0.5)
@@ -294,7 +296,7 @@ class VocabProjection(Scene):
         # Embedding vector (small)
         emb_entries = VGroup(*(
             Rectangle(width=0.3, height=0.25).set_fill(
-                value_to_color(random.uniform(-10, 10)), opacity=0.9
+                value_to_color(RNG.uniform(-10, 10)), opacity=0.9
             ).set_stroke(WHITE, 0.5)
             for _ in range(10)
         ))
@@ -323,7 +325,7 @@ class VocabProjection(Scene):
         # Result (vocab sized)
         result_entries = VGroup(*(
             Rectangle(width=0.25, height=0.2).set_fill(
-                value_to_color(random.uniform(-10, 10)), opacity=0.9
+                value_to_color(RNG.uniform(-10, 10)), opacity=0.9
             ).set_stroke(WHITE, 0.5)
             for _ in range(8)
         ))
@@ -376,7 +378,7 @@ class VocabProjection(Scene):
         for i in range(rows):
             row = VGroup()
             for j in range(cols):
-                value = random.uniform(-10, 10)
+                value = RNG.uniform(-10, 10)
                 rect = Rectangle(width=0.25, height=0.25)
                 rect.set_fill(value_to_color(value), opacity=0.8)
                 rect.set_stroke(WHITE, 0.3)

@@ -14,6 +14,8 @@ from manimlib import (
 import numpy as np
 import random
 
+RNG = random.Random(0)
+
 
 def value_to_color(
     value,
@@ -126,7 +128,7 @@ class MLPNeuronsFlow(Scene):
         neurons = VGroup()
         for _ in range(n_neurons):
             dot = Dot(radius=radius)
-            dot.set_fill(color, opacity=random.uniform(0.5, 1.0))
+            dot.set_fill(color, opacity=RNG.uniform(0.5, 1.0))
             dot.set_stroke(WHITE, 1)
             neurons.add(dot)
 
@@ -139,14 +141,14 @@ class MLPNeuronsFlow(Scene):
         lines = VGroup()
         for n1 in layer1:
             for n2 in layer2:
-                if random.random() < density:
+                if RNG.random() < density:
                     line = Line(
                         n1.get_center(), n2.get_center(),
                         buff=n1.get_width() / 2
                     )
                     line.set_stroke(
-                        color=value_to_color(random.uniform(-10, 10)),
-                        width=2 * random.random(),
+                        color=value_to_color(RNG.uniform(-10, 10)),
+                        width=2 * RNG.random(),
                         opacity=0.6
                     )
                     lines.add(line)
@@ -183,7 +185,7 @@ class NeuralNetworkBasic(Scene):
 
         for n in layer_sizes:
             layer = VGroup(*(
-                Dot(radius=0.12).set_fill(WHITE, opacity=random.uniform(0.4, 1.0))
+                Dot(radius=0.12).set_fill(WHITE, opacity=RNG.uniform(0.4, 1.0))
                 for _ in range(n)
             ))
             layer.arrange(DOWN, buff=0.2)
@@ -200,8 +202,8 @@ class NeuralNetworkBasic(Scene):
                 for n2 in l2:
                     line = Line(n1.get_center(), n2.get_center(), buff=0.12)
                     line.set_stroke(
-                        value_to_color(random.uniform(-10, 10)),
-                        width=2 * random.random() ** 2,
+                        value_to_color(RNG.uniform(-10, 10)),
+                        width=2 * RNG.random() ** 2,
                         opacity=0.5
                     )
                     connections.add(line)
@@ -327,7 +329,7 @@ class MLPExpansion3D(Scene):
             dot = Dot3D(radius=0.08)
             dot.move_to(point)
             dot.set_color(color)
-            dot.set_opacity(random.uniform(0.6, 1.0))
+            dot.set_opacity(RNG.uniform(0.6, 1.0))
             dots.add(dot)
 
         return dots

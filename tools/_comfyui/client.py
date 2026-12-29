@@ -10,6 +10,8 @@ import copy
 import json
 import os
 import random
+
+RNG = random.Random(0)  # deterministic default for non-crypto use
 import time
 import uuid
 from pathlib import Path
@@ -597,4 +599,4 @@ class ComfyUIClient:
     @staticmethod
     def random_seed() -> int:
         """Return a random seed suitable for ComfyUI noise nodes."""
-        return random.randint(0, 2**32 - 1)
+        return RNG.randint(0, 2**32 - 1)

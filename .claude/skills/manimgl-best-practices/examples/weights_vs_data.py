@@ -11,6 +11,8 @@ from manimlib import (
 import numpy as np
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 def value_to_color(
     value,
@@ -42,7 +44,7 @@ class WeightMatrix(DecimalMatrix):
         **kwargs
     ):
         if values is None:
-            values = np.random.uniform(*value_range, size=shape)
+            values = np.RNG.uniform(*value_range, size=shape)
         self.value_range = value_range
 
         super().__init__(
@@ -74,7 +76,7 @@ class NumericVector(DecimalMatrix):
         **kwargs
     ):
         if values is None:
-            values = np.random.uniform(*value_range, size=(length, 1))
+            values = np.RNG.uniform(*value_range, size=(length, 1))
         elif len(values.shape) == 1:
             values = values.reshape((-1, 1))
 
@@ -151,8 +153,8 @@ class WeightsVsData(Scene):
         all_entries.shuffle()
         for entry in all_entries:
             entry.move_to([
-                random.uniform(-7, 7),
-                random.uniform(-3, 3),
+                RNG.uniform(-7, 7),
+                RNG.uniform(-3, 3),
                 0
             ])
             entry.set_height(0.15)

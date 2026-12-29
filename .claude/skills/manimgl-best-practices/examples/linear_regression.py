@@ -10,6 +10,8 @@ from manimlib import (
 import numpy as np
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 class LinearRegression(Scene):
     def construct(self):
@@ -25,10 +27,10 @@ class LinearRegression(Scene):
         m = 0.75  # slope
         y0 = 1    # y-intercept
 
-        np.random.seed(42)
+        np.RNG.seed(42)
         data = np.array([
             (x, y0 + m * x + 0.75 * np.random.normal(0, 1))
-            for x in np.random.uniform(2, x_max, n_data_points)
+            for x in np.RNG.uniform(2, x_max, n_data_points)
         ])
         points = axes.c2p(data[:, 0], data[:, 1])
         dots = DotCloud(points)
@@ -125,7 +127,7 @@ class LinearRegression(Scene):
 
         # Tweak line parameters to show fitting
         for n in range(6):
-            alpha = random.random()
+            alpha = RNG.random()
             if alpha > 0.5:
                 alpha += 1
             new_m = interpolate(m_tracker.get_value(), m, alpha)

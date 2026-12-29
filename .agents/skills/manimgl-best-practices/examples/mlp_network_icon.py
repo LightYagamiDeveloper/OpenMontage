@@ -8,6 +8,8 @@ from manimlib import (
 )
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 class MLPNetworkIcon(InteractiveScene):
     """
@@ -65,7 +67,7 @@ class MLPNetworkIcon(InteractiveScene):
         # Set random opacities for visual interest
         for layer in layers:
             for dot in layer:
-                dot.set_fill(opacity=random.random())
+                dot.set_fill(opacity=RNG.random())
         layers.set_stroke(WHITE, 0.5)
 
         # Create connection lines between layers
@@ -83,8 +85,8 @@ class MLPNetworkIcon(InteractiveScene):
         # Color and style the lines randomly
         for line in lines:
             line.set_stroke(
-                color=self.value_to_color(random.uniform(-10, 10)),
-                width=3 * random.random()**3
+                color=self.value_to_color(RNG.uniform(-10, 10)),
+                width=3 * RNG.random()**3
             )
 
         return VGroup(layers, lines)

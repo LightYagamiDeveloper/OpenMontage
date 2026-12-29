@@ -10,6 +10,8 @@ import argparse
 import json
 import math
 import random
+
+RNG = random.Random(0)  # deterministic default for non-crypto use
 import sys
 from pathlib import Path
 

@@ -10,6 +10,8 @@ from manimlib import (
 )
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 class Randomize(Animation):
     """Animation that randomizes a ValueTracker's value at a given frequency."""
@@ -60,7 +62,7 @@ class TrackingDots(Animation):
 def get_random_var_label_group(axis, label_name, color=GREY, initial_value=None, font_size=36, direction=None):
     """Create a group with a tracker, arrow tip indicator, and label for a random variable on an axis."""
     if initial_value is None:
-        initial_value = random.uniform(*axis.x_range[:2])
+        initial_value = RNG.uniform(*axis.x_range[:2])
     tracker = ValueTracker(initial_value)
     tip = ArrowTip(angle=90 * DEGREES)
     tip.set_height(0.15)

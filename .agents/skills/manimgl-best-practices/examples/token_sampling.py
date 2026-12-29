@@ -14,6 +14,8 @@ from manimlib import (
 import numpy as np
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 class TokenSamplingAnimation(InteractiveScene):
     """
@@ -45,11 +47,11 @@ class TokenSamplingAnimation(InteractiveScene):
         highlight.set_fill(YELLOW, 0.25)
 
         # Animate random sampling
-        seed = random.randint(0, 1000)
+        seed = RNG.randint(0, 1000)
 
         def highlight_randomly(rect, alpha):
-            np.random.seed(seed + int(15 * alpha))
-            index = np.random.choice(len(words), p=probs)
+            np.RNG.seed(seed + int(15 * alpha))
+            index = np.RNG.choice(len(words), p=probs)
             rect.surround(bar_groups[index], buff=0.05)
             rect.stretch(1.05, 0)
 
@@ -64,7 +66,7 @@ class TokenSamplingAnimation(InteractiveScene):
         )
 
         # Final selection
-        final_index = np.random.choice(len(words), p=probs)
+        final_index = np.RNG.choice(len(words), p=probs)
         final_highlight = SurroundingRectangle(bar_groups[final_index], buff=0.05)
         final_highlight.set_stroke(GREEN, 4)
         final_highlight.set_fill(GREEN, 0.3)

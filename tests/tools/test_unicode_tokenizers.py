@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import random
+
+RNG = random.Random(0)  # deterministic default for non-crypto use
 import re
 import string
 

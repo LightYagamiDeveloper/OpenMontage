@@ -37,7 +37,9 @@ def break_into_pieces(phrase_mob, offsets):
 def random_bright_color(hue_range=(0.5, 0.6)):
     """Generate a random bright color within a hue range."""
     import random
-    hue = random.uniform(*hue_range)
+
+RNG = random.Random(0)  # deterministic default for non-crypto use
+    hue = RNG.uniform(*hue_range)
     return Color(hsl=(hue, 0.8, 0.6))
 
 
@@ -160,7 +162,7 @@ class TokenizationDemo(InteractiveScene):
             VGroup(
                 Tex("["),
                 VGroup(*(
-                    DecimalNumber(np.random.uniform(-1, 1), num_decimal_places=2)
+                    DecimalNumber(np.RNG.uniform(-1, 1), num_decimal_places=2)
                     for _ in range(4)
                 )).arrange(DOWN, buff=0.1),
                 Tex("]"),

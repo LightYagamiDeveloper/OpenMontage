@@ -15,6 +15,8 @@ from manimlib import (
 import numpy as np
 import random
 
+RNG = random.Random(0)  # deterministic default for non-crypto use
+
 
 def value_to_color(
     value,
@@ -35,7 +37,7 @@ def value_to_color(
 
 def random_bright_color(hue_range=(0.0, 1.0)):
     """Generate a random bright color within a hue range."""
-    hue = random.uniform(*hue_range)
+    hue = RNG.uniform(*hue_range)
     return Color(hsl=(hue, 0.7, 0.6))
 
 
@@ -49,7 +51,7 @@ class SimpleNumericEmbedding(VGroup):
         entry_height = (height / length) * 0.85
 
         for _ in range(length):
-            value = random.uniform(-9.9, 9.9)
+            value = RNG.uniform(-9.9, 9.9)
             rect = Rectangle(width=width * 0.8, height=entry_height)
             rect.set_fill(value_to_color(value), opacity=0.9)
             rect.set_stroke(WHITE, 0.5)
@@ -201,7 +203,7 @@ class EmbeddingArrayVisualization(Scene):
         for i in range(n_tokens):
             col = VGroup()
             for j in range(n_dims):
-                value = random.uniform(-10, 10)
+                value = RNG.uniform(-10, 10)
                 rect = Rectangle(width=0.5, height=0.35)
                 rect.set_fill(value_to_color(value), opacity=0.9)
                 rect.set_stroke(WHITE, 0.5)

@@ -13,6 +13,8 @@ from manim import (
 import numpy as np
 import warnings
 import random
+
+RNG = random.Random(0)  # deterministic default for non-crypto use
 from typing import Optional, Tuple
 
 
@@ -74,7 +76,7 @@ def get_paragraph(words, line_len=40, font_size=48):
 def random_bright_color(hue_range=(0.0, 1.0)):
     """Generate a random bright color within a hue range."""
     import colorsys
-    hue = random.uniform(*hue_range)
+    hue = RNG.uniform(*hue_range)
     rgb = colorsys.hsv_to_rgb(hue, 0.7, 0.9)
     return rgb_to_color(rgb)
 
@@ -109,7 +111,7 @@ class NumericEmbedding(VGroup):
         self.light_color = light_color
 
         if values is None:
-            values = np.random.uniform(*value_range, size=length)
+            values = np.RNG.uniform(*value_range, size=length)
 
         self.values = values
         self.length = len(values)
@@ -186,7 +188,7 @@ class WeightMatrix(VGroup):
         self.high_negative_color = high_negative_color
 
         if values is None:
-            values = np.random.uniform(*value_range, size=shape)
+            values = np.RNG.uniform(*value_range, size=shape)
 
         self.values = values
 
@@ -321,7 +323,7 @@ class NeuralNetwork(VGroup):
         self.layers = VGroup()
         for n in layer_sizes:
             layer = VGroup(*[
-                Circle(radius=neuron_radius, color=WHITE, fill_opacity=random.random())
+                Circle(radius=neuron_radius, color=WHITE, fill_opacity=RNG.random())
                 for _ in range(n)
             ])
             layer.arrange(DOWN, buff=v_buff)
@@ -341,9 +343,9 @@ class NeuralNetwork(VGroup):
                         buff=neuron_radius
                     )
                     line.set_stroke(
-                        color=value_to_color(random.uniform(-10, 10)),
-                        width=max_stroke_width * random.random(),
-                        opacity=random.random() ** 2
+                        color=value_to_color(RNG.uniform(-10, 10)),
+                        width=max_stroke_width * RNG.random(),
+                        opacity=RNG.random() ** 2
                     )
                     layer_lines.add(line)
             self.lines.add(layer_lines)
@@ -419,7 +421,7 @@ class RandomizeMatrixEntries(Animation):
             entry.get_value() if hasattr(entry, 'get_value') else 0
             for entry in self.entries
         ]
-        self.target_values = np.random.uniform(
+        self.target_values = np.RNG.uniform(
             matrix.value_range[0],
             matrix.value_range[1],
             len(self.entries)
