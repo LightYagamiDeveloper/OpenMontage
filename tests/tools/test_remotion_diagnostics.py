@@ -102,7 +102,7 @@ def test_high_level_render_forwards_timeout_to_remotion(tool, tmp_path, monkeypa
                 "renderer_family": "explainer-data",
                 "cuts": [{"id": "c1", "source": "a1", "in_seconds": 0, "out_seconds": 2}],
             },
-            "asset_manifest": {"assets": [{"id": "a1", "path": "/tmp/a1.mp4"}]},
+            "asset_manifest": {"assets": [{"id": "a1", "path": "/srv/test/a1.mp4"}]},
             "output_path": str(tmp_path / "out.mp4"),
             "remotion_timeout_ms": 120000,
         }
@@ -168,7 +168,7 @@ def test_browser_and_concurrency_survive_the_high_level_render(tool, tmp_path, m
             "renderer_family": "explainer-data",
             "cuts": [{"id": "c1", "source": "a1", "in_seconds": 0, "out_seconds": 2}],
         },
-        "asset_manifest": {"assets": [{"id": "a1", "path": "/tmp/a1.mp4"}]},
+        "asset_manifest": {"assets": [{"id": "a1", "path": "/srv/test/a1.mp4"}]},
         "output_path": str(tmp_path / "out.mp4"),
         "remotion_browser_executable": str(browser),
         "remotion_concurrency": 2,
@@ -212,7 +212,7 @@ def test_high_level_render_forwards_browser_executable(tool, tmp_path, monkeypat
                 "renderer_family": "explainer-data",
                 "cuts": [{"id": "c1", "source": "a1", "in_seconds": 0, "out_seconds": 2}],
             },
-            "asset_manifest": {"assets": [{"id": "a1", "path": "/tmp/a1.mp4"}]},
+            "asset_manifest": {"assets": [{"id": "a1", "path": "/srv/test/a1.mp4"}]},
             "output_path": str(tmp_path / "out.mp4"),
             "remotion_browser_executable": "/custom/browser",
         }

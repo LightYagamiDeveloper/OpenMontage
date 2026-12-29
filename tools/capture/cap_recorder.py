@@ -130,8 +130,8 @@ def _is_cap_running() -> bool:
                 capture_output=True, text=True, timeout=5,
             )
             return result.returncode == 0
-    except Exception:
-        pass
+    except (OSError, subprocess.SubprocessError):
+        return False
     return False
 
 

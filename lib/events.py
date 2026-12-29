@@ -91,8 +91,8 @@ def emit_event(project_dir: Path | str, payload: dict[str, Any]) -> None:
         with _write_lock:
             with open(path, "a", encoding="utf-8") as f:
                 f.write(line + "\n")
-    except Exception:
-        pass
+    except OSError:
+        return
 
 
 def read_events(project_dir: Path | str, limit: Optional[int] = None) -> list[dict[str, Any]]:

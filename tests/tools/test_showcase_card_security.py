@@ -164,10 +164,10 @@ def test_background_color_injection_is_rejected(tmp_path):
 
 def test_filter_path_encodes_windows_drive_and_preserves_posix_paths():
     assert _safe_filter_path(PureWindowsPath(r"C:\Users\Jane Doe\text.txt")) == r"C\:/Users/Jane Doe/text.txt"
-    assert _safe_filter_path(PurePosixPath("/tmp/Jane Doe/text.txt")) == "/tmp/Jane Doe/text.txt"
-    assert _safe_filter_path(PurePosixPath("/tmp/time:12.txt")) == r"/tmp/time\:12.txt"
+    assert _safe_filter_path(PurePosixPath("/media/Jane Doe/text.txt")) == "/media/Jane Doe/text.txt"
+    assert _safe_filter_path(PurePosixPath("/media/time:12.txt")) == r"/media/time\:12.txt"
     with pytest.raises(ValueError, match="NUL"):
-        _safe_filter_path(PurePosixPath("/tmp/bad\x00.txt"))
+        _safe_filter_path(PurePosixPath("/media/bad\x00.txt"))
 
 
 @requires_ffmpeg

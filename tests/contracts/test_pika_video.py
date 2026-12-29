@@ -385,7 +385,7 @@ class TestPayload:
             ({"prompt": "x", "operation": "text_to_video", "image_url": "https://a/f.png"}, "use image_to_video"),
             ({"prompt": "x", "operation": "text_to_video", "reference_image_urls": ["https://a/1.png"]}, "use reference_to_video"),
             ({"prompt": "x", "image_url": "data:image/png;base64,AAAA"}, "http\\(s\\) URL"),
-            ({"prompt": "x", "image_url": "https://a/f.png", "image_path": "/tmp/f.png"}, "not both"),
+            ({"prompt": "x", "image_url": "https://a/f.png", "image_path": "/srv/test/f.png"}, "not both"),
             ({"prompt": "x", "reference_image_urls": [f"https://a/{i}.png" for i in range(10)]}, "At most 9 image"),
             ({"prompt": "x", "reference_video_urls": [f"https://a/{i}.mp4" for i in range(4)]}, "At most 3 video"),
             ({"prompt": "x", "reference_audio_urls": ["https://a/a.wav"]}, "at least one image or video"),

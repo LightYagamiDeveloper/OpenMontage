@@ -32,7 +32,7 @@ import type { ScreenshotStep } from "./components/ScreenshotScene";
 import { ProviderChip } from "./components/ProviderChip";
 import { resolveAsset } from "./lib/resolveAsset";
 import type { ParticleType } from "./components/ParticleOverlay";
-import { resolveTheme, type ThemeConfig, DEFAULT_THEME } from "./Root";
+import { resolveTheme, type ThemeConfig } from "./Root";
 
 // Load Space Grotesk font for cinematic typography
 const { fontFamily } = loadSpaceGrotesk(["400", "700"]);
@@ -84,7 +84,7 @@ function shiftColor(hex: string, amount: number): string {
 
 const AnimatedBackground: React.FC<{ theme: ThemeConfig }> = ({ theme }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
 
   const bg = theme.backgroundColor;
   const primary = theme.primaryColor;

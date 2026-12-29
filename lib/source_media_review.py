@@ -254,7 +254,7 @@ def review_source_media(
             registry.ensure_discovered()
             tool_registry = registry
         except Exception:
-            pass
+            tool_registry = None
 
     reviewed_files: list[dict[str, Any]] = []
     all_implications: list[str] = []

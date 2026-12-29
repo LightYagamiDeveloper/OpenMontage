@@ -152,7 +152,7 @@ def test_identify_face_payload_and_local_video_rejection():
     assert request["payload"] == {"video_url": "https://example.com/source.mp4"}
 
     try:
-        tool._build_identify_request({"video_path": "/tmp/local.mp4"})
+        tool._build_identify_request({"video_path": "/srv/test/local.mp4"})
     except ValueError as exc:
         assert "local video paths cannot be silently uploaded" in str(exc)
     else:

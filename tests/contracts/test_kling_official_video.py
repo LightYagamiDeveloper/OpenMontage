@@ -185,7 +185,7 @@ def test_video_omni_requires_reference_input_and_rejects_local_video_paths():
                 "prompt": "local video",
                 "api_family": "omni",
                 "operation": "reference_to_video",
-                "reference_video_path": "/tmp/ref.mp4",
+                "reference_video_path": "/srv/test/ref.mp4",
             }
         )
     except ValueError as exc:

@@ -234,7 +234,7 @@ class TestIdempotencyKeys:
         tool = HunyuanCloudVideo()
         base = {"prompt": "x"}
         assert tool.idempotency_key(base) == tool.idempotency_key(
-            {**base, "output_path": "/tmp/out.mp4", "timeout_seconds": 999}
+            {**base, "output_path": "/srv/test/out.mp4", "timeout_seconds": 999}
         )
 
 

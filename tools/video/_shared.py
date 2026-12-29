@@ -274,8 +274,8 @@ def get_torch_device() -> str:
             is_available = getattr(mps_backend, "is_available", lambda: False)()
             if is_built and is_available:
                 return "mps"
-    except Exception:
-        pass
+    except (OSError, AttributeError, RuntimeError):
+        return "cpu"
     return "cpu"
 
 

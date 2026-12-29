@@ -76,8 +76,8 @@ def cmd_open(project_id: str | None) -> int:
         url = f"http://127.0.0.1:{port}/p/{project_id}"
     try:
         webbrowser.open(url)
-    except Exception:
-        pass
+    except OSError:
+        print(f"backlot: could not open browser for {url}")
     print(f"backlot: {url}")
     return 0
 

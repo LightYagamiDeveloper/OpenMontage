@@ -440,7 +440,7 @@ def _cache_execute(fn: Callable) -> Callable:
                         data=getattr(result, "data", None),
                     )
         except Exception:
-            pass
+            return result
         return result
 
     wrapper._asset_cached = True  # type: ignore[attr-defined]

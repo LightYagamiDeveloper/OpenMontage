@@ -86,6 +86,6 @@ def test_single_image_keeps_exact_output_path(openai_tool, tmp_path):
 def test_multi_output_paths_are_suffixed_and_unique():
     from tools.graphics.openai_image import OpenAIImage
 
-    paths = OpenAIImage._output_paths("/tmp/art/pic.png", 3, "png")
+    paths = OpenAIImage._output_paths("/srv/test/art/pic.png", 3, "png")
     assert [p.name for p in paths] == ["pic_1.png", "pic_2.png", "pic_3.png"]
     assert len(set(paths)) == 3

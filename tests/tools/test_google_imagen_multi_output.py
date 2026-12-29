@@ -119,6 +119,6 @@ def test_single_image_keeps_exact_output_path(imagen_tool, tmp_path):
 def test_multi_output_paths_are_suffixed_and_unique():
     from tools.graphics.google_imagen import GoogleImagen
 
-    paths = GoogleImagen._output_paths("/tmp/art/pic.png", 3)
+    paths = GoogleImagen._output_paths("/srv/test/art/pic.png", 3)
     assert [p.name for p in paths] == ["pic_1.png", "pic_2.png", "pic_3.png"]
     assert len(set(paths)) == 3
