@@ -100,7 +100,6 @@ function fk(frame) {
       }
       for (const [ax, deg] of rotPart) localR = mm(localR, rotAxis(ax, deg));
     }
-    const myT = rootT ? add(rootT, j.offset) : worldPos; // root uses its position channels
     const myPos = rootT ? add(rootT, j.offset) : worldPos;
     if (rootT) pos[j.name] = myPos;
     const gR = mm(pR, localR);
