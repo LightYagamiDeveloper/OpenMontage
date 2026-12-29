@@ -16,7 +16,7 @@ transitive dependency that is never imported).
 ## True positives (fixed)
 
 | # | Sink | Why it was exploitable | Fix | Proof |
-|---|------|------------------------|-----|-------|
+| --- | --- | --- | --- | --- |
 | 1 | `tools/base_tool.py:653` (`run_command`), reached from `tools/video/video_compose.py:1070,1100,2121,2175` and `tools/video/remotion_caption_burn.py:510-520` | On Windows the resolved executable is `npx.cmd`. `CreateProcess` runs `.cmd` through `cmd.exe`, which re-parses the arguments: `&`, `\|`, `%` in an output path, project slug or option value become shell syntax (command injection). | New `node_cli_argv()`: for npm/npx shims invoke `node.exe` on the real `*-cli.js` entry point, never `cmd.exe`. Other batch shims keep working but refuse arguments carrying cmd.exe metacharacters. | `tests/tools/test_windows_cmd_shims.py::test_run_command_converts_npx_shim_before_spawning`, `::test_run_command_refuses_metachars_for_unconvertible_shim` |
 | 2 | `tools/video/hyperframes_compose.py:1396-1404` (`_run_hf`) | Same `npx.cmd` → `cmd.exe` path, with arguments built from `block_name`, `quality` and `output_path` tool inputs. | `_run_hf` builds its command through `node_cli_argv()`. | `tests/tools/test_windows_cmd_shims.py::test_hyperframes_run_hf_never_invokes_batch_shim` |
 | 3 | `tools/video/video_compose.py:1217` | `subprocess.run(["cmd", "/c", "rmdir", str(staging_dir)])` ran a literal `cmd.exe` with a path derived from the user's project directory name. | `staging_dir.rmdir()` (removes a Windows junction itself, never the target's contents). | `tests/tools/test_windows_cmd_shims.py::test_stale_junction_is_removed_without_cmd` |
@@ -62,7 +62,7 @@ Format: `file:line` — why it is not exploitable.
 ## Summary
 
 | Reported | True | Fixed | False positives |
-|---------:|-----:|------:|----------------:|
+| ---: | ---: | ---: | ---: |
 | 74 | 4 | 4 | 70 |
 
 Tests: `tests/tools/test_windows_cmd_shims.py` (9 tests) plus the full

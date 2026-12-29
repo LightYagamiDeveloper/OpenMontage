@@ -407,23 +407,30 @@ class VideoUnderstand(BaseTool):
 
         if model_name == "clip":
             model_id = "openai/clip-vit-base-patch32"
-            processor = CLIPProcessor.from_pretrained(model_id)
-            model = CLIPModel.from_pretrained(model_id).to(device)
+            revision = "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+            processor = CLIPProcessor.from_pretrained(model_id, revision=revision)
+            model = CLIPModel.from_pretrained(model_id, revision=revision).to(device)
             return model, processor, device
 
         if model_name == "blip2":
             model_id = "Salesforce/blip2-opt-2.7b"
-            processor = Blip2Processor.from_pretrained(model_id)
+            revision = "59a1ef6c1e5117b3f65523d1c6066825bcf315e3"
+            processor = Blip2Processor.from_pretrained(model_id, revision=revision)
             model = Blip2ForConditionalGeneration.from_pretrained(
-                model_id, torch_dtype=torch.float16 if device == "cuda" else torch.float32
+                model_id,
+                revision=revision,
+                torch_dtype=torch.float16 if device == "cuda" else torch.float32,
             ).to(device)
             return model, processor, device
 
         if model_name == "llava":
             model_id = "llava-hf/llava-1.5-7b-hf"
-            processor = AutoProcessor.from_pretrained(model_id)
+            revision = "b234b804b114d9e37bb655e11cbbb5f5e971b7a9"
+            processor = AutoProcessor.from_pretrained(model_id, revision=revision)
             model = AutoModelForCausalLM.from_pretrained(
-                model_id, torch_dtype=torch.float16 if device == "cuda" else torch.float32
+                model_id,
+                revision=revision,
+                torch_dtype=torch.float16 if device == "cuda" else torch.float32,
             ).to(device)
             return model, processor, device
 
