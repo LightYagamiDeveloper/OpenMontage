@@ -15,7 +15,7 @@ import argparse
 import json
 import math
 import os
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path

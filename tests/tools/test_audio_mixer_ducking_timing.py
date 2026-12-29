@@ -3,7 +3,7 @@
 import math
 import shutil
 import struct
-import subprocess
+from lib import safe_subprocess as subprocess
 import wave
 
 import pytest

@@ -2,7 +2,7 @@
 import json
 import math
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 
 import pytest

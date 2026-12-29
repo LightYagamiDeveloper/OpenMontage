@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import ast
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import tempfile
 import time
 from pathlib import Path

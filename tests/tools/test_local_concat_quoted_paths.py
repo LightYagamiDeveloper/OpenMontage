@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import tempfile
 import unittest
 from pathlib import Path

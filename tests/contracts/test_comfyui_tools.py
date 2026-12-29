@@ -7,7 +7,7 @@ schemas, status reporting, and cost estimates.
 
 import json
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 
 import pytest

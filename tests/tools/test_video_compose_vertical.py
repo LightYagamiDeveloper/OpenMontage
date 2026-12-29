@@ -10,7 +10,7 @@ path on a tiny lavfi fixture and assert the output dimensions.
 from __future__ import annotations
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 
 import pytest

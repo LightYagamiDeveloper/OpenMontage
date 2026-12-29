@@ -7,7 +7,7 @@ Two creator-facing gaps:
      browser setup failed opaquely with no way to raise the limit.
 """
 
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 from pathlib import Path
 

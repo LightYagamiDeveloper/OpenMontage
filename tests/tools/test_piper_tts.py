@@ -1,6 +1,6 @@
 """Piper on Windows: UTF-8 stdin and explicit-model routing through selectors."""
 
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 
 import pytest

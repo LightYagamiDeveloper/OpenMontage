@@ -1,7 +1,7 @@
 """Parallel native chromakey calls own their frame workspace and cleanup."""
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 from concurrent.futures import ThreadPoolExecutor
 from threading import Barrier, Lock
 from types import SimpleNamespace

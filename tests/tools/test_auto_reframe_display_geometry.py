@@ -2,7 +2,7 @@
 
 import json
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 from fractions import Fraction
 
 import pytest

@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import argparse
 import os
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 import time
 import urllib.request

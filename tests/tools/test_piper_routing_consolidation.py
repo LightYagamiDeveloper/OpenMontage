@@ -1,6 +1,6 @@
 """Piper's routing witness and CLI must agree on installed voice locations."""
 
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 
 import pytest

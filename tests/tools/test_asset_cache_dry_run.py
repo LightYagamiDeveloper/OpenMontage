@@ -1,7 +1,7 @@
 """Documented preflight must not restore cached files or overwrite outputs."""
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 
 import pytest
 

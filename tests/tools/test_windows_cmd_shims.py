@@ -10,7 +10,7 @@ point instead, and to fail closed when that is not possible.
 from __future__ import annotations
 
 import os
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 from types import SimpleNamespace
 

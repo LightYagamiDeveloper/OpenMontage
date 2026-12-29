@@ -1,6 +1,6 @@
 """Scene-guided samples must belong to the scene they describe."""
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 
 import pytest
 

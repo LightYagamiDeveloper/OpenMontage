@@ -1,7 +1,7 @@
 """Transcript text stays literal while generated karaoke markup remains active."""
 import json
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 
 import pytest
 

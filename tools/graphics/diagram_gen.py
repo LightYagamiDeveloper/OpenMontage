@@ -11,7 +11,7 @@ import functools
 import json
 import re
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import time
 from pathlib import Path
 from typing import Any, Optional

@@ -1,5 +1,5 @@
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import math
 import struct
 import wave

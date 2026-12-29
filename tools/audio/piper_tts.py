@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import os
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import time
 from pathlib import Path
 from typing import Any

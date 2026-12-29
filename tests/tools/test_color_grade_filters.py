@@ -10,7 +10,7 @@
 from __future__ import annotations
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 from pathlib import Path
 

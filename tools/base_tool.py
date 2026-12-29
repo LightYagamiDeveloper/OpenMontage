@@ -12,7 +12,7 @@ import inspect
 import json
 import os
 import platform
-import subprocess
+from lib import safe_subprocess as subprocess
 import shutil
 import time
 import uuid

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 import unittest
 from pathlib import Path

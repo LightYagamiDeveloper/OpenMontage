@@ -7,7 +7,7 @@ track plus one music bed, with ducking enabled (the default) — always failed.
 """
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 from pathlib import Path
 

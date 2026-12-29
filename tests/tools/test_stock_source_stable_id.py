@@ -7,7 +7,7 @@ Retains cross-process coverage with PR #597's shared 64-bit stable_url_id.
 
 import os
 from pathlib import Path
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 
 from tools.video.stock_sources.base import stable_url_id

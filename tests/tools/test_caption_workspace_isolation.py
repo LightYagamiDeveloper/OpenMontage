@@ -2,7 +2,7 @@
 
 import re
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Barrier, Lock

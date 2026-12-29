@@ -60,7 +60,7 @@ def _probe_video(path: Path, tool_registry: Any) -> dict[str, Any]:
     # richer audio_probe fields survive.
     if not result["technical_probe"].get("resolution"):
         try:
-            import subprocess
+            from lib import safe_subprocess as subprocess
             cmd = [
                 "ffprobe", "-v", "quiet", "-print_format", "json",
                 "-show_format", "-show_streams", str(path),
@@ -152,7 +152,7 @@ def _probe_audio(path: Path, tool_registry: Any) -> dict[str, Any]:
     # Fallback ffprobe
     if not result["technical_probe"]:
         try:
-            import subprocess
+            from lib import safe_subprocess as subprocess
             cmd = [
                 "ffprobe", "-v", "quiet", "-print_format", "json",
                 "-show_format", "-show_streams", str(path),

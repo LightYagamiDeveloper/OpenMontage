@@ -7,7 +7,7 @@ scene classification. Primary use case: visual QA for automated video review.
 
 from __future__ import annotations
 
-import subprocess
+from lib import safe_subprocess as subprocess
 import tempfile
 import time
 from pathlib import Path

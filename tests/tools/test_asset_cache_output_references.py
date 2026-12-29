@@ -1,7 +1,7 @@
 """A cache hit must report the materialized output, not an earlier destination."""
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 
 import pytest

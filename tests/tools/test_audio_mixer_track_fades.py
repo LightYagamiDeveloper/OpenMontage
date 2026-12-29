@@ -1,7 +1,7 @@
 """Regression tests for delayed per-track fades in ``audio_mixer``."""
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace

@@ -10,7 +10,7 @@ the background to the actual frame dimensions.
 """
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 from pathlib import Path
 

@@ -18,7 +18,7 @@ videos and assert the review is both accurate and schema-valid.
 """
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 from pathlib import Path
 

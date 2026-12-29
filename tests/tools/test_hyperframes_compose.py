@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 from typing import Any
 
@@ -475,7 +475,7 @@ def test_hyperframes_render_requires_workspace():
 
 def test_hyperframes_render_resolves_relative_output_path_once(tmp_path, monkeypatch):
     """A successful CLI render must not be reported missing for a relative path."""
-    import subprocess
+    from lib import safe_subprocess as subprocess
 
     from tools.base_tool import ToolResult
 
@@ -643,7 +643,7 @@ def test_runtime_swap_detected_flips_when_proposal_packet_disagrees(tmp_path):
     check read a metadata field no one writes. The fix accepts
     `proposal_packet` directly so the signal actually fires."""
     # Build a minimal real MP4 so final_review can probe it.
-    import subprocess
+    from lib import safe_subprocess as subprocess
 
     mp4 = tmp_path / "tiny.mp4"
     subprocess.run(
@@ -683,7 +683,7 @@ def test_runtime_swap_detected_flips_when_proposal_packet_disagrees(tmp_path):
 
 @needs_ffmpeg
 def test_runtime_swap_detected_stays_false_when_proposal_matches(tmp_path):
-    import subprocess
+    from lib import safe_subprocess as subprocess
 
     mp4 = tmp_path / "tiny.mp4"
     subprocess.run(
@@ -932,7 +932,7 @@ def test_run_final_review_includes_transcript_comparison_section(tmp_path):
     """Regression: the `transcript_comparison` section must ALWAYS appear in
     the final_review output — even when the caller doesn't provide a
     transcript. A missing section = silent governance failure."""
-    import subprocess
+    from lib import safe_subprocess as subprocess
 
     # Build a minimal MP4 so _run_final_review can probe it.
     mp4 = tmp_path / "out.mp4"

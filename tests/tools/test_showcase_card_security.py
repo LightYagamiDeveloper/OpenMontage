@@ -15,7 +15,7 @@ Covers two issues raised on review of the initial subtitle-style fix:
 from __future__ import annotations
 
 import shutil
-import subprocess
+from lib import safe_subprocess as subprocess
 import tempfile
 from pathlib import PurePosixPath, PureWindowsPath
 

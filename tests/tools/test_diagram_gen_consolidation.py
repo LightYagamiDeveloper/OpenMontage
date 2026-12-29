@@ -1,6 +1,6 @@
 """The merged cache contract retains layout inputs and explicit fallback policy."""
 
-import subprocess
+from lib import safe_subprocess as subprocess
 
 import pytest
 

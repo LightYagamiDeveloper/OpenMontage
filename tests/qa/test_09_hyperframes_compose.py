@@ -16,7 +16,7 @@ What each step proves:
 
 from __future__ import annotations
 
-import subprocess
+from lib import safe_subprocess as subprocess
 import sys
 from pathlib import Path
 

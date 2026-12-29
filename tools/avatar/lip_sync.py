@@ -8,7 +8,7 @@ with translated audio and make the speaker's lips match.
 from __future__ import annotations
 
 import os
-import subprocess
+from lib import safe_subprocess as subprocess
 import time
 from pathlib import Path
 from typing import Any

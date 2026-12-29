@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-import subprocess
+from lib import safe_subprocess as subprocess
 from pathlib import Path
 
 from tools.base_tool import ToolResult

@@ -34,7 +34,7 @@ No CLIP model. No embeddings. No corpus index. Just files on disk.
 from __future__ import annotations
 
 from contextlib import contextmanager
-import subprocess
+from lib import safe_subprocess as subprocess
 import time
 import urllib.parse
 from pathlib import Path
