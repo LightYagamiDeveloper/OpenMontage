@@ -296,6 +296,7 @@ class ShowcaseCard(BaseTool):
         with tempfile.TemporaryDirectory(prefix="showcase_card_text_") as text_tmp_dir_str:
             text_tmp_dir = Path(text_tmp_dir_str)
 
+
             # Build filter chain
             filters = [
                 f"scale={out_w}:{scaled_h}",

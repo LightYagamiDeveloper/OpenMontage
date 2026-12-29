@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -139,7 +140,7 @@ def test_dry_run_returns_approval_and_sends_nothing(fake, clip, tmp_path):
     role, path = quote[quote.index("--in") + 1].split("=", 1)
     assert role == "source"
     assert path.startswith(str(tmp_path / "home" / "cache" / "openmontage"))
-    assert open(path, "rb").read() == b"small-clip"
+    assert Path(path).read_bytes() == b"small-clip"
     assert quote[-3:] == ["--target", "prop:openmontage", "--json"]
 
 

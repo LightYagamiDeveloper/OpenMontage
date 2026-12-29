@@ -23,6 +23,7 @@ from lib.pipeline_loader import (
     get_stage_order,
     list_pipelines,
 )
+from schemas.artifacts import list_schemas
 
 
 class TestTalkingHeadManifest:
