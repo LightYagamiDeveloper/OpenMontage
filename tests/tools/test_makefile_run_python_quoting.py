@@ -58,9 +58,9 @@ def _posix_shell() -> str | None:
 
 @pytest.mark.skipif(shutil.which("make") is None, reason="make is not installed")
 @pytest.mark.skipif(
-    sys.platform == "win32" and _posix_shell() is None,
+    _posix_shell() is None,
     reason=(
-        "GNU make on Windows runs recipes in cmd.exe when sh is not available; "
+        "A POSIX shell is required for the Makefile recipes; "
         "the Makefile recipes and the .venv/bin/python fixture are POSIX sh"
     ),
 )

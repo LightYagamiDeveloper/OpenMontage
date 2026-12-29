@@ -201,7 +201,7 @@ def _run_execute(tmp_path, monkeypatch, inputs, *, remotion=True):
         if cmd[0] == "ffmpeg":
             vf = cmd[cmd.index("-vf") + 1]
             path = vf.split("subtitles='", 1)[1].split("'", 1)[0].replace("\\:", ":")
-            srt_texts.append(open(path, encoding="utf-8").read())
+            srt_texts.append(Path(path).read_text(encoding="utf-8"))
         output.write_bytes(b"rendered")
         return subprocess.CompletedProcess(cmd, 0, stdout="")
 
