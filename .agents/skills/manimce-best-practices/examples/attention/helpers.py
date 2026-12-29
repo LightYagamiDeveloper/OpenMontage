@@ -304,7 +304,7 @@ class NeuralNetwork(VGroup):
 
     def __init__(
         self,
-        layer_sizes=[6, 12, 6],
+        layer_sizes=None,
         neuron_radius=0.1,
         v_buff=0.3,
         h_buff=1.5,
@@ -313,6 +313,8 @@ class NeuralNetwork(VGroup):
     ):
         super().__init__(**kwargs)
 
+        if layer_sizes is None:
+            layer_sizes = [6, 12, 6]
         self.max_stroke_width = max_stroke_width
 
         # Create layers

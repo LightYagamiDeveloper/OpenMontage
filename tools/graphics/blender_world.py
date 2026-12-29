@@ -164,7 +164,7 @@ class BlenderWorld(BaseTool):
                 try:
                     path.resolve().relative_to(base)
                     return True
-                except Exception:
+                except ValueError:
                     continue
             return False
 
@@ -234,7 +234,8 @@ class BlenderWorld(BaseTool):
         )
         blend_path, err = _safe_path("blend_path", blend_raw)
         if err: return ToolResult(success=False, error=err)
-        assert blend_path is not None
+        if blend_path is None:
+            return ToolResult(success=False, error="blend_path could not be resolved")
         blend_path.parent.mkdir(parents=True, exist_ok=True)
         spec_path = blend_path.with_suffix(".world.json")
         spec_path.write_text(json.dumps(inputs["world_spec"], indent=2), encoding="utf-8")

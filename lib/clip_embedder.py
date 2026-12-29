@@ -87,7 +87,8 @@ def embed_images(image_paths: Sequence[Union[str, Path]]) -> np.ndarray:
     from PIL import Image  # type: ignore
 
     _load()
-    assert _MODEL is not None and _PROCESSOR is not None
+    if _MODEL is None or _PROCESSOR is None:
+        raise RuntimeError("CLIP model failed to load")
 
     images = []
     for p in image_paths:
@@ -116,7 +117,8 @@ def embed_texts(texts: Sequence[str]) -> np.ndarray:
     import torch  # type: ignore
 
     _load()
-    assert _MODEL is not None and _PROCESSOR is not None
+    if _MODEL is None or _PROCESSOR is None:
+        raise RuntimeError("CLIP model failed to load")
 
     # Empty strings break the processor — substitute a placeholder so
     # the alignment with caller indices stays intact.

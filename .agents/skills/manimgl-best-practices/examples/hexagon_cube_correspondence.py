@@ -68,7 +68,9 @@ class HexagonCubeCorrespondence(InteractiveScene):
         )
         self.wait(2)
 
-    def get_half_cube(self, coords=(0, 0, 0), side_length=1, colors=None, shared_corner=[1, 1, 1], grid=False):
+    def get_half_cube(self, coords=(0, 0, 0), side_length=1, colors=None, shared_corner=None, grid=False):
+        if shared_corner is None:
+            shared_corner = [1, 1, 1]
         """Create three visible faces of a cube (half-cube) that would be seen from the [1,1,1] direction."""
         if colors is None:
             colors = self.colors

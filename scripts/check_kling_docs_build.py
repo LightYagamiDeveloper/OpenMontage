@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -21,6 +22,9 @@ DOCS_URL = "https://kling.ai/document-api/api/video/3-0-turbo/text-to-video"
 
 def main() -> int:
     expected = json.loads(FIXTURE.read_text(encoding="utf-8"))
+    parsed = urllib.parse.urlparse(DOCS_URL)
+    if parsed.scheme not in ("http", "https"):
+        raise ValueError(f"Unsupported URL scheme: {parsed.scheme}")
     with urllib.request.urlopen(DOCS_URL, timeout=20) as response:
         html = response.read().decode("utf-8", errors="ignore")
     match = re.search(r'<meta name="buildId" content="([^"]+)"', html)

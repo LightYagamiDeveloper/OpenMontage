@@ -479,7 +479,8 @@ class MiniMaxVideo(BaseTool):
             api_version = "v1"
         if validation_error:
             return ToolResult(success=False, error=validation_error)
-        assert payload is not None
+        if payload is None:
+            return ToolResult(success=False, error="MiniMax payload construction returned no payload")
 
         headers = {
             "Authorization": f"Bearer {api_key}",

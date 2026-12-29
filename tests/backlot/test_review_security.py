@@ -11,6 +11,20 @@ from scripts import backlot_watch_captures
 from tools.graphics import blender_world
 
 
+def _load_script_module(name: str):
+    if name == "atelier_snapshots":
+        from scripts import atelier_snapshots as mod
+    elif name == "backlot_screenshot_stage":
+        from scripts import backlot_screenshot_stage as mod
+    elif name == "backlot_visual_eval":
+        from scripts import backlot_visual_eval as mod
+    elif name == "backlot_watch_captures":
+        from scripts import backlot_watch_captures as mod
+    else:
+        raise ValueError(f"Unexpected script module: {name}")
+    return mod
+
+
 class ReviewSecurityTests(unittest.TestCase):
     def test_redirects_stay_on_loopback(self):
         class Handler(BaseHTTPRequestHandler):
@@ -46,7 +60,7 @@ class ReviewSecurityTests(unittest.TestCase):
     def test_windows_npx_is_direct_or_fails_closed(self):
         for name in ("backlot_watch_captures", "backlot_visual_eval", "backlot_screenshot_stage", "atelier_snapshots"):
             try:
-                module = importlib.import_module(f"scripts.{name}")
+                module = _load_script_module(name)
             except ModuleNotFoundError as exc:
                 if exc.name == "PIL":
                     with self.subTest(script=name):

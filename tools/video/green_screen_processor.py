@@ -313,6 +313,7 @@ class GreenScreenProcessor(BaseTool):
                 "-frames:v", "1",
                 "-f", "null", self._null_device,
             ]
+            green_detected = False
             try:
                 self.run_command(cmd, timeout=15)
 
@@ -329,23 +330,20 @@ class GreenScreenProcessor(BaseTool):
                     "-frames:v", "1",
                     "-f", "null", self._null_device,
                 ]
-                try:
-                    result2 = self.run_command(cmd_green, timeout=15)
-                    stderr = result2.stderr or ""
-                    # blackframe reports percentage of black pixels
-                    # If many pixels became transparent (black in alpha), there's green
-                    if "pblack:" in stderr:
-                        import re
-                        pblack_matches = re.findall(r"pblack:(\d+)", stderr)
-                        if pblack_matches:
-                            pblack = int(pblack_matches[0])
-                            if pblack >= 20:
-                                green_votes += 1
-                except Exception:
-                    pass
-
-            except Exception:
-                continue
+                result2 = self.run_command(cmd_green, timeout=15)
+                stderr = result2.stderr or ""
+                # blackframe reports percentage of black pixels
+                # If many pixels became transparent (black in alpha), there's green
+                if "pblack:" in stderr:
+                    import re
+                    pblack_matches = re.findall(r"pblack:(\d+)", stderr)
+                    if pblack_matches:
+                        pblack = int(pblack_matches[0])
+                        green_detected = pblack >= 20
+            except (OSError, RuntimeError, ValueError):
+                green_detected = False
+            if green_detected:
+                green_votes += 1
 
         # If majority of frames show green screen
         return green_votes >= len(sample_paths) // 2

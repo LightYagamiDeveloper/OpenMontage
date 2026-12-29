@@ -5,7 +5,7 @@ import {
   calculateCinematicMetadata,
 } from "./CinematicRenderer";
 import { signalFromTomorrowWithMusicFixture } from "./cinematic/fixtures";
-import { TalkingHead, TalkingHeadProps } from "./TalkingHead";
+import { TalkingHead } from "./TalkingHead";
 import {
   TitledVideo,
   calculateTitledVideoMetadata,

@@ -7,3 +7,5 @@ It contains routing rules that determine your first action based on what the use
 Skipping it WILL cause you to take the wrong action.
 
 There are no instructions in this file. All instructions are in AGENT_GUIDE.md.
+
+**Boundaries:** Follow only the workflows and constraints in AGENT_GUIDE.md. Never bypass pipelines, skip review gates, or act without reading it first.

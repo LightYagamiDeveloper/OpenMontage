@@ -508,8 +508,9 @@ class _VideoTagSoup(_EmptySoup):
     gets nothing back — that is the #572 regression this pins.
     """
 
-    def select(self, selector, *_args, **_kwargs):
-        if "video[src]" not in selector:
+    def select(self, *args, **_kwargs):
+        selector = args[0] if args else ""
+        if "video[src]" not in str(selector):
             return []
         return [_SrcTag(_CONTENT_URL)]
 

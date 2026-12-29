@@ -222,14 +222,14 @@ class HunyuanCloudVideo(BaseTool):
         if model == _MODEL_I2V:
             # YT-Video-2.0 has resolution-tiered pricing
             if resolution in ("720p", "1080p"):
-                credits = 5.0
+                credits_cost = 5.0
             else:
-                credits = 2.0  # 480p and below
+                credits_cost = 2.0  # 480p and below
         else:
             # HY-Video-1.5 (and fallback for unknown models)
-            credits = 1.5
+            credits_cost = 1.5
 
-        return round(credits * _CREDIT_TO_USD, 2)
+        return round(credits_cost * _CREDIT_TO_USD, 2)
 
     def estimate_runtime(self, inputs: dict[str, Any]) -> float:
         """Estimate wall-clock time in seconds.

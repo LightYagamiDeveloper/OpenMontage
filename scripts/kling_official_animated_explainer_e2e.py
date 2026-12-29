@@ -147,7 +147,8 @@ def _rank_selectors(voice_id: str, voice_language: str, voice_speed: float) -> d
     tts = registry.get("tts_selector")
     image = registry.get("image_selector")
     video = registry.get("video_selector")
-    assert tts and image and video
+    if not (tts and image and video):
+        raise RuntimeError("Animated explainer setup requires tts, image, and video tools")
 
     tts_rank = tts.execute(
         {
@@ -260,7 +261,8 @@ def _run_live_tts(
     include_account_usage: bool,
 ) -> dict[str, Any]:
     tts = registry.get("tts_selector")
-    assert tts
+    if not tts:
+        raise RuntimeError("Kling TTS tool is required")
 
     audio_dir = project_dir / "assets" / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
@@ -311,7 +313,8 @@ def _run_live_full(
 ) -> dict[str, Any]:
     image = registry.get("image_selector")
     video = registry.get("video_selector")
-    assert image and video
+    if not (image and video):
+        raise RuntimeError("Kling image and video tools are required")
 
     assets = project_dir / "assets"
     image_dir = assets / "images"
@@ -479,7 +482,8 @@ def _run_live_avatar_suite(
     image = registry.get("image_selector")
     avatar = registry.get("kling_avatar")
     lip_sync = registry.get("kling_lip_sync")
-    assert image and avatar and lip_sync
+    if not (image and avatar and lip_sync):
+        raise RuntimeError("Kling image, avatar, and lip-sync tools are required")
 
     assets_dir = project_dir / "assets"
     image_dir = assets_dir / "images"

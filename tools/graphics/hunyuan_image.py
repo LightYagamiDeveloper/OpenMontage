@@ -236,8 +236,8 @@ class HunyuanImage(BaseTool):
         Source: https://cloud.tencent.com.cn/document/product/1823/130054
         """
         _CREDIT_TO_USD = 1.2 / 7.2  # 1 credit = 1.2 RMB, ~7.2 RMB/USD
-        credits = 0.5
-        return round(credits * _CREDIT_TO_USD, 2)
+        credits_cost = 0.5
+        return round(credits_cost * _CREDIT_TO_USD, 2)
 
     def estimate_runtime(self, inputs: dict[str, Any]) -> float:
         """Estimate wall-clock time in seconds.

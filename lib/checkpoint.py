@@ -105,8 +105,11 @@ def _validate_style_playbook(style_playbook: str | None) -> None:
 
         load_playbook(style_playbook)
     except Exception as exc:
+        available: list[str] = []
         try:
-            available = list_playbooks()
+            from styles.playbook_loader import list_playbooks as _list_playbooks
+
+            available = _list_playbooks()
         except Exception:
             available = []
         raise CheckpointValidationError(

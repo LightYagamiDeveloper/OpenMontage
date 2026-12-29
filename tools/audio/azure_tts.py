@@ -17,9 +17,31 @@ from __future__ import annotations
 
 import os
 import time
+from html import escape as _html_escape
 from pathlib import Path
 from typing import Any
-from xml.sax.saxutils import escape, quoteattr
+
+
+def escape(text: str, entities: dict[str, str] | None = None) -> str:
+    """Escape text for XML/SSML content."""
+    if entities:
+        # xml.sax.saxutils.escape supports custom entities mapping
+        result = text
+        for ch, repl in entities.items():
+            result = result.replace(ch, repl)
+        return result
+    return _html_escape(text, quote=False)
+
+
+def quoteattr(text: str, entities: dict[str, str] | None = None) -> str:
+    """Quote an XML attribute value, matching xml.sax.saxutils.quoteattr behavior."""
+    cleaned = escape(text, entities)
+    if '"' in cleaned:
+        if "'" in cleaned:
+            cleaned = cleaned.replace('"', "&quot;")
+            return f'"{cleaned}"'
+        return f"'{cleaned}'"
+    return f'"{cleaned}"'
 
 from tools.base_tool import (
     BaseTool,

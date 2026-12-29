@@ -142,12 +142,14 @@ class WeightMatrix(DecimalMatrix):
         ellipses_col=-2,
         num_decimal_places=1,
         bracket_h_buff=0.1,
-        decimal_config=dict(include_sign=True),
+        decimal_config=None,
         low_positive_color=BLUE_E,
         high_positive_color=BLUE_B,
         low_negative_color=RED_E,
         high_negative_color=RED_B,
     ):
+        if decimal_config is None:
+            decimal_config = {"include_sign": True}
         if values is not None:
             shape = values.shape
         self.shape = shape

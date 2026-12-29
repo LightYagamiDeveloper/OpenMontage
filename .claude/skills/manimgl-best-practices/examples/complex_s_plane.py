@@ -184,7 +184,9 @@ class SPlaneVisualization(InteractiveScene):
         )
         return v_line
 
-    def play_time_forward(self, duration, added_anims=[]):
+    def play_time_forward(self, duration, added_anims=None):
+        if added_anims is None:
+            added_anims = []
         """Utility to animate time passing."""
         self.t_tracker.set_value(0)
         self.play(

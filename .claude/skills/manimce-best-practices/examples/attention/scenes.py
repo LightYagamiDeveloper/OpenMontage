@@ -42,7 +42,6 @@ class AttentionPatterns(Scene):
         word_mobs = VGroup()
 
         # Create individual word mobjects
-        phrase_mob.get_left()[0]
         for word in words:
             # Find the word in the phrase
             word_mob = Text(word, font_size=36)

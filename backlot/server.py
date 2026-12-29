@@ -344,7 +344,7 @@ def _thumbnail_for(source: Path, width: int) -> Optional[Path]:
     try:
         import hashlib
         stat = source.stat()
-        key = hashlib.sha1(
+        key = hashlib.sha256(
             f"{source}|{stat.st_mtime_ns}|{stat.st_size}|{width}".encode(),
             usedforsecurity=False,
         ).hexdigest()[:20]

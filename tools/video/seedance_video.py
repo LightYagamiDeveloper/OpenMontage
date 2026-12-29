@@ -289,10 +289,12 @@ class SeedanceVideo(BaseTool):
 
         if operation == "reference_to_video":
             ref_image_urls = list(inputs.get("reference_image_urls") or [])
-            for local_path in inputs.get("reference_image_paths") or []:
-                from tools.video._shared import upload_image_fal
+            local_paths = list(inputs.get("reference_image_paths") or [])
+            if local_paths:
+                from tools.video._shared import upload_image_fal as _upload_image_fal
 
-                ref_image_urls.append(upload_image_fal(local_path))
+                for local_path in local_paths:
+                    ref_image_urls.append(_upload_image_fal(local_path))
             max_images = 30 if model_version == "2.5" else 9
             max_videos = 10 if model_version == "2.5" else 3
             max_audios = 10 if model_version == "2.5" else 3

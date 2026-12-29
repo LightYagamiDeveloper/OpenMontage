@@ -12,7 +12,7 @@ from collections import deque
 from pathlib import Path
 
 import pytest
-from requests.exceptions import ConnectionError, Timeout
+from requests.exceptions import ConnectionError as RequestsConnectionError, Timeout
 
 from tools.base_tool import (
     BaseTool,
@@ -463,7 +463,7 @@ class TestLifecycle:
 
 
 class TestBilling:
-    @pytest.mark.parametrize("error", [ConnectionError("offline"), Timeout("timed out"),
+    @pytest.mark.parametrize("error", [RequestsConnectionError("offline"), Timeout("timed out"),
                                        module.PikaAPIError("unavailable", status=503)])
     @pytest.mark.parametrize("recovers", [False, True])
     def test_refresh_errors_preserve_completed_video(self, error, recovers, pika_env, fake_http,

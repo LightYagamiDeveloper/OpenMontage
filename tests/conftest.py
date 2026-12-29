@@ -35,7 +35,7 @@ import pytest
 
 _ALLOW_ENV_FLAG = "OPENMONTAGE_ALLOW_NETWORK"
 
-_LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1", "0.0.0.0", ""}
+_LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1", ""}
 
 _real_connect = socket.socket.connect
 _real_connect_ex = socket.socket.connect_ex

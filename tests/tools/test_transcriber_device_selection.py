@@ -52,11 +52,14 @@ def test_transcriber_falls_back_when_cuda_fails_during_iteration(monkeypatch, tm
 
         def transcribe(self, *args, **kwargs):
             if self.device == "cuda":
-                def broken_iterator():
-                    raise RuntimeError("cublas64_12.dll not found")
-                    yield
+                class _BrokenIter:
+                    def __iter__(self):
+                        return self
 
-                return broken_iterator(), _Info()
+                    def __next__(self):
+                        raise RuntimeError("cublas64_12.dll not found")
+
+                return _BrokenIter(), _Info()
             return iter(()), _Info()
 
     monkeypatch.setitem(

@@ -391,7 +391,7 @@ class BFLClient:
 
         try:
             error_data = response.json()
-        except:
+        except Exception:
             error_data = {"message": response.text}
 
         error_code = error_data.get("error", "unknown")

@@ -19,7 +19,11 @@ class StateTracker(ValueTracker):
     Tracks the state of the block collision process.
     """
 
-    def __init__(self, blocks, initial_positions=[8, 5], initial_velocities=[-1, 0]):
+    def __init__(self, blocks, initial_positions=None, initial_velocities=None):
+        if initial_positions is None:
+            initial_positions = [8, 5]
+        if initial_velocities is None:
+            initial_velocities = [-1, 0]
         sqrt_m1, sqrt_m2 = self.sqrt_mass_vect = np.sqrt([b.mass for b in blocks])
         self.theta = math.atan2(sqrt_m2, sqrt_m1)
 
