@@ -457,9 +457,10 @@ class MathAnimate(BaseTool):
             return info
 
         try:
+            ffprobe = shutil.which("ffprobe") or "ffprobe"
             proc = subprocess.run(
                 [
-                    "ffprobe", "-v", "quiet",
+                    ffprobe, "-v", "quiet",
                     "-print_format", "json",
                     "-show_format", "-show_streams",
                     str(path),

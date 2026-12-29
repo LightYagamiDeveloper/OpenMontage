@@ -152,12 +152,13 @@ class MusicLibrary(BaseTool):
     @staticmethod
     def _probe_duration(path: Path) -> Optional[float]:
         """Best-effort track duration via ffprobe; None if unavailable."""
-        if shutil.which("ffprobe") is None:
+        ffprobe = shutil.which("ffprobe")
+        if ffprobe is None:
             return None
         try:
             out = subprocess.run(
                 [
-                    "ffprobe",
+                    ffprobe,
                     "-v",
                     "error",
                     "-show_entries",

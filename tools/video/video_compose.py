@@ -407,9 +407,10 @@ class VideoCompose(BaseTool):
         needed, keeping the concat segment layout consistent.
         """
         try:
+            ffprobe = shutil.which("ffprobe") or "ffprobe"
             out = subprocess.check_output(
                 [
-                    "ffprobe", "-v", "error",
+                    ffprobe, "-v", "error",
                     "-select_streams", "a",
                     "-show_entries", "stream=codec_type",
                     "-of", "default=nw=1:nk=1",

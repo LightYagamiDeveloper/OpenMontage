@@ -113,8 +113,9 @@ def _is_cap_running() -> bool:
     sys_platform = platform.system()
     try:
         if sys_platform == "Windows":
+            tasklist = shutil.which("tasklist") or "tasklist"
             result = subprocess.run(
-                ["tasklist", "/FI", "IMAGENAME eq Cap.exe", "/NH"],
+                [tasklist, "/FI", "IMAGENAME eq Cap.exe", "/NH"],
                 capture_output=True, text=True, timeout=5,
             )
             return "Cap.exe" in result.stdout

@@ -256,8 +256,9 @@ class VideoUnderstand(BaseTool):
     def _video_duration_seconds(video_path: Path) -> float | None:
         """Duration via ffprobe, or None when it cannot be determined."""
         try:
+            ffprobe = shutil.which("ffprobe") or "ffprobe"
             out = subprocess.run(
-                ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                [ffprobe, "-v", "error", "-show_entries", "format=duration",
                  "-of", "default=noprint_wrappers=1:nokey=1", str(video_path)],
                 capture_output=True, text=True, timeout=30,
             ).stdout.strip()
@@ -294,8 +295,9 @@ class VideoUnderstand(BaseTool):
                 select_expr = "+".join(
                     f"eq(n\\,{idx})" for idx in frames_to_extract
                 )
+                ffmpeg = shutil.which("ffmpeg") or "ffmpeg"
                 subprocess.run(
-                    ["ffmpeg", "-i", str(video_path),
+                    [ffmpeg, "-i", str(video_path),
                      "-vf", f"select='{select_expr}'",
                      "-vsync", "vfr",
                      str(tmp / "frame_%04d.png"),
@@ -320,8 +322,9 @@ class VideoUnderstand(BaseTool):
             else:
                 # No duration — a stream, or no ffprobe on PATH. Fall back to
                 # an even pass over the file rather than returning nothing.
+                ffmpeg = shutil.which("ffmpeg") or "ffmpeg"
                 subprocess.run(
-                    ["ffmpeg", "-i", str(video_path),
+                    [ffmpeg, "-i", str(video_path),
                      "-vsync", "vfr", "-frames:v", str(max_frames),
                      str(tmp / "frame_%04d.png"),
                      "-y", "-loglevel", "error"],

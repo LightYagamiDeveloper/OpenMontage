@@ -349,12 +349,13 @@ class ComfyUIMusic(BaseTool):
     @staticmethod
     def _probe_duration(path: Path) -> float | None:
         """Best-effort track duration via ffprobe; None if unavailable."""
-        if shutil.which("ffprobe") is None:
+        ffprobe = shutil.which("ffprobe")
+        if ffprobe is None:
             return None
         try:
             out = subprocess.run(
                 [
-                    "ffprobe", "-v", "error",
+                    ffprobe, "-v", "error",
                     "-show_entries", "format=duration",
                     "-of", "default=noprint_wrappers=1:nokey=1",
                     str(path),

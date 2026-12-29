@@ -264,7 +264,8 @@ def stage_project(pid: str, title: str, palette: str, scenes: list, *,
     renders = pdir / "renders"
     renders.mkdir(exist_ok=True)
     first_frame = pdir / "assets" / "images" / f"{scenes[0][0]}.png"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1",
+    ffmpeg = shutil.which("ffmpeg") or "ffmpeg"
+    subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-loop", "1",
                     "-i", str(first_frame), "-t", "4", "-vf", "scale=960:540",
                     "-pix_fmt", "yuv420p", str(renders / "final.mp4")],
                    check=False, timeout=60)

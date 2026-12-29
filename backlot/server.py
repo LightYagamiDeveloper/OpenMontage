@@ -358,8 +358,9 @@ def _thumbnail_for(source: Path, width: int) -> Optional[Path]:
         tmp = THUMB_CACHE_DIR / f"{key}.{uuid.uuid4().hex[:8]}.tmp.jpg"
         if is_video:
             from lib import safe_subprocess as subprocess
+            ffmpeg = shutil.which("ffmpeg") or "ffmpeg"
             result = subprocess.run(
-                ["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5",
+                [ffmpeg, "-y", "-loglevel", "error", "-ss", "1.5",
                  "-i", str(source), "-frames:v", "1",
                  "-vf", f"scale={width}:-2", str(tmp)],
                 capture_output=True, timeout=30,

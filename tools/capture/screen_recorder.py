@@ -34,8 +34,9 @@ from tools.base_tool import (
 def _detect_audio_device_windows() -> str | None:
     """Find a working audio input device on Windows via dshow."""
     try:
+        ffmpeg = shutil.which("ffmpeg") or "ffmpeg"
         result = subprocess.run(
-            ["ffmpeg", "-list_devices", "true", "-f", "dshow", "-i", "dummy"],
+            [ffmpeg, "-list_devices", "true", "-f", "dshow", "-i", "dummy"],
             capture_output=True, text=True, timeout=10,
         )
         # dshow lists devices in stderr
