@@ -288,7 +288,7 @@ def _stage_requires_approval(pipeline_type: Optional[str], stage: str) -> Option
     from lib.pipeline_loader import get_stage_human_approval_default, load_pipeline_readonly
     try:
         manifest = load_pipeline_readonly(pipeline_type)
-    except FileNotFoundError:
+    except FileNotFoundError as err:
         raise CheckpointValidationError(
             f"Unknown pipeline_type {pipeline_type!r} — cannot resolve gate "
             f"policy for stage {stage!r}. Check the spelling against "

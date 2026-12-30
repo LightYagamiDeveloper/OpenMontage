@@ -546,10 +546,10 @@ class BaseTool(ABC):
                 module_name = dep[7:]
                 try:
                     __import__(module_name)
-                except ImportError:
+                except ImportError as err:
                     raise DependencyError(
                         f"Python module {module_name!r} not installed. {self.install_instructions}"
-                    )
+                    ) from err
 
     def get_info(self) -> dict[str, Any]:
         """Return full tool contract info for registry/discovery."""

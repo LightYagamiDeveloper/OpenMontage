@@ -255,8 +255,8 @@ def create_app() -> FastAPI:
         target = (project_dir / file_path).resolve()
         try:
             target.relative_to(project_dir.resolve())
-        except ValueError:
-            raise HTTPException(status_code=403, detail="path escapes project")
+        except ValueError as err:
+            raise HTTPException(status_code=403, detail="path escapes project") from err
         if not target.is_file():
             raise HTTPException(status_code=404, detail="media not found")
         width = min(THUMB_WIDTHS, key=lambda x: abs(x - w))
@@ -277,8 +277,8 @@ def create_app() -> FastAPI:
         target = (project_dir / file_path).resolve()
         try:
             target.relative_to(project_dir.resolve())
-        except ValueError:
-            raise HTTPException(status_code=403, detail="path escapes project")
+        except ValueError as err:
+            raise HTTPException(status_code=403, detail="path escapes project") from err
         if not target.is_file():
             raise HTTPException(status_code=404, detail="media not found")
         return FileResponse(target)

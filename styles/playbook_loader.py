@@ -463,11 +463,11 @@ def compute_type_scale(
     else:
         try:
             r = float(ratio)
-        except ValueError:
+        except ValueError as err:
             raise ValueError(
                 f"Unknown type scale ratio: {ratio!r}. "
                 f"Choose from: {', '.join(TYPE_SCALE_RATIOS.keys())} or a number."
-            )
+            ) from err
 
     scale = {
         "ratio_name": ratio if ratio in TYPE_SCALE_RATIOS else "custom",

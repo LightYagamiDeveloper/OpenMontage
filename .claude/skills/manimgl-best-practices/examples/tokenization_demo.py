@@ -26,7 +26,7 @@ def break_into_pieces(phrase_mob, offsets):
     lhs = offsets
     rhs = [*offsets[1:], len(phrase)]
     result = []
-    for lh, rh in zip(lhs, rhs):
+    for lh, rh in zip(lhs, rhs, strict=False):
         substr = phrase[lh:rh]
         start = phrase_mob.substr_to_path_count(phrase[:lh])
         end = start + phrase_mob.substr_to_path_count(substr)
@@ -115,7 +115,7 @@ class TokenizationDemo(InteractiveScene):
             LaggedStartMap(FadeIn, rects, lag_ratio=0.1),
             LaggedStart(*(
                 word.animate.set_color(rect.get_color())
-                for word, rect in zip(words, rects)
+                for word, rect in zip(words, rects, strict=False)
             ), lag_ratio=0.1)
         )
         self.wait()
@@ -176,7 +176,7 @@ class TokenizationDemo(InteractiveScene):
 
         # Arrange word-vector pairs
         pairs = VGroup()
-        for word, vec, rect in zip(word_labels, vectors, rects[:-1]):
+        for word, vec, rect in zip(word_labels, vectors, rects[:-1], strict=False):
             vec.get_brackets = lambda v=vec: VGroup(v[0], v[-1])
             vec.get_brackets().match_color(rect.get_color())
             pair = VGroup(word, vec)
@@ -194,7 +194,7 @@ class TokenizationDemo(InteractiveScene):
                     ReplacementTransform(VGroup(rect, word), label),
                     FadeIn(vec, shift=DOWN),
                 )
-                for word, rect, label, vec in zip(words[:-1], rects[:-1], word_labels, vectors)
+                for word, rect, label, vec in zip(words[:-1], rects[:-1], word_labels, vectors, strict=False)
             ), lag_ratio=0.1),
             FadeOut(rects[-1]),
             FadeOut(words[-1]),
