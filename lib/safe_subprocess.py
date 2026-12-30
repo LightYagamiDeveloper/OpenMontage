@@ -83,7 +83,6 @@ def run(
     timeout: float | None = None,
     cwd: str | None = None,
     env: Mapping[str, str] | None = None,
-    input: Any = None,
     stdout: Any = None,
     stderr: Any = None,
     **kwargs: Any,
@@ -91,6 +90,7 @@ def run(
     if shell:
         raise ValueError("shell=True is not supported")
     normalized = normalize_command(cmd)
+    run_input = kwargs.pop("input", None)
     return _subprocess.run(
         normalized,
         shell=False,
@@ -100,7 +100,7 @@ def run(
         timeout=timeout,
         cwd=cwd,
         env=env,
-        input=input,
+        input=run_input,
         stdout=stdout,
         stderr=stderr,
         **kwargs,

@@ -73,7 +73,7 @@ class ReviewSecurityTests(unittest.TestCase):
                 cli.parent.mkdir(parents=True)
                 cli.touch()
                 with patch.object(module, "os", SimpleNamespace(name="nt")), patch.object(
-                    module.shutil, "which", side_effect=lambda name: str(npx) if name == "npx" else "node.exe"
+                    module.shutil, "which", side_effect=lambda name, npx_path=npx: str(npx_path) if name == "npx" else "node.exe"
                 ):
                     self.assertEqual(module._npx_cmd("a&b"), ["node.exe", str(cli), "a&b"])
                     cli.unlink()
