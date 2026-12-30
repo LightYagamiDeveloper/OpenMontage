@@ -259,5 +259,7 @@ class LightingTemplate(Scene):
 
 
 if __name__ == "__main__":
+    import shutil
     import subprocess
-    subprocess.run(["manimgl", __file__, "ThreeDSceneTemplate"])
+    manimgl = shutil.which("manimgl") or "manimgl"
+    subprocess.run([manimgl, __file__, "ThreeDSceneTemplate"])

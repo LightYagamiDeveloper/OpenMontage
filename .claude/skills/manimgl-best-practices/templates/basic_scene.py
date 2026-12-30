@@ -133,5 +133,7 @@ class AnimationShowcase(Scene):
 if __name__ == "__main__":
     # This allows you to run: python basic_scene.py
     # (though using manimgl is recommended)
+    import shutil
     import subprocess
-    subprocess.run(["manimgl", __file__, "BasicSceneTemplate"])
+    manimgl = shutil.which("manimgl") or "manimgl"
+    subprocess.run([manimgl, __file__, "BasicSceneTemplate"])
