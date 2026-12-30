@@ -145,7 +145,7 @@ class Blocks3D(Scene):
 
     def get_blocks_3d(self, floor, floor_buff=0.01):
         blocks = Group()
-        for mass, color, width in zip(self.masses, self.colors, self.widths):
+        for mass, color, width in zip(self.masses, self.colors, self.widths, strict=False):
             # Create 3D cube body
             body = Cube()
             body.set_color(color)

@@ -51,7 +51,7 @@ class ProbabilityDistribution(InteractiveScene):
             Tex(R"|11\rangle", font_size=30),
         )
         bit_labels.set_color(GREY_B)
-        for bits, entry in zip(bit_labels, state_vector.get_entries()):
+        for bits, entry in zip(bit_labels, state_vector.get_entries(), strict=False):
             bits.next_to(state_vector, LEFT, buff=0.3)
             bits.match_y(entry)
 
@@ -82,7 +82,7 @@ class ProbabilityDistribution(InteractiveScene):
         bars = VGroup()
         prob_labels = VGroup()
 
-        for i, (label, prob) in enumerate(zip(bar_labels, probs)):
+        for i, (label, prob) in enumerate(zip(bar_labels, probs, strict=False)):
             bar = Rectangle(
                 width=prob * max_bar_width,
                 height=0.4
@@ -159,7 +159,7 @@ class DynamicStateVector(InteractiveScene):
 
         def update_state_vector(matrix):
             state = get_state()
-            for elem, val in zip(matrix.elements, state):
+            for elem, val in zip(matrix.elements, state, strict=False):
                 elem.set_value(val)
 
         state_vector.add_updater(update_state_vector)
@@ -172,7 +172,7 @@ class DynamicStateVector(InteractiveScene):
         bit_labels.set_color(GREY_C)
 
         def update_bit_labels(labels):
-            for bits, entry in zip(labels, state_vector.get_entries()):
+            for bits, entry in zip(labels, state_vector.get_entries(), strict=False):
                 bits.next_to(state_vector, LEFT, buff=0.15)
                 bits.match_y(entry)
 
@@ -189,7 +189,7 @@ class DynamicStateVector(InteractiveScene):
         def get_prob_bars():
             probs = get_state() ** 2
             bars = VGroup()
-            for qubit, prob in zip(qubit_labels, probs):
+            for qubit, prob in zip(qubit_labels, probs, strict=False):
                 bar = Rectangle(
                     width=prob * 4,
                     height=qubit.get_height() * 0.8
@@ -327,7 +327,7 @@ class GroverAmplification(InteractiveScene):
             bars.arrange(RIGHT, buff=0.2, aligned_edge=DOWN)
             bars.center().shift(DOWN)
 
-            for bar, label in zip(bars, labels):
+            for bar, label in zip(bars, labels, strict=False):
                 label.next_to(bar, DOWN, SMALL_BUFF)
 
             return VGroup(bars, labels)

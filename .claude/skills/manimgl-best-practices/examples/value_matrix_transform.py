@@ -146,7 +146,7 @@ class ValueMatrixTransform(InteractiveScene):
         self.wait()
 
         # Transform each E to V
-        for e_sym, v_arrow, v_sym in zip(e_syms, v_arrows, v_syms):
+        for e_sym, v_arrow, v_sym in zip(e_syms, v_arrows, v_syms, strict=False):
             self.play(
                 TransformFromCopy(e_sym, v_sym, path_arc=-30 * DEGREES),
                 GrowArrow(v_arrow),
@@ -163,7 +163,7 @@ class ValueMatrixTransform(InteractiveScene):
         # Attention weights
         weights = [0.6, 0.3, 0.1]
         weight_labels = VGroup()
-        for w, v_sym in zip(weights, v_syms):
+        for w, v_sym in zip(weights, v_syms, strict=False):
             w_label = DecimalNumber(w, num_decimal_places=1, font_size=30)
             w_label.next_to(v_sym, RIGHT, buff=0.3)
             w_label.set_color(YELLOW)
@@ -188,12 +188,12 @@ class ValueMatrixTransform(InteractiveScene):
 
         plus_syms = VGroup(Tex("+", font_size=30) for _ in range(2))
         weighted_v = VGroup()
-        for i, (w, v_sym) in enumerate(zip(weight_labels, v_syms)):
+        for i, (w, v_sym) in enumerate(zip(weight_labels, v_syms, strict=False)):
             term = VGroup(w.copy(), v_sym.copy())
             weighted_v.add(term)
 
         weighted_v.arrange(RIGHT, buff=0.3)
-        for plus, term in zip(plus_syms, weighted_v[1:]):
+        for plus, term in zip(plus_syms, weighted_v[1:], strict=False):
             plus.next_to(term, LEFT, buff=0.1)
 
         weighted_sum = VGroup(weighted_v[0], plus_syms[0], weighted_v[1], plus_syms[1], weighted_v[2])
@@ -206,7 +206,7 @@ class ValueMatrixTransform(InteractiveScene):
         self.play(
             LaggedStart(
                 (TransformFromCopy(VGroup(wl, vs), wv)
-                for wl, vs, wv in zip(weight_labels, v_syms, weighted_v)),
+                for wl, vs, wv in zip(weight_labels, v_syms, weighted_v, strict=False)),
                 lag_ratio=0.2
             ),
             LaggedStartMap(FadeIn, plus_syms, lag_ratio=0.3),

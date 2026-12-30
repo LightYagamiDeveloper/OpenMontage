@@ -241,7 +241,7 @@ class SeedreamImage(BaseTool):
                 inputs.get("output_path"), len(images), ext
             )
             output_paths = []
-            for img, output_path in zip(images, expected_paths):
+            for img, output_path in zip(images, expected_paths, strict=False):
                 image_url = img.get("url")
                 if not image_url:
                     continue

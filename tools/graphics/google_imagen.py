@@ -325,7 +325,7 @@ class GoogleImagen(BaseTool):
 
         output_paths = self._output_paths(inputs.get("output_path"), len(image_bytes))
         outputs: list[str] = []
-        for data, out_path in zip(image_bytes, output_paths):
+        for data, out_path in zip(image_bytes, output_paths, strict=False):
             out_path.parent.mkdir(parents=True, exist_ok=True)
             out_path.write_bytes(data)
             outputs.append(str(out_path))
@@ -474,7 +474,7 @@ class GoogleImagen(BaseTool):
                 inputs.get("output_path"), len(predictions)
             )
             outputs: list[str] = []
-            for prediction, out_path in zip(predictions, output_paths):
+            for prediction, out_path in zip(predictions, output_paths, strict=False):
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 out_path.write_bytes(base64.b64decode(prediction["bytesBase64Encoded"]))
                 outputs.append(str(out_path))

@@ -196,7 +196,7 @@ class NeuralNetworkBasic(Scene):
 
         # Create connections
         all_connections = VGroup()
-        for l1, l2 in zip(layers[:-1], layers[1:]):
+        for l1, l2 in zip(layers[:-1], layers[1:], strict=False):
             connections = VGroup()
             for n1 in l1:
                 for n2 in l2:
@@ -215,7 +215,7 @@ class NeuralNetworkBasic(Scene):
             Text("Hidden", font_size=30),
             Text("Output", font_size=30),
         )
-        for label, layer in zip(labels, layers):
+        for label, layer in zip(labels, layers, strict=False):
             label.next_to(layer, DOWN, buff=0.5)
 
         # Title
@@ -227,7 +227,7 @@ class NeuralNetworkBasic(Scene):
         self.play(LaggedStartMap(FadeIn, layers[0], shift=RIGHT, lag_ratio=0.1))
         self.play(FadeIn(labels[0]))
 
-        for i, (connections, layer, label) in enumerate(zip(all_connections, layers[1:], labels[1:])):
+        for i, (connections, layer, label) in enumerate(zip(all_connections, layers[1:], labels[1:], strict=False)):
             self.play(
                 Write(connections, lag_ratio=0.01),
                 run_time=1.5

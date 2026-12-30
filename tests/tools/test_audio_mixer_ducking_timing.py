@@ -101,4 +101,4 @@ def test_full_mix_matches_independent_millisecond_ffmpeg_reference(tmp_path):
     # Compare the attack and early-release envelope while both inputs are
     # active, independently of sidechain EOF/tail behavior.
     start, end = int(0.05 * rate), int(1.1 * rate)
-    assert max(abs(a - b) for a, b in zip(actual[start:end], expected[start:end])) <= 1
+    assert max(abs(a - b) for a, b in zip(actual[start:end], expected[start:end], strict=False)) <= 1

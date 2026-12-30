@@ -62,7 +62,7 @@ class NeuralNetwork(VGroup):
                 )
                 for n1, n2 in it.product(l1, l2)
             ))
-            for l1, l2 in zip(layers, layers[1:])
+            for l1, l2 in zip(layers, layers[1:], strict=False)
         ))
 
         super().__init__(layers, lines)

@@ -169,7 +169,7 @@ class MultiHeadedAttention(InteractiveScene):
         n_shown = 9
 
         sym_groups = VGroup()
-        for tex, color in zip(tex_labels[:2], colors[:2]):  # Just W_Q and W_K for now
+        for tex, color in zip(tex_labels[:2], colors[:2], strict=False):  # Just W_Q and W_K for now
             syms = VGroup()
             for n, image in enumerate(list(heads)[:-n_shown - 1:-1], start=1):
                 sym = Tex(tex + f"^{{({n})}}", font_size=36)

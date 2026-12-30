@@ -97,7 +97,7 @@ class AttentionArcsAnimation(Scene):
             Text(f"Pos {i}", font_size=24)
             for i in range(n_embeddings)
         ))
-        for label, emb in zip(labels, embeddings):
+        for label, emb in zip(labels, embeddings, strict=False):
             label.next_to(emb, DOWN, buff=0.2)
 
         # Title

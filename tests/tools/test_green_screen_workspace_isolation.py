@@ -69,7 +69,7 @@ def test_same_second_native_scene_calls_have_independent_workspaces(
                     "bg_color": "#0E172A",
                 },
             )
-            for source, output in zip(sources, outputs)
+            for source, output in zip(sources, outputs, strict=False)
         ]
         results = [future.result(timeout=20) for future in futures]
     assert (
@@ -78,7 +78,7 @@ def test_same_second_native_scene_calls_have_independent_workspaces(
     assert all(result.success for result in results), [
         result.error for result in results
     ]
-    for output, expected_channel in zip(outputs, (0, 2)):
+    for output, expected_channel in zip(outputs, (0, 2), strict=False):
         frame = subprocess.run(
             [
                 "ffmpeg",

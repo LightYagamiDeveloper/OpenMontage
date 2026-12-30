@@ -43,7 +43,7 @@ class Superposition(Group):
         self.offset_multiplier = ValueTracker(offset_multiple)
 
         # Initialize each piece with random offset and rotation velocity
-        for piece, point_mob in zip(pieces, self.center_points):
+        for piece, point_mob in zip(pieces, self.center_points, strict=False):
             piece.center_point = point_mob
             piece.offset_vect = rotate_vector(RIGHT, np.random.uniform(0, TAU))
             piece.offset_vect_rot_vel = np.random.uniform(-max_rot_vel, max_rot_vel)
@@ -54,7 +54,7 @@ class Superposition(Group):
         glows.set_fill(opacity=0)
         glows.set_joint_type('no_joint')
 
-        for glow, sw in zip(glows, glow_strokes):
+        for glow, sw in zip(glows, glow_strokes, strict=False):
             glow.set_stroke(glow_color, width=float(sw), opacity=glow_stroke_opacity)
 
         self.glows = glows
@@ -81,7 +81,7 @@ class Superposition(Group):
         for glow in self.glows:
             for sm1, sm2 in zip(
                 glow.family_members_with_points(),
-                self.pieces.family_members_with_points()
+                self.pieces.family_members_with_points(), strict=False
             ):
                 sm1.match_points(sm2)
 

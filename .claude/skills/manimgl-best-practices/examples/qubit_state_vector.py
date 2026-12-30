@@ -69,7 +69,7 @@ class QubitStateVector(InteractiveScene):
             return np.array([math.cos(theta), math.sin(theta)])
 
         def update_coordinates(matrix):
-            for element, value in zip(matrix.elements, get_state()):
+            for element, value in zip(matrix.elements, get_state(), strict=False):
                 element.set_value(value)
 
         def position_label(matrix):
@@ -101,7 +101,7 @@ class QubitStateVector(InteractiveScene):
         def get_prob_bars():
             probs = get_state()**2
             bars = VGroup()
-            for i, (qubit, prob) in enumerate(zip(qubits, probs)):
+            for i, (qubit, prob) in enumerate(zip(qubits, probs, strict=False)):
                 bar = Rectangle(
                     width=prob * 3,
                     height=0.4

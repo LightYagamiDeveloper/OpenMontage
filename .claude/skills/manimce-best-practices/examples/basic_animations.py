@@ -171,7 +171,7 @@ class ColorTransitions(Scene):
 
         # Apply gradient colors
         colors = [RED, ORANGE, YELLOW, GREEN, BLUE, PURPLE, PINK]
-        for square, color in zip(squares, colors):
+        for square, color in zip(squares, colors, strict=False):
             square.set_fill(color)
             square.set_stroke(WHITE, width=2)
 

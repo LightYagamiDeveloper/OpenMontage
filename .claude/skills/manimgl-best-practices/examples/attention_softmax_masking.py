@@ -46,7 +46,7 @@ class AttentionSoftmaxMasking(InteractiveScene):
             Text("Unnormalized\nAttention Pattern"),
             Text("Normalized\nAttention Pattern"),
         )
-        for title, grid in zip(titles, grids):
+        for title, grid in zip(titles, grids, strict=False):
             title.next_to(grid, UP, buff=MED_LARGE_BUFF)
 
         # Create random values for attention scores
@@ -58,7 +58,7 @@ class AttentionSoftmaxMasking(InteractiveScene):
                 include_sign=True,
                 font_size=font_size,
             ).move_to(square)
-            for square, value in zip(left_grid, values_array.flatten())
+            for square, value in zip(left_grid, values_array.flatten(), strict=False)
         )
 
         self.add(left_grid)
@@ -101,7 +101,7 @@ class AttentionSoftmaxMasking(InteractiveScene):
 
         normalized_values = VGroup(
             DecimalNumber(value, font_size=font_size).move_to(square)
-            for square, value in zip(right_grid, normalized_array.flatten())
+            for square, value in zip(right_grid, normalized_array.flatten(), strict=False)
         )
 
         # Color by value and mark zeros
@@ -114,7 +114,7 @@ class AttentionSoftmaxMasking(InteractiveScene):
         self.play(
             LaggedStart(
                 (FadeTransform(v1.copy(), v2)
-                for v1, v2 in zip(raw_values, normalized_values)),
+                for v1, v2 in zip(raw_values, normalized_values, strict=False)),
                 lag_ratio=0.05,
                 group_type=Group
             )

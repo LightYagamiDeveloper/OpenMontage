@@ -144,7 +144,7 @@ class AutoregressiveFlow(InteractiveScene):
         bars.set_stroke(WHITE, 1)
 
         bar_groups = VGroup()
-        for label, bar, prob in zip(labels, bars, probs):
+        for label, bar, prob in zip(labels, bars, probs, strict=False):
             prob_label = Integer(int(100 * prob), unit="%", font_size=0.75 * font_size)
             prob_label.next_to(bar, RIGHT, buff=SMALL_BUFF)
             label.next_to(bar, LEFT)
@@ -179,7 +179,7 @@ class TextToMachineFlow(InteractiveScene):
         output_words = ["sunny", "rainy", "cloudy", "warm"]
         output_probs = [0.45, 0.25, 0.20, 0.10]
         output_mobs = VGroup()
-        for word, prob in zip(output_words, output_probs):
+        for word, prob in zip(output_words, output_probs, strict=False):
             text = Text(f"{word}: {int(prob*100)}%", font_size=24)
             output_mobs.add(text)
         output_mobs.arrange(DOWN, aligned_edge=LEFT, buff=0.2)

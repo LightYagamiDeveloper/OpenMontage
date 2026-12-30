@@ -69,7 +69,7 @@ class SolveDampedODE(InteractiveScene):
             Text("Velocity").set_color(colors[1]),
             Text("Acceleration").set_color(colors[2]),
         )
-        for line, label in zip(funcs, labels):
+        for line, label in zip(funcs, labels, strict=False):
             label.next_to(line, RIGHT, MED_LARGE_BUFF)
             label.align_to(labels[0], LEFT)
 
@@ -77,7 +77,7 @@ class SolveDampedODE(InteractiveScene):
 
         # Derivative arrows between terms
         arrows = VGroup()
-        for l1, l2 in zip(funcs, funcs[1:]):
+        for l1, l2 in zip(funcs, funcs[1:], strict=False):
             arrow = Line(l1.get_left(), l2.get_left(), path_arc=150 * DEG, buff=0.2)
             arrow.add_tip(width=0.2, length=0.2)
             arrow.set_color(GREY_B)
@@ -91,7 +91,7 @@ class SolveDampedODE(InteractiveScene):
         self.play(Write(funcs[0]), Write(labels[0]))
         self.wait()
 
-        for func1, func2, label1, label2, arrow in zip(funcs, funcs[1:], labels, labels[1:], arrows):
+        for func1, func2, label1, label2, arrow in zip(funcs, funcs[1:], labels, labels[1:], arrows, strict=False):
             self.play(LaggedStart(
                 GrowFromPoint(arrow, arrow.get_corner(UR), path_arc=30 * DEG),
                 TransformFromCopy(func1, func2, path_arc=30 * DEG),

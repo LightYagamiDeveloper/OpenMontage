@@ -96,7 +96,7 @@ def test_same_second_native_caption_calls_have_private_subtitles(tmp_path, monke
             pool.submit(
                 producer.RemotionCaptionBurn().execute, _request(source, output, word)
             )
-            for output, word in zip(outputs, ("ALPHA", "BETA"))
+            for output, word in zip(outputs, ("ALPHA", "BETA"), strict=False)
         ]
         results = [future.result(timeout=20) for future in futures]
     assert len(set(observed)) == 2
@@ -104,7 +104,7 @@ def test_same_second_native_caption_calls_have_private_subtitles(tmp_path, monke
         result.error for result in results
     ]
     monkeypatch.setattr(producer.RemotionCaptionBurn, "run_command", real_run)
-    for output, word in zip(outputs, ("ALPHA", "BETA")):
+    for output, word in zip(outputs, ("ALPHA", "BETA"), strict=False):
         oracle = tmp_path / f"oracle-{word}.mp4"
         result = producer.RemotionCaptionBurn().execute(_request(source, oracle, word))
         assert result.success, result.error

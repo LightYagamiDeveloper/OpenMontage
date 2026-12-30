@@ -101,7 +101,7 @@ class SqrtRandomProcess(InteractiveScene):
         colors = [BLUE, TEAL]
         x_group, sqrt_group = groups = Group(
             get_random_var_label_group(interval, "", color=color)
-            for interval, color in zip(intervals, colors)
+            for interval, color in zip(intervals, colors, strict=False)
         )
         x_tracker, x_tip, x_label = x_group
         sqrt_tracker, sqrt_tip, sqrt_label = sqrt_group
@@ -119,7 +119,7 @@ class SqrtRandomProcess(InteractiveScene):
                 R"\sqrt{x}",
             ]
         )
-        for label, group, interval in zip(labels, groups, intervals):
+        for label, group, interval in zip(labels, groups, intervals, strict=False):
             label.next_to(interval, RIGHT, buff=0.5)
             num = label.make_number_changeable("0.00")
             num.tracker = group[0]

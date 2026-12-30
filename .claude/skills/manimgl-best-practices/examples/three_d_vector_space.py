@@ -56,7 +56,7 @@ class ThreeDVectorSpace(InteractiveScene):
         labels = VGroup(*map(Tex, "xyz"))
         labels.rotate(89 * DEGREES, RIGHT)
         directions = [OUT, OUT + RIGHT, RIGHT]
-        for label, line, direction in zip(labels, lines, directions):
+        for label, line, direction in zip(labels, lines, directions, strict=False):
             label.next_to(line, direction, buff=SMALL_BUFF)
             label.match_color(line)
 
@@ -72,7 +72,7 @@ class ThreeDVectorSpace(InteractiveScene):
         self.add(coords)
 
         # Animate building the vector step by step
-        for entry, line, label, value in zip(coords.get_entries(), lines, labels, coordinates):
+        for entry, line, label, value in zip(coords.get_entries(), lines, labels, coordinates, strict=False):
             rect = SurroundingRectangle(entry)
             rect.set_fill(line.get_color(), opacity=0.3)
             rect.set_stroke(line.get_color(), width=2, opacity=1.0)

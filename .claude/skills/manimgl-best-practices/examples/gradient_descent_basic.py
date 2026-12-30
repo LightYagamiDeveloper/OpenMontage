@@ -109,7 +109,7 @@ class GradientDescentBasic(Scene):
         path_so_far = VMobject()
         path_so_far.set_stroke(YELLOW, 3)
 
-        for i, (p1, p2) in enumerate(zip(path_points[:-1], path_points[1:])):
+        for i, (p1, p2) in enumerate(zip(path_points[:-1], path_points[1:], strict=False)):
             # Draw gradient arrow
             p1_screen = axes.c2p(p1[0], p1[1])
             p2_screen = axes.c2p(p2[0], p2[1])

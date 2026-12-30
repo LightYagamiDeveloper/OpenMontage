@@ -238,7 +238,7 @@ class OpenAIImage(BaseTool):
                 inputs.get("output_path"), len(items), ext
             )
             outputs: list[str] = []
-            for item, out_path in zip(items, output_paths):
+            for item, out_path in zip(items, output_paths, strict=False):
                 out_path.parent.mkdir(parents=True, exist_ok=True)
                 out_path.write_bytes(base64.b64decode(item.b64_json))
                 outputs.append(str(out_path))

@@ -79,7 +79,7 @@ def test_default_diversity_is_not_a_noop():
     kept = corp.diversify(ids, n=6)
 
     assert kept != ids  # reorders when the input holds duplicates
-    for a, b in zip(kept, kept[1:]):  # and no two adjacent slots are twins
+    for a, b in zip(kept, kept[1:], strict=False):  # and no two adjacent slots are twins
         va = corp.clip_embeddings[corp._id_to_row[a]]
         vb = corp.clip_embeddings[corp._id_to_row[b]]
         assert float(va @ vb) < 0.999

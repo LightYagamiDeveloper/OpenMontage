@@ -140,7 +140,7 @@ def test_music_quote_sends_prompt_and_negative_prompt(fake):
 
 
 def test_execute_without_approval_sends_nothing(fake, tmp_path):
-    for tool, inputs in zip(_tools().values(), ({"prompt": "x"}, {"text": "x"}, {"prompt": "x"})):
+    for tool, inputs in zip(_tools().values(), ({"prompt": "x"}, {"text": "x"}, {"prompt": "x"}), strict=False):
         result = tool.execute({**inputs, "output_path": str(tmp_path / "out")})
         assert not result.success
         assert result.data["approval_required"] is True

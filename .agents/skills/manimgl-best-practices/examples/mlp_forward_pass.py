@@ -49,7 +49,7 @@ class MLPForwardPass(InteractiveScene):
             Text("ReLU", font_size=28),
             Text("Linear", font_size=28),
         )
-        for label, arrow in zip(labels, arrows):
+        for label, arrow in zip(labels, arrows, strict=False):
             label.next_to(arrow, UP, buff=0.1)
 
         # Position for vectors at each stage
@@ -77,7 +77,7 @@ class MLPForwardPass(InteractiveScene):
             arrows[1].get_right() + 0.5 * RIGHT,
             arrows[2].get_right() + 0.5 * RIGHT,
         ]
-        for vect, pos in zip(vects, positions):
+        for vect, pos in zip(vects, positions, strict=False):
             vect.move_to(pos)
 
         # Show input

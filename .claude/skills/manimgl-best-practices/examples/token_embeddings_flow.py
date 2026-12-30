@@ -93,7 +93,7 @@ class TokenEmbeddingsFlow(InteractiveScene):
         # Create colored rectangles around words
         colors = [GREY, TEAL, BLUE, ORANGE]
         rects = VGroup()
-        for word_mob, color in zip(word_mobs, colors):
+        for word_mob, color in zip(word_mobs, colors, strict=False):
             rect = SurroundingRectangle(word_mob, buff=0.1)
             rect.set_stroke(color, 2)
             rect.set_fill(color, 0.2)
@@ -114,7 +114,7 @@ class TokenEmbeddingsFlow(InteractiveScene):
         # Arrows from words to embeddings
         arrows = VGroup(
             Arrow(rect.get_bottom(), emb.get_top(), buff=0.15)
-            for rect, emb in zip(rects, embeddings)
+            for rect, emb in zip(rects, embeddings, strict=False)
         )
 
         # Labels for embeddings

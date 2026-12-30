@@ -84,7 +84,7 @@ class EigenvectorFlowField(Scene):
         eigenlines = VGroup()
         eigen_labels = VGroup()
 
-        for i, (ev, eigval) in enumerate(zip(eigenvectors.T, eigenvalues)):
+        for i, (ev, eigval) in enumerate(zip(eigenvectors.T, eigenvalues, strict=False)):
             # Create the line
             line = Line(-ev, ev)
             line.set_length(15)
@@ -141,7 +141,7 @@ class LinearSystemPhasePortrait(Scene):
         ]
 
         portraits = VGroup()
-        for mat, title, (subtitle, color) in zip(matrices, titles, subtitle_data):
+        for mat, title, (subtitle, color) in zip(matrices, titles, subtitle_data, strict=False):
             portrait = self.create_phase_portrait(mat)
             label = Text(title, font_size=24)
             label.next_to(portrait, UP)

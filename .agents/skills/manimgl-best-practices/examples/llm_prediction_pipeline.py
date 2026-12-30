@@ -196,7 +196,7 @@ class LLMPredictionPipeline(InteractiveScene):
     def build_distribution(self, words, probs, font_size=22, width_100p=2.0, bar_height=0.25):
         """Build probability distribution bars."""
         bar_groups = VGroup()
-        for word, prob in zip(words, probs):
+        for word, prob in zip(words, probs, strict=False):
             label = Text(word, font_size=font_size)
             bar = Rectangle(prob * width_100p, bar_height)
             bar.set_fill(interpolate_color(BLUE_E, TEAL, prob / max(probs)), opacity=0.9)

@@ -112,7 +112,7 @@ class SemanticSimilarity(InteractiveScene):
         # Animate neighbors appearing
         neighbors = []
         last_neighbor = VectorizedPoint()
-        for i, (word, pos, item) in enumerate(zip(neighbor_words, neighbor_positions, items)):
+        for i, (word, pos, item) in enumerate(zip(neighbor_words, neighbor_positions, items, strict=False)):
             # Create slightly different colors for variety
             hue = 0.55 + 0.1 * np.random.random()
             color = Color(hsl=(hue, 0.6, 0.5))
@@ -175,7 +175,7 @@ class SemanticSimilarity(InteractiveScene):
         contrast_label.next_to(cluster_label, DOWN, buff=0.3)
 
         contrast_vects = VGroup()
-        for word, pos in zip(contrast_words, contrast_positions):
+        for word, pos in zip(contrast_words, contrast_positions, strict=False):
             vect = create_word_arrow(word, pos, RED)
             vect.set_opacity(0.6)
             contrast_vects.add(vect)

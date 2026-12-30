@@ -87,7 +87,7 @@ def write_song(length: float, cut_times: list[float], key: str = "D", mode: str 
     beat = 60.0 / float(bpm)
     edges = [0.0, *cut_times, length]
     strings, cello, piano, drums = [], [], [], []
-    for i, (start, end) in enumerate(zip(edges, edges[1:])):
+    for i, (start, end) in enumerate(zip(edges, edges[1:], strict=False)):
         step, quality = PROGRESSIONS[mode][i % 4]
         chord = [60 + (root + step) % 12 + x for x in TRIADS[quality]]  # octave 4
         held = round(end - start, 6)

@@ -259,7 +259,7 @@ class MiniMaxImage(BaseTool):
             output_paths = self._output_paths(
                 inputs.get("output_path"), len(image_values)
             )
-            for path, value in zip(output_paths, image_values):
+            for path, value in zip(output_paths, image_values, strict=False):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 if response_format == "base64":
                     path.write_bytes(self._decode_base64_image(value))

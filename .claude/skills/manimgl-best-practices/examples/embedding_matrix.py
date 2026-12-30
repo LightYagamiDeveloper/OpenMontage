@@ -68,7 +68,7 @@ class EmbeddingMatrixScene(InteractiveScene):
         shown_words.target = shown_words.generate_target()
         shown_words.target.rotate(PI / 2)
         shown_words.target.next_to(matrix, UP)
-        for word, column in zip(shown_words.target, columns):
+        for word, column in zip(shown_words.target, columns, strict=False):
             word.match_x(column)
             word.rotate(-45 * DEGREES, about_edge=DOWN)
         shown_words.target[dots_index].rotate(45 * DEGREES).move_to(

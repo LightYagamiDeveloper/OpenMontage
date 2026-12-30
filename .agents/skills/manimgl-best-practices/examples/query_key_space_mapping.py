@@ -84,7 +84,7 @@ class QueryKeySpaceMapping(InteractiveScene):
         )
         subtitles.set_fill(GREY_B)
 
-        for title, subtitle in zip(titles, subtitles):
+        for title, subtitle in zip(titles, subtitles, strict=False):
             subtitle.next_to(title, DOWN, SMALL_BUFF)
             title.add(subtitle)
 

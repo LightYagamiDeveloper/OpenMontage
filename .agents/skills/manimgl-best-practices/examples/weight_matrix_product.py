@@ -151,7 +151,7 @@ class WeightMatrixProduct(InteractiveScene):
         vect_entries = in_vect.get_entries()
 
         last_rects = VGroup()
-        for n, (row, entry) in enumerate(zip(rows, result_entries)):
+        for n, (row, entry) in enumerate(zip(rows, result_entries, strict=False)):
             if n == len(rows) - 2:  # Skip ellipses row
                 self.add(entry)
                 continue
@@ -165,7 +165,7 @@ class WeightMatrixProduct(InteractiveScene):
             # Compute actual dot product
             row_vals = [r.get_value() for r in row if isinstance(r, DecimalNumber)]
             vect_vals = [v.get_value() for v in vect_entries[:-2] if isinstance(v, DecimalNumber)]
-            dot_product = sum(a * b for a, b in zip(row_vals, vect_vals))
+            dot_product = sum(a * b for a, b in zip(row_vals, vect_vals, strict=False))
 
             self.play(
                 ShowIncreasingSubsets(row_rects),

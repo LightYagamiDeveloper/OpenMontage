@@ -160,7 +160,7 @@ class ReLUNeuronBehavior(InteractiveScene):
         self.wait()
 
         # Transform input to output with highlighting
-        for i, (inp, out) in enumerate(zip(input_entries, output_entries)):
+        for i, (inp, out) in enumerate(zip(input_entries, output_entries, strict=False)):
             inp_copy = inp.copy()
             if input_values[i] < 0:
                 # Highlight negative -> zero transformation

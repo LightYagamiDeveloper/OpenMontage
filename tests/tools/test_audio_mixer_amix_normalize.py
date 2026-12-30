@@ -233,7 +233,7 @@ def test_sequential_lines_keep_standalone_peak(tmp_path, operation, ducking):
     result = AudioMixer().execute(inputs)
     assert result.success, result.error
 
-    for start, expected in zip(STARTS, standalone):
+    for start, expected in zip(STARTS, standalone, strict=False):
         peak, _ = _levels(out, ss=start + 0.1, t=0.3)
         assert peak == pytest.approx(expected, abs=0.2), (
             f"line at {start}s: standalone {expected} dB, in mix {peak} dB"

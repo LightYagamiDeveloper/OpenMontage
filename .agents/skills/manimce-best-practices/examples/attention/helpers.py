@@ -272,7 +272,7 @@ class ContextAnimation(LaggedStart):
         if strengths is None:
             strengths = np.random.random(len(sources)) ** 2
 
-        for source, strength in zip(sources, strengths):
+        for source, strength in zip(sources, strengths, strict=False):
             sign = direction[1] * (-1) ** int(source.get_x() < target.get_x())
             arc = Line(
                 source.get_edge_center(direction),
@@ -333,7 +333,7 @@ class NeuralNetwork(VGroup):
 
         # Create connections
         self.lines = VGroup()
-        for l1, l2 in zip(self.layers, self.layers[1:]):
+        for l1, l2 in zip(self.layers, self.layers[1:], strict=False):
             layer_lines = VGroup()
             for n1 in l1:
                 for n2 in l2:
@@ -443,7 +443,7 @@ def show_attention_flow(scene, source_mobs, target_mob, weights=None, run_time=2
         weights = weights / weights.sum()
 
     arrows = VGroup()
-    for source, weight in zip(source_mobs, weights):
+    for source, weight in zip(source_mobs, weights, strict=False):
         arrow = CurvedArrow(
             source.get_top(),
             target_mob.get_top(),

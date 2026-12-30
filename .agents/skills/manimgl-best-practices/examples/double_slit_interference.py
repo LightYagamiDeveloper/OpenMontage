@@ -82,7 +82,7 @@ class DoubleSlitExperiment(Scene):
             colors = [RED_B, BLUE_B]
             positions = [slit1_pos, slit2_pos]
 
-            for pos, color in zip(positions, colors):
+            for pos, color in zip(positions, colors, strict=False):
                 for phase_offset in np.arange(0, 12, 0.5 / wave_number):
                     radius = (time * frequency / wave_number + phase_offset)
                     if 0.1 < radius < 8:

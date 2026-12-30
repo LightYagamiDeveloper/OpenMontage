@@ -166,7 +166,7 @@ class LayeredParallax(InteractiveScene):
         distances = [2, 5, 10]  # Distance from origin
         n_stars_per_layer = 50
 
-        for color, dist in zip(colors, distances):
+        for color, dist in zip(colors, distances, strict=False):
             # Create stars in an XY plane at distance Z
             positions = np.random.uniform(-3, 3, (n_stars_per_layer, 3))
             positions[:, 2] = dist  # Set all Z to this layer's distance
@@ -181,7 +181,7 @@ class LayeredParallax(InteractiveScene):
 
         # Add distance labels
         labels = VGroup()
-        for color, dist in zip(colors, distances):
+        for color, dist in zip(colors, distances, strict=False):
             label = Text(f"{dist} units away", color=color, font_size=24)
             label.to_corner(UL)
             label.shift(DOWN * (distances.index(dist) * 0.5))

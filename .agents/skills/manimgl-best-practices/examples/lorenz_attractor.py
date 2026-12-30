@@ -110,7 +110,7 @@ class LorenzAttractor(InteractiveScene):
 
         # Create curves from solutions
         curves = VGroup()
-        for state, color in zip(states, colors):
+        for state, color in zip(states, colors, strict=False):
             points = ode_solution_points(lorenz_system, state, evolution_time)
             curve = VMobject().set_points_smoothly(axes.c2p(*points.T))
             curve.set_stroke(color, 1, opacity=0.25)
@@ -122,7 +122,7 @@ class LorenzAttractor(InteractiveScene):
         dots = Group(GlowDot(color=color, radius=0.25) for color in colors)
 
         def update_dots(dots, curves=curves):
-            for dot, curve in zip(dots, curves):
+            for dot, curve in zip(dots, curves, strict=False):
                 dot.move_to(curve.get_end())
 
         dots.add_updater(update_dots)

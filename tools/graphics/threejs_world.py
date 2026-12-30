@@ -487,7 +487,7 @@ class ThreeJSWorld(BaseTool):
                     f"Last camera key must end at duration {duration:g} seconds."
                 )
             times = [key["time"] for key in camera_path]
-            if any(right <= left for left, right in zip(times, times[1:])):
+            if any(right <= left for left, right in zip(times, times[1:], strict=False)):
                 errors.append("Camera key times must be strictly increasing.")
 
         size = spec["world"]["size"]
@@ -573,7 +573,7 @@ class ThreeJSWorld(BaseTool):
         weights = cls._region_weights(spec, nx, nz)
         seed = spec["seed"] * 0.01337
         elevation = 0.0
-        for index, (region, weight) in enumerate(zip(spec["regions"], weights)):
+        for index, (region, weight) in enumerate(zip(spec["regions"], weights, strict=False)):
             frequency = region["frequency"]
             noise = (
                 math.sin((nx * 3.1 + seed + index) * frequency * math.pi)
@@ -613,7 +613,7 @@ class ThreeJSWorld(BaseTool):
             return list(camera_path[0]["position"])
         if time_value >= camera_path[-1]["time"]:
             return list(camera_path[-1]["position"])
-        for left, right in zip(camera_path, camera_path[1:]):
+        for left, right in zip(camera_path, camera_path[1:], strict=False):
             if left["time"] <= time_value <= right["time"]:
                 span = max(1e-6, right["time"] - left["time"])
                 t = _clamp((time_value - left["time"]) / span, 0.0, 1.0)

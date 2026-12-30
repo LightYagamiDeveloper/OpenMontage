@@ -150,7 +150,7 @@ class EigenvectorScaling(Scene):
             np.array([1, 1]) / np.sqrt(2),  # Diagonal
         ]
 
-        for direction, color in zip(directions, colors):
+        for direction, color in zip(directions, colors, strict=False):
             vect = Arrow(
                 plane.c2p(0, 0),
                 plane.c2p(*direction),
@@ -171,7 +171,7 @@ class EigenvectorScaling(Scene):
 
         # Transform all vectors
         transformed_vectors = VGroup()
-        for i, (direction, color) in enumerate(zip(directions, colors)):
+        for i, (direction, color) in enumerate(zip(directions, colors, strict=False)):
             new_dir = mat @ direction
             new_vect = Arrow(
                 plane.c2p(0, 0),

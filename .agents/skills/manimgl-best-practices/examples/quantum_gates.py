@@ -247,7 +247,7 @@ class GateComposition(InteractiveScene):
         gate_names = ["H", "X", "Z", "H"]
         colors = [YELLOW, RED, BLUE, YELLOW]
 
-        for i, (name, color) in enumerate(zip(gate_names, colors)):
+        for i, (name, color) in enumerate(zip(gate_names, colors, strict=False)):
             box = Square(0.8)
             box.set_stroke(WHITE, 2)
             box.set_fill(BLACK, 1)

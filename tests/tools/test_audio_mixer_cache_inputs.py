@@ -112,8 +112,8 @@ def test_actual_changed_audio_request_does_not_restore_prior_render(media, tmp_p
         (shape_a, a), (shape_b, b), (shape_reference, expected) = map(_active_pcm_window, (first_path, second_path, reference))
         assert shape_a == shape_b == shape_reference
         assert len(a) == len(b) == len(expected)
-        assert math.sqrt(sum((x - y) ** 2 for x, y in zip(a, expected)) / len(a)) > 100
-        assert max(abs(x - y) for x, y in zip(b, expected)) <= 1
+        assert math.sqrt(sum((x - y) ** 2 for x, y in zip(a, expected, strict=False)) / len(a)) > 100
+        assert max(abs(x - y) for x, y in zip(b, expected, strict=False)) <= 1
     else:
         assert first_path.read_bytes() != reference.read_bytes()
         assert second_path.read_bytes() == reference.read_bytes()

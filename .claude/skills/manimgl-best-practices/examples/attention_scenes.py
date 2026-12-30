@@ -79,7 +79,7 @@ def break_into_pieces(phrase_mob, offsets):
     lhs = offsets
     rhs = [*offsets[1:], len(phrase)]
     result = []
-    for lh, rh in zip(lhs, rhs):
+    for lh, rh in zip(lhs, rhs, strict=False):
         substr = phrase[lh:rh]
         start = phrase_mob.substr_to_path_count(phrase[:lh])
         end = start + phrase_mob.substr_to_path_count(substr)
@@ -235,7 +235,7 @@ class ContextAnimation(LaggedStart):
         arcs = VGroup()
         if strengths is None:
             strengths = np.random.random(len(sources))**2
-        for source, strength in zip(sources, strengths):
+        for source, strength in zip(sources, strengths, strict=False):
             sign = direction[1] * (-1)**int(source.get_x() < target.get_x())
             arcs.add(Line(
                 source.get_edge_center(direction),
@@ -305,7 +305,7 @@ class ShowMasking(Scene):
             Text("Unnormalized\nAttention Pattern"),
             Text("Normalized\nAttention Pattern"),
         )
-        for title, grid in zip(titles, grids):
+        for title, grid in zip(titles, grids, strict=False):
             title.next_to(grid, UP, buff=MED_LARGE_BUFF)
 
         values_array = np.random.normal(0, 2, shape)
@@ -316,7 +316,7 @@ class ShowMasking(Scene):
                 include_sign=True,
                 font_size=font_size,
             ).move_to(square)
-            for square, value in zip(left_grid, values_array.flatten())
+            for square, value in zip(left_grid, values_array.flatten(), strict=False)
         )
 
         self.add(left_grid)
@@ -355,7 +355,7 @@ class ShowMasking(Scene):
         ]).T
         normalized_values = VGroup(
             DecimalNumber(value, font_size=font_size).move_to(square)
-            for square, value in zip(right_grid, normalized_array.flatten())
+            for square, value in zip(right_grid, normalized_array.flatten(), strict=False)
         )
         for n, value in enumerate(normalized_values):
             value.set_fill(opacity=interpolate(0.5, 1, rush_from(value.get_value())))
@@ -365,7 +365,7 @@ class ShowMasking(Scene):
         self.play(
             LaggedStart(
                 (FadeTransform(v1.copy(), v2)
-                for v1, v2 in zip(raw_values, normalized_values)),
+                for v1, v2 in zip(raw_values, normalized_values, strict=False)),
                 lag_ratio=0.05,
                 group_type=Group
             )
@@ -448,12 +448,12 @@ class LowRankTransformation(Scene):
         )
         dim_labels.scale(0.75)
         dim_labels.set_fill(GREY_A)
-        for label, axes in zip(dim_labels, all_axes):
+        for label, axes in zip(dim_labels, all_axes, strict=False):
             label.next_to(axes, UP, buff=MED_LARGE_BUFF)
 
         map_arrows = Tex(R"\rightarrow", font_size=96).replicate(2)
         map_arrows.set_color(YELLOW)
-        for arrow, vect in zip(map_arrows, [LEFT, RIGHT]):
+        for arrow, vect in zip(map_arrows, [LEFT, RIGHT], strict=False):
             arrow.next_to(all_axes[1], vect, buff=0.5)
 
         axes_group = VGroup(all_axes, dim_labels)
@@ -469,14 +469,14 @@ class LowRankTransformation(Scene):
         colors = [BLUE, RED_B, RED_C]
         vects = VGroup(
             Arrow(axes.get_origin(), axes.c2p(*coords), buff=0, stroke_color=color)
-            for axes, coords, color in zip(all_axes, all_coords, colors)
+            for axes, coords, color in zip(all_axes, all_coords, colors, strict=False)
         )
 
         self.add(vects[0])
-        for v1, v2 in zip(vects, vects[1:]):
+        for v1, v2 in zip(vects, vects[1:], strict=False):
             self.play(TransformFromCopy(v1, v2))
 
-        for axes, vect in zip(all_axes, vects):
+        for axes, vect in zip(all_axes, vects, strict=False):
             axes.add(vect)
         for axes in all_axes[0::2]:
             axes.add_updater(lambda m, dt: m.rotate(2 * dt * DEGREES, axis=m.y_axis.get_vector()))
@@ -598,16 +598,16 @@ class CrossAttention(Scene):
         f_syms = VGroup(f_sym_generator(n + 1) for n in range(len(fr_tokens)))
         VGroup(q_syms, k_syms, e_syms, f_syms).scale(0.65)
 
-        for q_sym, e_sym, square in zip(q_syms, e_syms, grid):
+        for q_sym, e_sym, square in zip(q_syms, e_syms, grid, strict=False):
             q_sym.next_to(square, UP, SMALL_BUFF)
             e_sym.next_to(q_sym, UP, buff=0.65)
 
-        for k_sym, f_sym, square in zip(k_syms, f_syms, grid[::len(en_tokens)]):
+        for k_sym, f_sym, square in zip(k_syms, f_syms, grid[::len(en_tokens)], strict=False):
             k_sym.next_to(square, LEFT, SMALL_BUFF)
             f_sym.next_to(k_sym, LEFT, buff=0.75)
 
-        q_arrows = VGroup(Arrow(*pair, buff=0.1) for pair in zip(e_syms, q_syms))
-        k_arrows = VGroup(Arrow(*pair, buff=0.1) for pair in zip(f_syms, k_syms))
+        q_arrows = VGroup(Arrow(*pair, buff=0.1) for pair in zip(e_syms, q_syms, strict=False))
+        k_arrows = VGroup(Arrow(*pair, buff=0.1) for pair in zip(f_syms, k_syms, strict=False))
         e_arrows = VGroup(Vector(0.4 * DOWN).next_to(e_sym, UP, SMALL_BUFF) for e_sym in e_syms)
         f_arrows = VGroup(Vector(0.5 * RIGHT).next_to(f_sym, LEFT, SMALL_BUFF) for f_sym in f_syms)
         arrows = VGroup(q_arrows, k_arrows, e_arrows, f_arrows)
@@ -625,9 +625,9 @@ class CrossAttention(Scene):
         # Move tokens into place
         en_tokens.target = en_tokens.generate_target()
         fr_tokens.target = fr_tokens.generate_target()
-        for token, arrow in zip(en_tokens.target, e_arrows):
+        for token, arrow in zip(en_tokens.target, e_arrows, strict=False):
             token.next_to(arrow, UP, SMALL_BUFF)
-        for token, arrow in zip(fr_tokens.target, f_arrows):
+        for token, arrow in zip(fr_tokens.target, f_arrows, strict=False):
             token.next_to(arrow, LEFT, SMALL_BUFF)
         self.play(
             MoveToTarget(en_tokens),
@@ -677,7 +677,7 @@ class CrossAttention(Scene):
 
         # Show dots
         dots = VGroup()
-        for square, value in zip(grid, attention_pattern.flatten()):
+        for square, value in zip(grid, attention_pattern.flatten(), strict=False):
             dot = Dot(radius=value * 0.4)
             dot.set_fill(GREY_B, 1)
             dot.move_to(square)
@@ -694,7 +694,7 @@ class CrossAttention(Scene):
         sent = Text(text)
         tokens = break_into_words(sent)
         rects = get_piece_rectangles(tokens, hue_range=hue_range)
-        return VGroup(VGroup(*pair) for pair in zip(rects, tokens))
+        return VGroup(VGroup(*pair) for pair in zip(rects, tokens, strict=False))
 
     def get_symbol_generator(self, raw_tex, subsrc="0", color=WHITE):
         template = Tex(raw_tex)
@@ -823,7 +823,7 @@ class QueryMap(Scene):
         subtitles.scale(0.75)
         subtitles.set_fill(GREY_B)
         x_values = [-frame.get_x() * FRAME_HEIGHT / frame.get_height(), plane.get_x()]
-        for title, subtitle, x_value in zip(titles, subtitles, x_values):
+        for title, subtitle, x_value in zip(titles, subtitles, x_values, strict=False):
             subtitle.next_to(title, DOWN, SMALL_BUFF)
             title.add(subtitle)
             title.next_to(plane, UP, MED_LARGE_BUFF)
@@ -965,7 +965,7 @@ class MultiHeadedAttention(Scene):
                 Tex(tex + f"^{{({n})}}", font_size=36).next_to(image, UP, MED_SMALL_BUFF)
                 for n, image in enumerate(heads[:-n_shown - 1:-1], start=1)
             ).set_color(color).set_backstroke(BLACK, 5)
-            for tex, color in zip(texs, colors)
+            for tex, color in zip(texs, colors, strict=False)
         )
         for group in wv_down_syms, wv_up_syms:
             for sym in group:
@@ -1027,8 +1027,8 @@ class MultiHeadedAttention(Scene):
         pattern = pattern.T
 
         dots = VGroup()
-        for col, values in zip(grid, pattern):
-            for square, value in zip(col, values):
+        for col, values in zip(grid, pattern, strict=False):
+            for square, value in zip(col, values, strict=False):
                 if value < 1e-3:
                     continue
                 dot = Dot(radius=0.4 * square.get_height() * value)

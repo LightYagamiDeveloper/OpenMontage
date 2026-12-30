@@ -84,7 +84,7 @@ class LorenzAttractor(ThreeDScene):
 
         # Create curves from ODE solutions
         curves = VGroup()
-        for state, color in zip(states, colors):
+        for state, color in zip(states, colors, strict=False):
             points = ode_solution_points(lorenz_system, state, evolution_time)
             # Scale points to fit axes
             scaled_points = [axes.c2p(p[0], p[1], p[2]) for p in points]
@@ -100,7 +100,7 @@ class LorenzAttractor(ThreeDScene):
         ])
 
         # Position dots at start of curves
-        for dot, curve in zip(dots, curves):
+        for dot, curve in zip(dots, curves, strict=False):
             dot.move_to(curve.get_start())
 
         self.add(dots)
@@ -111,7 +111,7 @@ class LorenzAttractor(ThreeDScene):
         # Animate curves being drawn with dots following
         self.play(
             *[Create(curve, rate_func=linear) for curve in curves],
-            *[MoveAlongPath(dot, curve, rate_func=linear) for dot, curve in zip(dots, curves)],
+            *[MoveAlongPath(dot, curve, rate_func=linear) for dot, curve in zip(dots, curves, strict=False)],
             run_time=evolution_time,
         )
 

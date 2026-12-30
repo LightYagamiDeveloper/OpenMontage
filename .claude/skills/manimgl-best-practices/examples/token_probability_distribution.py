@@ -116,7 +116,7 @@ class TokenProbabilityDistribution(InteractiveScene):
         bars.set_stroke(WHITE, 1)
 
         bar_groups = VGroup()
-        for label, bar, prob in zip(labels, bars, probs):
+        for label, bar, prob in zip(labels, bars, probs, strict=False):
             prob_label = Integer(int(100 * prob), unit="%", font_size=0.75 * font_size)
             prob_label.next_to(bar, RIGHT, buff=SMALL_BUFF)
             label.next_to(bar, LEFT)
@@ -182,7 +182,7 @@ class AnimatedDistributionBars(InteractiveScene):
     def build_simple_distribution(self, words, probs, font_size=28, width_100p=4.0, bar_height=0.4):
         """Build a simple bar chart for probabilities."""
         bar_groups = VGroup()
-        for word, prob in zip(words, probs):
+        for word, prob in zip(words, probs, strict=False):
             label = Text(word, font_size=font_size)
             bar = Rectangle(prob * width_100p, bar_height)
             bar.set_fill(interpolate_color(RED, GREEN, prob), opacity=0.8)

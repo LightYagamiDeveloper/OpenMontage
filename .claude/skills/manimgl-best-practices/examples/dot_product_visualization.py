@@ -52,7 +52,7 @@ class DotProductVisualization(InteractiveScene):
             Tex(Rf"\vec{{\textbf{{ {char} }} }}")
             for char in "vw"
         ))
-        for label, vect in zip(vect_labels, vects):
+        for label, vect in zip(vect_labels, vects, strict=False):
             label.vect = vect
             label.match_color(vect)
             label.add_updater(lambda m: m.move_to(
@@ -76,7 +76,7 @@ class DotProductVisualization(InteractiveScene):
         vect_coords.arrange(RIGHT, buff=0.75)
         vect_coords.next_to(plane, RIGHT, buff=1)
         vect_coords.set_y(1)
-        for coords, vect in zip(vect_coords, vects):
+        for coords, vect in zip(vect_coords, vects, strict=False):
             coords.get_entries().match_color(vect)
 
         dot = Tex(R"\cdot", font_size=72)
@@ -116,10 +116,10 @@ class DotProductVisualization(InteractiveScene):
         equals = rhs[0].copy()
         entry_pairs = VGroup(*(
             VGroup(*pair)
-            for pair in zip(*[vc.get_columns()[0] for vc in vect_coords])
+            for pair in zip(*[vc.get_columns()[0] for vc in vect_coords], strict=False)
         ))
         prod_terms = entry_pairs.copy()
-        for src_pair, trg_pair in zip(entry_pairs, prod_terms):
+        for src_pair, trg_pair in zip(entry_pairs, prod_terms, strict=False):
             trg_pair.arrange(RIGHT, buff=0.1)
             trg_pair.next_to(equals, RIGHT, buff=0.5)
             trg_pair.match_y(src_pair)
@@ -129,7 +129,7 @@ class DotProductVisualization(InteractiveScene):
         prod_terms.target.space_out_submobjects(1.5).match_y(vect_coords)
         plusses = VGroup(*(
             Tex("+", font_size=48).move_to(midpoint(m1.get_bottom(), m2.get_top()))
-            for m1, m2 in zip(prod_terms.target, prod_terms.target[1:])
+            for m1, m2 in zip(prod_terms.target, prod_terms.target[1:], strict=False)
         ))
 
         rhs.target = rhs.generate_target()
@@ -141,7 +141,7 @@ class DotProductVisualization(InteractiveScene):
         self.play(
             LaggedStart(*(
                 TransformFromCopy(m1, m2)
-                for m1, m2 in zip(entry_pairs, prod_terms)
+                for m1, m2 in zip(entry_pairs, prod_terms, strict=False)
             ), lag_ratio=0.1, run_time=2),
             MoveToTarget(rhs)
         )

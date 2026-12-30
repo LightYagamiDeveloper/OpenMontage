@@ -125,12 +125,12 @@ class TokenToEmbedding(Scene):
         vectors.to_edge(DOWN, buff=1)
 
         # Color code the brackets
-        for vec, color in zip(vectors, colors):
+        for vec, color in zip(vectors, colors, strict=False):
             vec.brackets.set_color(color)
 
         # Position token blocks above vectors
         token_blocks = VGroup()
-        for i, (wg, vec) in enumerate(zip(word_groups, vectors)):
+        for i, (wg, vec) in enumerate(zip(word_groups, vectors, strict=False)):
             block = wg.copy()
             block.set_width(vec.get_width() * 1.2)
             block.next_to(vec, UP, buff=1.5)
@@ -139,9 +139,9 @@ class TokenToEmbedding(Scene):
         # Create arrows
         arrows = VGroup(*(
             Arrow(block.get_bottom(), vec.get_top(), stroke_width=3, buff=0.1)
-            for block, vec in zip(token_blocks, vectors)
+            for block, vec in zip(token_blocks, vectors, strict=False)
         ))
-        for arrow, color in zip(arrows, colors):
+        for arrow, color in zip(arrows, colors, strict=False):
             arrow.set_color(color)
 
         # Animate transformation
@@ -229,7 +229,7 @@ class EmbeddingArrayVisualization(Scene):
             Text(f"t{i}", font_size=24)
             for i in range(n_tokens)
         ))
-        for label, col in zip(token_labels, columns):
+        for label, col in zip(token_labels, columns, strict=False):
             label.next_to(col, UP, buff=0.3)
 
         # Dimension label

@@ -148,7 +148,7 @@ class BlockCollisionBasic(Scene):
 
     def get_blocks(self, floor):
         blocks = Group()
-        for mass, color, width in zip(self.masses, self.colors, self.widths):
+        for mass, color, width in zip(self.masses, self.colors, self.widths, strict=False):
             block = Square()
             block.set_stroke(WHITE, 2)
             block.set_fill(color, 1)

@@ -90,7 +90,7 @@ class TokenSamplingAnimation(InteractiveScene):
     def build_distribution(self, words, probs, font_size=28, width_100p=4.0, bar_height=0.35):
         """Build bar chart visualization."""
         bar_groups = VGroup()
-        for word, prob in zip(words, probs):
+        for word, prob in zip(words, probs, strict=False):
             label = Text(word, font_size=font_size)
             bar = Rectangle(prob * width_100p, bar_height)
             bar.set_fill(interpolate_color(BLUE_E, TEAL, prob / max(probs)), opacity=0.9)
@@ -131,7 +131,7 @@ class TemperatureSampling(InteractiveScene):
 
         # Create three distributions side by side
         dist_groups = VGroup()
-        for temp, label in zip(temperatures, temp_labels):
+        for temp, label in zip(temperatures, temp_labels, strict=False):
             probs = softmax(logits, temp)
             bars = self.build_mini_distribution(probs)
             title = Text(label, font_size=22)
@@ -157,7 +157,7 @@ class TemperatureSampling(InteractiveScene):
 
         # Highlight differences
         arrows = VGroup()
-        for i, (dg, temp) in enumerate(zip(dist_groups, temperatures)):
+        for i, (dg, temp) in enumerate(zip(dist_groups, temperatures, strict=False)):
             if temp == 0.5:
                 note = Text("More deterministic", font_size=18, color=BLUE)
             elif temp == 2.0:

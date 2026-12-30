@@ -81,7 +81,7 @@ class HexagonCubeCorrespondence(InteractiveScene):
                 grid_lines.move_to(square)
                 square.add(grid_lines)
         axes = [OUT, DOWN, LEFT]
-        for square, color, axis in zip(squares, colors, axes):
+        for square, color, axis in zip(squares, colors, axes, strict=False):
             square.set_fill(color, 1)
             square.set_stroke(color, 0)
             square.rotate(90.1 * DEGREES, axis)

@@ -285,7 +285,7 @@ class MultipleSprings(InteractiveScene):
         labels_text = ["No damping", "Light damping", "Heavy damping"]
         colors = [BLUE, GREEN, RED]
 
-        for i, (mu, label_text, color) in enumerate(zip(damping_values, labels_text, colors)):
+        for i, (mu, label_text, color) in enumerate(zip(damping_values, labels_text, colors, strict=False)):
             spring = SpringMassSystem(
                 x0=1.5,
                 mu=mu,

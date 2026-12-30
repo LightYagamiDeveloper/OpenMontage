@@ -177,7 +177,7 @@ class DashscopeImage(BaseTool):
                 inputs.get("output_path", "dashscope_image.png"),
                 count=len(image_urls),
             )
-            for path, url in zip(output_paths, image_urls):
+            for path, url in zip(output_paths, image_urls, strict=False):
                 download = requests.get(url, timeout=120)
                 download.raise_for_status()
                 path.parent.mkdir(parents=True, exist_ok=True)

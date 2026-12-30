@@ -43,7 +43,7 @@ class NeuronActivationStates(InteractiveScene):
 
         # Add labels showing activation values
         labels = VGroup()
-        for i, (neuron, val) in enumerate(zip(neurons, neuron_values)):
+        for i, (neuron, val) in enumerate(zip(neurons, neuron_values, strict=False)):
             label = DecimalNumber(val, num_decimal_places=1, font_size=24)
             label.next_to(neuron, RIGHT, buff=0.5)
             if val > 0:
@@ -102,7 +102,7 @@ class NeuronActivationStates(InteractiveScene):
         new_values = [0.9, 0.0, 0.6, 0.0, 0.0, 0.8, 0.0, 0.4, 0.0]
 
         anims = []
-        for neuron, label, old_val, new_val in zip(neurons, labels, neuron_values, new_values):
+        for neuron, label, old_val, new_val in zip(neurons, labels, neuron_values, new_values, strict=False):
             if new_val > 0:
                 anims.append(neuron.animate.set_fill(BLUE, opacity=new_val))
             else:

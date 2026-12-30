@@ -34,11 +34,13 @@ def break_into_pieces(phrase_mob, offsets):
     return VGroup(*result)
 
 
-def random_bright_color(hue_range=(0.5, 0.6)):
-    """Generate a random bright color within a hue range."""
-    import random
+import random
 
 RNG = random.Random(0)  # deterministic default for non-crypto use
+
+
+def random_bright_color(hue_range=(0.5, 0.6)):
+    """Generate a random bright color within a hue range."""
     hue = RNG.uniform(*hue_range)
     return Color(hsl=(hue, 0.8, 0.6))
 

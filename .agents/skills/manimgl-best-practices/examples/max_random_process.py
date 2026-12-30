@@ -103,7 +103,7 @@ class MaxRandomProcess(InteractiveScene):
         colors = [BLUE, YELLOW, GREEN]
         x1_group, x2_group, max_group = groups = Group(
             get_random_var_label_group(interval, "", color=color)
-            for interval, color in zip(intervals, colors)
+            for interval, color in zip(intervals, colors, strict=False)
         )
         x1_tracker, x1_tip, x1_label = x1_group
         x2_tracker, x2_tip, x2_label = x2_group
@@ -123,7 +123,7 @@ class MaxRandomProcess(InteractiveScene):
                 R"\max(x_1, x_2)",
             ]
         )
-        for label, group, interval in zip(labels, groups, intervals):
+        for label, group, interval in zip(labels, groups, intervals, strict=False):
             label.next_to(interval, RIGHT, buff=0.5)
             num = label.make_number_changeable("0.00")
             num.tracker = group[0]

@@ -35,14 +35,14 @@ class SoftmaxVisualization(Scene):
 
         # Add category labels
         labels = VGroup()
-        for word, bar in zip(categories, chart.bars):
+        for word, bar in zip(categories, chart.bars, strict=False):
             label = Text(word, font_size=30)
             label.next_to(bar, DOWN)
             labels.add(label)
 
         # Add probability values above bars
         prob_labels = VGroup()
-        for p, bar in zip(probs, chart.bars):
+        for p, bar in zip(probs, chart.bars, strict=False):
             label = DecimalNumber(p, num_decimal_places=3, font_size=24)
             label.next_to(bar, UP, buff=0.1)
             prob_labels.add(label)
@@ -122,7 +122,7 @@ class SoftmaxVisualization(Scene):
         def update_chart(chart):
             t = temp_tracker.get_value()
             new_probs = softmax(logits, t)
-            for bar, p, label in zip(chart.bars, new_probs, prob_labels):
+            for bar, p, label in zip(chart.bars, new_probs, prob_labels, strict=False):
                 target_height = p * chart.y_axis.get_unit_size()
                 bar.set_height(max(target_height, 0.01), stretch=True, about_edge=DOWN)
                 label.set_value(p)

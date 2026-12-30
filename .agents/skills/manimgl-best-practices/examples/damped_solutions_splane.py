@@ -53,7 +53,7 @@ class DampedSolutionsDemo(InteractiveScene):
 
         m_slider, mu_slider, k_slider = sliders = VGroup(
             self.create_slider(char, color)
-            for char, color in zip(chars, colors)
+            for char, color in zip(chars, colors, strict=False)
         )
         m_tracker, mu_tracker, k_tracker = trackers = Group(
             slider.value_tracker for slider in sliders
@@ -93,7 +93,7 @@ class DampedSolutionsDemo(InteractiveScene):
 
         def update_dots(dots):
             roots = get_roots()
-            for dot, root in zip(dots, roots):
+            for dot, root in zip(dots, roots, strict=False):
                 dot.move_to(plane.n2p(root))
 
         root_dots.add_updater(update_dots)
@@ -103,7 +103,7 @@ class DampedSolutionsDemo(InteractiveScene):
         s_rhs_point = Point((-4.09, -1.0, 0.0))
 
         def update_lines(lines):
-            for line, dot in zip(lines, root_dots):
+            for line, dot in zip(lines, root_dots, strict=False):
                 line.put_start_and_end_on(s_rhs_point.get_center(), dot.get_center())
 
         lines = Line().replicate(2)

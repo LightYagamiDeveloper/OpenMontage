@@ -77,7 +77,7 @@ class MLPNetworkIcon(InteractiveScene):
                 dot2.get_center(),
                 buff=dot1.get_width() / 2
             )
-            for l1, l2 in zip(layers, layers[1:])
+            for l1, l2 in zip(layers, layers[1:], strict=False)
             for dot1 in l1
             for dot2 in l2
         )

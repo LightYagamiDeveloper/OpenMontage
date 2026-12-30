@@ -115,7 +115,7 @@ class AttentionPatterns(Scene):
             embeddings.add(emb)
 
         emb_arrows = VGroup()
-        for rect, emb in zip(all_rects, embeddings):
+        for rect, emb in zip(all_rects, embeddings, strict=False):
             arrow = Arrow(rect.get_bottom(), emb.get_top(), buff=0.1)
             emb_arrows.add(arrow)
 
@@ -574,7 +574,7 @@ class SelfAttentionDemo(Scene):
         attention_arrows = VGroup()
         weight_labels = VGroup()
 
-        for i, (box, weight) in enumerate(zip(word_boxes, attention_weights)):
+        for i, (box, weight) in enumerate(zip(word_boxes, attention_weights, strict=False)):
             if i != target_idx:
                 arrow = CurvedArrow(
                     box.get_bottom() + DOWN * 0.1,
