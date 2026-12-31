@@ -18,6 +18,7 @@ import shutil
 from lib import safe_subprocess as subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -353,7 +354,11 @@ def shoot() -> None:
         deadline = time.time() + 20
         while time.time() < deadline:
             try:
-                with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/api/health", timeout=1):
+                health_url = f"http://127.0.0.1:{PORT}/api/health"
+                parsed = urllib.parse.urlparse(health_url)
+                if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost"}:
+                    raise ValueError(f"Unexpected health URL: {health_url}")
+                with urllib.request.urlopen(health_url, timeout=1):
                     break
             except Exception:
                 time.sleep(0.4)

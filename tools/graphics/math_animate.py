@@ -488,7 +488,4 @@ class MathAnimate(BaseTool):
 
     def _cleanup(self, work_dir: Path) -> None:
         """Remove temp working directory."""
-        try:
-            shutil.rmtree(str(work_dir), ignore_errors=True)
-        except Exception:
-            pass
+        shutil.rmtree(str(work_dir), ignore_errors=True)

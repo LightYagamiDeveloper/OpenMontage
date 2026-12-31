@@ -25,7 +25,7 @@ def main() -> int:
     parsed = urllib.parse.urlparse(DOCS_URL)
     if parsed.scheme not in ("http", "https"):
         raise ValueError(f"Unsupported URL scheme: {parsed.scheme}")
-    with urllib.request.urlopen(DOCS_URL, timeout=20) as response:
+    with urllib.request.urlopen(parsed.geturl(), timeout=20) as response:
         html = response.read().decode("utf-8", errors="ignore")
     match = re.search(r'<meta name="buildId" content="([^"]+)"', html)
     if not match:

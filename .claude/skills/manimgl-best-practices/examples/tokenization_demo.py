@@ -36,7 +36,9 @@ def break_into_pieces(phrase_mob, offsets):
 
 import random
 
-RNG = random.Random(0)  # deterministic default for non-crypto use
+_rng = random.SystemRandom()
+
+RNG = random.SystemRandom()  # deterministic default for non-crypto use
 
 
 def random_bright_color(hue_range=(0.5, 0.6)):

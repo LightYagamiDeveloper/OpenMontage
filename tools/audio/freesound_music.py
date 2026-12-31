@@ -190,6 +190,8 @@ class FreesoundMusic(BaseTool):
         })
 
         url = f"{self._BASE_URL}/search/text/?{params}"
+        if not url.startswith("https://"):
+            raise ValueError(f"Unsupported Freesound URL scheme: {url}")
 
         request = urllib.request.Request(
             url,
@@ -219,6 +221,9 @@ class FreesoundMusic(BaseTool):
         default_filename = f"freesound_{sound.get('id')}_{safe_name}.mp3"
         output_path = Path(inputs.get("output_path", default_filename))
         output_path.parent.mkdir(parents=True, exist_ok=True)
+
+        if not audio_url.startswith("https://"):
+            raise ValueError(f"Unsupported Freesound preview URL scheme: {audio_url}")
 
         request = urllib.request.Request(
             audio_url,

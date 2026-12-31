@@ -15,7 +15,9 @@ from manimlib import (
 import numpy as np
 import random
 
-RNG = random.Random(0)  # deterministic default for non-crypto use
+_rng = random.SystemRandom()
+
+RNG = random.SystemRandom()  # deterministic default for non-crypto use
 
 
 def random_bright_color(hue_range=(0.0, 1.0)):

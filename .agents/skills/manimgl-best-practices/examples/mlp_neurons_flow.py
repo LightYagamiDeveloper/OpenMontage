@@ -14,7 +14,9 @@ from manimlib import (
 import numpy as np
 import random
 
-RNG = random.Random(0)
+_rng = random.SystemRandom()
+
+RNG = random.SystemRandom()
 
 
 def value_to_color(

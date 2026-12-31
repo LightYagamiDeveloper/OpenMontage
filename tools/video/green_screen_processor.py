@@ -13,13 +13,16 @@ Methods:
 from __future__ import annotations
 
 import json
+import logging
 import platform
 import re
 import shutil
-import time
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 from tools.base_tool import (
     BaseTool,
@@ -411,9 +414,9 @@ class GreenScreenProcessor(BaseTool):
 
         try:
             self.run_command(cmd, timeout=600)
-        except Exception:
+        except Exception as exc:
             # ffmpeg may return non-zero but still produce frames
-            pass
+            logger.debug("Frame extraction returned non-zero (frames may still exist): %s", exc)
 
         # Count extracted frames
         frame_files = sorted(frames_dir.glob("frame_*.png"))
@@ -475,8 +478,9 @@ class GreenScreenProcessor(BaseTool):
                 self.run_command(cmd, timeout=30)
                 if out_path.exists():
                     processed += 1
-            except Exception:
+            except Exception as exc:
                 # Try with the frame size explicitly to fix scale
+                logger.debug("Chromakey composite failed for %s: %s", frame.name, exc)
                 try:
                     # Simpler fallback: just apply chromakey without compositing
                     cmd_simple = [
@@ -488,7 +492,8 @@ class GreenScreenProcessor(BaseTool):
                     self.run_command(cmd_simple, timeout=30)
                     if out_path.exists():
                         processed += 1
-                except Exception:
+                except Exception as fallback_exc:
+                    logger.debug("Chromakey fallback failed for %s: %s", frame.name, fallback_exc)
                     continue
 
             if frame_count > 100 and (i + 1) % 50 == 0:
@@ -548,7 +553,8 @@ class GreenScreenProcessor(BaseTool):
                 bg.convert("RGB").save(out_path)
                 processed += 1
 
-            except Exception:
+            except Exception as exc:
+                logger.debug("rembg frame processing failed for %s: %s", frame.name, exc)
                 continue
 
             if frame_count > 100 and (i + 1) % 50 == 0:

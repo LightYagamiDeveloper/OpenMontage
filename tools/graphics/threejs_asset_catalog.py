@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -63,6 +64,9 @@ def _sha256(path: Path) -> str:
 
 
 def _download(url: str, destination: Path) -> None:
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https":
+        raise ValueError(f"Unsupported asset URL scheme: {parsed.scheme}")
     request = urllib.request.Request(url, headers={"User-Agent": "OpenMontage/threejs-asset-catalog"})
     with urllib.request.urlopen(request, timeout=120) as response, destination.open("wb") as output:
         shutil.copyfileobj(response, output)

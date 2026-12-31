@@ -7,9 +7,12 @@ at analysis quality (720p), not production quality.
 
 from __future__ import annotations
 
+import logging
 import time
 from pathlib import Path
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 from tools.base_tool import (
     BaseTool,
@@ -337,8 +340,8 @@ class VideoDownloader(BaseTool):
         try:
             with yt_dlp.YoutubeDL(ydl_opts) as ydl:
                 ydl.download([url])
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Subtitle download failed for %s: %s", url, exc)
         return self._find_downloaded(output_dir, "reference_subs", ["srt", "vtt", "ass"])
 
     def _find_downloaded(

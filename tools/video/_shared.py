@@ -798,8 +798,8 @@ def probe_output(path: Path) -> dict[str, Any]:
                     if str(stream.get("nb_frames", "")).isdigit():
                         info["video_num_frames"] = int(stream["nb_frames"])
                     break
-    except Exception:
-        pass
+    except (OSError, ValueError, TypeError, json.JSONDecodeError, subprocess.SubprocessError):
+        return info
     return info
 
 

@@ -14,7 +14,9 @@ import numpy as np
 import warnings
 import random
 
-RNG = random.Random(0)  # deterministic default for non-crypto use
+_rng = random.SystemRandom()
+
+RNG = random.SystemRandom()  # deterministic default for non-crypto use
 from typing import Optional, Tuple
 
 
@@ -270,7 +272,7 @@ class ContextAnimation(LaggedStart):
     ):
         arcs = VGroup()
         if strengths is None:
-            strengths = np.random.random(len(sources)) ** 2
+            strengths = np._rng.random(len(sources)) ** 2
 
         for source, strength in zip(sources, strengths, strict=False):
             sign = direction[1] * (-1) ** int(source.get_x() < target.get_x())
@@ -439,7 +441,7 @@ class RandomizeMatrixEntries(Animation):
 def show_attention_flow(scene, source_mobs, target_mob, weights=None, run_time=2):
     """Helper to animate attention flow from multiple sources to a target."""
     if weights is None:
-        weights = np.random.random(len(source_mobs))
+        weights = np._rng.random(len(source_mobs))
         weights = weights / weights.sum()
 
     arrows = VGroup()

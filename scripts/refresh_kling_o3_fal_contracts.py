@@ -11,7 +11,7 @@ import os
 from pathlib import Path
 import tempfile
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 from urllib.request import urlopen
 
 CONTRACTS = Path(__file__).resolve().parents[1] / "tools/provider_contracts/fal_models.json"
@@ -21,7 +21,10 @@ EXCLUDE = {"description", "title", "examples", "x-fal-order-properties", "x-fal"
 
 
 def fetch(url: str) -> dict:
-    with urlopen(url, timeout=30) as response:
+    parsed = urlparse(url)
+    if parsed.scheme != "https":
+        raise ValueError(f"Unsupported URL scheme: {parsed.scheme}")
+    with urlopen(parsed.geturl(), timeout=30) as response:
         return json.load(response)
 
 

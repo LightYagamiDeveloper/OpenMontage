@@ -12,12 +12,16 @@ Platform capture devices:
 
 from __future__ import annotations
 
+import logging
 import os
 import platform
-from lib import safe_subprocess as subprocess
 import time
 from pathlib import Path
 from typing import Any
+
+from lib import safe_subprocess as subprocess
+
+logger = logging.getLogger(__name__)
 
 from tools.base_tool import (
     BaseTool,
@@ -72,8 +76,8 @@ def _detect_audio_device_mac() -> str | None:
                 idx = line.split("[")[1].split("]")[0].strip()
                 if idx.isdigit():
                     return idx
-    except Exception:
-        pass
+    except Exception as exc:
+        logger.debug("Could not detect macOS audio device: %s", exc)
     return None
 
 
@@ -390,6 +394,6 @@ class ScreenRecorder(BaseTool):
             parts = result.stdout.strip().split(",")
             if len(parts) == 2:
                 return f"{parts[0]}x{parts[1]}"
-        except Exception:
-            pass
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            logger.debug("Could not probe video resolution for %s: %s", path, exc)
         return "unknown"

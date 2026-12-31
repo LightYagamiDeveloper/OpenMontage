@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import random
-
-RNG = random.Random(0)  # deterministic default for non-crypto use
 import re
 import string
 
 from lib.scoring import _tokenize_text
 from tools.video.video_compose import VideoCompose
+
+_rng = random.SystemRandom()
 
 _OLD_COMPOSE_RE = re.compile(r"[^A-Za-z0-9\-' ]+")
 _OLD_SCORING_RE = re.compile(r"[a-z0-9](?:[a-z0-9+._-]*[a-z0-9])?")
@@ -44,9 +44,8 @@ def test_compose_tokenize_ascii_unchanged():
     assert VideoCompose._tokenize("The many-worlds view... isn't - new!") == [
         "the", "many-worlds", "view", "isn't", "new",
     ]
-    rng = random.Random(0)
     for _ in range(5000):
-        text = _random_ascii(rng)
+        text = _random_ascii(_rng)
         assert VideoCompose._tokenize(text) == _old_compose_tokenize(text), text
 
 
@@ -74,7 +73,6 @@ def test_scoring_tokenize_ascii_unchanged():
     assert _tokenize_text("Cinematic 4K b-roll, v2.1 + Text_To_Video") == [
         "cinematic", "4k", "b-roll", "v2.1", "text_to_video",
     ]
-    rng = random.Random(1)
     for _ in range(5000):
-        text = _random_ascii(rng)
+        text = _random_ascii(_rng)
         assert _tokenize_text(text) == _OLD_SCORING_RE.findall(text.lower()), text

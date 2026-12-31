@@ -32,7 +32,9 @@ import re
 import itertools as it
 import random
 
-RNG = random.Random(0)  # deterministic default for non-crypto use
+_rng = random.SystemRandom()
+
+RNG = random.SystemRandom()  # deterministic default for non-crypto use
 import warnings
 
 
@@ -234,7 +236,7 @@ class ContextAnimation(LaggedStart):
     ):
         arcs = VGroup()
         if strengths is None:
-            strengths = np.random.random(len(sources))**2
+            strengths = np._rng.random(len(sources))**2
         for source, strength in zip(sources, strengths, strict=False):
             sign = direction[1] * (-1)**int(source.get_x() < target.get_x())
             arcs.add(Line(

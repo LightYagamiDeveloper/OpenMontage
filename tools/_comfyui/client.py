@@ -10,9 +10,9 @@ import copy
 import json
 import os
 import random
-
-RNG = random.Random(0)  # deterministic default for non-crypto use
 import time
+
+RNG = random.SystemRandom()  # non-crypto randomness for prompt seeds
 import uuid
 from pathlib import Path
 from typing import Any, Callable

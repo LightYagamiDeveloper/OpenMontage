@@ -14,6 +14,7 @@ import os
 from lib import safe_subprocess as subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 import webbrowser
 
@@ -29,7 +30,11 @@ def _port() -> int:
 
 def _server_alive(port: int) -> bool:
     try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=1.5) as resp:
+        url = f"http://127.0.0.1:{int(port)}/api/health"
+        parsed = urllib.parse.urlparse(url)
+        if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost"}:
+            return False
+        with urllib.request.urlopen(url, timeout=1.5) as resp:
             return resp.status == 200
     except Exception:
         return False
