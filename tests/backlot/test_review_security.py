@@ -1,4 +1,3 @@
-import importlib
 import tempfile
 import threading
 import unittest

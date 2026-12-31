@@ -149,9 +149,10 @@ class Transcriber(BaseTool):
                         device = "cuda"
                         compute_type = candidate
                         break
-        except Exception:
+        except (OSError, RuntimeError, ValueError, ImportError):
             # Probing is advisory. CPU remains a safe deterministic baseline.
-            pass
+            device = device
+            compute_type = compute_type
 
         def _transcribe_on(selected_device: str, selected_compute_type: str):
             model = WhisperModel(

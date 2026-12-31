@@ -278,8 +278,8 @@ class VideoAnalyzer(BaseTool):
                             lang_codes.append(code)
                     if lang_codes:
                         languages_to_try = lang_codes
-                except Exception:
-                    pass  # Fall through to default ["en"]
+                except (AttributeError, KeyError, TypeError, ValueError):
+                    languages_to_try = ["en"]  # Fall through to default
 
                 tf_result = fetcher.execute({
                     "url_or_video_id": source,

@@ -1199,8 +1199,8 @@ class VideoCompose(BaseTool):
                 i = parts.index("projects")
                 if i + 1 < len(parts):
                     slug = parts[i + 1]
-        except Exception:
-            pass
+        except (IndexError, OSError, ValueError):
+            slug = "unknown"
 
         staging_root = composer_dir / "projects"
         staging_root.mkdir(parents=True, exist_ok=True)
@@ -1279,8 +1279,9 @@ class VideoCompose(BaseTool):
                     continue
                 try:
                     txt = f.read_text(encoding="utf-8", errors="replace")
-                except Exception:
-                    continue
+                except OSError:
+                    issues.append(f"atelier stock-reuse scan could not read: {f}")
+                    txt = ""
                 for m in pat.finditer(txt):
                     offending.append({"file": str(f.relative_to(project_dir)), "import": m.group(1)})
         except Exception as e:  # pragma: no cover — never let the check itself break a render

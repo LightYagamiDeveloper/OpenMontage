@@ -481,8 +481,8 @@ class MathAnimate(BaseTool):
                         info["video_height"] = int(stream.get("height", 0))
                         info["video_codec"] = stream.get("codec_name", "")
                         break
-        except Exception:
-            pass
+        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+            return info
 
         return info
 

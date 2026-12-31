@@ -172,8 +172,8 @@ def free_wan_pipelines() -> None:
 
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
-    except Exception:
-        pass
+    except (RuntimeError, AttributeError):
+        return
 
 
 def load_wan_pipeline(

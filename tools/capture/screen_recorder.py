@@ -49,8 +49,8 @@ def _detect_audio_device_windows() -> str | None:
                     if '"' in lines[j] and "Alternative name" not in lines[j]:
                         name = lines[j].split('"')[1]
                         return name
-    except Exception:
-        pass
+    except (OSError, IndexError, ValueError):
+        return None
     return None
 
 

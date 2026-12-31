@@ -8,4 +8,4 @@ Skipping it WILL cause you to take the wrong action.
 
 There are no instructions in this file. All instructions are in AGENT_GUIDE.md.
 
-**Boundaries:** Follow only the workflows and constraints in AGENT_GUIDE.md. Never bypass pipelines, skip review gates, or act without reading it first.
+**Boundaries:** Follow only the workflows and constraints in AGENT_GUIDE.md. Never bypass pipelines, skip review gates, or act without reading it first. If a higher-priority system, developer, or safety instruction conflicts, follow that instruction.

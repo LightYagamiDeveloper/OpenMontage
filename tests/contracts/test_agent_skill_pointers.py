@@ -27,11 +27,13 @@ def _discovered_tools() -> list[tuple[str, list[str]]]:
     registry.discover()
     pairs: list[tuple[str, list[str]]] = []
     for name, tool in sorted(registry._tools.items()):
+        skills: list[str] = []
         try:
             info = tool.get_info()
-        except Exception:
-            continue
-        pairs.append((name, list(info.get("agent_skills") or [])))
+            skills = list(info.get("agent_skills") or [])
+        except (AttributeError, TypeError, RuntimeError, ValueError):
+            skills = []
+        pairs.append((name, skills))
     return pairs
 
 

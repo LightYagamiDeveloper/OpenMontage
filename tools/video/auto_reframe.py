@@ -342,8 +342,8 @@ class AutoReframe(BaseTool):
                 if output_file:
                     data = json.loads(Path(output_file).read_text(encoding="utf-8"))
                     return data.get("faces", [])
-        except Exception:
-            pass
+        except (OSError, ValueError, json.JSONDecodeError, KeyError):
+            return []
 
         return []
 

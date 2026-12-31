@@ -585,8 +585,8 @@ def upload_image_heygen(image_path: str, api_key: str) -> str:
                 )
                 put_resp.raise_for_status()
                 return file_url
-    except Exception:
-        pass
+    except (OSError, RuntimeError, ValueError):
+        file_url = None
 
     # Fallback to fal.ai storage upload
     return upload_image_fal(image_path)

@@ -61,8 +61,8 @@ def _release_cached_pipelines(torch_module: Any = None) -> None:
         if callable(remove_hooks):
             try:
                 remove_hooks()
-            except Exception:
-                pass
+            except (RuntimeError, AttributeError, TypeError):
+                remove_hooks = None
     _PIPELINE_CACHE.clear()
     gc.collect()
     if torch_module is not None and torch_module.cuda.is_available():

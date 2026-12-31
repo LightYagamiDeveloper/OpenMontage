@@ -36,6 +36,7 @@ _MODEL = None
 _PROCESSOR = None
 _DEVICE: str = "cpu"
 _MODEL_ID = "openai/clip-vit-base-patch32"
+_MODEL_REVISION = "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
 
 
 def _load() -> None:
@@ -47,8 +48,8 @@ def _load() -> None:
     from transformers import CLIPModel, CLIPProcessor  # type: ignore
 
     _DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-    _PROCESSOR = CLIPProcessor.from_pretrained(_MODEL_ID)
-    _MODEL = CLIPModel.from_pretrained(_MODEL_ID).to(_DEVICE)
+    _PROCESSOR = CLIPProcessor.from_pretrained(_MODEL_ID, revision=_MODEL_REVISION)
+    _MODEL = CLIPModel.from_pretrained(_MODEL_ID, revision=_MODEL_REVISION).to(_DEVICE)
     _MODEL.eval()
 
 

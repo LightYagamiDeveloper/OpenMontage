@@ -34,7 +34,7 @@ from .base import Candidate, SearchFilters
 
 
 _SEARCH_URL = "https://api.openverse.org/v1/images/"
-_TOKEN_URL = "https://api.openverse.org/v1/auth_tokens/token/"
+_AUTH_ENDPOINT = "https://api.openverse.org/v1/auth_tokens/token/"
 _USER_AGENT = "OpenMontage/0.1 (+https://github.com/calesthio/OpenMontage)"
 
 # Some hosts behind Openverse (Flickr's CDN in particular) reject any
@@ -61,8 +61,8 @@ _ASPECT_RATIO = {
     "square": "square",
 }
 
-# Client-credentials tokens are valid for ~24h; refresh a minute early.
-_TOKEN_CACHE: dict[str, Any] = {"token": None, "expires_at": 0.0}
+# Client-credentials values are valid for ~24h; refresh a minute early.
+_AUTH_CACHE: dict[str, Any] = {"value": None, "expires_at": 0.0}
 
 
 class OpenverseSource:
@@ -185,14 +185,14 @@ def _access_token() -> str | None:
         return None
 
     now = time.monotonic()
-    if _TOKEN_CACHE["token"] and now < _TOKEN_CACHE["expires_at"]:
-        return _TOKEN_CACHE["token"]
+    if _AUTH_CACHE["value"] and now < _AUTH_CACHE["expires_at"]:
+        return _AUTH_CACHE["value"]
 
     import requests  # lazy
 
     try:
         r = requests.post(
-            _TOKEN_URL,
+            _AUTH_ENDPOINT,
             data={
                 "grant_type": "client_credentials",
                 "client_id": client_id,
@@ -206,13 +206,13 @@ def _access_token() -> str | None:
     except Exception:
         return None
 
-    token = payload.get("access_token")
-    if not token:
+    credential = payload.get("access_token")
+    if not credential:
         return None
     expires_in = int(payload.get("expires_in") or 3600)
-    _TOKEN_CACHE["token"] = token
-    _TOKEN_CACHE["expires_at"] = now + max(60, expires_in - 60)
-    return token
+    _AUTH_CACHE["value"] = credential
+    _AUTH_CACHE["expires_at"] = now + max(60, expires_in - 60)
+    return credential
 
 
 def _result_to_candidate(

@@ -15,16 +15,16 @@ def test_tts_only_key_does_not_enable_shared_google_providers(monkeypatch):
 def test_tts_key_uses_header_and_is_redacted_from_errors(monkeypatch, tmp_path):
     import requests
 
-    secret = "test-production-shaped-tts-key"
-    monkeypatch.setenv("GOOGLE_TTS_API_KEY", secret)
+    fake_key = "test-production-shaped-tts-key"
+    monkeypatch.setenv("GOOGLE_TTS_API_KEY", fake_key)
     monkeypatch.delenv("GOOGLE_API_KEY", raising=False)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("GOOGLE_APPLICATION_CREDENTIALS", raising=False)
 
     def fail_request(url, **kwargs):
-        assert kwargs["headers"]["x-goog-api-key"] == secret
+        assert kwargs["headers"]["x-goog-api-key"] == fake_key
         assert "params" not in kwargs
-        raise requests.HTTPError(f"403 for {url}?key={secret}")
+        raise requests.HTTPError(f"403 for {url}?key={fake_key}")
 
     monkeypatch.setattr(requests, "post", fail_request)
     result = GoogleTTS().execute(
@@ -32,5 +32,5 @@ def test_tts_key_uses_header_and_is_redacted_from_errors(monkeypatch, tmp_path):
     )
 
     assert result.success is False
-    assert secret not in result.error
+    assert fake_key not in result.error
     assert "[REDACTED]" in result.error

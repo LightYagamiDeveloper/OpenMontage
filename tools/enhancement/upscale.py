@@ -359,7 +359,7 @@ class Upscale(BaseTool):
                     r_frame_rate = stream.get("r_frame_rate", "30/1")
                     num, den = r_frame_rate.split("/")
                     return round(int(num) / int(den), 3)
-        except Exception:
-            pass
+        except (OSError, ValueError, ZeroDivisionError, KeyError, TypeError):
+            return 30.0
 
         return 30.0

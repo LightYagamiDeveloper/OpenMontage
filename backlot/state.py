@@ -85,8 +85,12 @@ def _load_pipeline_meta(pipeline_type: Optional[str]) -> dict[str, Any]:
                     "stages": stages,
                     "known": True,
                 }
-        except Exception:
-            pass
+        except (OSError, ValueError, KeyError, TypeError):
+            return {
+                "pipeline_type": pipeline_type or "unknown",
+                "stages": [{"name": s, "gated": False, "produces": []} for s in FALLBACK_STAGES],
+                "known": False,
+            }
     return {
         "pipeline_type": pipeline_type or "unknown",
         "stages": [{"name": s, "gated": False, "produces": []} for s in FALLBACK_STAGES],

@@ -269,12 +269,14 @@ class GreenScreenProcessor(BaseTool):
                     "-frames:v", "1",
                     str(out),
                 ]
+                sample_ok = False
                 try:
                     self.run_command(cmd, timeout=30)
-                    if out.exists():
-                        sample_paths.append(out)
-                except Exception:
-                    continue
+                    sample_ok = out.exists()
+                except (OSError, RuntimeError, ValueError):
+                    sample_ok = False
+                if sample_ok:
+                    sample_paths.append(out)
 
             if not sample_paths:
                 return "rembg"  # fallback if we can't extract samples
@@ -387,8 +389,8 @@ class GreenScreenProcessor(BaseTool):
             if pblack_matches:
                 # pblack = percentage of black pixels in alpha = transparent pixels
                 return float(pblack_matches[0])
-        except Exception:
-            pass
+        except (OSError, RuntimeError, ValueError, AttributeError):
+            return 0.0
 
         return 0.0
 

@@ -1034,8 +1034,8 @@ class HyperFramesCompose(BaseTool):
                 from lib.media_profiles import get_profile  # type: ignore
                 p = get_profile(profile_name)
                 return int(p.width), int(p.height), int(p.fps)
-            except Exception:
-                pass
+            except (ImportError, AttributeError, KeyError, TypeError, ValueError):
+                return 1920, 1080, int(fps_in)
         return 1920, 1080, int(fps_in)
 
     @staticmethod

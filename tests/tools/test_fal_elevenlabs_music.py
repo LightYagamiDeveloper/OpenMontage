@@ -91,13 +91,13 @@ def test_execute_rejects_missing_duration_without_request(monkeypatch):
 
 
 def test_error_redacts_fal_key(monkeypatch):
-    secret = "test-production-shaped-fal-key"
-    monkeypatch.setenv("FAL_KEY", secret)
-    with patch("requests.post", side_effect=RuntimeError(f"request used {secret}")):
+    fake_key = "test-production-shaped-fal-key"
+    monkeypatch.setenv("FAL_KEY", fake_key)
+    with patch("requests.post", side_effect=RuntimeError(f"request used {fake_key}")):
         result = FalElevenLabsMusic().execute(
             {"prompt": "gentle piano", "duration_seconds": 20}
         )
 
     assert result.success is False
-    assert secret not in result.error
+    assert fake_key not in result.error
     assert "[REDACTED]" in result.error

@@ -1365,8 +1365,8 @@ class SeedanceArkVideo(BaseTool):
                         for key in ("code", "message")
                         if error.get(key)
                     )
-            except Exception:
-                pass
+            except (AttributeError, KeyError, TypeError, ValueError):
+                detail = ""
             raise RuntimeError(f"{exc}" + (f"; {detail}" if detail else "")) from exc
 
     @staticmethod

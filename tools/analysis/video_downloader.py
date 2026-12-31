@@ -292,8 +292,8 @@ class VideoDownloader(BaseTool):
                 self.run_command(audio_cmd, timeout=120)
                 if audio_out.exists():
                     audio_path = str(audio_out)
-            except Exception:
-                pass  # Audio extraction is optional
+            except (OSError, RuntimeError, ValueError):
+                audio_path = None  # Audio extraction is optional
 
         return video_path, audio_path
 
