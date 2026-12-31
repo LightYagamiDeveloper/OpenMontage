@@ -19,7 +19,8 @@ from lib import safe_subprocess as subprocess
 import sys
 import time
 import urllib.parse
-import urllib.request
+
+import requests
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -358,7 +359,8 @@ def shoot() -> None:
                 parsed = urllib.parse.urlparse(health_url)
                 if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost"}:
                     raise ValueError(f"Unexpected health URL: {health_url}")
-                with urllib.request.urlopen(health_url, timeout=1):
+                resp = requests.get(health_url, timeout=1)
+                if resp.status_code == 200:
                     break
             except Exception:
                 time.sleep(0.4)

@@ -10,9 +10,10 @@ import json
 import os
 import time
 import urllib.parse
-import urllib.request
 from pathlib import Path
 from typing import Any
+
+import requests
 
 from tools.base_tool import (
     BaseTool,
@@ -193,13 +194,13 @@ class FreesoundMusic(BaseTool):
         if not url.startswith("https://"):
             raise ValueError(f"Unsupported Freesound URL scheme: {url}")
 
-        request = urllib.request.Request(
+        response = requests.get(
             url,
             headers={"User-Agent": "OpenMontage/0.1 (music acquisition tool)"},
+            timeout=30,
         )
-
-        with urllib.request.urlopen(request, timeout=30) as response:
-            data = json.loads(response.read().decode("utf-8"))
+        response.raise_for_status()
+        data = response.json()
 
         results = data.get("results", [])
         return results
@@ -225,12 +226,12 @@ class FreesoundMusic(BaseTool):
         if not audio_url.startswith("https://"):
             raise ValueError(f"Unsupported Freesound preview URL scheme: {audio_url}")
 
-        request = urllib.request.Request(
+        response = requests.get(
             audio_url,
             headers={"User-Agent": "OpenMontage/0.1 (music acquisition tool)"},
+            timeout=60,
         )
-
-        with urllib.request.urlopen(request, timeout=60) as response:
-            output_path.write_bytes(response.read())
+        response.raise_for_status()
+        output_path.write_bytes(response.content)
 
         return output_path

@@ -12,7 +12,7 @@ import json
 import re
 import sys
 import urllib.parse
-import urllib.request
+import requests
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -25,8 +25,9 @@ def main() -> int:
     parsed = urllib.parse.urlparse(DOCS_URL)
     if parsed.scheme not in ("http", "https"):
         raise ValueError(f"Unsupported URL scheme: {parsed.scheme}")
-    with urllib.request.urlopen(parsed.geturl(), timeout=20) as response:
-        html = response.read().decode("utf-8", errors="ignore")
+    response = requests.get(parsed.geturl(), timeout=20)
+    response.raise_for_status()
+    html = response.text
     match = re.search(r'<meta name="buildId" content="([^"]+)"', html)
     if not match:
         print("Kling official docs HTML no longer exposes buildId; refresh schema fixture.")

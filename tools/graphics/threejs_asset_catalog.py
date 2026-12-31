@@ -10,7 +10,8 @@ import hashlib
 import json
 import shutil
 import urllib.parse
-import urllib.request
+
+import requests
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -67,9 +68,10 @@ def _download(url: str, destination: Path) -> None:
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != "https":
         raise ValueError(f"Unsupported asset URL scheme: {parsed.scheme}")
-    request = urllib.request.Request(url, headers={"User-Agent": "OpenMontage/threejs-asset-catalog"})
-    with urllib.request.urlopen(request, timeout=120) as response, destination.open("wb") as output:
-        shutil.copyfileobj(response, output)
+    with requests.get(url, headers={"User-Agent": "OpenMontage/threejs-asset-catalog"}, timeout=120, stream=True) as response:
+        response.raise_for_status()
+        with destination.open("wb") as output:
+            shutil.copyfileobj(response.raw, output)
 
 
 class ThreeJSAssetCatalog(BaseTool):

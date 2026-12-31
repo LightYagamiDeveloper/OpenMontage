@@ -12,7 +12,7 @@ from pathlib import Path
 import tempfile
 from typing import Any
 from urllib.parse import quote, urlparse
-from urllib.request import urlopen
+import requests
 
 CONTRACTS = Path(__file__).resolve().parents[1] / "tools/provider_contracts/fal_models.json"
 CATALOG = "https://api.fal.ai/v1/models?q=Kling+O3&limit=100"
@@ -24,8 +24,9 @@ def fetch(url: str) -> dict:
     parsed = urlparse(url)
     if parsed.scheme != "https":
         raise ValueError(f"Unsupported URL scheme: {parsed.scheme}")
-    with urlopen(parsed.geturl(), timeout=30) as response:
-        return json.load(response)
+    response = requests.get(parsed.geturl(), timeout=30)
+    response.raise_for_status()
+    return response.json()
 
 
 def is_o3(endpoint: str) -> bool:

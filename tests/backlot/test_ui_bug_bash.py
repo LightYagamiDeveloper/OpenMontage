@@ -6,7 +6,7 @@ import os
 from lib import safe_subprocess as subprocess
 import sys
 import time
-import urllib.request
+import requests
 
 import pytest
 
@@ -149,7 +149,9 @@ def staged_backlot_server():
     deadline = time.time() + 20
     while time.time() < deadline:
         try:
-            with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/health", timeout=1):
+            health_url = f"http://127.0.0.1:{port}/api/health"
+            resp = requests.get(health_url, timeout=1)
+            if resp.status_code == 200:
                 break
         except Exception:
             time.sleep(0.2)

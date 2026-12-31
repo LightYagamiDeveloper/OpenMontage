@@ -11,11 +11,13 @@ from __future__ import annotations
 
 import argparse
 import os
-from lib import safe_subprocess as subprocess
 import sys
 import time
 import urllib.parse
-import urllib.request
+
+import requests
+
+from lib import safe_subprocess as subprocess
 import webbrowser
 
 from backlot import DEFAULT_PORT
@@ -34,8 +36,8 @@ def _server_alive(port: int) -> bool:
         parsed = urllib.parse.urlparse(url)
         if parsed.scheme != "http" or parsed.hostname not in {"127.0.0.1", "localhost"}:
             return False
-        with urllib.request.urlopen(url, timeout=1.5) as resp:
-            return resp.status == 200
+        resp = requests.get(url, timeout=1.5)
+        return resp.status_code == 200
     except Exception:
         return False
 
