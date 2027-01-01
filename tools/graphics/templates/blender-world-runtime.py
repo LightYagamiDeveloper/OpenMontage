@@ -204,7 +204,7 @@ def import_asset_collection(path: Path, asset_id: str):
 
 
 def scatter_assets(spec: dict):
-    rng = random.SystemRandom()))
+    rng = random.SystemRandom()
     report = {"asset_sources": 0, "instances": 0, "missing_assets": []}
     for asset in spec.get("assets", []):
         path = Path(asset["path"]).expanduser().resolve()

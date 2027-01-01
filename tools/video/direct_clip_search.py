@@ -518,7 +518,7 @@ class DirectClipSearch(BaseTool):
                                 )
                             except (OSError, RuntimeError, ValueError):
                                 # thumbnail failure is non-fatal
-                                metadata["thumbnail"] = metadata.get("thumbnail")
+                                pass
 
             elapsed = time.time() - start
 

@@ -6,7 +6,6 @@ downloads high-quality MP3 previews for use as background music.
 
 from __future__ import annotations
 
-import json
 import os
 import time
 import urllib.parse

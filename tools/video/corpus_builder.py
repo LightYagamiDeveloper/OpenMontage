@@ -574,7 +574,7 @@ class CorpusBuilder(BaseTool):
                 )
             except (OSError, TypeError, ValueError):
                 # Sidecar metadata is best-effort; the clip itself is still valid.
-                sidecar_path = None
+                pass
 
         thumb_dir_rel = Path("thumbnails") / cand.clip_id
         thumb_dir_abs = _safe_child_path(corp.corpus_dir, thumb_dir_rel)
