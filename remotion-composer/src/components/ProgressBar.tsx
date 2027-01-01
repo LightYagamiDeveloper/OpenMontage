@@ -6,9 +6,9 @@ import {
   useVideoConfig,
 } from "remotion";
 
-type ProgressAnimationStyle = "fill" | "pulse" | "step";
+export type ProgressAnimationStyle = "fill" | "pulse" | "step";
 
-interface ProgressSegment {
+export interface ProgressSegment {
   value: number;
   color?: string;
   label?: string;

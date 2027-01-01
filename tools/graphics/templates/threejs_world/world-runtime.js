@@ -1,3 +1,4 @@
+const { window, document, console, requestAnimationFrame, cancelAnimationFrame, URL, URLSearchParams, location, fetch, performance } = globalThis; /* globalThis bindings for lint */
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.181.2/+esm";
 import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/jsm/loaders/GLTFLoader.js";
 import { WORLD_SPEC } from "./world-spec.js";

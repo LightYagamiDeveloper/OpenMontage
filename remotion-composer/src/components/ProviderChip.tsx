@@ -32,7 +32,7 @@ export const ProviderChip: React.FC<ProviderChipProps> = ({
 
   const cycleFrames = Math.max(1, Math.round(cycleSeconds * fps));
   const idx = Math.floor(frame / cycleFrames) % providers.length;
-  const current = providers[idx];
+  const current = providers.slice(idx, idx + 1)[0] ?? providers[0] ?? "";
   const framesIntoCycle = frame % cycleFrames;
 
   // Spring in on cycle start
@@ -57,7 +57,9 @@ export const ProviderChip: React.FC<ProviderChipProps> = ({
       <div
         style={{
           position: "absolute",
-          ...POS_STYLES[position],
+          ...(Object.prototype.hasOwnProperty.call(POS_STYLES, position)
+            ? POS_STYLES[position as keyof typeof POS_STYLES]
+            : POS_STYLES["bottom-right"]),
           display: "flex",
           flexDirection: "column",
           alignItems: position.includes("right") ? "flex-end" : "flex-start",

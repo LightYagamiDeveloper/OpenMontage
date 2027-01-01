@@ -15,10 +15,15 @@ import { StatCard } from "./components/StatCard";
 import { CalloutBox } from "./components/CalloutBox";
 import { ComparisonCard } from "./components/ComparisonCard";
 import { BarChart } from "./components/charts/BarChart";
+import type { BarDatum, BarAnimationStyle } from "./components/charts/BarChart";
 import { LineChart } from "./components/charts/LineChart";
+import type { Series, LineAnimationStyle } from "./components/charts/LineChart";
 import { PieChart } from "./components/charts/PieChart";
+import type { PieDatum, PieAnimationStyle } from "./components/charts/PieChart";
 import { KPIGrid } from "./components/charts/KPIGrid";
+import type { Metric, KPIAnimationStyle } from "./components/charts/KPIGrid";
 import { ProgressBar } from "./components/ProgressBar";
+import type { ProgressSegment, ProgressAnimationStyle } from "./components/ProgressBar";
 import { CaptionOverlay, CaptionProps, WordCaption } from "./components/CaptionOverlay";
 import { SectionTitle } from "./components/SectionTitle";
 import { StatReveal } from "./components/StatReveal";
@@ -206,8 +211,8 @@ interface Cut {
   leftValue?: string;
   rightValue?: string;
   // Chart props
-  chartData?: any[];
-  chartSeries?: any[];
+  chartData?: BarDatum[] | Series[] | PieDatum[] | Metric[];
+  chartSeries?: Series[];
   chartColors?: string[];
   chartAnimation?: string;
   donut?: boolean;
@@ -225,7 +230,7 @@ interface Cut {
   progressLabel?: string;
   progressColor?: string;
   progressAnimation?: string;
-  progressSegments?: any[];
+  progressSegments?: ProgressSegment[];
   // Hero title props (when used as scene, not overlay)
   heroSubtitle?: string;
   // Styling overrides
@@ -665,8 +670,8 @@ const SceneRenderer: React.FC<{ cut: Cut; theme: ThemeConfig }> = ({ cut, theme 
   if (cut.type === "bar_chart" && cut.chartData) {
     return maybeWrapWithBg(
       <BarChart
-        data={cut.chartData} title={cut.title} colors={cut.chartColors || theme.chartColors}
-        animationStyle={(cut.chartAnimation as any) || "grow-up"}
+        data={(cut.chartData as BarDatum[]) } title={cut.title} colors={cut.chartColors || theme.chartColors}
+        animationStyle={(cut.chartAnimation as BarAnimationStyle | undefined) || "grow-up"}
         showGrid={cut.showGrid} showValues={cut.showValues} backgroundColor={bgColor}
         textColor={textColor}
       />
@@ -676,7 +681,7 @@ const SceneRenderer: React.FC<{ cut: Cut; theme: ThemeConfig }> = ({ cut, theme 
     return maybeWrapWithBg(
       <LineChart
         series={cut.chartSeries} title={cut.title} colors={cut.chartColors || theme.chartColors}
-        animationStyle={(cut.chartAnimation as any) || "draw"}
+        animationStyle={(cut.chartAnimation as LineAnimationStyle | undefined) || "draw"}
         showGrid={cut.showGrid} showMarkers={cut.showMarkers} showLegend={cut.showLegend}
         xLabel={cut.xLabel} yLabel={cut.yLabel} backgroundColor={bgColor}
         textColor={textColor}
@@ -686,8 +691,8 @@ const SceneRenderer: React.FC<{ cut: Cut; theme: ThemeConfig }> = ({ cut, theme 
   if (cut.type === "pie_chart" && cut.chartData) {
     return maybeWrapWithBg(
       <PieChart
-        data={cut.chartData} title={cut.title} colors={cut.chartColors || theme.chartColors}
-        animationStyle={(cut.chartAnimation as any) || "expand"}
+        data={(cut.chartData as PieDatum[])} title={cut.title} colors={cut.chartColors || theme.chartColors}
+        animationStyle={(cut.chartAnimation as PieAnimationStyle | undefined) || "expand"}
         donut={cut.donut} centerLabel={cut.centerLabel} centerValue={cut.centerValue}
         showLegend={cut.showLegend} backgroundColor={bgColor}
         textColor={textColor}
@@ -697,8 +702,8 @@ const SceneRenderer: React.FC<{ cut: Cut; theme: ThemeConfig }> = ({ cut, theme 
   if (cut.type === "kpi_grid" && cut.chartData) {
     return maybeWrapWithBg(
       <KPIGrid
-        metrics={cut.chartData} title={cut.title} columns={cut.columns}
-        colors={cut.chartColors || theme.chartColors} animationStyle={(cut.chartAnimation as any) || "count-up"}
+        metrics={(cut.chartData as Metric[])} title={cut.title} columns={cut.columns}
+        colors={cut.chartColors || theme.chartColors} animationStyle={(cut.chartAnimation as KPIAnimationStyle | undefined) || "count-up"}
         backgroundColor={bgColor}
         cardBackgroundColor={cut.cardBackgroundColor || theme.surfaceColor}
         textColor={textColor}
@@ -728,7 +733,7 @@ const SceneRenderer: React.FC<{ cut: Cut; theme: ThemeConfig }> = ({ cut, theme 
         <ProgressBar
           progress={cut.progress} label={cut.progressLabel}
           color={cut.progressColor || accent}
-          animationStyle={(cut.progressAnimation as any) || "fill"}
+          animationStyle={(cut.progressAnimation as ProgressAnimationStyle | undefined) || "fill"}
           segments={cut.progressSegments} backgroundColor={cut.backgroundColor || theme.surfaceColor}
         />
       </AbsoluteFill>
@@ -740,7 +745,7 @@ const SceneRenderer: React.FC<{ cut: Cut; theme: ThemeConfig }> = ({ cut, theme 
     return (
       <AnimeScene
         images={cut.images}
-        animation={(cut.animation as CameraMotion) || "ken-burns"}
+        animation={cut.animation as CameraMotion}
         particles={cut.particles}
         particleColor={cut.particleColor}
         particleCount={cut.particleCount}
@@ -799,7 +804,7 @@ const OverlayRenderer: React.FC<{ overlay: Overlay; theme: ThemeConfig }> = ({
         subtitle={overlay.subtitle}
         accentColor={overlay.accentColor || theme.accentColor}
         textColor={theme.textColor}
-        position={(overlay.position as any) || "top-left"}
+        position={(overlay.position as "top-left" | "bottom-left" | "center" | undefined) || "top-left"}
       />
     );
   }
@@ -810,7 +815,7 @@ const OverlayRenderer: React.FC<{ overlay: Overlay; theme: ThemeConfig }> = ({
         label={overlay.subtitle}
         accentColor={overlay.accentColor || theme.accentColor}
         textColor={theme.textColor}
-        position={(overlay.position as any) || "bottom-right"}
+        position={(overlay.position as "bottom-right" | "right" | "center" | undefined) || "bottom-right"}
       />
     );
   }
@@ -826,12 +831,12 @@ const OverlayRenderer: React.FC<{ overlay: Overlay; theme: ThemeConfig }> = ({
       />
     );
   }
-  if (overlay.type === "provider_chip" && overlay.providers) {
+  if (overlay.providers) {
     return (
       <ProviderChip
         providers={overlay.providers as string[]}
         cycleSeconds={overlay.cycleSeconds}
-        position={(overlay.position as any) || "bottom-right"}
+        position={(overlay.position as "bottom-left" | "bottom-right" | "top-left" | "top-right" | undefined) || "bottom-right"}
         accentColor={overlay.accentColor}
         label={overlay.label}
       />

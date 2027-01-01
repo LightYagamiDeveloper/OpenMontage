@@ -305,7 +305,7 @@ class MultipleSprings(InteractiveScene):
                 k=4,
                 equilibrium_position=4 * LEFT + (2 - i * 2) * UP,
                 equilibrium_length=4,
-                mass_color=color,
+                mass_config={"color": color},
             )
 
             label = Text(label_text, font_size=24, color=color)

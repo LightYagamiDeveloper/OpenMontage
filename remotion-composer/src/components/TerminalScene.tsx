@@ -80,7 +80,7 @@ export const TerminalScene: React.FC<TerminalSceneProps> = ({
       cursorFrame += revealFrames + hold;
     } else if (step.kind === "pause") {
       cursorFrame += Math.ceil(step.seconds * fps);
-    } else if (step.kind === "pill") {
+    } else {
       const dur = Math.ceil((step.durationSeconds ?? 2.2) * fps);
       pills.push({
         text: step.text,

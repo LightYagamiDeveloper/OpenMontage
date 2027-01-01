@@ -6,7 +6,7 @@ import {
   useVideoConfig,
 } from "remotion";
 
-interface Metric {
+export interface Metric {
   label: string;
   value: number;
   prefix?: string;
@@ -15,7 +15,7 @@ interface Metric {
   icon?: string; // emoji or text glyph
 }
 
-type KPIAnimationStyle = "count-up" | "pop" | "cascade";
+export type KPIAnimationStyle = "count-up" | "pop" | "cascade";
 
 interface KPIGridProps {
   metrics: Metric[];

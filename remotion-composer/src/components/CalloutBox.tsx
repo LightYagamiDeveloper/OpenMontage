@@ -47,7 +47,9 @@ export const CalloutBox: React.FC<CalloutBoxProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const defaults = TYPE_DEFAULTS[type];
+  const defaults = Object.prototype.hasOwnProperty.call(TYPE_DEFAULTS, type)
+    ? TYPE_DEFAULTS[type as keyof typeof TYPE_DEFAULTS]
+    : TYPE_DEFAULTS.info;
   const resolvedBorder = borderColor || defaults.border;
   const resolvedBg = backgroundColor || defaults.bg;
   const resolvedIcon = icon || defaults.icon;

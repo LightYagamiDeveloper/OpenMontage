@@ -1,3 +1,4 @@
+const { document, location, localStorage, URLSearchParams, clearTimeout, setTimeout, console } = globalThis; /* globalThis bindings for lint */
 import { el, fmtAgo, getJSON, subscribe, thumbURL } from "/ui/lib.js";
 
 const { console, document, localStorage, location, URL, URLSearchParams, window } = globalThis;

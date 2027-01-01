@@ -109,9 +109,9 @@ export const THEMES: Record<string, ThemeConfig> = {
 export const DEFAULT_THEME = THEMES["flat-motion-graphics"];
 
 export function resolveTheme(props: Record<string, unknown>): ThemeConfig {
-  const themeName = (props.theme as string) || (props.playbook as string);
-  if (themeName && THEMES[themeName]) {
-    return THEMES[themeName];
+  const themeName = (props.theme as string | undefined) ?? (props.playbook as string | undefined);
+  if (themeName && Object.prototype.hasOwnProperty.call(THEMES, themeName)) {
+    return THEMES[themeName as keyof typeof THEMES];
   }
   // Allow custom theme passed as full object
   if (props.themeConfig && typeof props.themeConfig === "object") {
@@ -123,7 +123,7 @@ export function resolveTheme(props: Record<string, unknown>): ThemeConfig {
 const calculateMetadata: CalculateMetadataFunction<ExplainerProps> = ({
   props,
 }) => {
-  const cuts = props.cuts || [];
+  const cuts = props.cuts ?? [];
   if (cuts.length === 0) {
     return { durationInFrames: 30 * 60 };
   }

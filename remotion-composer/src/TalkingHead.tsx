@@ -13,9 +13,13 @@ import { StatCard } from "./components/StatCard";
 import { CalloutBox } from "./components/CalloutBox";
 import { ComparisonCard } from "./components/ComparisonCard";
 import { BarChart } from "./components/charts/BarChart";
+import type { BarDatum, BarAnimationStyle } from "./components/charts/BarChart";
 import { LineChart } from "./components/charts/LineChart";
+import type { Series, LineAnimationStyle } from "./components/charts/LineChart";
 import { PieChart } from "./components/charts/PieChart";
+import type { PieDatum, PieAnimationStyle } from "./components/charts/PieChart";
 import { KPIGrid } from "./components/charts/KPIGrid";
+import type { Metric, KPIAnimationStyle } from "./components/charts/KPIGrid";
 import { HeroTitle } from "./components/HeroTitle";
 import { SectionTitle } from "./components/SectionTitle";
 import { StatReveal } from "./components/StatReveal";
@@ -45,8 +49,8 @@ export interface TalkingHeadOverlay {
   rightLabel?: string;
   leftValue?: string;
   rightValue?: string;
-  chartData?: any[];
-  chartSeries?: any[];
+  chartData?: BarDatum[] | Series[] | PieDatum[] | Metric[];
+  chartSeries?: Series[];
   chartColors?: string[];
   chartAnimation?: string;
   donut?: boolean;
@@ -168,10 +172,10 @@ const OverlayContent: React.FC<{ overlay: TalkingHeadOverlay }> = ({
   if (overlay.type === "bar_chart" && overlay.chartData) {
     return (
       <BarChart
-        data={overlay.chartData}
+        data={(overlay.chartData as BarDatum[])}
         title={overlay.title}
         colors={overlay.chartColors}
-        animationStyle={(overlay.chartAnimation as any) || "grow-up"}
+        animationStyle={(overlay.chartAnimation as BarAnimationStyle | undefined) || "grow-up"}
         showValues={overlay.showValues}
         backgroundColor={bgColor}
       />
@@ -183,7 +187,7 @@ const OverlayContent: React.FC<{ overlay: TalkingHeadOverlay }> = ({
         series={overlay.chartSeries}
         title={overlay.title}
         colors={overlay.chartColors}
-        animationStyle={(overlay.chartAnimation as any) || "draw"}
+        animationStyle={(overlay.chartAnimation as LineAnimationStyle | undefined) || "draw"}
         showGrid={overlay.showGrid}
         showMarkers={overlay.showMarkers}
         showLegend={overlay.showLegend}
@@ -194,10 +198,10 @@ const OverlayContent: React.FC<{ overlay: TalkingHeadOverlay }> = ({
   if (overlay.type === "pie_chart" && overlay.chartData) {
     return (
       <PieChart
-        data={overlay.chartData}
+        data={(overlay.chartData as PieDatum[])}
         title={overlay.title}
         colors={overlay.chartColors}
-        animationStyle={(overlay.chartAnimation as any) || "expand"}
+        animationStyle={(overlay.chartAnimation as PieAnimationStyle | undefined) || "expand"}
         donut={overlay.donut}
         centerLabel={overlay.centerLabel}
         centerValue={overlay.centerValue}
@@ -209,11 +213,11 @@ const OverlayContent: React.FC<{ overlay: TalkingHeadOverlay }> = ({
   if (overlay.type === "kpi_grid" && overlay.chartData) {
     return (
       <KPIGrid
-        metrics={overlay.chartData}
+        metrics={(overlay.chartData as Metric[])}
         title={overlay.title}
         columns={overlay.columns}
         colors={overlay.chartColors}
-        animationStyle={(overlay.chartAnimation as any) || "count-up"}
+        animationStyle={(overlay.chartAnimation as KPIAnimationStyle | undefined) || "count-up"}
         backgroundColor={bgColor}
       />
     );
@@ -268,7 +272,9 @@ const PositionedOverlay: React.FC<{ overlay: TalkingHeadOverlay }> = ({
   const opacity = fadeIn * fadeOut;
 
   const position = overlay.position || "lower_third";
-  const posStyle = POSITION_STYLES[position] || POSITION_STYLES.lower_third;
+  const posStyle = Object.prototype.hasOwnProperty.call(POSITION_STYLES, position)
+    ? POSITION_STYLES[position as keyof typeof POSITION_STYLES]
+    : POSITION_STYLES.lower_third;
   const isFullOverlay = position === "full_overlay";
 
   return (

@@ -13,6 +13,7 @@
  *   parts            — parametric, composable low-tech contraption pieces (the grammar)
  *   mascot           — a riggable deadpan ink character
  */
+const { window, document, performance, requestAnimationFrame, cancelAnimationFrame } = globalThis; /* globalThis bindings for lint */
 (function (root) {
   "use strict";
   const { console, document, window } = globalThis;

@@ -6,18 +6,18 @@ import {
   useVideoConfig,
 } from "remotion";
 
-interface DataPoint {
+export interface DataPoint {
   x: number;
   y: number;
 }
 
-interface Series {
+export interface Series {
   label: string;
   data: DataPoint[];
   color?: string;
 }
 
-type LineAnimationStyle = "draw" | "fade-in";
+export type LineAnimationStyle = "draw" | "fade-in";
 
 interface LineChartProps {
   series: Series[];
@@ -263,8 +263,11 @@ export const LineChart: React.FC<LineChartProps> = ({
           // Approximate path length for dash animation
           let pathLength = 0;
           for (let i = 1; i < sorted.length; i++) {
-            const dx = toSvgX(sorted[i].x) - toSvgX(sorted[i - 1].x);
-            const dy = toSvgY(sorted[i].y) - toSvgY(sorted[i - 1].y);
+            const curr = sorted.slice(i, i + 1)[0];
+            const prev = sorted.slice(i - 1, i)[0];
+            if (!curr || !prev) continue;
+            const dx = toSvgX(curr.x) - toSvgX(prev.x);
+            const dy = toSvgY(curr.y) - toSvgY(prev.y);
             pathLength += Math.sqrt(dx * dx + dy * dy);
           }
 

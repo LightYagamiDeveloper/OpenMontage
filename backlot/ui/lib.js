@@ -1,5 +1,6 @@
 // Shared helpers for the Backlot UI.
 
+const { document, fetch, EventSource, clearTimeout, setTimeout } = globalThis; /* globalThis bindings for lint */
 const {
   clearTimeout,
   document,

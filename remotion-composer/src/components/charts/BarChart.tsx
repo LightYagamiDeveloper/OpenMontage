@@ -6,12 +6,12 @@ import {
   useVideoConfig,
 } from "remotion";
 
-interface BarDatum {
+export interface BarDatum {
   label: string;
   value: number;
 }
 
-type BarAnimationStyle = "grow-up" | "slide-in" | "pop";
+export type BarAnimationStyle = "grow-up" | "slide-in" | "pop";
 
 interface BarChartProps {
   data: BarDatum[];

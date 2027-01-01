@@ -1,5 +1,6 @@
 // Backlot project board — renders BoardState and stays live via SSE.
 
+const { document, location, localStorage, URLSearchParams, structuredClone, clearTimeout, setTimeout, console, queueMicrotask } = globalThis; /* globalThis bindings for lint */
 import {
   STAGE_ICONS, el, fmtAgo, fmtClock, fmtDuration, fmtMoney,
   getJSON, mediaURL, subscribe, thumbURL, waveBars,

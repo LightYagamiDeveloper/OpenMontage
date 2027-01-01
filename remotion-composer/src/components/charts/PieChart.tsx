@@ -6,13 +6,13 @@ import {
   useVideoConfig,
 } from "remotion";
 
-interface PieDatum {
+export interface PieDatum {
   label: string;
   value: number;
   color?: string;
 }
 
-type PieAnimationStyle = "spin" | "expand" | "sequential";
+export type PieAnimationStyle = "spin" | "expand" | "sequential";
 
 interface PieChartProps {
   data: PieDatum[];
@@ -252,7 +252,7 @@ export const PieChart: React.FC<PieChartProps> = ({
           <g opacity={fadeOut}>
             {slices.map((slice, i) => {
               const legendY = cy - (slices.length * 44) / 2 + i * 44;
-              const legendX = showLegend ? 1200 : cx + outerRadius + 80;
+              const legendX = 1200;
               const legendOpacity = spring({
                 frame: frame - 15 - i * 3,
                 fps,

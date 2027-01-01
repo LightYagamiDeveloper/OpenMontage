@@ -63,7 +63,9 @@ export const EndTag: React.FC<EndTagProps> = ({
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const pal = PALETTES[palette];
+  const pal = Object.prototype.hasOwnProperty.call(PALETTES, palette)
+    ? PALETTES[palette as keyof typeof PALETTES]
+    : PALETTES.cool_offwhite_on_black;
 
   // Timing in frames
   const fadeInFrames = Math.round(fadeInSeconds * fps);

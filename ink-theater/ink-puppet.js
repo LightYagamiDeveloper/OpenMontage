@@ -16,6 +16,7 @@
  *
  * Clips come from window.INK_CLIPS (load clips.js). Motion = professional mocap.
  */
+const { document, window, performance, requestAnimationFrame, cancelAnimationFrame } = globalThis; /* globalThis bindings for lint */
 (function (root) {
   "use strict";
   const { console, document, window } = globalThis;
