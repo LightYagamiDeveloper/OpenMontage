@@ -5,6 +5,17 @@ import {
   getJSON, mediaURL, subscribe, thumbURL, waveBars,
 } from "/ui/lib.js";
 
+const {
+  clearTimeout,
+  console,
+  document,
+  localStorage,
+  location,
+  setTimeout,
+  structuredClone,
+  URLSearchParams,
+} = globalThis;
+
 const rawProjectPath = location.pathname.split("/p/")[1] || "";
 const projectId = decodeURIComponent(rawProjectPath);
 const app = document.getElementById("app");

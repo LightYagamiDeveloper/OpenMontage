@@ -120,7 +120,7 @@ export function resolveTheme(props: Record<string, unknown>): ThemeConfig {
   return DEFAULT_THEME;
 }
 
-const calculateMetadata: CalculateMetadataFunction<ExplainerProps> = async ({
+const calculateMetadata: CalculateMetadataFunction<ExplainerProps> = ({
   props,
 }) => {
   const cuts = props.cuts || [];

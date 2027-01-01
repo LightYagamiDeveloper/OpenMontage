@@ -36,6 +36,9 @@ const PALETTES = {
   },
 } as const;
 
+const inOutEase = Easing.inOut(Easing.ease);
+const outEase = Easing.out(Easing.ease);
+
 /**
  * EndTag — a philosophical closing card for documentary-montage films.
  *
@@ -79,7 +82,7 @@ export const EndTag: React.FC<EndTagProps> = ({
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.inOut(Easing.ease),
+      easing: inOutEase,
     }
   );
 
@@ -94,7 +97,7 @@ export const EndTag: React.FC<EndTagProps> = ({
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.out(Easing.ease),
+      easing: outEase,
     }
   );
 
@@ -110,7 +113,7 @@ export const EndTag: React.FC<EndTagProps> = ({
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.inOut(Easing.ease),
+      easing: inOutEase,
     }
   );
   const shimmerVisible =

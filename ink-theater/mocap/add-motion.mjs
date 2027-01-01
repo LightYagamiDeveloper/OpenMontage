@@ -15,6 +15,10 @@ import { writeFileSync, readFileSync, readdirSync, existsSync, mkdirSync } from 
 import { execFileSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import process from "node:process";
+import { Buffer } from "node:buffer";
+
+const { console, fetch } = globalThis;
 
 const here = dirname(fileURLToPath(import.meta.url));
 const [, , name, source, category = "action", desc = ""] = process.argv;

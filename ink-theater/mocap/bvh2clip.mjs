@@ -8,6 +8,9 @@
 // hips-relative pose + separate rootY for vertical root motion (jumps).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import process from "node:process";
+
+const { console } = globalThis;
 
 const [, , inPath, outPath, ...rest] = process.argv;
 const opt = { axis: "auto", fps: 30, lockx: true };

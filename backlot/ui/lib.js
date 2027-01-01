@@ -1,5 +1,15 @@
 // Shared helpers for the Backlot UI.
 
+const {
+  clearTimeout,
+  document,
+  EventSource,
+  fetch,
+  setTimeout,
+  URL,
+  URLSearchParams,
+} = globalThis;
+
 export async function getJSON(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} ${url}`);

@@ -438,7 +438,7 @@ export const Soundtrack: React.FC<{
 };
 
 export const calculateCinematicMetadata: CalculateMetadataFunction<CinematicRendererProps> =
-  async ({ props }) => {
+  ({ props }) => {
     const totalSeconds =
       props.scenes.length === 0
         ? 30

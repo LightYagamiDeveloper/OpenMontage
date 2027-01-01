@@ -186,7 +186,7 @@ const LyricLine: React.FC<{ lyric: Lyric; nextInSeconds?: number; bottomY: numbe
   );
 };
 
-export const calculateLyricOverlayMetadata: CalculateMetadataFunction<LyricOverlayProps> = async ({ props }) => {
+export const calculateLyricOverlayMetadata: CalculateMetadataFunction<LyricOverlayProps> = ({ props }) => {
   const fps = resolveFps(props.fps);
   const seconds =
     typeof props.durationSeconds === "number" && Number.isFinite(props.durationSeconds) && props.durationSeconds > 0

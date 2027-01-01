@@ -82,6 +82,7 @@ export const ProductReveal: React.FC<ProductRevealProps> = ({
 
   // === PHASE 6: Shimmer across price (4.5s) ===
   const shimmerDelay = fps * 4.5;
+  const inOutEase = Easing.inOut(Easing.ease);
   const shimmerPos = interpolate(
     frame,
     [shimmerDelay, shimmerDelay + fps * 1.0],
@@ -89,7 +90,7 @@ export const ProductReveal: React.FC<ProductRevealProps> = ({
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.inOut(Easing.ease),
+      easing: inOutEase,
     }
   );
 

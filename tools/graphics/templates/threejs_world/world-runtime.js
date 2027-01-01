@@ -3,6 +3,8 @@ import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.181.2/examples/
 import { WORLD_SPEC } from "./world-spec.js";
 import { ASSET_CATALOG } from "./asset-catalog.js";
 
+const { console, document, window } = globalThis;
+
 const root = document.getElementById("world-root");
 const canvas = document.getElementById("world-canvas");
 const status = document.getElementById("world-status");

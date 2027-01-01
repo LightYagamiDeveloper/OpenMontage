@@ -1,5 +1,7 @@
 import { el, fmtAgo, getJSON, subscribe, thumbURL } from "/ui/lib.js";
 
+const { console, document, localStorage, location, URL, URLSearchParams, window } = globalThis;
+
 const grid = document.getElementById("grid");
 const THEME_KEY = "backlot.theme";
 let currentTheme = localStorage.getItem(THEME_KEY) === "light" ? "light" : "dark";
