@@ -26,6 +26,73 @@ interface ComparisonCardProps {
   valueFontSize?: number;
 }
 
+
+interface ComparisonSideProps {
+  accentColor: string;
+  fontFamily: string;
+  label: string;
+  labelFontSize: number;
+  opacity: number;
+  slide: number;
+  scale: number;
+  textColor: string;
+  value: string;
+  valueFontSize: number;
+}
+
+const ComparisonSide: React.FC<ComparisonSideProps> = ({
+  accentColor,
+  fontFamily,
+  label,
+  labelFontSize,
+  opacity,
+  slide,
+  scale,
+  textColor,
+  value,
+  valueFontSize,
+}) => (
+  <div
+    style={{
+      flex: 1,
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "center",
+      alignItems: "center",
+      padding: "48px 32px",
+      opacity,
+      transform: `translateX(${slide}px) scale(${scale})`,
+      gap: 16,
+    }}
+  >
+    <div style={{ width: 48, height: 4, backgroundColor: accentColor, borderRadius: 2, marginBottom: 8 }} />
+    <div style={{ fontFamily, fontWeight: 600, fontSize: labelFontSize, color: textColor, opacity: 0.7, textTransform: "uppercase", letterSpacing: "0.05em" }}>
+      {label}
+    </div>
+    <div style={{ fontFamily, fontWeight: 800, fontSize: valueFontSize, color: accentColor, lineHeight: 1.1 }}>
+      {value}
+    </div>
+  </div>
+);
+
+interface ChangeBadgeProps {
+  arrow: string;
+  backgroundColor: string;
+  color: string;
+  fontFamily: string;
+  indicator: string;
+  opacity: number;
+  scale: number;
+}
+
+const ChangeBadge: React.FC<ChangeBadgeProps> = ({ arrow, backgroundColor, color, fontFamily, indicator, opacity, scale }) => (
+  <div style={{ position: "relative", zIndex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 4, opacity, transform: `scale(${scale})` }}>
+    <div style={{ width: 48, height: 48, borderRadius: 24, backgroundColor, display: "flex", justifyContent: "center", alignItems: "center", boxShadow: "0 1px 4px rgba(0,0,0,0.1)" }}>
+      <span style={{ fontFamily, fontWeight: 700, fontSize: 24, color }}>{arrow}</span>
+    </div>
+    <div style={{ fontFamily, fontWeight: 700, fontSize: 18, color, whiteSpace: "nowrap" }}>{indicator}</div>
+  </div>
+);
 export const ComparisonCard: React.FC<ComparisonCardProps> = ({
   leftLabel,
   rightLabel,
@@ -179,57 +246,19 @@ export const ComparisonCard: React.FC<ComparisonCardProps> = ({
             minHeight: 280,
           }}
         >
-          {/* Left side */}
-          <div
-            style={{
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "48px 32px",
-              opacity: leftOpacity,
-              transform: `translateX(${leftSlide}px) scale(${leftScale})`,
-              gap: 16,
-            }}
-          >
-            {/* Left color accent bar */}
-            <div
-              style={{
-                width: 48,
-                height: 4,
-                backgroundColor: leftColor,
-                borderRadius: 2,
-                marginBottom: 8,
-              }}
-            />
-            <div
-              style={{
-                fontFamily,
-                fontWeight: 600,
-                fontSize: labelFontSize,
-                color: textColor,
-                opacity: 0.7,
-                textTransform: "uppercase" as const,
-                letterSpacing: "0.05em",
-              }}
-            >
-              {leftLabel}
-            </div>
-            <div
-              style={{
-                fontFamily,
-                fontWeight: 800,
-                fontSize: valueFontSize,
-                color: leftColor,
-                lineHeight: 1.1,
-              }}
-            >
-              {leftValue}
-            </div>
-          </div>
+            <ComparisonSide
+            accentColor={leftColor}
+            fontFamily={fontFamily}
+            label={leftLabel}
+            labelFontSize={labelFontSize}
+            opacity={leftOpacity}
+            slide={leftSlide}
+            scale={leftScale}
+            textColor={textColor}
+            value={leftValue}
+            valueFontSize={valueFontSize}
+          />
 
-          {/* Center divider + change indicator */}
           <div
             style={{
               display: "flex",
@@ -240,7 +269,6 @@ export const ComparisonCard: React.FC<ComparisonCardProps> = ({
               position: "relative",
             }}
           >
-            {/* Vertical divider line */}
             <div
               style={{
                 width: 2,
@@ -250,108 +278,31 @@ export const ComparisonCard: React.FC<ComparisonCardProps> = ({
                 top: `${((1 - dividerDraw) / 2) * 100}%`,
               }}
             />
-
-            {/* Change indicator badge */}
             {changeIndicator && (
-              <div
-                style={{
-                  position: "relative",
-                  zIndex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: 4,
-                  opacity: indicatorOpacity,
-                  transform: `scale(${indicatorScale})`,
-                }}
-              >
-                <div
-                  style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: 24,
-                    backgroundColor,
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    boxShadow: "0 1px 4px rgba(0,0,0,0.1)",
-                  }}
-                >
-                  <span
-                    style={{
-                      fontFamily,
-                      fontWeight: 700,
-                      fontSize: 24,
-                      color: directionColor,
-                    }}
-                  >
-                    {directionArrow}
-                  </span>
-                </div>
-                <div
-                  style={{
-                    fontFamily,
-                    fontWeight: 700,
-                    fontSize: 18,
-                    color: directionColor,
-                    whiteSpace: "nowrap" as const,
-                  }}
-                >
-                  {changeIndicator}
-                </div>
-              </div>
+              <ChangeBadge
+                arrow={directionArrow}
+                backgroundColor={backgroundColor}
+                color={directionColor}
+                fontFamily={fontFamily}
+                indicator={changeIndicator}
+                opacity={indicatorOpacity}
+                scale={indicatorScale}
+              />
             )}
           </div>
 
-          {/* Right side */}
-          <div
-            style={{
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-              alignItems: "center",
-              padding: "48px 32px",
-              opacity: rightOpacity,
-              transform: `translateX(${rightSlide}px) scale(${rightScale})`,
-              gap: 16,
-            }}
-          >
-            {/* Right color accent bar */}
-            <div
-              style={{
-                width: 48,
-                height: 4,
-                backgroundColor: rightColor,
-                borderRadius: 2,
-                marginBottom: 8,
-              }}
-            />
-            <div
-              style={{
-                fontFamily,
-                fontWeight: 600,
-                fontSize: labelFontSize,
-                color: textColor,
-                opacity: 0.7,
-                textTransform: "uppercase" as const,
-                letterSpacing: "0.05em",
-              }}
-            >
-              {rightLabel}
-            </div>
-            <div
-              style={{
-                fontFamily,
-                fontWeight: 800,
-                fontSize: valueFontSize,
-                color: rightColor,
-                lineHeight: 1.1,
-              }}
-            >
-              {rightValue}
-            </div>
-          </div>
+          <ComparisonSide
+            accentColor={rightColor}
+            fontFamily={fontFamily}
+            label={rightLabel}
+            labelFontSize={labelFontSize}
+            opacity={rightOpacity}
+            slide={rightSlide}
+            scale={rightScale}
+            textColor={textColor}
+            value={rightValue}
+            valueFontSize={valueFontSize}
+          />
         </div>
       </div>
     </AbsoluteFill>
