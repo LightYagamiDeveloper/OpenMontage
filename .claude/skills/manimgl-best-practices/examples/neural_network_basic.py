@@ -37,13 +37,15 @@ class NeuralNetwork(VGroup):
 
     def __init__(
         self,
-        layer_sizes=[6, 12, 6],
+        layer_sizes=None,
         neuron_radius=0.1,
         v_buff_ratio=1.0,
         h_buff_ratio=7.0,
         max_stroke_width=2.0,
         stroke_decay=2.0,
     ):
+        if layer_sizes is None:
+            layer_sizes = [6, 12, 6]
         self.max_stroke_width = max_stroke_width
         self.stroke_decay = stroke_decay
 

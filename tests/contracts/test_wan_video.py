@@ -446,9 +446,9 @@ class TestNonChainableOperations:
             calls["num_frames"] = kwargs["num_frames"]
             return [Image.new("RGB", (16, 16))] * kwargs["num_frames"]
 
-        def fake_chained(pipeline, **kwargs):
-            calls["segment_count"] = kwargs["segment_count"]
-            total = kwargs["total_frames"]
+        def fake_chained(pipeline, spec):
+            calls["segment_count"] = spec.segment_count
+            total = spec.total_frames
             return [Image.new("RGB", (16, 16))] * total, []
 
         monkeypatch.setattr(_wan_engine, "_generate_single", fake_single)

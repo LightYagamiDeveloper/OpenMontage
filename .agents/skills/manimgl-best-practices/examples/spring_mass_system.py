@@ -35,23 +35,36 @@ class SpringMassSystem(VGroup):
         equilibrium_length=5,     # Rest length of spring
         equilibrium_position=ORIGIN,
         direction=RIGHT,
-        spring_stroke_color=GREY_B,
-        spring_stroke_width=2,
-        spring_radius=0.25,
-        n_spring_curls=8,
-        mass_width=1.0,
-        mass_color=BLUE_E,
-        mass_label="m",
+        spring_config=None,
+        mass_config=None,
     ):
         super().__init__()
+        spring_config = {
+            "stroke_color": GREY_B,
+            "stroke_width": 2,
+            "radius": 0.25,
+            "n_curls": 8,
+            **(spring_config or {}),
+        }
+        mass_config = {
+            "width": 1.0,
+            "color": BLUE_E,
+            "label": "m",
+            **(mass_config or {}),
+        }
         self.equilibrium_position = equilibrium_position
-        self.fixed_spring_point = equilibrium_position - (equilibrium_length - 0.5 * mass_width) * direction
+        self.fixed_spring_point = equilibrium_position - (equilibrium_length - 0.5 * mass_config["width"]) * direction
         self.direction = direction
         self.rot_off_horizontal = angle_between_vectors(RIGHT, direction)
 
         # Create visual components
-        self.mass = self._create_mass(mass_width, mass_color, mass_label)
-        self.spring = self._create_spring(spring_stroke_color, spring_stroke_width, n_spring_curls, spring_radius)
+        self.mass = self._create_mass(mass_config["width"], mass_config["color"], mass_config["label"])
+        self.spring = self._create_spring(
+            spring_config["stroke_color"],
+            spring_config["stroke_width"],
+            spring_config["n_curls"],
+            spring_config["radius"],
+        )
         self.add(self.spring, self.mass)
 
         # Physics state

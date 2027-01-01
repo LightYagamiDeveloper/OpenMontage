@@ -290,10 +290,10 @@ def _stage_requires_approval(pipeline_type: Optional[str], stage: str) -> Option
         manifest = load_pipeline_readonly(pipeline_type)
     except FileNotFoundError as err:
         raise CheckpointValidationError(
-            f"Unknown pipeline_type {pipeline_type!r} — cannot resolve gate "
+            f"Unknown pipeline_type {pipeline_type!r} - cannot resolve gate "
             f"policy for stage {stage!r}. Check the spelling against "
             f"pipeline_defs/*.yaml."
-        )
+        ) from err
     except Exception as exc:
         import logging
         logging.getLogger(__name__).warning(

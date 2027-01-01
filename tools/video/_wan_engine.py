@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import gc
 import math
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -424,52 +425,72 @@ def _generator(seed: int | None):
     return torch.Generator(device="cpu").manual_seed(seed)
 
 
-def _run_pass(
-    pipeline,
-    *,
-    operation: str,
-    prompt: str,
-    negative_prompt: str,
-    width: int,
-    height: int,
-    num_frames: int,
-    steps: int,
-    guidance_scale: float,
-    guidance_scale_2: float | None,
-    seed: int | None,
-    image=None,
-    last_image=None,
-    video=None,
-    strength: float = 0.8,
-) -> list:
+@dataclass
+class _RunPassSpec:
+    operation: str
+    prompt: str
+    negative_prompt: str
+    width: int
+    height: int
+    num_frames: int
+    steps: int
+    guidance_scale: float
+    guidance_scale_2: float | None
+    seed: int | None
+    image: Any = None
+    last_image: Any = None
+    video: Any = None
+    strength: float = 0.8
+
+
+@dataclass
+class _ChainSpec:
+    operation: str
+    inputs: dict[str, Any]
+    prompt: str
+    negative_prompt: str
+    width: int
+    height: int
+    segment_frames: int
+    total_frames: int
+    segment_count: int
+    steps: int
+    guidance_scale: float
+    guidance_scale_2: float | None
+    seed: int | None
+    correct_drift: bool
+    progress: Any
+
+
+def _run_pass(pipeline, spec: _RunPassSpec) -> list:
     """Run one Wan pipeline call and return its frames as PIL images."""
     args: dict[str, Any] = {
-        "prompt": prompt,
-        "negative_prompt": negative_prompt,
-        "height": height,
-        "width": width,
-        "num_inference_steps": steps,
-        "guidance_scale": guidance_scale,
-        "generator": _generator(seed),
+        "prompt": spec.prompt,
+        "negative_prompt": spec.negative_prompt,
+        "height": spec.height,
+        "width": spec.width,
+        "num_inference_steps": spec.steps,
+        "guidance_scale": spec.guidance_scale,
+        "generator": _generator(spec.seed),
         "output_type": "pil",
     }
     # WanVideoToVideoPipeline derives its length from the input clip and takes
     # no num_frames; every other Wan pipeline requires it.
-    if operation == "video_to_video":
-        args["video"] = video
-        args["strength"] = strength
+    if spec.operation == "video_to_video":
+        args["video"] = spec.video
+        args["strength"] = spec.strength
     else:
-        args["num_frames"] = num_frames
+        args["num_frames"] = spec.num_frames
 
     # guidance_scale_2 only exists on the MoE (A14B) pipelines that carry a
     # second expert; passing it to the 5B dense model raises.
-    if guidance_scale_2 is not None and getattr(pipeline, "transformer_2", None) is not None:
-        args["guidance_scale_2"] = guidance_scale_2
+    if spec.guidance_scale_2 is not None and getattr(pipeline, "transformer_2", None) is not None:
+        args["guidance_scale_2"] = spec.guidance_scale_2
 
-    if image is not None:
-        args["image"] = image
-    if last_image is not None:
-        args["last_image"] = last_image
+    if spec.image is not None:
+        args["image"] = spec.image
+    if spec.last_image is not None:
+        args["last_image"] = spec.last_image
 
     return _to_pil_list(pipeline(**args))
 
@@ -584,21 +605,23 @@ def generate_wan(
         if segment_count > 1:
             frames, segment_log = _generate_chained(
                 pipeline,
-                operation=operation,
-                inputs=inputs,
-                prompt=prompt,
-                negative_prompt=negative_prompt,
-                width=width,
-                height=height,
-                segment_frames=segment_frames,
-                total_frames=total_frames,
-                segment_count=segment_count,
-                steps=steps,
-                guidance_scale=guidance_scale,
-                guidance_scale_2=guidance_scale_2,
-                seed=seed,
-                correct_drift=inputs.get("correct_drift", True),
-                progress=progress,
+                _ChainSpec(
+                    operation=operation,
+                    inputs=inputs,
+                    prompt=prompt,
+                    negative_prompt=negative_prompt,
+                    width=width,
+                    height=height,
+                    segment_frames=segment_frames,
+                    total_frames=total_frames,
+                    segment_count=segment_count,
+                    steps=steps,
+                    guidance_scale=guidance_scale,
+                    guidance_scale_2=guidance_scale_2,
+                    seed=seed,
+                    correct_drift=inputs.get("correct_drift", True),
+                    progress=progress,
+                ),
             )
         else:
             frames = _generate_single(
@@ -765,47 +788,34 @@ def _generate_single(
 
     return _run_pass(
         pipeline,
-        operation=operation,
-        prompt=prompt,
-        negative_prompt=negative_prompt,
-        width=width,
-        height=height,
-        num_frames=num_frames,
-        steps=steps,
-        guidance_scale=guidance_scale,
-        guidance_scale_2=guidance_scale_2,
-        seed=seed,
-        image=image,
-        last_image=last_image,
-        video=video,
-        strength=strength,
+        _RunPassSpec(
+            operation=operation,
+            prompt=prompt,
+            negative_prompt=negative_prompt,
+            width=width,
+            height=height,
+            num_frames=num_frames,
+            steps=steps,
+            guidance_scale=guidance_scale,
+            guidance_scale_2=guidance_scale_2,
+            seed=seed,
+            image=image,
+            last_image=last_image,
+            video=video,
+            strength=strength,
+        ),
     )
 
 
 def _generate_chained(
     pipeline,
-    *,
-    operation: str,
-    inputs: dict[str, Any],
-    prompt: str,
-    negative_prompt: str,
-    width: int,
-    height: int,
-    segment_frames: int,
-    total_frames: int,
-    segment_count: int,
-    steps: int,
-    guidance_scale: float,
-    guidance_scale_2: float | None,
-    seed: int | None,
-    correct_drift: bool,
-    progress,
+    spec: _ChainSpec,
 ) -> tuple[list, list[dict[str, Any]]]:
     """Produce a long clip by chaining image-to-video off each segment's last frame.
 
     Wan models are trained for roughly five seconds per pass; anything longer is
     built by continuation.  Each segment after the first is seeded with the
-    previous segment's final frame, which it regenerates as its own frame 0 —
+    previous segment's final frame, which it regenerates as its own frame 0 -
     that duplicate is dropped when the segments are joined so the seam lands on
     a single shared frame.
 
@@ -813,26 +823,26 @@ def _generate_chained(
     single prompt every segment is asked for the same thing, which reads as one
     continuous take.
     """
-    segment_prompts = inputs.get("segment_prompts") or []
+    segment_prompts = spec.inputs.get("segment_prompts") or []
     frames: list = []
     log: list[dict[str, Any]] = []
     reference_stats = None
     anchor = None
 
-    for index in range(segment_count):
+    for index in range(spec.segment_count):
         segment_prompt = (
-            segment_prompts[index] if index < len(segment_prompts) else prompt
+            segment_prompts[index] if index < len(segment_prompts) else spec.prompt
         )
-        segment_seed = None if seed is None else seed + index
+        segment_seed = None if spec.seed is None else spec.seed + index
 
         if index == 0:
-            segment_operation = operation
-            if operation == "image_to_video":
+            segment_operation = spec.operation
+            if spec.operation == "image_to_video":
                 anchor = load_image(
-                    inputs.get("reference_image_path"),
-                    inputs.get("reference_image_url"),
-                    width,
-                    height,
+                    spec.inputs.get("reference_image_path"),
+                    spec.inputs.get("reference_image_url"),
+                    spec.width,
+                    spec.height,
                 )
         else:
             segment_operation = "image_to_video"
@@ -841,29 +851,31 @@ def _generate_chained(
             # No-op once the chain is already running on the I2V pipeline.
             pipeline = derive_pipeline(pipeline, "image_to_video")
 
-        if progress:
-            progress(index + 1, segment_count, segment_prompt)
+        if spec.progress:
+            spec.progress(index + 1, spec.segment_count, segment_prompt)
 
         produced = _run_pass(
             pipeline,
-            operation=segment_operation,
-            prompt=segment_prompt,
-            negative_prompt=negative_prompt,
-            width=width,
-            height=height,
-            num_frames=segment_frames,
-            steps=steps,
-            guidance_scale=guidance_scale,
-            guidance_scale_2=guidance_scale_2,
-            seed=segment_seed,
-            image=anchor if segment_operation == "image_to_video" else None,
+            _RunPassSpec(
+                operation=segment_operation,
+                prompt=segment_prompt,
+                negative_prompt=spec.negative_prompt,
+                width=spec.width,
+                height=spec.height,
+                num_frames=spec.segment_frames,
+                steps=spec.steps,
+                guidance_scale=spec.guidance_scale,
+                guidance_scale_2=spec.guidance_scale_2,
+                seed=segment_seed,
+                image=anchor if segment_operation == "image_to_video" else None,
+            ),
         )
 
         if index == 0:
             reference_stats = channel_stats(produced)
             kept = produced
         else:
-            if correct_drift and reference_stats is not None:
+            if spec.correct_drift and reference_stats is not None:
                 produced = match_channel_stats(produced, reference_stats)
             # Frame 0 is the anchor the model was handed; keep the original.
             kept = produced[1:]
@@ -882,7 +894,7 @@ def _generate_chained(
             }
         )
 
-        if len(frames) >= total_frames:
+        if len(frames) >= spec.total_frames:
             break
 
     return frames, log

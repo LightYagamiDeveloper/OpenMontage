@@ -202,9 +202,11 @@ class NumericEmbedding(DecimalMatrix):
         value_range=(-9.9, 9.9),
         num_decimal_places=1,
         bracket_h_buff=0.1,
-        decimal_config=dict(include_sign=True),
+        decimal_config=None,
         ellipses_row=-2,
     ):
+        if decimal_config is None:
+            decimal_config = {"include_sign": True}
         if values is None:
             values = np.RNG.uniform(*value_range, (length, 1))
         super().__init__(
